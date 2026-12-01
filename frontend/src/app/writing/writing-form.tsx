@@ -27,6 +27,7 @@ import WritingUpgrades from "./writing-upgrades";
 import WritingTaskVocabulary from "./writing-task-vocabulary";
 import { emptyVocabularyReason } from "@/lib/writing-vocabulary";
 import WritingTaskLibrary, { taskLevels } from "./writing-task-library";
+import { grammarFocus } from "@/lib/grammar-library";
 import styles from "./writing.module.css";
 
 const criterionLabels = { content: "Nội dung & bám đề", organization: "Tổ chức & mạch lạc",
@@ -581,6 +582,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             onClick={() => { setStepFocus(focus => focus?.key === step.key ? null : { key: step.key, title: step.title, categories: step.categories! });
               requestAnimationFrame(() => document.getElementById("writing-suggestions-heading")?.scrollIntoView({ block: "start" })); }}>
             {stepFocus?.key === step.key ? "Bỏ lọc, xem mọi gợi ý" : `Xem ${step.count} chỗ trong bài`}</button> : null}
+          {Object.hasOwn(grammarFocus, step.key) && <Link className={styles.grammarLink} href={`/grammar?focus=${step.key}`} prefetch={false}>Học điểm ngữ pháp này</Link>}
         </li>)}</ol>
       </section>}
       {comparison && comparison.submissionId === result.parentSubmissionId && <VersionProgressCard previous={comparison} current={result} />}

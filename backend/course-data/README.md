@@ -43,3 +43,16 @@ Checkpoint nằm trong `reports/course-import/`, gắn với package và địa 
 - Chỉnh các lỗi định dạng nhỏ: thêm ô trống bị thiếu trong câu “ambulance driver”, diễn đạt a/an theo âm đầu, đổi “In the beach” thành “On the beach”, bỏ dấu `-` biểu thị zero article trong câu mẫu A2. Không thêm kỹ năng mới hoặc bảng/cột database.
 
 Chi tiết nguồn và các ghi chú nằm trong `sourceFiles`, `reviewNotes`, `skippedSources`, `notes` và `pendingQuestions` của manifest. Các trường này chỉ phục vụ quá trình nhập/rà soát, không được gửi vào request tạo bài học.
+
+## Thư viện ngữ pháp LEWA (`grammar-library-*.json`)
+
+Bốn tệp `grammar-library-a.json` … `grammar-library-d.json` chứa 24 điểm ngữ pháp A1–B2 (6 điểm mỗi cấp, 10 câu mỗi điểm). Lời giải thích, lỗi hay gặp và câu hỏi do nhóm LEWA tự biên soạn; danh sách điểm chọn theo các mục ngữ pháp phổ biến của từng cấp CEFR, không sao chép từ nguồn khác. `tags` là mã lỗi ERRANT (`VERB:SVA`, `ARTICLE`, `PREP`…), được ghi vào `tag` của từng câu để trang Writing gợi ý đúng điểm ngữ pháp. Ở dạng `error_correction`, các lựa chọn là các phần của câu, đáp án là phần chứa lỗi và `correction` là phần đã sửa.
+
+Nhập trên máy mới (API đang chạy ở `localhost:5000`, đã khởi tạo admin bằng User Secrets):
+
+```powershell
+python backend/scripts/import_grammar_library.py
+python backend/scripts/import_grammar_library.py --apply
+```
+
+Lệnh đầu chỉ kiểm tra tệp. `--apply` tạo khóa hệ thống “Thư viện ngữ pháp LEWA”, tải ảnh bìa, thêm 24 bài và xuất bản. Chạy lại an toàn: tiếp tục lượt dở dang, hoặc báo đã nhập. Sau khi sửa nội dung trong các tệp JSON, chạy `--apply --update` để ghi đè các bài của khóa đã xuất bản (chỉ khi tên bài không đổi). Trang học viên: `/grammar`; mức thành thạo tính từ kết quả bài ngữ pháp sẵn có (`GET api/v1/grammar-library`), không thêm bảng mới.

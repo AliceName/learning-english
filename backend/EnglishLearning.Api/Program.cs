@@ -181,6 +181,7 @@ builder.Services.AddHttpClient<TranslationAiClient>(client =>
     client.MaxResponseContentBufferSize = 64 * 1024;
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 builder.Services.AddScoped<GrammarPracticeService>();
+builder.Services.AddScoped<GrammarLibraryService>();
 builder.Services.AddScoped<CourseReadingGrading>();
 builder.Services.AddScoped<CourseTextLessonService>();
 builder.Services.AddScoped<CourseVocabularyService>();

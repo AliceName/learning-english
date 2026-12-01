@@ -16,6 +16,7 @@
     "test:dashboard": "node --test tests/dashboard-plan.test.cjs",
     "test:dictation": "node --test tests/dictation.test.cjs",
     "test:sounds": "node --test tests/pronunciation-sounds.test.cjs",
+    "test:grammar-library": "node --test tests/grammar-library.test.cjs",
     "test:courses": "node --test tests/course-learning-integration.test.mjs",
     "test:profile": "node --test tests/profile.test.mjs",
     "test:updates": "node --test tests/session-renewal.test.mjs tests/listening-draft.test.mjs",

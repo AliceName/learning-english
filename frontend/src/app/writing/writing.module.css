@@ -326,6 +326,7 @@
   .page details:not([open]) > :not(summary) { display: none; }
 }
 .page .nextSteps button.stepLink { margin-top: 8px; min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.page .nextSteps a.grammarLink { display: inline-block; margin: 8px 0 0 8px; color: var(--primary); font-size: 13px; font-weight: 700; }
 /* Topic vocabulary panel. */
 .taskVocabulary { margin-top: 16px; }
 .taskVocabulary details { margin: 10px 0; }

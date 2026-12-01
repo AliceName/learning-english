@@ -23,6 +23,7 @@ const links: { label: string; icon: SiteIconName; href?: string }[] = [
   { label: "Luyện phiên dịch", icon: "translate", href: "/translation-practice" },
   { label: "Chép chính tả", icon: "headphones", href: "/dictation" },
   { label: "Luyện viết", icon: "writing", href: "/writing" },
+  { label: "Ngữ pháp", icon: "book", href: "/grammar" },
   { label: "Tạo khóa học AI", icon: "sparkles", href: "/courses/create-ai" },
   { label: "Flashcards", icon: "cards", href: "/flashcards" },
   { label: "Ôn tập lỗi sai", icon: "replay" },

@@ -104,7 +104,7 @@ test("server grammar loader maps unavailable content and never caches personal r
     const calls = [];
     const api = loadTs("lib/server-grammar.ts", {
       "server-only": {}, "next/headers": { cookies: async () => ({ get: () => ({ value: "test-session" }) }) },
-      "next/server": { connection: async () => {} }, "./grammar": grammar,
+      "next/server": { connection: async () => {} }, "./grammar": grammar, "./grammar-library": loadTs("lib/grammar-library.ts"),
       "./backend-request": { backendRequestSignal: () => AbortSignal.timeout(1000) },
       "./server-auth": { SESSION_COOKIE: "session", backendUrl: value => new URL(value, "http://backend.local") },
     }, { fetch: async (url, init) => { calls.push({ url: String(url), ...init }); return Response.json(lesson, { status }); } });
