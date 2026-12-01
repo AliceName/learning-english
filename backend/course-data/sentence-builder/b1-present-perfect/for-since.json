@@ -1,0 +1,1539 @@
+{
+ "point": "b1-present-perfect",
+ "lesson": "for-since",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "My parents have owned this house for fifteen years.",
+   "vi": "Bố mẹ tôi đã sở hữu ngôi nhà này được mười lăm năm rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "owned",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "fifteen",
+     "numeral"
+    ],
+    [
+     "years",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "Bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "have owned",
+     "vi": "đã sở hữu",
+     "role": "verb"
+    },
+    {
+     "en": "this house",
+     "vi": "ngôi nhà này",
+     "role": "object"
+    },
+    {
+     "en": "for fifteen years",
+     "vi": "được mười lăm năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "own",
+     "vi": "sở hữu",
+     "pos": "verb"
+    },
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành với for diễn tả việc sở hữu bắt đầu trong quá khứ và vẫn tiếp tục."
+  },
+  {
+   "en": "We have studied English together since primary school.",
+   "vi": "Chúng tôi học tiếng Anh cùng nhau từ hồi tiểu học đến nay.",
+   "accepted": [
+    "We've studied English together since primary school.",
+    "We have studied English together since we were in primary school.",
+    "We've studied English together since we were in primary school.",
+    "We've studied English together since elementary school.",
+    "We have studied English together since elementary school."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "studied",
+     "verb"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "together",
+     "adverb"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "primary",
+     "adjective"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "have studied English together",
+     "vi": "đã học tiếng Anh cùng nhau",
+     "role": "verb"
+    },
+    {
+     "en": "since primary school",
+     "vi": "từ hồi tiểu học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "study",
+     "vi": "học",
+     "pos": "verb"
+    },
+    {
+     "en": "primary",
+     "vi": "thuộc cấp tiểu học",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Since đi với mốc bắt đầu, ở đây là thời điểm còn học tiểu học."
+  },
+  {
+   "en": "How long have you worked at this hospital?",
+   "vi": "Bạn đã làm việc tại bệnh viện này được bao lâu rồi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "worked",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "hospital",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "Bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "have you worked",
+     "vi": "bạn đã làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "at this hospital",
+     "vi": "tại bệnh viện này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hospital",
+     "vi": "bệnh viện",
+     "pos": "noun"
+    },
+    {
+     "en": "work",
+     "vi": "làm việc",
+     "pos": "verb"
+    }
+   ],
+   "note": "How long have you hỏi một hành động bắt đầu trong quá khứ và còn tiếp tục."
+  },
+  {
+   "en": "Anna hasn't visited her grandparents since the summer holidays.",
+   "vi": "Từ kỳ nghỉ hè đến nay, Anna vẫn chưa đến thăm ông bà.",
+   "accepted": [
+    "Anna has not visited her grandparents since the summer holidays.",
+    "Anna hasn't visited her grandparents since the summer vacation.",
+    "Anna has not visited her grandparents since the summer vacation."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "summer",
+     "noun"
+    ],
+    [
+     "holidays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "hasn't visited",
+     "vi": "vẫn chưa đến thăm",
+     "role": "verb"
+    },
+    {
+     "en": "her grandparents",
+     "vi": "ông bà của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "since the summer holidays",
+     "vi": "kể từ kỳ nghỉ hè",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "visit",
+     "vi": "đến thăm",
+     "pos": "verb"
+    },
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành phủ định với since diễn tả việc chưa xảy ra từ một mốc quá khứ."
+  },
+  {
+   "en": "I have known my best friend for nearly twenty years.",
+   "vi": "Tôi đã quen người bạn thân nhất của mình gần hai mươi năm rồi.",
+   "accepted": [
+    "I've known my best friend for nearly twenty years.",
+    "I have known my best friend for almost twenty years.",
+    "I've known my best friend for almost twenty years."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "known",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "best",
+     "adjective"
+    ],
+    [
+     "friend",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "nearly",
+     "adverb"
+    ],
+    [
+     "twenty",
+     "numeral"
+    ],
+    [
+     "years",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "have known",
+     "vi": "đã quen",
+     "role": "verb"
+    },
+    {
+     "en": "my best friend",
+     "vi": "người bạn thân nhất của tôi",
+     "role": "object"
+    },
+    {
+     "en": "for nearly twenty years",
+     "vi": "gần hai mươi năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nearly",
+     "vi": "gần, xấp xỉ",
+     "pos": "adverb"
+    },
+    {
+     "en": "know",
+     "vi": "quen biết",
+     "pos": "verb"
+    }
+   ],
+   "note": "For nearly twenty years chỉ khoảng thời gian kéo dài đến hiện tại."
+  },
+  {
+   "en": "How long has your brother lived abroad?",
+   "vi": "Anh trai bạn đã sống ở nước ngoài được bao lâu rồi?",
+   "accepted": [
+    "How long has your older brother lived abroad?",
+    "How long has your older brother lived overseas?",
+    "How long has your brother lived overseas?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "lived",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "has your brother lived abroad",
+     "vi": "anh trai bạn đã sống ở nước ngoài",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "brother",
+     "vi": "anh hoặc em trai",
+     "pos": "noun"
+    }
+   ],
+   "note": "How long has your brother lived hỏi khoảng thời gian một người đã sống ở đâu đó đến nay."
+  },
+  {
+   "en": "The library has provided free internet access since 2020.",
+   "vi": "Thư viện cung cấp dịch vụ Internet miễn phí từ năm 2020 đến nay.",
+   "accepted": [
+    "The library's provided free internet access since 2020.",
+    "The library has offered free internet access since 2020.",
+    "The library's offered free internet access since 2020."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "provided",
+     "verb"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "access",
+     "noun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "2020",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The library",
+     "vi": "thư viện",
+     "role": "subject"
+    },
+    {
+     "en": "has provided",
+     "vi": "đã cung cấp",
+     "role": "verb"
+    },
+    {
+     "en": "free internet access",
+     "vi": "dịch vụ truy cập Internet miễn phí",
+     "role": "object"
+    },
+    {
+     "en": "since 2020",
+     "vi": "từ năm 2020",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "provide",
+     "vi": "cung cấp",
+     "pos": "verb"
+    },
+    {
+     "en": "access",
+     "vi": "quyền truy cập",
+     "pos": "noun"
+    }
+   ],
+   "note": "Since 2020 là mốc bắt đầu của việc cung cấp dịch vụ vẫn đang tiếp diễn."
+  },
+  {
+   "en": "My daughter hasn't eaten meat for six months.",
+   "vi": "Đã sáu tháng nay con gái tôi không ăn thịt.",
+   "accepted": [
+    "My daughter has not eaten meat for six months.",
+    "My daughter's not eaten meat for six months."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "daughter",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "eaten",
+     "verb"
+    ],
+    [
+     "meat",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "six",
+     "numeral"
+    ],
+    [
+     "months",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My daughter",
+     "vi": "con gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "hasn't eaten meat",
+     "vi": "không ăn thịt",
+     "role": "verb"
+    },
+    {
+     "en": "for six months",
+     "vi": "suốt sáu tháng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "daughter",
+     "vi": "con gái",
+     "pos": "noun"
+    },
+    {
+     "en": "meat",
+     "vi": "thịt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành phủ định với for diễn tả việc không ăn thịt kéo dài đến nay."
+  },
+  {
+   "en": "How long have these students had access to online classes?",
+   "vi": "Những học sinh này đã có quyền truy cập các lớp học trực tuyến được bao lâu rồi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "access",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "classes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "have these students had access",
+     "vi": "những học sinh này đã có quyền truy cập",
+     "role": "question"
+    },
+    {
+     "en": "to online classes",
+     "vi": "các lớp học trực tuyến",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "access",
+     "vi": "quyền tiếp cận",
+     "pos": "noun"
+    },
+    {
+     "en": "online",
+     "vi": "trực tuyến",
+     "pos": "adjective"
+    }
+   ],
+   "note": "How long + have + chủ ngữ + had hỏi việc có quyền tiếp cận kéo dài bao lâu tính đến nay."
+  },
+  {
+   "en": "Tom has repaired bicycles for local families since last spring.",
+   "vi": "Tom đã sửa xe đạp cho các gia đình trong khu vực từ mùa xuân vừa qua.",
+   "accepted": [
+    "Tom's repaired bicycles for local families since last spring.",
+    "Tom has fixed bicycles for local families since last spring.",
+    "Tom's fixed bicycles for local families since last spring.",
+    "Tom has repaired bikes for local families since last spring."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "bicycles",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "families",
+     "noun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "spring",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "has repaired bicycles",
+     "vi": "đã sửa xe đạp",
+     "role": "verb"
+    },
+    {
+     "en": "for local families",
+     "vi": "cho các gia đình trong khu vực",
+     "role": "adverbial"
+    },
+    {
+     "en": "since last spring",
+     "vi": "từ mùa xuân vừa qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "local",
+     "vi": "địa phương",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Since last spring chỉ mốc bắt đầu của công việc vẫn được thực hiện đến nay."
+  },
+  {
+   "en": "We haven't received any letters from him for months.",
+   "vi": "Suốt mấy tháng nay, chúng tôi không nhận được lá thư nào của anh ấy.",
+   "accepted": [
+    "We have not received any letters from him for months.",
+    "We haven't gotten any letters from him for months.",
+    "We have not gotten any letters from him for months."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "letters",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "months",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "haven't received",
+     "vi": "đã không nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "any letters from him",
+     "vi": "lá thư nào của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "for months",
+     "vi": "suốt mấy tháng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receive",
+     "vi": "nhận được",
+     "pos": "verb"
+    },
+    {
+     "en": "letter",
+     "vi": "lá thư",
+     "pos": "noun"
+    }
+   ],
+   "note": "For months diễn tả khoảng thời gian không nhận được thư kéo dài đến hiện tại."
+  },
+  {
+   "en": "How long have you been interested in photography?",
+   "vi": "Bạn quan tâm đến nhiếp ảnh được bao lâu rồi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "interested",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "photography",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "have you been interested",
+     "vi": "bạn đã quan tâm",
+     "role": "question"
+    },
+    {
+     "en": "in photography",
+     "vi": "đến nhiếp ảnh",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "interested",
+     "vi": "quan tâm, yêu thích",
+     "pos": "adjective"
+    },
+    {
+     "en": "photography",
+     "vi": "nhiếp ảnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "How long have you been hỏi thời gian một trạng thái bắt đầu trong quá khứ và còn duy trì."
+  },
+  {
+   "en": "Our neighbours have grown vegetables in their garden for years.",
+   "vi": "Hàng xóm của chúng tôi đã trồng rau trong vườn nhà họ nhiều năm nay.",
+   "accepted": [
+    "Our neighbors have grown vegetables in their garden for years."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "grown",
+     "verb"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "years",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbours",
+     "vi": "những người hàng xóm của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "have grown vegetables",
+     "vi": "đã trồng rau",
+     "role": "verb"
+    },
+    {
+     "en": "in their garden",
+     "vi": "trong vườn nhà họ",
+     "role": "adverbial"
+    },
+    {
+     "en": "for years",
+     "vi": "nhiều năm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "vegetable",
+     "vi": "rau củ",
+     "pos": "noun"
+    }
+   ],
+   "note": "For years diễn tả hoạt động trồng rau bắt đầu từ nhiều năm trước và vẫn tiếp tục."
+  },
+  {
+   "en": "Mia hasn't used public transport since she moved here.",
+   "vi": "Mia không dùng phương tiện công cộng lần nào từ khi chuyển đến đây.",
+   "accepted": [
+    "Mia has not used public transport since she moved here.",
+    "Mia hasn't used public transportation since she moved here.",
+    "Mia has not used public transportation since she moved here."
+   ],
+   "tokens": [
+    [
+     "Mia",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "used",
+     "verb"
+    ],
+    [
+     "public",
+     "adjective"
+    ],
+    [
+     "transport",
+     "noun"
+    ],
+    [
+     "since",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "moved",
+     "verb"
+    ],
+    [
+     "here",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "hasn't used",
+     "vi": "đã không sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "public transport",
+     "vi": "phương tiện công cộng",
+     "role": "object"
+    },
+    {
+     "en": "since she moved here",
+     "vi": "từ khi cô ấy chuyển đến đây",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "transport",
+     "vi": "phương tiện giao thông",
+     "pos": "noun"
+    },
+    {
+     "en": "public",
+     "vi": "công cộng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Mệnh đề quá khứ đơn she moved here sau since cho biết mốc bắt đầu."
+  },
+  {
+   "en": "How long has this computer been in your office?",
+   "vi": "Chiếc máy tính này đã ở trong văn phòng của bạn được bao lâu rồi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "has this computer been",
+     "vi": "chiếc máy tính này đã ở",
+     "role": "question"
+    },
+    {
+     "en": "in your office",
+     "vi": "trong văn phòng của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "How long + has + chủ ngữ + been hỏi một trạng thái đã kéo dài bao lâu đến hiện tại."
+  },
+  {
+   "en": "My uncle has worked as a driver for over thirty years.",
+   "vi": "Chú tôi đã làm tài xế hơn ba mươi năm rồi.",
+   "accepted": [
+    "My uncle's worked as a driver for over thirty years."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "uncle",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "worked",
+     "verb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "driver",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "over",
+     "adverb"
+    ],
+    [
+     "thirty",
+     "numeral"
+    ],
+    [
+     "years",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My uncle",
+     "vi": "chú tôi",
+     "role": "subject"
+    },
+    {
+     "en": "has worked as a driver",
+     "vi": "đã làm tài xế",
+     "role": "verb"
+    },
+    {
+     "en": "for over thirty years",
+     "vi": "hơn ba mươi năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "uncle",
+     "vi": "chú, bác, cậu",
+     "pos": "noun"
+    },
+    {
+     "en": "driver",
+     "vi": "tài xế",
+     "pos": "noun"
+    }
+   ],
+   "note": "For over thirty years nhấn mạnh khoảng thời gian làm nghề kéo dài đến hiện tại."
+  },
+  {
+   "en": "The children haven't played outside since the weather became cold.",
+   "vi": "Từ khi trời trở lạnh, bọn trẻ chưa ra ngoài chơi lần nào.",
+   "accepted": [
+    "The children have not played outside since the weather became cold.",
+    "The children haven't played outdoors since the weather got cold.",
+    "The children haven't played outside since the weather got cold.",
+    "The kids haven't played outside since the weather got cold.",
+    "The kids haven't played outside since the weather became cold."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "played",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "since",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "became",
+     "verb"
+    ],
+    [
+     "cold",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "Bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "haven't played outside",
+     "vi": "đã không chơi ngoài trời",
+     "role": "verb"
+    },
+    {
+     "en": "since the weather became cold",
+     "vi": "kể từ khi thời tiết trở lạnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "outside",
+     "vi": "ngoài trời",
+     "pos": "adverb"
+    },
+    {
+     "en": "weather",
+     "vi": "thời tiết",
+     "pos": "noun"
+    }
+   ],
+   "note": "Since the weather became cold dùng quá khứ đơn trong mệnh đề chỉ mốc bắt đầu."
+  },
+  {
+   "en": "How long have the two companies shared this building?",
+   "vi": "Hai công ty đó đã dùng chung tòa nhà này được bao lâu rồi?",
+   "accepted": [
+    "How long have those two companies shared this building?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "companies",
+     "noun"
+    ],
+    [
+     "shared",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "building",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "have the two companies shared",
+     "vi": "hai công ty đó đã cùng sử dụng",
+     "role": "question"
+    },
+    {
+     "en": "this building",
+     "vi": "tòa nhà này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "company",
+     "vi": "công ty",
+     "pos": "noun"
+    },
+    {
+     "en": "share",
+     "vi": "dùng chung, chia sẻ",
+     "pos": "verb"
+    }
+   ],
+   "note": "How long have hỏi thời gian hai công ty cùng sử dụng tòa nhà cho đến hiện tại."
+  },
+  {
+   "en": "Sarah has taught music at the community centre since 2018.",
+   "vi": "Sarah dạy nhạc tại trung tâm cộng đồng từ năm 2018 đến nay.",
+   "accepted": [
+    "Sarah's taught music at the community centre since 2018.",
+    "Sarah has taught music at the community center since 2018.",
+    "Sarah's taught music at the community center since 2018."
+   ],
+   "tokens": [
+    [
+     "Sarah",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "taught",
+     "verb"
+    ],
+    [
+     "music",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "community",
+     "noun"
+    ],
+    [
+     "centre",
+     "noun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "2018",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "has taught music",
+     "vi": "đã dạy nhạc",
+     "role": "verb"
+    },
+    {
+     "en": "at the community centre",
+     "vi": "tại trung tâm cộng đồng",
+     "role": "adverbial"
+    },
+    {
+     "en": "since 2018",
+     "vi": "từ năm 2018",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teach",
+     "vi": "dạy",
+     "pos": "verb"
+    },
+    {
+     "en": "community",
+     "vi": "cộng đồng",
+     "pos": "noun"
+    },
+    {
+     "en": "centre",
+     "vi": "trung tâm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Since 2018 xác định mốc bắt đầu của công việc giảng dạy vẫn đang tiếp diễn."
+  },
+  {
+   "en": "I haven't spoken English at work for several weeks.",
+   "vi": "Đã vài tuần nay tôi không nói tiếng Anh ở chỗ làm.",
+   "accepted": [
+    "I have not spoken English at work for several weeks.",
+    "I haven't spoken English at work for a few weeks.",
+    "I have not spoken English at work for a few weeks."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "spoken",
+     "verb"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "weeks",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I haven't spoken English",
+     "vi": "tôi không nói tiếng Anh",
+     "role": "verb"
+    },
+    {
+     "en": "at work",
+     "vi": "ở chỗ làm",
+     "role": "adverbial"
+    },
+    {
+     "en": "for several weeks",
+     "vi": "suốt vài tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "speak",
+     "vi": "nói một ngôn ngữ",
+     "pos": "verb"
+    },
+    {
+     "en": "several",
+     "vi": "một vài",
+     "pos": "determiner"
+    }
+   ],
+   "note": "For several weeks chỉ khoảng thời gian kéo dài đến nay mà người nói chưa nói tiếng Anh ở chỗ làm."
+  }
+ ]
+}

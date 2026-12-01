@@ -1,0 +1,1685 @@
+{
+ "point": "b1-gerund-infinitive",
+ "lesson": "both",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "My father stopped buying newspapers when he started reading the news online.",
+   "vi": "Bố tôi ngừng mua báo giấy khi ông bắt đầu đọc tin tức trên mạng.",
+   "accepted": [
+    "My dad stopped buying newspapers when he started reading the news online.",
+    "My father stopped buying the newspaper when he started reading the news online."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "buying",
+     "verb"
+    ],
+    [
+     "newspapers",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "started",
+     "verb"
+    ],
+    [
+     "reading",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "news",
+     "noun"
+    ],
+    [
+     "online",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My father",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "stopped buying newspapers",
+     "vi": "ngừng mua báo giấy",
+     "role": "verb"
+    },
+    {
+     "en": "started reading the news online",
+     "vi": "bắt đầu đọc tin tức trên mạng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "newspaper",
+     "vi": "tờ báo",
+     "pos": "noun"
+    },
+    {
+     "en": "online",
+     "vi": "trên mạng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Stop + V-ing nói về việc chấm dứt một thói quen đang có, ở đây là thói quen mua báo giấy."
+  },
+  {
+   "en": "We stopped to buy some water during our long walk.",
+   "vi": "Trong lúc đi bộ một quãng dài, chúng tôi dừng lại để mua một ít nước.",
+   "accepted": [
+    "We stopped to get some water during our long walk."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "walk",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "stopped to buy some water",
+     "vi": "dừng lại để mua một ít nước",
+     "role": "verb"
+    },
+    {
+     "en": "during our long walk",
+     "vi": "trong chuyến đi bộ dài của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "during",
+     "vi": "trong suốt",
+     "pos": "preposition"
+    },
+    {
+     "en": "walk",
+     "vi": "chuyến đi bộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Stop + to V diễn tả việc dừng một hoạt động để làm việc khác."
+  },
+  {
+   "en": "Do you remember meeting our new manager at the office party?",
+   "vi": "Bạn có nhớ đã gặp quản lý mới của chúng ta tại buổi tiệc của công ty không?",
+   "accepted": [
+    "Do you remember meeting our new manager at the company party?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "meeting",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "party",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you remember",
+     "vi": "bạn có nhớ",
+     "role": "question"
+    },
+    {
+     "en": "meeting our new manager",
+     "vi": "đã gặp quản lý mới của chúng ta",
+     "role": "complement"
+    },
+    {
+     "en": "at the office party",
+     "vi": "tại buổi tiệc của công ty",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "party",
+     "vi": "bữa tiệc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Remember + V-ing diễn tả việc nhớ lại một sự việc đã xảy ra."
+  },
+  {
+   "en": "Please remember to lock the back door before leaving home.",
+   "vi": "Hãy nhớ khóa cửa sau trước khi rời khỏi nhà.",
+   "accepted": [
+    "Please remember to lock the back door before you leave home.",
+    "Remember to lock the back door before leaving home, please."
+   ],
+   "tokens": [
+    [
+     "Please",
+     "adverb"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "lock",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "back",
+     "adjective"
+    ],
+    [
+     "door",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "leaving",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Please remember",
+     "vi": "hãy nhớ",
+     "role": "verb"
+    },
+    {
+     "en": "to lock the back door",
+     "vi": "khóa cửa sau",
+     "role": "complement"
+    },
+    {
+     "en": "before leaving home",
+     "vi": "trước khi rời khỏi nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lock",
+     "vi": "khóa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Remember + to V diễn tả việc nhớ phải thực hiện một việc."
+  },
+  {
+   "en": "I forgot to send my teacher the homework last night.",
+   "vi": "Tối qua tôi đã quên gửi bài tập về nhà cho giáo viên của mình.",
+   "accepted": [
+    "I forgot to send the homework to my teacher last night."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "forgot",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "send",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I forgot to send",
+     "vi": "tôi đã quên gửi",
+     "role": "verb"
+    },
+    {
+     "en": "my teacher",
+     "vi": "cho giáo viên của tôi",
+     "role": "object"
+    },
+    {
+     "en": "the homework",
+     "vi": "bài tập về nhà",
+     "role": "object"
+    },
+    {
+     "en": "last night",
+     "vi": "tối qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "forget",
+     "vi": "quên",
+     "pos": "verb"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Forget + to V diễn tả việc quên làm một việc cần phải làm."
+  },
+  {
+   "en": "Have you tried adding less salt to your homemade soup?",
+   "vi": "Bạn đã thử cho ít muối hơn vào món súp mình tự nấu chưa?",
+   "accepted": [
+    "Have you tried putting less salt in your homemade soup?"
+   ],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "adding",
+     "verb"
+    ],
+    [
+     "less",
+     "determiner"
+    ],
+    [
+     "salt",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "homemade",
+     "adjective"
+    ],
+    [
+     "soup",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you tried",
+     "vi": "bạn đã thử chưa",
+     "role": "question"
+    },
+    {
+     "en": "adding less salt",
+     "vi": "cho ít muối hơn",
+     "role": "complement"
+    },
+    {
+     "en": "to your homemade soup",
+     "vi": "vào món súp bạn tự nấu",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "salt",
+     "vi": "muối",
+     "pos": "noun"
+    },
+    {
+     "en": "homemade",
+     "vi": "tự làm tại nhà",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Try + V-ing diễn tả việc thử một phương pháp hoặc cách làm."
+  },
+  {
+   "en": "The technician tried to repair my laptop before the meeting began.",
+   "vi": "Kỹ thuật viên đã cố gắng sửa máy tính xách tay của tôi trước khi cuộc họp bắt đầu.",
+   "accepted": [
+    "The technician tried to fix my laptop before the meeting began.",
+    "The technician tried to repair my laptop before the meeting started."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "repair",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "began",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The technician",
+     "vi": "kỹ thuật viên",
+     "role": "subject"
+    },
+    {
+     "en": "tried to repair my laptop",
+     "vi": "đã cố gắng sửa máy tính xách tay của tôi",
+     "role": "verb"
+    },
+    {
+     "en": "before the meeting began",
+     "vi": "trước khi cuộc họp bắt đầu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Try + to V diễn tả việc cố gắng thực hiện một hành động."
+  },
+  {
+   "en": "Lan likes reading novels when she travels by train.",
+   "vi": "Lan thích đọc tiểu thuyết mỗi khi đi tàu hỏa.",
+   "accepted": [
+    "Lan likes reading novels when she travels on the train.",
+    "Lan likes to read novels when she travels by train.",
+    "Lan likes to read novels when she travels on the train."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "likes",
+     "verb"
+    ],
+    [
+     "reading",
+     "verb"
+    ],
+    [
+     "novels",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "travels",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "train",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "likes reading novels",
+     "vi": "thích đọc tiểu thuyết",
+     "role": "verb"
+    },
+    {
+     "en": "when she travels by train",
+     "vi": "khi cô ấy đi bằng tàu hỏa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "novel",
+     "vi": "tiểu thuyết",
+     "pos": "noun"
+    },
+    {
+     "en": "travel",
+     "vi": "đi du lịch",
+     "pos": "verb"
+    }
+   ],
+   "note": "Like + V-ing hay like + to V đều đúng khi nói về sở thích; nghĩa gần như không đổi."
+  },
+  {
+   "en": "My little brother likes to help Mum prepare dinner on Sundays.",
+   "vi": "Em trai tôi thích giúp mẹ chuẩn bị bữa tối vào các ngày Chủ nhật.",
+   "accepted": [
+    "My younger brother likes to help Mom prepare dinner on Sundays.",
+    "My little brother likes to help Mom make dinner on Sundays.",
+    "My little brother likes to help Mum make dinner on Sundays.",
+    "My little brother likes to help Mom prepare dinner on Sundays.",
+    "My little brother likes helping Mum prepare dinner on Sundays.",
+    "My little brother likes helping Mom prepare dinner on Sundays."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "little",
+     "adjective"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "likes",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "help",
+     "verb"
+    ],
+    [
+     "Mum",
+     "noun"
+    ],
+    [
+     "prepare",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sundays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My little brother",
+     "vi": "em trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "likes to help Mum",
+     "vi": "thích giúp mẹ",
+     "role": "verb"
+    },
+    {
+     "en": "prepare dinner",
+     "vi": "chuẩn bị bữa tối",
+     "role": "complement"
+    },
+    {
+     "en": "on Sundays",
+     "vi": "vào các ngày Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "prepare",
+     "vi": "chuẩn bị",
+     "pos": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Like + to V hay like + V-ing đều đúng; like + to V hay dùng cho việc mình thấy nên làm hoặc chọn làm thường xuyên."
+  },
+  {
+   "en": "Anna loves walking along the beach early in the morning.",
+   "vi": "Anna rất thích đi bộ dọc bãi biển vào sáng sớm.",
+   "accepted": [
+    "Anna loves walking along the beach in the early morning.",
+    "Anna loves to walk along the beach early in the morning.",
+    "Anna loves to walk along the beach in the early morning."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "loves",
+     "verb"
+    ],
+    [
+     "walking",
+     "verb"
+    ],
+    [
+     "along",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ],
+    [
+     "early",
+     "adverb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "loves walking",
+     "vi": "rất thích đi bộ",
+     "role": "verb"
+    },
+    {
+     "en": "along the beach",
+     "vi": "dọc theo bãi biển",
+     "role": "adverbial"
+    },
+    {
+     "en": "early in the morning",
+     "vi": "vào sáng sớm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "along",
+     "vi": "dọc theo",
+     "pos": "preposition"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Love + V-ing hay love + to V đều đúng khi diễn tả sự yêu thích; nghĩa gần như không đổi."
+  },
+  {
+   "en": "My grandparents love to visit us during the summer holidays.",
+   "vi": "Ông bà tôi rất thích đến thăm chúng tôi trong kỳ nghỉ hè.",
+   "accepted": [
+    "My grandparents love to visit us during the summer vacation.",
+    "My grandparents love to visit us during the summer holiday.",
+    "My grandparents love visiting us during the summer holidays.",
+    "My grandparents love visiting us during the summer vacation.",
+    "My grandparents love visiting us during the summer holiday."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "love",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "visit",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "summer",
+     "noun"
+    ],
+    [
+     "holidays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My grandparents",
+     "vi": "ông bà tôi",
+     "role": "subject"
+    },
+    {
+     "en": "love to visit us",
+     "vi": "rất thích đến thăm chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "during the summer holidays",
+     "vi": "trong kỳ nghỉ hè",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    },
+    {
+     "en": "holiday",
+     "vi": "kỳ nghỉ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Love + to V hay love + V-ing đều đúng; nghĩa trong câu này gần như không đổi."
+  },
+  {
+   "en": "He hates waiting for crowded buses after a tiring day at work.",
+   "vi": "Anh ấy ghét phải chờ xe buýt đông người sau một ngày làm việc mệt mỏi.",
+   "accepted": [
+    "He hates waiting for crowded buses after a tiring workday.",
+    "He hates to wait for crowded buses after a tiring day at work.",
+    "He hates to wait for crowded buses after a tiring workday."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "hates",
+     "verb"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "crowded",
+     "adjective"
+    ],
+    [
+     "buses",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "tiring",
+     "adjective"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "hates waiting",
+     "vi": "ghét phải chờ",
+     "role": "verb"
+    },
+    {
+     "en": "for crowded buses",
+     "vi": "những chuyến xe buýt đông người",
+     "role": "complement"
+    },
+    {
+     "en": "after a tiring day at work",
+     "vi": "sau một ngày làm việc mệt mỏi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "crowded",
+     "vi": "đông đúc",
+     "pos": "adjective"
+    },
+    {
+     "en": "tiring",
+     "vi": "gây mệt mỏi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hate + V-ing hay hate + to V đều đúng khi diễn tả điều mình ghét; nghĩa gần như không đổi."
+  },
+  {
+   "en": "I hate to interrupt, but could you check this report again?",
+   "vi": "Tôi ngại ngắt lời, nhưng bạn có thể kiểm tra lại báo cáo này không?",
+   "accepted": [
+    "I hate to interrupt, but can you check this report again?",
+    "I hate to interrupt, but could you check this report one more time?"
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "hate",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "interrupt",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "again",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I hate to interrupt",
+     "vi": "tôi ngại ngắt lời",
+     "role": "verb"
+    },
+    {
+     "en": "but could you check",
+     "vi": "nhưng bạn có thể kiểm tra",
+     "role": "question"
+    },
+    {
+     "en": "this report",
+     "vi": "báo cáo này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "interrupt",
+     "vi": "ngắt lời",
+     "pos": "verb"
+    },
+    {
+     "en": "report",
+     "vi": "báo cáo",
+     "pos": "noun"
+    }
+   ],
+   "note": "I hate to interrupt là cách nói lịch sự khi người nói sắp ngắt lời."
+  },
+  {
+   "en": "The driver stopped talking when the police officer approached his car.",
+   "vi": "Người lái xe ngừng nói chuyện khi viên cảnh sát tiến đến xe của anh ấy.",
+   "accepted": [
+    "The driver stopped talking when the police officer came up to his car."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "driver",
+     "noun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "talking",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "police",
+     "noun"
+    ],
+    [
+     "officer",
+     "noun"
+    ],
+    [
+     "approached",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The driver",
+     "vi": "người lái xe",
+     "role": "subject"
+    },
+    {
+     "en": "stopped talking",
+     "vi": "ngừng nói chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "the police officer",
+     "vi": "viên cảnh sát",
+     "role": "subject"
+    },
+    {
+     "en": "approached his car",
+     "vi": "tiến đến xe của anh ấy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "driver",
+     "vi": "người lái xe",
+     "pos": "noun"
+    },
+    {
+     "en": "approach",
+     "vi": "tiến đến gần",
+     "pos": "verb"
+    }
+   ],
+   "note": "Stop + V-ing diễn tả việc chấm dứt hành động đang diễn ra."
+  },
+  {
+   "en": "She stopped to answer an important phone call on her way home.",
+   "vi": "Cô ấy dừng lại để trả lời một cuộc gọi quan trọng trên đường về nhà.",
+   "accepted": [
+    "She stopped to take an important phone call on her way home."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "answer",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "call",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "way",
+     "noun"
+    ],
+    [
+     "home",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "stopped to answer",
+     "vi": "dừng lại để trả lời",
+     "role": "verb"
+    },
+    {
+     "en": "an important phone call",
+     "vi": "một cuộc gọi điện thoại quan trọng",
+     "role": "object"
+    },
+    {
+     "en": "on her way home",
+     "vi": "trên đường về nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "important",
+     "vi": "quan trọng",
+     "pos": "adjective"
+    },
+    {
+     "en": "answer",
+     "vi": "trả lời",
+     "pos": "verb"
+    }
+   ],
+   "note": "Stop + to V diễn tả việc tạm dừng để thực hiện một hành động khác."
+  },
+  {
+   "en": "I clearly remember visiting that small village with my family as a child.",
+   "vi": "Tôi nhớ rất rõ mình từng đến thăm ngôi làng nhỏ đó cùng gia đình khi còn bé.",
+   "accepted": [
+    "I clearly remember visiting that small village with my family when I was a child."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "clearly",
+     "adverb"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "visiting",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "village",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "child",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I clearly remember",
+     "vi": "tôi nhớ rất rõ",
+     "role": "verb"
+    },
+    {
+     "en": "visiting that small village",
+     "vi": "đã đến thăm ngôi làng nhỏ đó",
+     "role": "object"
+    },
+    {
+     "en": "with my family",
+     "vi": "cùng gia đình tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "as a child",
+     "vi": "khi còn nhỏ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "clearly",
+     "vi": "một cách rõ ràng",
+     "pos": "adverb"
+    },
+    {
+     "en": "village",
+     "vi": "ngôi làng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Remember + V-ing diễn tả việc nhớ lại trải nghiệm trong quá khứ."
+  },
+  {
+   "en": "Did you remember to bring your passport to the airport?",
+   "vi": "Bạn có nhớ mang theo hộ chiếu khi ra sân bay không?",
+   "accepted": [
+    "Did you remember to take your passport to the airport?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "bring",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "passport",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did you remember",
+     "vi": "bạn có nhớ",
+     "role": "question"
+    },
+    {
+     "en": "to bring your passport",
+     "vi": "mang theo hộ chiếu của bạn",
+     "role": "complement"
+    },
+    {
+     "en": "to the airport",
+     "vi": "đến sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "passport",
+     "vi": "hộ chiếu",
+     "pos": "noun"
+    },
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Remember + to V diễn tả việc nhớ thực hiện nhiệm vụ cần thiết."
+  },
+  {
+   "en": "Tom forgot to charge his phone before the long journey.",
+   "vi": "Tom đã quên sạc điện thoại trước chuyến đi dài.",
+   "accepted": [
+    "Tom forgot to charge his phone before the long trip."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "forgot",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "charge",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "journey",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "forgot to charge",
+     "vi": "đã quên sạc",
+     "role": "verb"
+    },
+    {
+     "en": "his phone",
+     "vi": "điện thoại của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "before the long journey",
+     "vi": "trước chuyến đi dài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "charge",
+     "vi": "sạc điện",
+     "pos": "verb"
+    },
+    {
+     "en": "journey",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Forget + to V diễn tả việc không nhớ thực hiện một hành động cần thiết."
+  },
+  {
+   "en": "Our teacher tried explaining the difficult rule with a simple example.",
+   "vi": "Giáo viên của chúng tôi đã thử giải thích quy tắc khó bằng một ví dụ đơn giản.",
+   "accepted": [
+    "Our teacher tried explaining the difficult rule using a simple example."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "explaining",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "rule",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "simple",
+     "adjective"
+    ],
+    [
+     "example",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "tried explaining the difficult rule",
+     "vi": "đã thử giải thích quy tắc khó",
+     "role": "verb"
+    },
+    {
+     "en": "with a simple example",
+     "vi": "bằng một ví dụ đơn giản",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rule",
+     "vi": "quy tắc",
+     "pos": "noun"
+    },
+    {
+     "en": "example",
+     "vi": "ví dụ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Try + V-ing diễn tả việc thử một cách giải quyết vấn đề."
+  },
+  {
+   "en": "We tried to catch the last bus, but it left before we arrived.",
+   "vi": "Chúng tôi đã cố đón chuyến xe buýt cuối cùng, nhưng xe đã rời đi trước khi chúng tôi đến.",
+   "accepted": [
+    "We tried to get the last bus, but it left before we arrived."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "catch",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "left",
+     "verb"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We tried to catch",
+     "vi": "chúng tôi đã cố đón",
+     "role": "verb"
+    },
+    {
+     "en": "the last bus",
+     "vi": "chuyến xe buýt cuối cùng",
+     "role": "object"
+    },
+    {
+     "en": "but it left",
+     "vi": "nhưng xe đã rời đi",
+     "role": "connector"
+    },
+    {
+     "en": "before we arrived",
+     "vi": "trước khi chúng tôi đến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "catch",
+     "vi": "đón kịp",
+     "pos": "verb"
+    },
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Try + to V diễn tả việc nỗ lực thực hiện một hành động."
+  }
+ ]
+}

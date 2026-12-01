@@ -70,8 +70,12 @@ class Api:
         if not email or not password:
             raise ValueError('No admin login found (User Secrets for a local API, LEWA_ADMIN_EMAIL/LEWA_ADMIN_PASSWORD otherwise).')
         self.token = None
-        self.token = self.call('POST', 'auth/login', json.dumps(dict(email=email, password=password)).encode('utf-8'),
-                               'application/json')['accessToken']
+        self.login_body = json.dumps(dict(email=email, password=password)).encode('utf-8')
+        self.login()
+
+    def login(self):
+        self.token = None
+        self.token = self.call('POST', 'auth/login', self.login_body, 'application/json')['accessToken']
 
     def call(self, method, route, data=None, content_type=None):
         headers = {'Accept': 'application/json'}
@@ -79,7 +83,8 @@ class Api:
             headers['Authorization'] = 'Bearer ' + self.token
         if content_type:
             headers['Content-Type'] = content_type
-        for attempt in range(4):
+        relogged = False
+        for attempt in range(40):
             try:
                 with urllib.request.urlopen(urllib.request.Request(self.base + '/api/v1/' + route, data, headers, method=method),
                                             timeout=120) as response:
@@ -87,8 +92,21 @@ class Api:
                     return json.loads(text) if text else None
             except urllib.error.HTTPError as error:
                 body = error.read().decode('utf-8', 'replace')[:300]
-                if error.code in (429, 503) and attempt < 3:
-                    time.sleep(int(error.headers.get('Retry-After') or 5))
+                # The media store allows a limited number of calls per hour (Cloudinary): wait for the window to reset
+                # instead of failing, so a long upload finishes on its own (up to about three hours of waiting).
+                # Access tokens are short-lived; a long upload signs in again once and repeats the request.
+                if error.code == 401 and self.token and route != 'auth/login' and not relogged:
+                    relogged = True
+                    self.login()
+                    headers['Authorization'] = 'Bearer ' + self.token
+                    continue
+                limited = 'rate_limited' in body
+                # 504: the media store timed out; that upload may still have landed, so a retry can leave one unused file.
+                if error.code in (429, 503, 504) and attempt < (39 if limited else 3):
+                    delay = max(int(error.headers.get('Retry-After') or 5), 300 if limited else 30 if error.code == 504 else 0)
+                    if limited:
+                        print(f'Media storage rate limit reached; waiting {delay // 60} min before retrying.', flush=True)
+                    time.sleep(delay)
                     continue
                 raise RuntimeError(f'{method} {route}: HTTP {error.code}: {body}') from None
 
