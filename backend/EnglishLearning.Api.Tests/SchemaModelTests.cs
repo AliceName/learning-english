@@ -18,7 +18,7 @@ public sealed class SchemaModelTests
         var schema = ApprovedSchema.Read();
         var entities = context.Model.GetEntityTypes().ToDictionary(entity => entity.GetTableName()!);
         Assert.Equal(17, schema.Count);
-        Assert.Equal(143, schema.Values.Sum(columns => columns.Count));
+        Assert.Equal(150, schema.Values.Sum(columns => columns.Count));
         Assert.Equal(schema.Keys.Order(), entities.Keys.Order());
 
         foreach (var (table, columns) in schema)

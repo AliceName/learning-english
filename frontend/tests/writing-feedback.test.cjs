@@ -197,6 +197,7 @@ test("saved feedback renders evidence as text without auto-requesting or changin
       default: ({ children, prefetch, ...props }) => { void prefetch; return React.createElement("a", props, children); },
     },
     "@/components/site-icon": icon, "@/lib/writing": writing,
+    "@/components/bookmarks/bookmark-button": { default: () => null },
     "@/lib/learning-activity": {
       recordLearningInteraction: () => assert.fail("Rendering a saved essay must not record activity"),
       notifyLearningActivity: () => assert.fail("Rendering a saved essay must not notify the streak"),

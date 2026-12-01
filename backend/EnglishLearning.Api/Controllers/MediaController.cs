@@ -88,6 +88,7 @@ public sealed class MediaController(IMediaStorage storage, EnglishLearningDbCont
             return File(read.Body, read.ContentType, enableRangeProcessing: false);
         }
         catch (CloudMediaException error) { return CloudProblem(error); }
+        catch (AuthoringException error) { return Problem(statusCode: error.Status, title: error.Message); }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { return StatusCode(499); }
         catch (Exception error) when (error is SqlException or IOException or OperationCanceledException)
         {

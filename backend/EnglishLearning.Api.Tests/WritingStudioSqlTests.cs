@@ -9,6 +9,10 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace EnglishLearning.Api.Tests;
 
+[CollectionDefinition("SQL Server integration")]
+public sealed class SqlServerIntegrationCollection;
+
+[Collection("SQL Server integration")]
 public sealed class WritingStudioSqlTests
 {
     [SqlServerFact]

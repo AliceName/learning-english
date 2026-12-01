@@ -63,4 +63,3 @@ export function recordLearningInteraction(kind: LearningInteraction) {
   pending.set(kind, saving);
   return saving;
 }
-

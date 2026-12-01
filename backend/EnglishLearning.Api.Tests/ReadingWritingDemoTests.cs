@@ -2,6 +2,12 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using EnglishLearning.Api.Contracts;
+using EnglishLearning.Api.Data;
+using EnglishLearning.Api.Entities;
+using EnglishLearning.Api.Services;
+using EnglishLearning.Api.Services.AiCourses;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.EntityFrameworkCore;
 
 namespace EnglishLearning.Api.Tests;
 
@@ -73,6 +79,34 @@ public sealed partial class RegistrationSqlServerTests
 
 public sealed class ReadingWritingCompatibilityTests
 {
+    [Fact]
+    public async Task Writing_lesson_includes_the_authored_sample_before_a_learner_submits()
+    {
+        await using var db = new EnglishLearningDbContext(new DbContextOptionsBuilder<EnglishLearningDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        var content = new WritingContent
+        {
+            Prompt = "Write an email to a colleague.",
+            SampleAnswer = "Dear Alex,\n\n**Thank you** for your help.",
+            Rubric = [new WritingCriterion { Name = "Clarity", Weight = 100 }]
+        };
+        db.Courses.Add(new Course { CourseId = 1, Title = "Writing course" });
+        db.Lessons.Add(new Lesson
+        {
+            LessonId = 7, CourseId = 1, Title = "Writing lesson", SkillType = "writing",
+            Content = JsonSerializer.Serialize(new LessonContentDocument(1, null, null, Writing: content), AiCourseStore.Json)
+        });
+        await db.SaveChangesAsync();
+        // Loading a lesson never calls the writing analyzer.
+        var service = new CourseTextLessonService(db, new(new ListeningGradingService(new EphemeralDataProtectionProvider())), null!);
+
+        var lesson = await service.WritingAsync(42, 1, 7, default);
+
+        Assert.Equal(content.SampleAnswer, lesson.SampleAnswer);
+        Assert.Null(lesson.LatestResult);
+        Assert.Empty(db.WritingSubmissions);
+    }
+
     [Fact]
     public void Existing_version_one_documents_supply_defaults_for_new_demo_fields()
     {

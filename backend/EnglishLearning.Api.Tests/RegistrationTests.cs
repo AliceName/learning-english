@@ -41,6 +41,7 @@ public sealed class SqlServerFactAttribute : FactAttribute
     }
 }
 
+[Collection("SQL Server integration")]
 public sealed partial class RegistrationSqlServerTests : IAsyncLifetime
 {
     private SqlConnection connection = null!;

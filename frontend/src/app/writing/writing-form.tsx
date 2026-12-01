@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import Icon from "@/components/site-icon";
+import BookmarkButton from "@/components/bookmarks/bookmark-button";
 import { InfoTip } from "./info-tip";
 import { isCefrLevel, isWritingResult, sameWritingCoverage, writingFeedbackEligible, taskWordGuidance, type WritingResult, type WritingTask } from "@/lib/writing";
 import { diffWritingText } from "@/lib/writing-diff";
@@ -506,19 +507,14 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       <div className={styles.actions}><span><Icon name="shield" />{result ? "Bài nộp lại được lưu trong cùng lượt luyện." : "Nộp thành công để lưu bài vào tài khoản."}</span><button className={styles.submit} type="submit" disabled={!authenticated || !draftReady || !text.trim() || feedbackPending || preflightBlocksSubmit}>{pending ? phase === "checking" ? "Đang kiểm tra…" : "AI đang đọc bài…" : result ? "Nộp lại bài viết" : corrections ? "Nộp để nhận phản hồi" : "Nộp & ước lượng CEFR"}<Icon name="arrow" /></button></div>
     </fieldset>
   </form>;
-  if (!editing) return <main id="main-content" className={styles.page}>
-    <header className={styles.heading}>
-      <div className={styles.sectionHeading}><span className={`${styles.icon} ${styles.primaryIcon}`}><Icon name="writing" /></span><h1>Thư viện đề luyện viết</h1></div>
-      <p>Chọn đề theo trình độ, dạng bài hoặc chủ đề.</p>
-    </header>
-    {notice && <p role="alert" className={styles.notice}>{notice}</p>}
-    <WritingTaskLibrary />
+  if (!editing) return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated}>
+    <WritingTaskLibrary targetLevel={targetLevel} notice={notice} />
     <WritingHistoryPanel authenticated={authenticated} submissionId={null} onCompare={compareSubmission} onNavigate={persistBeforeNavigation} />
   </main>;
 
   const displayedTask = result ? result.task : task;
   const hasAnnotations = editMap.edits.length > 0;
-  return <main id="main-content" className={styles.page}>
+  return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated}>
     <header className={styles.heading}>
       <div className={styles.toolbar}>
         <Link className={`${styles.secondaryButton} ${styles.backLink}`} href="/writing" prefetch={false} onClick={persistBeforeNavigation}><Icon name="arrow" /> Về thư viện đề</Link>
@@ -543,6 +539,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             {" · "}<Link href={`/writing?submissionId=${result.submissionId}`} target="_blank" rel="noopener noreferrer" prefetch={false}>Mở lại bài đã lưu</Link></p>}
         </div>
         {result && <div className={styles.headingActions}>
+          <BookmarkButton targetType="writing" targetId={result.submissionId} title={"Bài viết #" + result.submissionId} />
           {hasAnnotations && <button type="button" className={styles.secondaryButton} aria-pressed={showAnnotations} onClick={() => setShowAnnotations(value => !value)}><Icon name="eye" /> Chú thích</button>}
           {!continued && <button type="button" className={styles.submit} disabled={pending || feedbackPending || !draftReady} onClick={continueVersion}><Icon name="writing" /> Sửa bài này</button>}
           <button type="button" className={styles.secondaryButton} title="Mở hộp in của trình duyệt; chọn “Lưu dưới dạng PDF”."
