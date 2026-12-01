@@ -61,10 +61,12 @@ export function isWritingTask(value: unknown): value is WritingTask {
     && typeof t.sourcePromptSha256 === "string" && /^[a-f0-9]{64}$/u.test(t.sourcePromptSha256);
 }
 
-export function taskWordGuidance(t: WritingTask): string {
-  if (t.wordMode === "about") return `Theo đề: khoảng ${t.minWords} từ`;
-  if (t.wordMode === "minimum") return `Theo đề: ít nhất ${t.minWords} từ`;
-  return `${t.wordMode === "metadata" ? "Độ dài gợi ý" : "Theo đề"}: ${t.minWords}–${t.maxWords} từ`;
+export function taskWordGuidance(t: WritingTask, format: "full" | "compact" = "full"): string {
+  if (t.wordMode === "about") return `${format === "compact" ? "Khoảng" : "Theo đề: khoảng"} ${t.minWords} từ`;
+  if (t.wordMode === "minimum") return `${format === "compact" ? "Ít nhất" : "Theo đề: ít nhất"} ${t.minWords} từ`;
+  const range = `${t.minWords}–${t.maxWords} từ`;
+  if (format === "compact") return t.minWords === t.maxWords ? `${t.minWords} từ` : range;
+  return `${t.wordMode === "metadata" ? "Độ dài gợi ý" : "Theo đề"}: ${range}`;
 }
 
 export type WritingTaskCatalogue = { items: WritingTask[]; version: string; sourceCount: number };

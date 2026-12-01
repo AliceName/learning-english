@@ -14,6 +14,8 @@ import { courseFlashcardsHref } from "@/lib/course-flashcards";
 import { useLessonSession } from "./lesson-session";
 import { readingAnnotationKey } from "@/lib/reading-annotations";
 import { AnnotatedReadingText, ReadingAnnotations, ReadingAnnotationToolbar } from "./reading-annotations";
+import LessonHeader from "./lesson-header";
+import workspaceStyles from "./lesson-workspace.module.css";
 import styles from "./reading.module.css";
 
 const focusLabels: Record<string, string> = { skimming: "Đọc lấy ý chính", scanning: "Đọc tìm thông tin", inference: "Suy luận", vocabulary: "Từ vựng" };
@@ -106,35 +108,29 @@ export default function CourseReadingPractice({ lesson, userId }: { lesson: Read
     document.getElementById(`${id}-question-${questionId}`)?.focus();
   }
 
-  if (invalid) return <main id="main-content" className={styles.page}><p role="alert">Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại để tiếp tục.</p><Link href="/login">Đăng nhập</Link></main>;
+  if (invalid) return <main id="main-content" className={workspaceStyles.page}><p role="alert">Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại để tiếp tục.</p><Link href="/login">Đăng nhập</Link></main>;
 
-  return <ReadingAnnotations key={`${userId}:${lesson.courseId}:${lesson.lessonId}:${lesson.contentVersion}`} storageKey={readingAnnotationKey(userId, lesson.courseId, lesson.lessonId, lesson.contentVersion)}><main id="main-content" tabIndex={-1} className={styles.page}>
-    <nav className={styles.breadcrumb} aria-label="Đường dẫn"><Link href="/courses">Khóa học</Link><Icon name="chevron" /><Link href={`/courses/${lesson.courseId}`}>{lesson.courseTitle}</Link><Icon name="chevron" /><span>Reading</span></nav>
-    <header className={styles.header}>
-      <div className={styles.heading}><span className={styles.bookIcon}><Icon name="book" /></span><div><span className={styles.eyebrow}>READING PRACTICE</span><h1>{lesson.title}</h1><p>Đọc hiểu và khám phá từ vựng trong ngữ cảnh.</p></div></div>
-      <Link href={`/courses/${lesson.courseId}`} className={styles.back}>← Về khóa học</Link>
-    </header>
-    <div className={styles.overview}>
-      <div><span className={styles.level}>{lesson.difficultyLevel || "Reading"}</span><span><Icon name="file" />{words} từ</span><span><Icon name="clipboard" />{lesson.questions.length} câu hỏi</span>{!!lesson.estimatedMinutes && <span><Icon name="clock" />{lesson.estimatedMinutes} phút</span>}</div>
-      {lesson.latestResult && <span className={styles.lastResult}><Icon name="trend" />Gần nhất: <b>{lesson.latestResult.score}/100</b></span>}
-    </div>
-    {error && <p role="alert" className={styles.error}>{error} Câu trả lời của bạn vẫn được giữ.</p>}
+  return <ReadingAnnotations key={`${userId}:${lesson.courseId}:${lesson.lessonId}:${lesson.contentVersion}`} storageKey={readingAnnotationKey(userId, lesson.courseId, lesson.lessonId, lesson.contentVersion)}><main id="main-content" tabIndex={-1} className={workspaceStyles.page}>
+    <LessonHeader lesson={lesson} skill="Reading" description="Đọc hiểu và khám phá từ vựng trong ngữ cảnh."
+      latestResult={lesson.latestResult ? `${lesson.latestResult.score}/100` : undefined}
+      details={<><span><Icon name="file" />{words} từ</span><span><Icon name="clipboard" />{lesson.questions.length} câu hỏi</span>{!!lesson.estimatedMinutes && <span><Icon name="clock" />{lesson.estimatedMinutes} phút</span>}</>} />
+    {error && <p role="alert" className={workspaceStyles.error}>{error} Câu trả lời của bạn vẫn được giữ.</p>}
     {result && <section className={styles.result} ref={resultPanel} tabIndex={-1} aria-label="Kết quả bài đọc">
-      <div className={styles.score}>{result.result.score}<small>/100</small></div><div><span className={styles.eyebrow}>ĐÃ HOÀN THÀNH BÀI ĐỌC</span><h2>Đúng {result.result.correctAnswers}/{result.result.totalQuestions} câu hỏi</h2><p>Xem đáp án và giải thích bên dưới để hiểu bài hơn.</p></div><button type="button" className={styles.secondary} onClick={retry}><Icon name="replay" />Làm lại bài đọc</button>
+      <div className={styles.score}>{result.result.score}<small>/100</small></div><div><span className={workspaceStyles.eyebrow}>ĐÃ HOÀN THÀNH BÀI ĐỌC</span><h2>Đúng {result.result.correctAnswers}/{result.result.totalQuestions} câu hỏi</h2><p>Xem đáp án và giải thích bên dưới để hiểu bài hơn.</p></div><button type="button" className={workspaceStyles.secondary} onClick={retry}><Icon name="replay" />Làm lại bài đọc</button>
     </section>}
-    <form className={styles.workspace} onSubmit={requestSubmit} aria-label="Bài tập đọc hiểu">
-      <div className={styles.toolbar}>
-        <span className={styles.workspaceTitle}><Icon name="book" />Không gian đọc hiểu</span>
+    <form className={workspaceStyles.workspace} onSubmit={requestSubmit} aria-label="Bài tập đọc hiểu">
+      <div className={workspaceStyles.toolbar}>
+        <span className={workspaceStyles.workspaceTitle}><Icon name="book" />Không gian đọc hiểu</span>
         <div className={styles.tools}><div className={styles.fontControl}><button type="button" aria-label="Giảm cỡ chữ bài đọc" disabled={font <= 14} onClick={() => setFont(value => value - 1)}>A−</button><span>{font}px</span><button type="button" aria-label="Tăng cỡ chữ bài đọc" disabled={font >= 22} onClick={() => setFont(value => value + 1)}>A+</button></div><button type="button" className={styles.translationButton} aria-pressed={bilingual && !!translation} disabled={!translation} title={translation ? "Xem bản dịch tham khảo" : "Bản dịch được mở sau khi nộp bài"} onClick={() => setBilingual(value => !value)}><Icon name="translate" />Bản dịch</button></div>
       </div>
       <ReadingAnnotationToolbar />
       <div className={styles.split}>
         <article className={styles.passagePane} aria-label="Bài đọc" tabIndex={0}>
-          <span className={styles.eyebrow}>{lesson.category || "READING PASSAGE"}</span><AnnotatedReadingText region="title"><h2 className={styles.passageTitle}>{lesson.passageTitle || lesson.title}</h2></AnnotatedReadingText>
+          <span className={workspaceStyles.eyebrow}>{lesson.category || "READING PASSAGE"}</span><AnnotatedReadingText region="title"><h2 className={styles.passageTitle}>{lesson.passageTitle || lesson.title}</h2></AnnotatedReadingText>
           <p className={styles.readingHint}><Icon name="bulb" />Bấm vào từ được gạch chân để xem nghĩa.</p>
           <PassageImage key={lesson.imageUrl} lesson={lesson} />
           <AnnotatedReadingText region="passage" className={styles.passageText} style={{ fontSize: font }}><LessonRichText text={lesson.passage} vocabulary={lesson.vocabulary} /></AnnotatedReadingText>
-          <button type="button" className={styles.secondary} onClick={() => {
+          <button type="button" className={workspaceStyles.secondary} onClick={() => {
             void recordLearningInteraction("reading").then(saved => setReadingNotice(saved ? "Đã ghi nhận hoạt động đọc." : "Chưa ghi nhận được. Bấm lại để thử."));
           }}>Ghi nhận đã đọc</button>
           {readingNotice && <p className={styles.readingHint} role="status">{readingNotice}</p>}
@@ -171,8 +167,8 @@ export default function CourseReadingPractice({ lesson, userId }: { lesson: Read
           </div>
         </section>
       </div>
-      {confirmMissing && <div className={styles.confirm} role="alert"><div><strong>Bạn còn {missing} câu chưa hoàn thành.</strong><p>Câu bỏ trống sẽ được tính là sai.</p></div><button type="button" className={styles.secondary} onClick={() => { setConfirmMissing(false); const first = lesson.questions.find(question => !readingAnswered(question, answers[question.questionId])); if (first) goToQuestion(first.questionId); }}>Tiếp tục làm bài</button><button type="button" className={styles.primary} onClick={() => void submit()}>Vẫn nộp bài</button></div>}
-      <footer className={styles.footer}><div className={styles.progress}><span>{result ? "Đã nộp bài đọc" : `Tiến độ làm bài: ${answered}/${lesson.questions.length} câu`}</span><progress value={result ? lesson.questions.length : answered} max={Math.max(1, lesson.questions.length)} aria-label="Tiến độ làm bài đọc" /></div>{result ? <button type="button" className={styles.primary} onClick={retry}><Icon name="replay" />Làm lại bài đọc</button> : <button disabled={busy} className={styles.primary} type="submit"><Icon name="check" />{busy ? "Đang chấm bài…" : "Nộp bài & xem kết quả"}</button>}</footer>
+      {confirmMissing && <div className={styles.confirm} role="alert"><div><strong>Bạn còn {missing} câu chưa hoàn thành.</strong><p>Câu bỏ trống sẽ được tính là sai.</p></div><button type="button" className={workspaceStyles.secondary} onClick={() => { setConfirmMissing(false); const first = lesson.questions.find(question => !readingAnswered(question, answers[question.questionId])); if (first) goToQuestion(first.questionId); }}>Tiếp tục làm bài</button><button type="button" className={workspaceStyles.primary} onClick={() => void submit()}>Vẫn nộp bài</button></div>}
+      <footer className={workspaceStyles.footer}><div className={styles.progress}><span>{result ? "Đã nộp bài đọc" : `Tiến độ làm bài: ${answered}/${lesson.questions.length} câu`}</span><progress value={result ? lesson.questions.length : answered} max={Math.max(1, lesson.questions.length)} aria-label="Tiến độ làm bài đọc" /></div>{result ? <button type="button" className={workspaceStyles.primary} onClick={retry}><Icon name="replay" />Làm lại bài đọc</button> : <button disabled={busy} className={workspaceStyles.primary} type="submit"><Icon name="check" />{busy ? "Đang chấm bài…" : "Nộp bài & xem kết quả"}</button>}</footer>
     </form>
   </main></ReadingAnnotations>;
 }

@@ -25,7 +25,9 @@ async function proxy(request: Request, context: Context) {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return NextResponse.json({ title: "Vui lòng đăng nhập lại." }, { status: 401, headers });
   let body: string | undefined;
-  if (request.method === "PATCH" || (request.method === "PUT" && request.body)) {
+  const contentLength = Number(request.headers.get("content-length"));
+  const hasBody = request.headers.has("content-type") || contentLength > 0 || request.headers.has("transfer-encoding");
+  if (request.method === "PATCH" || (request.method === "PUT" && hasBody)) {
     try {
       const { note } = await readJsonBody(request, 4096);
       if (note !== null && (typeof note !== "string" || note.length > 500)) throw new InvalidBody(400);

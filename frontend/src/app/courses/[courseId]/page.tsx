@@ -49,7 +49,7 @@ async function Detail({ params }: PageProps<"/courses/[courseId]">) {
             <div className={styles.lessonAction}>
               <small>{lesson.estimatedMinutes === null ? "Chưa có thời lượng" : `${lesson.estimatedMinutes} phút`}</small>
               {href && <Link className={`${styles.lessonButton} ${hasAttempted ? styles.lessonRetry : ""}`} href={href}>
-                {hasAttempted ? "Làm lại" : lesson.skillType === "speaking" ? "Luyện nói →" : lesson.skillType === "listening" ? "Làm bài nghe" : "Làm bài"}
+                {hasAttempted ? "Làm lại" : "Làm bài"}
               </Link>}
               <BookmarkButton targetType="lesson" targetId={lesson.lessonId} title={lesson.title} />
             </div>

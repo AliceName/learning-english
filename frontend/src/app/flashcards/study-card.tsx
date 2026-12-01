@@ -51,7 +51,7 @@ export default function StudyCard({ account, card, direction = "en-vi", flipped,
     : flipped ? `Đang xem nghĩa. ${flipInstruction} để xem từ.` : `${flipInstruction} để lật thẻ và xem nghĩa.`;
 
   function flip(toBack: boolean) {
-    if (toBack) void recordLearningInteraction("flashcards");
+    if (toBack && !flipped) void recordLearningInteraction("flashcards");
     onFlip(toBack);
   }
 

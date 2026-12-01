@@ -57,7 +57,7 @@ public sealed class CourseTextLessonService(EnglishLearningDbContext db, CourseR
             .OrderByDescending(item => item.SubmissionId).FirstOrDefaultAsync(ct);
         return new(courseId, course.Title, lessonId, lesson.Title, lesson.DifficultyLevel, ListeningGradingService.ContentVersion(lesson),
             content.TaskType, content.Topic, content.Prompt, content.Instructions, content.MinWords, content.MaxWords, content.Rubric,
-            latest is null ? null : WritingResult(latest, content));
+            latest is null ? null : WritingResult(latest, content), content.SampleAnswer);
     }
     public async Task<CourseWritingResult> SubmitWritingAsync(int user, int courseId, int lessonId, CourseWritingRequest request, CancellationToken ct)
     {

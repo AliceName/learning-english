@@ -13,7 +13,9 @@
   font: 14px/1.65 var(--font-jakarta), Arial, sans-serif;
   overflow-wrap: anywhere;
 }
-.heading, .editor, .feedback, .history, .taskLibrary, .essayCard, .studioSummary article, .change {
+.page[data-writing-guest] { width: 100%; }
+.page[data-writing-guest="true"] { padding: 104px clamp(18px, 4vw, 48px) 32px; }
+.heading, .editor, .feedback, .history, .essayCard, .studioSummary article, .change {
   min-width: 0;
   border: 1px solid var(--line);
   border-radius: 18px;

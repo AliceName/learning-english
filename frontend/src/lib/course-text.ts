@@ -14,6 +14,7 @@ export type CourseWritingResult = Pick<WritingResult, "submissionId" | "original
 export type WritingLesson = TextLessonBase & {
   taskType: string; topic: string; prompt: string; instructions: string; minWords: number; maxWords: number;
   rubric: { name: string; description: string; weight: number }[]; latestResult: CourseWritingResult | null;
+  sampleAnswer?: string;
 };
 export type ReadingAnswer = ListeningAnswer;
 export function readingAnswered(question: ReadingLesson["questions"][number], answer?: ReadingAnswer) {
