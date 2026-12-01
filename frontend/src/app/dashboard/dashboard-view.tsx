@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import Icon from "@/components/site-icon";
 import { activityLabels } from "@/lib/learning-activity";
 import { nextSteps } from "@/lib/writing-practice";
-import { greetingNow, lastSevenDays, revisionChange, todayPlan } from "./dashboard-model";
+import { greetingNow, lastSevenDays, revisionChange, todayPlan, type PlanPrefs } from "./dashboard-model";
 import { LoadError, Stat } from "./dashboard-parts";
 import { SkillsPanel, type Skill } from "./skills-panel";
 import { TodayPlan } from "./today-plan";
@@ -15,7 +15,7 @@ import { WritingProgress } from "./writing-progress";
 import styles from "./dashboard.module.css";
 
 /** Learner overview built only from what LEWA records; sections without data say so instead of showing numbers. */
-export default function DashboardView({ fullName }: { fullName: string }) {
+export default function DashboardView({ fullName, prefs }: { fullName: string; prefs: PlanPrefs }) {
   const { calendar, decks, writing, retryCalendar, retryDecks, retryWriting } = useDashboardData();
   // Data only loads in the browser, so the server (and hydration) always render the neutral greeting.
   const greeting = calendar.state === "loading" ? "Xin chào" : greetingNow();
@@ -23,7 +23,10 @@ export default function DashboardView({ fullName }: { fullName: string }) {
   const deckList = decks.state === "ready" ? decks.value : null;
   const writingData = writing.state === "ready" ? writing.value : null;
   const steps = useMemo(() => writingData?.latest ? nextSteps(writingData.latest) : [], [writingData]);
-  const plan = useMemo(() => todayPlan(deckList, writingData, steps), [deckList, writingData, steps]);
+  const todayActivities = useMemo(() => calendar.state === "ready"
+    ? calendar.value.days.find(day => day.date === calendar.value.today)?.activities ?? [] : [], [calendar]);
+  const plan = useMemo(() => todayPlan(deckList, writingData, steps, prefs, todayActivities),
+    [deckList, writingData, steps, prefs, todayActivities]);
   const streak = calendar.state === "ready" ? calendar.value.streak : null;
   const week = calendar.state === "ready" ? lastSevenDays(calendar.value) : [];
   const due = deckList?.reduce((sum, deck) => sum + deck.dueCount, 0) ?? 0;
@@ -57,7 +60,7 @@ export default function DashboardView({ fullName }: { fullName: string }) {
     </header>
 
     <div className={styles.topRow}>
-      <TodayPlan plan={plan} loading={decks.state === "loading" || writing.state === "loading"} studiedToday={streak?.studiedToday ?? null} />
+      <TodayPlan plan={plan} loading={decks.state === "loading" || writing.state === "loading" || calendar.state === "loading"} studiedToday={streak?.studiedToday ?? null} />
       <Link className={styles.streak} href="/account#learning-streak" prefetch={false}
         aria-label={streak ? `Chuỗi ${streak.currentStreak} ngày học liên tiếp, kỷ lục ${streak.longestStreak} ngày. Xem lịch học` : "Xem lịch học"}>
         <span className={styles.flame}><Icon name="flame" /></span>
