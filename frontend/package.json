@@ -18,6 +18,7 @@
     "test:sounds": "node --test tests/pronunciation-sounds.test.cjs",
     "test:grammar-library": "node --test tests/grammar-library.test.cjs",
     "test:login": "node --test tests/login-return.test.cjs",
+    "test:flashcards-cefr": "node --test tests/flashcards-cefr.test.cjs",
     "test:courses": "node --test tests/course-learning-integration.test.mjs",
     "test:profile": "node --test tests/profile.test.mjs",
     "test:updates": "node --test tests/session-renewal.test.mjs tests/listening-draft.test.mjs",

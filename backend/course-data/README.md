@@ -56,3 +56,17 @@ python backend/scripts/import_grammar_library.py --apply
 ```
 
 Lệnh đầu chỉ kiểm tra tệp. `--apply` tạo khóa hệ thống “Thư viện ngữ pháp LEWA”, tải ảnh bìa, thêm 24 bài và xuất bản. Chạy lại an toàn: tiếp tục lượt dở dang, hoặc báo đã nhập. Sau khi sửa nội dung trong các tệp JSON, chạy `--apply --update` để ghi đè các bài của khóa đã xuất bản (chỉ khi tên bài không đổi). Trang học viên: `/grammar`; mức thành thạo tính từ kết quả bài ngữ pháp sẵn có (`GET api/v1/grammar-library`), không thêm bảng mới.
+
+## Bộ từ vựng theo trình độ (CEFR-J)
+
+Nguồn từ: CEFR-J Wordlist v1.5 (Yukio Tono, Tokyo University of Foreign Studies), tệp `cefrj-vocabulary-profile-1.5.csv` trong <https://github.com/openlanguageprofiles/olp-en-cefrj>. Dùng miễn phí khi ghi nguồn; trang cefr-j.org đề nghị liên hệ nhóm CEFR-J (tonolab.tufs at gmail.com) để xin phép, nên nhóm cần làm việc này trước khi công bố rộng. Tệp CSV và bản dịch nằm trong `data/cefr-j/` (không commit).
+
+Nghĩa tiếng Việt do Gemini dịch (chỉ gửi danh sách từ + từ loại, không có dữ liệu người học), lưu ở `data/cefr-j/meanings-vi.json` để rà soát trước khi nhập. Mô tả mỗi bộ thẻ ghi rõ nguồn và việc nghĩa do AI dịch.
+
+```powershell
+python backend/scripts/import_cefr_decks.py translate
+python backend/scripts/import_cefr_decks.py apply
+python backend/scripts/import_cefr_decks.py apply --apply
+```
+
+`translate` dùng khóa Gemini trong User Secrets (`CourseGenerationAi:ApiKey`) và chạy tiếp được nếu bị ngắt. `apply` chỉ in kế hoạch; `--apply` tạo các bộ thẻ thuộc tài khoản admin (tối đa 500 thẻ mỗi bộ, tên dạng “Từ vựng A1 · CEFR-J · phần 1/3”), được chia sẻ chỉ-đọc cho mọi học viên ở mục “Bộ từ theo trình độ” của trang Flashcards. Học viên bấm “Tạo bản sao để ôn” để có lịch ôn riêng. Chạy lại an toàn: bộ đã có thì chỉ thêm thẻ còn thiếu.
