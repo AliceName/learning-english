@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { isWritingHistory, isWritingPractices, type WritingHistory, type WritingPractices } from "@/lib/writing-capabilities";
+import { isWritingHistory, isWritingPractices, isWritingSummary, type WritingHistory, type WritingPractices, type WritingSummary } from "@/lib/writing-capabilities";
 import { CefrProgressChart } from "./writing-practice-panels";
 import { InfoTip } from "./info-tip";
 import styles from "./writing.module.css";
@@ -21,6 +21,7 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [refresh, setRefresh] = useState(0);
+  const [summary, setSummary] = useState<WritingSummary | null>(null);
   const generation = useRef(0);
   const paging = useRef<AbortController | null>(null);
   const filtered = Boolean(taskId) && onlyThisTask;
@@ -40,6 +41,15 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
     }).catch(() => { if (!controller.signal.aborted) setError("Chưa tải được lịch sử. Bài đang soạn vẫn được giữ."); });
     return () => { controller.abort(); paging.current?.abort(); generation.current = version + 1; };
   }, [authenticated, submissionId, refresh, root, url]);
+  useEffect(() => {
+    if (!authenticated) return;
+    const controller = new AbortController();
+    fetch("/api/writing/summary", { cache: "no-store", signal: controller.signal }).then(async response => {
+      const value: unknown = await response.json();
+      if (response.ok && isWritingSummary(value)) setSummary(value);
+    }).catch(() => { /* The list below still works without the totals. */ });
+    return () => controller.abort();
+  }, [authenticated, submissionId, refresh, notice]);
   const cursor = root ? history.nextBeforeId : practices.nextBeforeId;
   async function more() {
     if (!cursor || loading) return;
@@ -73,6 +83,7 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
     <h2 id="writing-history-heading">{root ? "Các phiên bản của lượt #" + root : filtered ? "Lượt luyện của đề này" : "Lượt luyện đã lưu"}<InfoTip kind="help" label="Cách viết tiếp từ bài cũ">Mở một phiên bản rồi chọn “Tiếp tục từ phiên bản này” để soạn bản nháp từ bài đã lưu.</InfoTip></h2>
     {!root && taskId && <p className={styles.hint}>{filtered ? `Chỉ hiện các lượt của đề “${taskTitle ?? "này"}”.` : "Đang hiện lượt luyện của mọi đề."}{" "}
       <button type="button" onClick={() => { setOnlyThisTask(value => !value); setError(""); setNotice(""); }}>{filtered ? "Xem tất cả lượt luyện" : "Chỉ đề này"}</button></p>}
+    {!root && summary && summary.rounds > 0 && <PracticeTotals summary={summary} />}
     {notice && <p className={styles.hint} role="status">{notice}</p>}
     {root && <button type="button" onClick={() => { setSelectedRoot(null); setError(""); }}>Tất cả lượt luyện</button>}
     {error && <p className={styles.error} role="alert">{error} <button type="button" onClick={() => setRefresh(n => n + 1)}>Tải lại</button></p>}
@@ -99,4 +110,19 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
     {!error && (root ? history.items.length : practices.items.length) === 0 && <p className={styles.hint}>Chưa có bài trong danh sách này.</p>}
     {cursor && <button type="button" disabled={loading} onClick={more}>{loading ? "Đang tải…" : "Xem thêm"}</button>}
   </section>;
+}
+
+/** Practice done, not a score: rounds, submissions, rounds revised at least once, library tasks tried. */
+function PracticeTotals({ summary }: { summary: WritingSummary }) {
+  const items = [
+    { label: "Lượt luyện", value: summary.rounds },
+    { label: "Bài đã nộp", value: summary.submissions },
+    { label: "Lượt có sửa lại", value: summary.revisedRounds, note: `${Math.round(100 * summary.revisedRounds / summary.rounds)}% số lượt` },
+    { label: "Đề đã luyện", value: summary.tasks, note: "trong thư viện" },
+  ];
+  return <div className={styles.practiceTotals}>
+    <dl>{items.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd>{item.note && <small>{item.note}</small>}</div>)}</dl>
+    {summary.lastSubmittedAt && <p className={styles.hint}>Lần nộp gần nhất: {new Date(summary.lastSubmittedAt).toLocaleString("vi-VN")}
+      <InfoTip label="Các số này tính thế nào?">Đếm mọi bài bạn đã nộp, kể cả lượt không có trong danh sách đang lọc. “Lượt có sửa lại” là lượt có từ hai phiên bản trở lên: viết lại sau khi xem góp ý là cách tiến bộ rõ nhất.</InfoTip></p>}
+  </div>;
 }

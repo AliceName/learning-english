@@ -245,6 +245,28 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAiClie
         return Ok(new WritingPractices(page, rows.Count > limit ? page[^1].LatestSubmissionId : null));
     }, cancellationToken);
 
+    /// <summary>Totals for the history header: rounds, submissions, rounds revised at least once and library tasks tried.</summary>
+    [HttpGet("/api/v1/writing/summary")]
+    public Task<ActionResult<WritingPracticeSummary>> Summary(CancellationToken cancellationToken) => WithUser<WritingPracticeSummary>(async userId =>
+    {
+        var counts = (await db.Database.SqlQuery<WritingRoundCounts>($"""
+            SELECT COUNT(*) AS Rounds, COALESCE(SUM(g.SubmissionCount), 0) AS Submissions,
+                COALESCE(SUM(CASE WHEN g.SubmissionCount > 1 THEN 1 ELSE 0 END), 0) AS RevisedRounds,
+                MAX(g.LastSubmittedAt) AS LastSubmittedAt
+            FROM (SELECT COALESCE(TRY_CONVERT(int, JSON_VALUE(CASE WHEN ISJSON(ErrorsJson)=1 THEN ErrorsJson ELSE N'[]' END,
+                    '$.practice.rootSubmissionId')), SubmissionId) AS PracticeRootId,
+                COUNT(*) AS SubmissionCount, MAX(CreatedAt) AS LastSubmittedAt
+                FROM dbo.WritingSubmissions WHERE UserId = {userId}
+                GROUP BY COALESCE(TRY_CONVERT(int, JSON_VALUE(CASE WHEN ISJSON(ErrorsJson)=1 THEN ErrorsJson ELSE N'[]' END,
+                    '$.practice.rootSubmissionId')), SubmissionId)) g
+            """).ToListAsync(cancellationToken)).Single();
+        var tasks = await db.Database.SqlQuery<int>($"""
+            SELECT COUNT(DISTINCT JSON_VALUE(CASE WHEN ISJSON(ErrorsJson)=1 THEN ErrorsJson ELSE N'[]' END, '$.task.id')) AS Value
+            FROM dbo.WritingSubmissions WHERE UserId = {userId}
+            """).SingleAsync(cancellationToken);
+        return Ok(new WritingPracticeSummary(counts.Rounds, counts.Submissions, counts.RevisedRounds, tasks, counts.LastSubmittedAt));
+    }, cancellationToken);
+
     /// <summary>Deletes one practice round (every saved version) owned by the learner. Saved flashcards stay.</summary>
     [HttpDelete("/api/v1/writing/practices/{rootId:int:min(1)}")]
     public Task<ActionResult<WritingPracticeDeleted>> DeletePractice(int rootId, CancellationToken cancellationToken) =>

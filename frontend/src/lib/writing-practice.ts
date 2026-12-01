@@ -229,7 +229,7 @@ export function suggestedMinutes(task: { wordMode: string; minWords: number; max
   return Math.min(45, Math.max(10, Math.round((10 + words / 10) / 5) * 5));
 }
 
-export type NextStep = { key: string; title: string; detail: string; count?: number };
+export type NextStep = { key: string; title: string; detail: string; count?: number; /** Error kinds behind this step, used to open just those suggestions. */ categories?: string[] };
 
 // Each group turns error kinds into one concrete practice step. Kinds come from the explanation templates.
 const stepGroups: { key: string; categories: string[]; title: string; detail: string }[] = [
@@ -285,7 +285,7 @@ export function nextSteps(result: {
   }
   const ranked = stepGroups.filter(group => counts.has(group.key))
     .sort((a, b) => counts.get(b.key)! - counts.get(a.key)!);
-  for (const group of ranked) steps.push({ key: group.key, title: group.title, detail: group.detail, count: counts.get(group.key) });
+  for (const group of ranked) steps.push({ key: group.key, title: group.title, detail: group.detail, count: counts.get(group.key), categories: group.categories });
   if (!steps.length && result.correctedText !== null) steps.push({ key: "stretch", title: "Thử mở rộng bài",
     detail: "AI không trả về gợi ý sửa, nhưng điều đó không có nghĩa bài không còn lỗi. Hãy tự đọc lại một lượt, rồi thêm từ nối (however, as a result) và một ví dụ cụ thể cho mỗi ý trước khi nộp lại." });
   return steps.slice(0, 3);
