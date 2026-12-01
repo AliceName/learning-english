@@ -11,7 +11,7 @@ public sealed record CourseReadingLesson(int CourseId, string CourseTitle, int L
 public sealed record CourseReadingResult(GrammarResultSummary Result, ListeningQuestionReview[] Review, string Translation);
 public sealed record CourseWritingLesson(int CourseId, string CourseTitle, int LessonId, string Title,
     string? DifficultyLevel, string ContentVersion, string TaskType, string Topic, string Prompt, string Instructions,
-    int MinWords, int MaxWords, WritingCriterion[] Rubric, CourseWritingResult? LatestResult);
+    int MinWords, int MaxWords, WritingCriterion[] Rubric, CourseWritingResult? LatestResult, string SampleAnswer = "");
 public sealed class CourseWritingRequest
 {
     [Required, StringLength(64, MinimumLength = 64)] public string ContentVersion { get; init; } = "";

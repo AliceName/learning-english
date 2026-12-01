@@ -166,12 +166,13 @@ test("saved feedback renders evidence as text without auto-requesting or changin
   const React = require("react"), { renderToStaticMarkup } = require("react-dom/server");
   const styles = { default: new Proxy({}, { get: (_, key) => key }) };
   const icon = { default: () => null };
+  const infoTip = { InfoTip: ({ children }) => React.createElement("span", null, children) };
   const revision = loadTs("lib/writing-revision.ts", { "./writing-diff": writingDiff, "./writing": writing });
   const review = loadTs("lib/writing-review.ts");
   const comparison = loadTs("app/writing/writing-comparison.tsx", {
     react: React, "react/jsx-runtime": require("react/jsx-runtime"),
     "@/components/site-icon": icon, "@/lib/writing": writing, "@/lib/writing-revision": revision,
-    "./writing.module.css": styles,
+    "./info-tip": infoTip, "./writing.module.css": styles,
   });
   let fetchCalls = 0;
   const practice = loadTs("lib/writing-practice.ts");
@@ -199,9 +200,9 @@ test("saved feedback renders evidence as text without auto-requesting or changin
     "@/lib/writing-practice": practice,
     "./writing-practice-panels": loadTs("app/writing/writing-practice-panels.tsx", {
       react: React, "react/jsx-runtime": require("react/jsx-runtime"), "@/components/site-icon": icon,
-      "@/lib/writing-practice": practice, "./writing.module.css": styles,
+      "@/lib/writing-practice": practice, "./info-tip": infoTip, "./writing.module.css": styles,
     }),
-    "./writing.module.css": styles,
+    "./info-tip": infoTip, "./writing.module.css": styles,
   }, { fetch: () => { fetchCalls += 1; throw new Error("Unexpected automatic request"); } }).default;
   const html = renderToStaticMarkup(React.createElement(form, { authenticated: true, unavailable: false, targetLevel: "B2", initialResult: result }));
   assert.equal(fetchCalls, 0);

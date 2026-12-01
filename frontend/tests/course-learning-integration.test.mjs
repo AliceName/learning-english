@@ -74,21 +74,21 @@ async function renderPage(file, props, data) {
   return renderToStaticMarkup(await content.type(content.props));
 }
 
-test("a mixed course keeps distinct Speaking and Listening actions and listening progress", async () => {
+test("a mixed course labels new lessons consistently while preserving routes and listening progress", async () => {
   const html = await renderPage("src/app/courses/[courseId]/page.tsx", { params: Promise.resolve({ courseId: "23" }) }, {
-    course,
+    course: { ...course, lessonCount: 3 },
     lessons: [
       { lessonId: 29, title: "Bài nghe", skillType: "listening", estimatedMinutes: 5, difficultyLevel: "B1", listeningStatus: { attemptCount: 2, latestScore: 85 } },
       { lessonId: 30, title: "Bài nói", skillType: "speaking", estimatedMinutes: 5, difficultyLevel: "B1" },
+      { lessonId: 31, title: "Bài nghe mới", skillType: "listening", estimatedMinutes: null, difficultyLevel: "B1" },
     ],
     listeningProgress: { completedLessons: 1, totalLessons: 2, percent: 50 },
   });
-  assert.match(html, /href="\/courses\/23\/lessons\/29\/listening"/);
-  assert.match(html, /href="\/courses\/23\/speaking\/30"/);
+  assert.match(html, /href="\/courses\/23\/lessons\/29\/listening"[^>]*>Làm lại<\/a>/);
+  assert.match(html, /href="\/courses\/23\/speaking\/30"[^>]*>Làm bài<\/a>/);
+  assert.match(html, /href="\/courses\/23\/lessons\/31\/listening"[^>]*>Làm bài<\/a>/);
   assert.match(html, /Tiến độ luyện nghe/);
   assert.match(html, /Gần nhất 85\/100 điểm/);
-  assert.match(html, />Làm lại</);
-  assert.match(html, />Luyện nói →</);
   assert.match(html, /data-target="course\/23"/);
   assert.match(html, /data-target="lesson\/29"/);
   assert.match(html, /data-target="lesson\/30"/);
@@ -101,9 +101,9 @@ test("a Speaking-only course keeps its practice action without inventing listeni
     course: { ...course, skills: ["speaking"], lessonCount: 1 },
     lessons: [{ lessonId: 30, title: "Bài nói", skillType: "speaking", estimatedMinutes: null, difficultyLevel: "A1" }],
   });
-  assert.match(html, /href="\/courses\/23\/speaking\/30"/);
+  assert.match(html, /href="\/courses\/23\/speaking\/30"[^>]*>Làm bài<\/a>/);
   assert.match(html, /Chưa có thời lượng/);
-  assert.doesNotMatch(html, /Tiến độ luyện nghe|Làm bài nghe/);
+  assert.doesNotMatch(html, /Tiến độ luyện nghe/);
 });
 
 test("the new catalog hero retains all six Speaking CEFR level links", async () => {
