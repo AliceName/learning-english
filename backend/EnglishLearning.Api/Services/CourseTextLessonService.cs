@@ -9,7 +9,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EnglishLearning.Api.Services;
 
-public sealed class CourseTextLessonService(EnglishLearningDbContext db, CourseReadingGrading reading, WritingAiClient writing)
+public sealed class CourseTextLessonService(EnglishLearningDbContext db, CourseReadingGrading reading,
+    WritingAnalysisRouter writing)
 {
     private async Task<(Course Course, Lesson Lesson)> RequireAsync(int user, int courseId, int lessonId, string skill, CancellationToken ct)
     {
@@ -68,9 +69,14 @@ public sealed class CourseTextLessonService(EnglishLearningDbContext db, CourseR
         var wordCount = Regex.Matches(request.OriginalText, @"[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*").Count;
         if (wordCount < content.MinWords || wordCount > content.MaxWords)
             throw new CourseTextLessonException(400, $"Bài viết cần từ {content.MinWords} đến {content.MaxWords} từ.");
-        var analysis = await writing.AnalyzeAsync(new SubmitWritingRequest {
+        var submissionRequest = new SubmitWritingRequest {
             OriginalText = request.OriginalText, Topic = content.Prompt, Corrections = request.Corrections
-        }, ct);
+        };
+        var analysisContext = JsonSerializer.Serialize(new
+        {
+            content.Prompt, content.Rubric, content.MinWords, content.MaxWords, content.TaskType
+        }, AiCourseStore.Json);
+        var analysis = await writing.AnalyzeAsync(submissionRequest, analysisContext, ct);
         var (_, current) = await RequireAsync(user, courseId, lessonId, "writing", ct);
         if (ListeningGradingService.ContentVersion(current) != request.ContentVersion)
             throw new CourseTextLessonException(409, "Đề viết đã thay đổi trong lúc phân tích. Bản nháp vẫn được giữ; hãy tải lại bài.");

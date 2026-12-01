@@ -158,6 +158,9 @@
 .suggestionPair h4 { margin: 0 0 4px; color: #93000a; font-size: 12px; font-weight: 800; }
 .suggestionPair > div + div h4 { color: var(--primary); }
 .suggestionPair p, .explanation p { margin: 0; }
+/* Upgrades quote correct text, so it is not tinted like an error. */
+.upgradePair > div:first-child { background: var(--chip); }
+.upgradePair > div:first-child h4 { color: var(--muted); }
 .editActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
 .explanation { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 13px; }
 .explanation svg { flex: 0 0 17px; height: 17px; color: var(--primary); margin-top: 2px; }
@@ -317,12 +320,13 @@
 @media print {
   .page { max-width: none; padding: 0; }
   .page :is(button, select, progress, form), .backLink, .headingActions, .typeChips, .filters, .revealNotice, .reviewChoices,
-  .editActions, .history, .sentencePanel, .notice, .pending, .limits, .error, .tip { display: none !important; }
+  .editActions, .history, .taskLibrary, .sentencePanel, .notice, .pending, .limits, .error, .tip { display: none !important; }
   .change, .nextSteps li, .explanation { break-inside: avoid; }
   .reviewGrid { display: block; }
   .page details:not([open]) > :not(summary) { display: none; }
 }
 .page .nextSteps button.stepLink { margin-top: 8px; min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.page .nextSteps a.grammarLink { display: inline-block; margin: 8px 0 0 8px; color: var(--primary); font-size: 13px; font-weight: 700; }
 /* Topic vocabulary panel. */
 .taskVocabulary { margin-top: 16px; }
 .taskVocabulary details { margin: 10px 0; }

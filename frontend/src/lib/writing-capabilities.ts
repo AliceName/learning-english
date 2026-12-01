@@ -68,14 +68,14 @@ export function isWritingCapabilities(value: unknown): value is WritingCapabilit
     || value.feedbackEnabled !== (value.feedbackStatus === "enabled")) return false;
   if (value.status === "unavailable") return value.feedbackStatus === "unavailable" && !value.busy && !value.correctionsEnabled && !value.feedbackEnabled
     && value.cefrLimit === null && value.gecInputLimit === null && value.gecSentenceLimit === null;
-  return integer(value.cefrLimit, 1, 12000) && value.gecSentenceLimit === 20
+  return integer(value.cefrLimit, 1, 12000) && integer(value.gecSentenceLimit, 20, 12000)
     && (value.correctionsEnabled ? integer(value.gecInputLimit, 1, 12000) : value.gecInputLimit === null);
 }
 
 export function isWritingPreflight(value: unknown, text: string, corrections: boolean): value is WritingPreflight {
   if (!record(value) || !integer(value.cefrTokens, 1, 100000) || !integer(value.cefrLimit, 1, 12000)
     || value.canAnalyze !== (value.cefrTokens <= value.cefrLimit) || typeof value.correctionsEnabled !== "boolean"
-    || value.gecSentenceLimit !== 20 || !Array.isArray(value.sentences) || value.sentences.length > 12000
+    || !integer(value.gecSentenceLimit, 20, 12000) || !Array.isArray(value.sentences) || value.sentences.length > 12000
     || (value.correctionsEnabled ? !integer(value.gecInputLimit, 1, 12000) : value.gecInputLimit !== null)
     || ((!corrections || !value.correctionsEnabled) && value.sentences.length > 0)) return false;
   const assessment = value.inputAssessment;
@@ -95,7 +95,7 @@ export function isWritingPreflight(value: unknown, text: string, corrections: bo
       || !(text.charCodeAt(offset - 1) >= 0xd800 && text.charCodeAt(offset - 1) <= 0xdbff
         && text.charCodeAt(offset) >= 0xdc00 && text.charCodeAt(offset) <= 0xdfff);
     if (!validBoundary(sentence.start) || !validBoundary(sentence.end)) return false;
-    const expected = index >= 20 ? "sentenceLimit"
+    const expected = index >= value.gecSentenceLimit ? "sentenceLimit"
       : sentence.tokens > Number(value.gecInputLimit) ? "inputOverBudget" : "ready";
     if (sentence.status !== expected) return false;
     previousEnd = sentence.end;

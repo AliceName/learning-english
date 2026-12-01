@@ -15,7 +15,9 @@ async function DashboardContent() {
     <h1>Chưa thể tải tổng quan.</h1><p>Hệ thống đang bận. Vui lòng thử lại sau.</p><a href="/dashboard">Thử lại</a></main></MemberShell>;
   const user = session.user;
   return <MemberShell user={user}>
-    <DashboardView key={user.userId} fullName={user.fullName} />
+    <DashboardView key={user.userId} fullName={user.fullName} prefs={{
+      dailyGoalMinutes: user.learningPreferences?.dailyGoalMinutes ?? null,
+      preferredSkill: user.learningPreferences?.preferredSkill ?? null }} />
   </MemberShell>;
 }
 

@@ -43,3 +43,33 @@ Checkpoint nằm trong `reports/course-import/`, gắn với package và địa 
 - Chỉnh các lỗi định dạng nhỏ: thêm ô trống bị thiếu trong câu “ambulance driver”, diễn đạt a/an theo âm đầu, đổi “In the beach” thành “On the beach”, bỏ dấu `-` biểu thị zero article trong câu mẫu A2. Không thêm kỹ năng mới hoặc bảng/cột database.
 
 Chi tiết nguồn và các ghi chú nằm trong `sourceFiles`, `reviewNotes`, `skippedSources`, `notes` và `pendingQuestions` của manifest. Các trường này chỉ phục vụ quá trình nhập/rà soát, không được gửi vào request tạo bài học.
+
+## Thư viện ngữ pháp LEWA (`grammar-library-*.json`)
+
+Bốn tệp `grammar-library-a.json` … `grammar-library-d.json` chứa 24 điểm ngữ pháp A1–B2 (6 điểm mỗi cấp, 10 câu mỗi điểm). Lời giải thích, lỗi hay gặp và câu hỏi do nhóm LEWA tự biên soạn; danh sách điểm chọn theo các mục ngữ pháp phổ biến của từng cấp CEFR, không sao chép từ nguồn khác. `tags` là mã lỗi ERRANT (`VERB:SVA`, `ARTICLE`, `PREP`…), được ghi vào `tag` của từng câu để trang Writing gợi ý đúng điểm ngữ pháp. Ở dạng `error_correction`, các lựa chọn là các phần của câu, đáp án là phần chứa lỗi và `correction` là phần đã sửa.
+
+Nhập trên máy mới (API đang chạy ở `localhost:5000`, đã khởi tạo admin bằng User Secrets):
+
+```powershell
+python backend/scripts/import_grammar_library.py
+python backend/scripts/import_grammar_library.py --apply
+```
+
+Lệnh đầu chỉ kiểm tra tệp. `--apply` tạo khóa hệ thống “Thư viện ngữ pháp LEWA”, tải ảnh bìa, thêm 24 bài và xuất bản. Chạy lại an toàn: tiếp tục lượt dở dang, hoặc báo đã nhập. Sau khi sửa nội dung trong các tệp JSON, chạy `--apply --update` để ghi đè các bài của khóa đã xuất bản (chỉ khi tên bài không đổi). Trang học viên: `/grammar`; mức thành thạo tính từ kết quả bài ngữ pháp sẵn có (`GET api/v1/grammar-library`), không thêm bảng mới.
+
+## Bộ từ vựng theo trình độ (CEFR-J)
+
+Nguồn từ: CEFR-J Wordlist v1.5 (Yukio Tono, Tokyo University of Foreign Studies), tệp `cefrj-vocabulary-profile-1.5.csv` trong <https://github.com/openlanguageprofiles/olp-en-cefrj>. Dùng miễn phí khi ghi nguồn; trang cefr-j.org đề nghị liên hệ nhóm CEFR-J (tonolab.tufs at gmail.com) để xin phép, nên nhóm cần làm việc này trước khi công bố rộng. Tệp CSV không nằm trong repo: tải về `data/cefr-j/` (thư mục không commit) bằng lệnh bên dưới.
+
+Nghĩa tiếng Việt do Gemini dịch (chỉ gửi danh sách từ + từ loại, không có dữ liệu người học), lưu ở `backend/course-data/cefr-j-meanings-vi.json` (có trong repo) để mọi máy nhập ra cùng một nội dung và để rà soát, sửa tay khi cần. Mô tả mỗi bộ thẻ ghi rõ nguồn và việc nghĩa do AI dịch.
+
+Máy mới trong team chỉ cần tải CSV rồi nhập; không cần dịch lại:
+
+```powershell
+New-Item -ItemType Directory -Force data/cefr-j
+Invoke-WebRequest https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/master/cefrj-vocabulary-profile-1.5.csv -OutFile data/cefr-j/cefrj-vocabulary-profile-1.5.csv
+python backend/scripts/import_cefr_decks.py apply
+python backend/scripts/import_cefr_decks.py apply --apply
+```
+
+Chỉ chạy `python backend/scripts/import_cefr_decks.py translate` khi cần dịch các từ còn thiếu nghĩa (ví dụ khi đổi phiên bản wordlist): lệnh này giữ nguyên nghĩa đã có. `translate` dùng khóa Gemini trong User Secrets (`CourseGenerationAi:ApiKey`) và chạy tiếp được nếu bị ngắt. `apply` chỉ in kế hoạch; `--apply` tạo các bộ thẻ thuộc tài khoản admin (tối đa 500 thẻ mỗi bộ, tên dạng “Từ vựng A1 · CEFR-J · phần 1/3”), được chia sẻ chỉ-đọc cho mọi học viên ở mục “Bộ từ theo trình độ” của trang Flashcards. Học viên bấm “Tạo bản sao để ôn” để có lịch ôn riêng. Chạy lại an toàn: bộ đã có thì chỉ thêm thẻ còn thiếu.

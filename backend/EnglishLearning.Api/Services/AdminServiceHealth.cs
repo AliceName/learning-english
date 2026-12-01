@@ -42,7 +42,7 @@ public sealed class AdminServiceHealth(IServiceScopeFactory scopes, IHttpClientF
                 CheckAsync("speaking_ai", "Speaking AI", () => SpeakingAsync(ct)));
             // A caller that went away must not leave "down" results in the cache.
             ct.ThrowIfCancellationRequested();
-            cached = new(now, [.. checks, CourseAi(), TranslationAi(), Media()]);
+            cached = new(now, [.. checks, WritingApi(), CourseAi(), TranslationAi(), Media()]);
             return cached;
         }
         finally { gate.Release(); }
@@ -80,8 +80,8 @@ public sealed class AdminServiceHealth(IServiceScopeFactory scopes, IHttpClientF
 
     private static async Task<(bool, string)> WritingAsync(IServiceProvider services, CancellationToken ct)
     {
-        var value = await services.GetRequiredService<WritingAiClient>().CapabilitiesAsync(ct);
-        if (value.Status != "ready") return (false, "Không kết nối được hoặc chưa nạp xong model.");
+        var value = await services.GetRequiredService<WritingAnalysisRouter>().CapabilitiesAsync(ct);
+        if (value.Status != "ready") return (false, "Gemini API chưa được cấu hình cho Writing.");
         static string OnOff(bool? on) => on switch { true => "bật", false => "tắt", null => "không rõ" };
         return (true, $"Sửa lỗi: {OnOff(value.CorrectionsEnabled)} · Nhận xét: {OnOff(value.FeedbackEnabled)} · Kiểm tra lạc đề: {OnOff(value.RelevanceEnabled)}"
             + (value.Busy ? " · đang bận" : ""));
@@ -106,6 +106,14 @@ public sealed class AdminServiceHealth(IServiceScopeFactory scopes, IHttpClientF
     private AdminServiceStatus CourseAi() => GeminiCourseClient.IsConfigured(configuration)
         ? new("course_ai", "AI tạo khóa học", "configured", null, "Đã có key; không gọi thử để tránh tốn lượt. Xem lượt gọi ở trang Quản lý API AI.")
         : new("course_ai", "AI tạo khóa học", "unconfigured", null, "Chưa cấu hình key nên học viên không tạo khóa học AI được.");
+
+    private AdminServiceStatus WritingApi()
+    {
+        const string use = "Writing dùng Gemini API để chấm CEFR, sửa lỗi và nhận xét.";
+        return WritingApiClient.IsConfigured(configuration)
+            ? new("writing_api", "AI chấm bài viết (Gemini)", "configured", null, $"Đã có key; không gọi thử. {use}")
+            : new("writing_api", "AI chấm bài viết (Gemini)", "unconfigured", null, $"Chưa cấu hình key. {use}");
+    }
 
     private AdminServiceStatus TranslationAi() => !string.IsNullOrWhiteSpace(translation.Value.ApiKey)
         ? new("translation_ai", "AI chấm phiên dịch", "configured", null, "Đã có key; không gọi thử để tránh tốn lượt.")

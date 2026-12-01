@@ -60,10 +60,21 @@
 /* Today plan */
 .plan { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .plan li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: var(--tint); }
-.plan li:first-child { background: #e3eeff; box-shadow: inset 0 0 0 1px #c8dafb; }
+.plan li[data-next] { background: #e3eeff; box-shadow: inset 0 0 0 1px #c8dafb; }
 .plan li > div { flex: 1; min-width: 0; }
 .plan h3 { font-size: .95rem; font-weight: 800; overflow-wrap: anywhere; }
 .plan p { color: var(--muted); font-size: .82rem; }
+.planGoal { display: grid; gap: 6px; margin-bottom: 12px; }
+.planGoal p { font-size: .88rem; }
+.planGoal a { color: #0662e5; font-weight: 700; }
+.planGoal small { color: var(--muted); font-size: .75rem; }
+.planBar { height: 8px; border-radius: 99px; background: var(--tint); overflow: hidden; }
+.planBar span { display: block; height: 100%; border-radius: inherit; background: #1f9d55; }
+.planMinutes { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--muted); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.planMinutes svg { width: 14px; height: 14px; }
+.plan li[data-done] { background: #eefaf2; box-shadow: none; }
+.plan li[data-done] h3 { color: var(--muted); text-decoration: line-through; }
+.plan li[data-done] .planIcon { color: #1f9d55; }
 .planIcon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 13px; color: #0662e5; background: #fff; }
 .nudge { margin-top: 12px !important; color: #8a4b00; font-size: .82rem; font-weight: 650; }
 .allDone, .empty { display: grid; justify-items: start; gap: 12px; padding: 4px 0; }

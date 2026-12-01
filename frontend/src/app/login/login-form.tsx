@@ -7,6 +7,7 @@ import styles from "@/components/auth/auth-screen.module.css";
 import { notifySessionChanged } from "@/lib/session-events";
 import { adoptAnonymousWritingDraft, writingDraftStorage } from "@/lib/writing-draft";
 import { safeWritingReturnTo, writingReturnSubmissionId, writingReturnTaskId } from "@/lib/writing-return";
+import { loginDestination } from "@/lib/login-return";
 
 export default function LoginForm({ returnTo = "/account", onReaction, onBusyChange }: { returnTo?: string; onReaction: (reaction: AuthReaction) => void; onBusyChange: (busy: boolean) => void }) {
   const writingDestination = safeWritingReturnTo(returnTo);
@@ -47,9 +48,7 @@ export default function LoginForm({ returnTo = "/account", onReaction, onBusyCha
       const result = await response.json();
       if (response.ok) {
         const next = new URLSearchParams(window.location.search).get("next") ?? "";
-        const returnToCourse = /^\/courses\/[1-9]\d{0,9}(?:\/lessons\/[1-9]\d{0,9}\/listening)?$/.test(next);
-        const destination = writingDestination.startsWith("/writing") ? writingDestination
-          : returnToCourse ? next : result.user?.role === "admin" ? (/^\/admin(?:\/[a-z0-9-]+){0,3}$/.test(next) ? next : "/admin") : "/account";
+        const destination = writingDestination.startsWith("/writing") ? writingDestination : loginDestination(next, result.user?.role);
         if (writingDestination.startsWith("/writing") && Number.isInteger(result.user?.userId)) {
           adoptAnonymousWritingDraft(writingDraftStorage(), result.user.userId, writingReturnSubmissionId(writingDestination), Date.now(), writingReturnTaskId(writingDestination));
         }

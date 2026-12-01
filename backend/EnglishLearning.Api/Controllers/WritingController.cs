@@ -18,8 +18,8 @@ namespace EnglishLearning.Api.Controllers;
 [Authorize]
 [Route("api/v1/writing/submissions")]
 [Tags("Writing")]
-public sealed class WritingController(EnglishLearningDbContext db, WritingAiClient ai, WritingTaskLibrary tasks,
-    ILogger<WritingController> logger) : ControllerBase
+public sealed class WritingController(EnglishLearningDbContext db, WritingAnalysisRouter analyzer,
+    WritingTaskLibrary tasks, ILogger<WritingController> logger) : ControllerBase
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private static readonly ConcurrentDictionary<(int UserId, int SubmissionId), byte> FeedbackRequests = new();
@@ -69,9 +69,13 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAiClie
             }
             else if (request.TaskVersion is not null)
                 return BadRequest(new { detail = "Thiếu mã đề thư viện." });
-            var analysis = await ai.AnalyzeAsync(request, cancellationToken);
+            var analysisContext = task is null ? request.Topic : JsonSerializer.Serialize(new
+            {
+                task.Prompt, task.Level, task.Genre, task.MinWords, task.MaxWords, task.Requirements
+            }, JsonOptions);
+            var analysis = await analyzer.AnalyzeAsync(request, analysisContext, cancellationToken);
             // Relevance is calibrated on the library prompts only; custom topics are not scored.
-            var relevance = task is null ? null : await ai.RelevanceAsync(request.OriginalText, task.Prompt, cancellationToken);
+            var relevance = task is null ? null : await analyzer.RelevanceAsync(request.OriginalText, task.Prompt, cancellationToken);
             var sqlServer = db.Database.IsSqlServer();
             if (!sqlServer) await NonSqlSubmissionLock.WaitAsync(cancellationToken);
             try
@@ -133,7 +137,7 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAiClie
                 var analysis = ReadAnalysis(item);
                 if (analysis.Feedback?.Status == "ready") return Ok(await ReadResponse(item, analysis, cancellationToken));
                 var snapshot = item.ErrorsJson;
-                var feedback = await ai.FeedbackAsync(item.OriginalText, analysis.Task?.Prompt ?? item.Topic, analysis.Errors, cancellationToken);
+                var feedback = await analyzer.FeedbackAsync(item.OriginalText, analysis.Task?.Prompt ?? item.Topic, analysis.Errors, cancellationToken);
                 var updated = analysis with { Feedback = feedback };
                 var updatedJson = JsonSerializer.Serialize(updated, JsonOptions);
                 var now = DateTime.UtcNow;
@@ -171,12 +175,12 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAiClie
 
     [HttpGet("/api/v1/writing/capabilities")]
     public Task<ActionResult<WritingCapabilities>> Capabilities(CancellationToken cancellationToken) =>
-        WithUser<WritingCapabilities>(async _ => Ok(await ai.CapabilitiesAsync(cancellationToken)), cancellationToken);
+        WithUser<WritingCapabilities>(async _ => Ok(await analyzer.CapabilitiesAsync(cancellationToken)), cancellationToken);
 
     [HttpPost("/api/v1/writing/preflight")]
     [RequestSizeLimit(65536)]
     public Task<ActionResult<WritingPreflight>> Preflight(WritingPreflightRequest request, CancellationToken cancellationToken) =>
-        WithUser<WritingPreflight>(async _ => Ok(await ai.PreflightAsync(request, cancellationToken)), cancellationToken);
+        WithUser<WritingPreflight>(async _ => Ok(await analyzer.PreflightAsync(request, cancellationToken)), cancellationToken);
 
     [HttpGet]
     public Task<ActionResult<WritingHistory>> History([FromQuery] int? beforeId = null, [FromQuery] int limit = 10,
@@ -398,7 +402,8 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAiClie
             analysis?.Errors ?? [], analysis?.Warnings ?? [], item.CreatedAt, analysis?.Provenance, analysis?.Feedback,
             analysis?.GecCoverage, analysis?.Task, analysis?.Practice?.RootSubmissionId ?? item.SubmissionId,
             analysis?.Practice?.ParentSubmissionId, analysis?.Practice?.VersionNumber, analysis?.Practice?.ParentVersionNumber,
-            analysis?.Practice?.TargetCefr, targetRecorded ?? (analysis?.Practice?.VersionNumber is not null), analysis?.Relevance);
+            analysis?.Practice?.TargetCefr, targetRecorded ?? (analysis?.Practice?.VersionNumber is not null), analysis?.Relevance,
+            analysis?.Upgrades);
 
     private async Task<ActionResult<T>> WithUser<T>(
         Func<int, Task<ActionResult<T>>> action, CancellationToken cancellationToken)

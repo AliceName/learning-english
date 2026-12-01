@@ -5,7 +5,7 @@ import { cardMeaning, cleanExample, ownDeckNamed, WRITING_DECK_TITLE } from "@/l
 import { InfoTip } from "./info-tip";
 import styles from "./writing.module.css";
 
-type Candidate = { term: string; context: string; source: "correction" | "original"; reason: string; similarCardId: number | null; example?: string | null };
+type Candidate = { term: string; context: string; source: "correction" | "original" | "upgrade"; reason: string; similarCardId: number | null; example?: string | null };
 type DraftCard = Candidate & {
   selected: boolean; frontText: string; backText: string; exampleSentence: string; meaningFromDictionary?: boolean; meaningChecked?: boolean;
   /** A phrase with no prepared meaning: the dictionary would only know its first word. */ phraseNeedsMeaning?: boolean;
@@ -133,7 +133,7 @@ export default function WritingFlashcards({ submissionId, versionNumber, targetC
 
   return <div className={styles.vocabularyPart} aria-labelledby="writing-cards-heading" aria-busy={busy}>
     <h3 id="writing-cards-heading">Từ bài của bạn<InfoTip kind="help" label="Từ được chọn thế nào?">
-      <span>Chỉ lấy từ các chỗ AI sửa chính tả, chọn từ, giới từ; các cụm thông dụng bạn đã dùng trong bài.</span>
+      <span>Chỉ lấy từ các chỗ AI sửa chính tả, chọn từ, giới từ; các cụm thông dụng bạn đã dùng trong bài; và từ trong gợi ý nâng cấp.</span>
       <span>Lỗi ngữ pháp (chia động từ, số nhiều, mạo từ) không làm thành thẻ.</span>
       <span>Nghĩa gợi ý lấy từ danh sách cụm từ và từ điển LEWA; hãy giữ nghĩa đúng với câu của bạn.</span></InfoTip></h3>
     <p className={styles.hint}>{versionNumber ? `Phiên bản ${versionNumber}` : `Bài #${submissionId}`}
