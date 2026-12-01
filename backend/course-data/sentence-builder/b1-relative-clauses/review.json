@@ -1,0 +1,1617 @@
+{
+ "point": "b1-relative-clauses",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "People who cycle to work often save money.",
+   "vi": "Những người đạp xe đi làm thường tiết kiệm được tiền.",
+   "accepted": [
+    "People that cycle to work often save money.",
+    "People who ride their bikes to work often save money.",
+    "People that ride their bikes to work often save money."
+   ],
+   "tokens": [
+    [
+     "People",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "cycle",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "save",
+     "verb"
+    ],
+    [
+     "money",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "People who cycle to work",
+     "vi": "những người đạp xe đi làm",
+     "role": "subject"
+    },
+    {
+     "en": "often save",
+     "vi": "thường tiết kiệm được",
+     "role": "verb"
+    },
+    {
+     "en": "money",
+     "vi": "tiền",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "cycle",
+     "vi": "đạp xe",
+     "pos": "verb"
+    },
+    {
+     "en": "save money",
+     "vi": "tiết kiệm tiền",
+     "pos": "verb"
+    }
+   ],
+   "note": "Who thay cho người trong mệnh đề quan hệ xác định và có thể được thay bằng that."
+  },
+  {
+   "en": "I returned the shoes that were too tight.",
+   "vi": "Tôi đã trả lại đôi giày quá chật.",
+   "accepted": [
+    "I returned the shoes which were too tight.",
+    "I took back the shoes that were too tight.",
+    "I took back the shoes which were too tight."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "returned",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shoes",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "tight",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "returned",
+     "vi": "đã trả lại",
+     "role": "verb"
+    },
+    {
+     "en": "the shoes that were too tight",
+     "vi": "đôi giày quá chật",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "return",
+     "vi": "trả lại",
+     "pos": "verb"
+    },
+    {
+     "en": "tight",
+     "vi": "chật",
+     "pos": "adjective"
+    }
+   ],
+   "note": "That bổ nghĩa cho the shoes và làm chủ ngữ của mệnh đề quan hệ nên không thể lược bỏ."
+  },
+  {
+   "en": "The washing machine, which is still under warranty, needs a new part.",
+   "vi": "Chiếc máy giặt, hiện vẫn còn được bảo hành, cần một linh kiện mới.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "washing",
+     "noun"
+    ],
+    [
+     "machine",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "under",
+     "preposition"
+    ],
+    [
+     "warranty",
+     "noun"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "part",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The washing machine, which is still under warranty",
+     "vi": "chiếc máy giặt, hiện vẫn còn được bảo hành",
+     "role": "subject"
+    },
+    {
+     "en": "needs",
+     "vi": "cần",
+     "role": "verb"
+    },
+    {
+     "en": "a new part",
+     "vi": "một linh kiện mới",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "warranty",
+     "vi": "chế độ bảo hành",
+     "pos": "noun"
+    },
+    {
+     "en": "part",
+     "vi": "linh kiện, bộ phận",
+     "pos": "noun"
+    }
+   ],
+   "note": "Which mở đầu mệnh đề không xác định bổ sung thông tin về máy giặt; không dùng that sau dấu phẩy."
+  },
+  {
+   "en": "Do you know a place where we can charge our phones?",
+   "vi": "Bạn có biết chỗ nào mà chúng ta có thể sạc điện thoại không?",
+   "accepted": [
+    "Do you know somewhere where we can charge our phones?",
+    "Do you know a place in which we can charge our phones?",
+    "Do you know a place that we can charge our phones at?",
+    "Do you know a place we can charge our phones at?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "place",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "charge",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "phones",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you know",
+     "vi": "bạn có biết không",
+     "role": "question"
+    },
+    {
+     "en": "a place where we can charge our phones",
+     "vi": "một chỗ mà chúng ta có thể sạc điện thoại",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "charge",
+     "vi": "sạc pin",
+     "pos": "verb"
+    }
+   ],
+   "note": "Where bổ nghĩa cho a place và chỉ địa điểm diễn ra hành động sạc điện thoại."
+  },
+  {
+   "en": "We helped a cyclist whose chain was loose.",
+   "vi": "Chúng tôi đã giúp một người đi xe đạp có dây xích bị lỏng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "helped",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cyclist",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "chain",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "loose",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "helped",
+     "vi": "đã giúp",
+     "role": "verb"
+    },
+    {
+     "en": "a cyclist whose chain was loose",
+     "vi": "một người đi xe đạp có dây xích bị lỏng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "cyclist",
+     "vi": "người đi xe đạp",
+     "pos": "noun"
+    },
+    {
+     "en": "loose",
+     "vi": "lỏng, không chặt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Whose đứng trước chain để diễn tả mối quan hệ sở hữu giữa người đi xe đạp và dây xích."
+  },
+  {
+   "en": "My uncle, who is afraid of heights, avoids tall buildings.",
+   "vi": "Chú tôi, vốn sợ độ cao, tránh những tòa nhà cao tầng.",
+   "accepted": [
+    "My uncle, who's afraid of heights, avoids tall buildings.",
+    "My uncle, who is scared of heights, avoids tall buildings.",
+    "My uncle, who's scared of heights, avoids tall buildings."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "uncle",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "afraid",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "heights",
+     "noun"
+    ],
+    [
+     "avoids",
+     "verb"
+    ],
+    [
+     "tall",
+     "adjective"
+    ],
+    [
+     "buildings",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My uncle, who is afraid of heights",
+     "vi": "chú tôi, vốn sợ độ cao",
+     "role": "subject"
+    },
+    {
+     "en": "avoids",
+     "vi": "tránh",
+     "role": "verb"
+    },
+    {
+     "en": "tall buildings",
+     "vi": "những tòa nhà cao tầng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "afraid of heights",
+     "vi": "sợ độ cao",
+     "pos": "adjective"
+    },
+    {
+     "en": "avoid",
+     "vi": "tránh",
+     "pos": "verb"
+    }
+   ],
+   "note": "Who giới thiệu thông tin bổ sung về người chú trong mệnh đề không xác định có hai dấu phẩy."
+  },
+  {
+   "en": "The museum that we planned to visit was closed.",
+   "vi": "Bảo tàng mà chúng tôi đã định tham quan lúc đó đóng cửa.",
+   "accepted": [
+    "The museum which we planned to visit was closed.",
+    "The museum we planned to visit was closed."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "planned",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "visit",
+     "verb"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "closed",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The museum that we planned to visit",
+     "vi": "bảo tàng mà chúng tôi đã định tham quan",
+     "role": "subject"
+    },
+    {
+     "en": "was",
+     "vi": "lúc đó ở trạng thái",
+     "role": "verb"
+    },
+    {
+     "en": "closed",
+     "vi": "đóng cửa",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "museum",
+     "vi": "bảo tàng",
+     "pos": "noun"
+    },
+    {
+     "en": "plan",
+     "vi": "dự định, lên kế hoạch",
+     "pos": "verb"
+    }
+   ],
+   "note": "That làm tân ngữ của visit trong mệnh đề xác định nên có thể thay bằng which hoặc lược bỏ."
+  },
+  {
+   "en": "Is the printer that keeps making that noise yours?",
+   "vi": "Chiếc máy in cứ phát ra tiếng ồn đó có phải của bạn không?",
+   "accepted": [
+    "Is the printer which keeps making that noise yours?",
+    "Is the printer that keeps making that noise your printer?",
+    "Is the printer which keeps making that noise your printer?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "keeps",
+     "verb"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "yours",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is",
+     "vi": "có phải không",
+     "role": "question"
+    },
+    {
+     "en": "the printer that keeps making that noise",
+     "vi": "chiếc máy in cứ phát ra tiếng ồn đó",
+     "role": "subject"
+    },
+    {
+     "en": "yours",
+     "vi": "của bạn",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "make noise",
+     "vi": "gây tiếng ồn",
+     "pos": "verb"
+    }
+   ],
+   "note": "That thứ nhất là đại từ quan hệ bổ nghĩa cho printer; that thứ hai đứng trước noise để chỉ tiếng ồn cụ thể."
+  },
+  {
+   "en": "I prefer restaurants where the menu changes with the seasons.",
+   "vi": "Tôi thích những nhà hàng mà thực đơn thay đổi theo mùa hơn.",
+   "accepted": [
+    "I prefer restaurants in which the menu changes with the seasons.",
+    "I prefer restaurants whose menus change with the seasons."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "prefer",
+     "verb"
+    ],
+    [
+     "restaurants",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "menu",
+     "noun"
+    ],
+    [
+     "changes",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "seasons",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "prefer",
+     "vi": "thích hơn",
+     "role": "verb"
+    },
+    {
+     "en": "restaurants where the menu changes with the seasons",
+     "vi": "những nhà hàng mà thực đơn thay đổi theo mùa",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "prefer",
+     "vi": "thích hơn, ưa chuộng hơn",
+     "pos": "verb"
+    },
+    {
+     "en": "menu",
+     "vi": "thực đơn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where mở đầu mệnh đề xác định, giúp chỉ rõ loại nhà hàng mà người nói ưa thích."
+  },
+  {
+   "en": "Anna, whose eyesight is poor, reads books in large print.",
+   "vi": "Anna, vốn có thị lực kém, đọc những cuốn sách được in bằng chữ cỡ lớn.",
+   "accepted": [
+    "Anna, whose eyesight is poor, reads large-print books."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "eyesight",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "poor",
+     "adjective"
+    ],
+    [
+     "reads",
+     "verb"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "large",
+     "adjective"
+    ],
+    [
+     "print",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna, whose eyesight is poor",
+     "vi": "Anna, vốn có thị lực kém",
+     "role": "subject"
+    },
+    {
+     "en": "reads",
+     "vi": "đọc",
+     "role": "verb"
+    },
+    {
+     "en": "books in large print",
+     "vi": "những cuốn sách được in bằng chữ cỡ lớn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "eyesight",
+     "vi": "thị lực",
+     "pos": "noun"
+    },
+    {
+     "en": "large print",
+     "vi": "chữ in cỡ lớn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose chỉ sự sở hữu và có thể dùng trong mệnh đề quan hệ không xác định được ngăn cách bằng dấu phẩy."
+  },
+  {
+   "en": "The soup, which tasted a little salty, was still delicious.",
+   "vi": "Món súp, dù có vị hơi mặn, vẫn rất ngon.",
+   "accepted": [
+    "The soup, which tasted a bit salty, was still delicious.",
+    "The soup, which tasted slightly salty, was still delicious."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "tasted",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "adverb"
+    ],
+    [
+     "salty",
+     "adjective"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "delicious",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The soup, which tasted a little salty",
+     "vi": "món súp, dù có vị hơi mặn",
+     "role": "subject"
+    },
+    {
+     "en": "was",
+     "vi": "đã có vị",
+     "role": "verb"
+    },
+    {
+     "en": "still delicious",
+     "vi": "vẫn rất ngon",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "salty",
+     "vi": "mặn",
+     "pos": "adjective"
+    },
+    {
+     "en": "delicious",
+     "vi": "ngon miệng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Which bổ sung thông tin về hương vị của món súp trong mệnh đề không xác định và không thể thay bằng that."
+  },
+  {
+   "en": "The volunteers who collected the donations didn't ask for payment.",
+   "vi": "Những tình nguyện viên đã thu nhận các khoản quyên góp không yêu cầu được trả công.",
+   "accepted": [
+    "The volunteers who collected the donations did not ask for payment.",
+    "The volunteers that collected the donations didn't ask for payment.",
+    "The volunteers that collected the donations did not ask for payment."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "volunteers",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "collected",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "donations",
+     "noun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "ask",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "payment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The volunteers who collected the donations",
+     "vi": "những tình nguyện viên đã thu nhận các khoản quyên góp",
+     "role": "subject"
+    },
+    {
+     "en": "didn't ask for",
+     "vi": "không yêu cầu",
+     "role": "verb"
+    },
+    {
+     "en": "payment",
+     "vi": "tiền công",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "volunteer",
+     "vi": "tình nguyện viên",
+     "pos": "noun"
+    },
+    {
+     "en": "donation",
+     "vi": "khoản quyên góp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Who xác định nhóm tình nguyện viên được nhắc đến và làm chủ ngữ của động từ collected."
+  },
+  {
+   "en": "We stayed in a cabin whose roof was covered in snow.",
+   "vi": "Chúng tôi đã ở trong một căn nhà gỗ có mái phủ đầy tuyết.",
+   "accepted": [
+    "We stayed in a cabin whose roof was covered with snow.",
+    "We stayed in a wooden cabin whose roof was covered in snow.",
+    "We stayed in a wooden cabin whose roof was covered with snow."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "stayed",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cabin",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "roof",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "covered",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "snow",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "stayed",
+     "vi": "đã ở",
+     "role": "verb"
+    },
+    {
+     "en": "in a cabin whose roof was covered in snow",
+     "vi": "trong một căn nhà gỗ có mái phủ đầy tuyết",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cabin",
+     "vi": "căn nhà gỗ nhỏ",
+     "pos": "noun"
+    },
+    {
+     "en": "roof",
+     "vi": "mái nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose có thể chỉ sự sở hữu của cả người và vật; ở đây whose roof nghĩa là mái của căn nhà gỗ."
+  },
+  {
+   "en": "The folder where I keep my receipts is missing.",
+   "vi": "Chiếc bìa đựng hồ sơ mà tôi dùng để cất các biên lai đang bị thất lạc.",
+   "accepted": [
+    "The folder in which I keep my receipts is missing.",
+    "The folder that I keep my receipts in is missing.",
+    "The folder which I keep my receipts in is missing.",
+    "The folder I keep my receipts in is missing."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "folder",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "keep",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "receipts",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "missing",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The folder where I keep my receipts",
+     "vi": "chiếc bìa đựng hồ sơ mà tôi dùng để cất các biên lai",
+     "role": "subject"
+    },
+    {
+     "en": "is missing",
+     "vi": "đang bị thất lạc",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "receipt",
+     "vi": "biên lai",
+     "pos": "noun"
+    },
+    {
+     "en": "folder",
+     "vi": "bìa đựng hồ sơ, thư mục",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where chỉ nơi cất giữ biên lai và có thể được thay bằng in which trong mệnh đề này."
+  },
+  {
+   "en": "The only bus that goes to the airport leaves from here.",
+   "vi": "Chuyến xe buýt duy nhất đi đến sân bay khởi hành từ đây.",
+   "accepted": [
+    "The only bus which goes to the airport leaves from here.",
+    "The only bus that goes to the airport departs from here.",
+    "The only bus which goes to the airport departs from here."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "only",
+     "adjective"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "goes",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ],
+    [
+     "leaves",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "here",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The only bus that goes to the airport",
+     "vi": "chuyến xe buýt duy nhất đi đến sân bay",
+     "role": "subject"
+    },
+    {
+     "en": "leaves",
+     "vi": "khởi hành",
+     "role": "verb"
+    },
+    {
+     "en": "from here",
+     "vi": "từ đây",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    },
+    {
+     "en": "leave",
+     "vi": "rời đi, khởi hành",
+     "pos": "verb"
+    }
+   ],
+   "note": "That thường được ưu tiên sau the only trong mệnh đề quan hệ xác định và không được lược bỏ khi làm chủ ngữ."
+  },
+  {
+   "en": "The hotel pool, which was empty yesterday, is full of children today.",
+   "vi": "Hồ bơi của khách sạn, vốn vắng người hôm qua, hôm nay lại đầy trẻ em.",
+   "accepted": [
+    "The hotel swimming pool, which was empty yesterday, is full of children today."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "pool",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "empty",
+     "adjective"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "full",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The hotel pool, which was empty yesterday",
+     "vi": "hồ bơi của khách sạn, vốn vắng người hôm qua",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "hiện đang",
+     "role": "verb"
+    },
+    {
+     "en": "full of children",
+     "vi": "đầy trẻ em",
+     "role": "complement"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "empty",
+     "vi": "trống, vắng người",
+     "pos": "adjective"
+    },
+    {
+     "en": "full of",
+     "vi": "đầy, chứa đầy",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Which was empty yesterday là mệnh đề không xác định bổ sung thông tin về hồ bơi và cần có dấu phẩy."
+  },
+  {
+   "en": "Have you met the writer whose stories we read in class?",
+   "vi": "Bạn đã từng gặp nhà văn có những câu chuyện mà chúng ta đọc trên lớp chưa?",
+   "accepted": [
+    "Have you ever met the writer whose stories we read in class?",
+    "Have you met the author whose stories we read in class?",
+    "Have you ever met the author whose stories we read in class?"
+   ],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "met",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "writer",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "stories",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "read",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you met",
+     "vi": "bạn đã từng gặp chưa",
+     "role": "question"
+    },
+    {
+     "en": "the writer whose stories we read in class",
+     "vi": "nhà văn có những câu chuyện mà chúng ta đọc trên lớp",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "writer",
+     "vi": "nhà văn, người viết",
+     "pos": "noun"
+    },
+    {
+     "en": "in class",
+     "vi": "trên lớp, trong giờ học",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Whose stories chỉ những câu chuyện của nhà văn; whose đứng trước danh từ để diễn tả sự sở hữu."
+  },
+  {
+   "en": "I didn't recognize the actor who played the main character.",
+   "vi": "Tôi đã không nhận ra diễn viên đóng vai nhân vật chính.",
+   "accepted": [
+    "I did not recognize the actor who played the main character.",
+    "I didn't recognise the actor who played the main character.",
+    "I did not recognise the actor who played the main character.",
+    "I didn't recognize the actor that played the main character.",
+    "I did not recognize the actor that played the main character.",
+    "I didn't recognise the actor that played the main character."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "recognize",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "actor",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "played",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "main",
+     "adjective"
+    ],
+    [
+     "character",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't recognize",
+     "vi": "đã không nhận ra",
+     "role": "verb"
+    },
+    {
+     "en": "the actor who played the main character",
+     "vi": "diễn viên đóng vai nhân vật chính",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "recognize",
+     "vi": "nhận ra",
+     "pos": "verb"
+    },
+    {
+     "en": "main character",
+     "vi": "nhân vật chính",
+     "pos": "noun"
+    }
+   ],
+   "note": "Who bổ nghĩa cho actor trong mệnh đề xác định và làm chủ ngữ của played nên không thể lược bỏ."
+  },
+  {
+   "en": "Our local market, where farmers sell their produce, opens before sunrise.",
+   "vi": "Khu chợ địa phương của chúng tôi, nơi nông dân bán nông sản của họ, mở cửa trước khi mặt trời mọc.",
+   "accepted": [
+    "Our local market, at which farmers sell their produce, opens before sunrise.",
+    "Our local market, where farmers sell their produce, opens before the sun rises."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "market",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "farmers",
+     "noun"
+    ],
+    [
+     "sell",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "produce",
+     "noun"
+    ],
+    [
+     "opens",
+     "verb"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "sunrise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our local market, where farmers sell their produce",
+     "vi": "khu chợ địa phương của chúng tôi, nơi nông dân bán nông sản của họ",
+     "role": "subject"
+    },
+    {
+     "en": "opens",
+     "vi": "mở cửa",
+     "role": "verb"
+    },
+    {
+     "en": "before sunrise",
+     "vi": "trước khi mặt trời mọc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "produce",
+     "vi": "nông sản",
+     "pos": "noun"
+    },
+    {
+     "en": "sunrise",
+     "vi": "thời điểm mặt trời mọc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where mở đầu mệnh đề không xác định bổ sung thông tin về địa điểm và được ngăn cách bằng dấu phẩy."
+  },
+  {
+   "en": "These are the gloves that I wear when I handle hot dishes.",
+   "vi": "Đây là đôi găng tay mà tôi đeo khi cầm những chiếc đĩa nóng.",
+   "accepted": [
+    "These are the gloves which I wear when I handle hot dishes.",
+    "These are the gloves I wear when I handle hot dishes.",
+    "These are the gloves that I wear when I handle hot plates.",
+    "These are the gloves which I wear when I handle hot plates.",
+    "These are the gloves I wear when I handle hot plates."
+   ],
+   "tokens": [
+    [
+     "These",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "gloves",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wear",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "handle",
+     "verb"
+    ],
+    [
+     "hot",
+     "adjective"
+    ],
+    [
+     "dishes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These",
+     "vi": "đây",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "the gloves that I wear",
+     "vi": "đôi găng tay mà tôi đeo",
+     "role": "complement"
+    },
+    {
+     "en": "when I handle hot dishes",
+     "vi": "khi tôi cầm những chiếc đĩa nóng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "glove",
+     "vi": "găng tay",
+     "pos": "noun"
+    },
+    {
+     "en": "handle",
+     "vi": "cầm, thao tác với",
+     "pos": "verb"
+    }
+   ],
+   "note": "That làm tân ngữ của wear trong mệnh đề quan hệ xác định nên có thể thay bằng which hoặc lược bỏ."
+  }
+ ]
+}

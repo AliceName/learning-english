@@ -44,6 +44,14 @@ class ValidateLesson(unittest.TestCase):
         data['sentences'][0]['words'].append(dict(en='live in this city', vi='x', pos='verb'))
         self.assertTrue(sb.validate_lesson(data, self.points, 'x'))
 
+    def test_a_chunk_may_be_a_later_occurrence_of_its_words(self):
+        data = self.lesson()
+        en = 'If I had known, I would have come.'
+        data['sentences'][0].update(en=en, tokens=[[w, 'noun'] for w in sb.words(en)], accepted=[],
+                                    chunks=[dict(en='If I had known', vi='x', role='connector'), dict(en='I', vi='tôi', role='subject'),
+                                            dict(en='would have come', vi='x', role='verb')])
+        self.assertEqual([], sb.validate_lesson(data, self.points, 'x'))
+
     def test_rejections(self):
         cases = {
             'unknown point': lambda d: d.update(point='z9-nothing'),

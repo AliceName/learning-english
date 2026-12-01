@@ -1,0 +1,2006 @@
+{
+ "point": "a2-future",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "You are going to make lunch, so I will wash the dishes.",
+   "vi": "Bạn đã định làm bữa trưa, vậy thì tôi sẽ rửa bát.",
+   "accepted": [
+    "You're going to make lunch, so I'll wash the dishes.",
+    "You're going to make lunch, so I will wash the dishes.",
+    "You are going to make lunch, so I'll wash the dishes.",
+    "You are going to make lunch, so I will do the dishes.",
+    "You're going to make lunch, so I'll do the dishes."
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "make",
+     "verb"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "wash",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "dishes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "are going to make lunch",
+     "vi": "đã định làm bữa trưa",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "vậy thì",
+     "role": "connector"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will wash the dishes",
+     "vi": "sẽ rửa bát",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "wash the dishes",
+     "vi": "rửa bát",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to diễn tả kế hoạch có trước, còn will diễn tả quyết định ngay khi nói."
+  },
+  {
+   "en": "We are going to camp, but I think it will be cold.",
+   "vi": "Chúng tôi đã định đi cắm trại, nhưng tôi nghĩ trời sẽ lạnh.",
+   "accepted": [
+    "We're going to camp, but I think it'll be cold.",
+    "We're going to camp, but I think it will be cold.",
+    "We are going to camp, but I think it'll be cold.",
+    "We are going to go camping, but I think it will be cold.",
+    "We're going to go camping, but I think it'll be cold."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "camp",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "cold",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are going to camp",
+     "vi": "đã định đi cắm trại",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I think",
+     "vi": "tôi nghĩ",
+     "role": "verb"
+    },
+    {
+     "en": "it will be cold",
+     "vi": "trời sẽ lạnh",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "camp",
+     "vi": "cắm trại",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to chỉ kế hoạch cắm trại, còn will sau I think chỉ dự đoán theo suy nghĩ."
+  },
+  {
+   "en": "That shelf is going to break; I will take the books off.",
+   "vi": "Cái kệ kia sắp gãy rồi, để tôi lấy sách xuống.",
+   "accepted": [
+    "That shelf is going to break; I'll take the books off.",
+    "That shelf's going to break; I will take the books off.",
+    "That shelf's going to break; I'll take the books off."
+   ],
+   "tokens": [
+    [
+     "That",
+     "determiner"
+    ],
+    [
+     "shelf",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "break",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "off",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That shelf",
+     "vi": "cái kệ kia",
+     "role": "subject"
+    },
+    {
+     "en": "is going to break",
+     "vi": "sắp gãy rồi",
+     "role": "verb"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will take the books off",
+     "vi": "sẽ lấy sách xuống",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "shelf",
+     "vi": "cái kệ",
+     "pos": "noun"
+    },
+    {
+     "en": "take off",
+     "vi": "lấy xuống, lấy ra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to chỉ nguy cơ có dấu hiệu rõ, còn will chỉ quyết định xử lý ngay lúc nói."
+  },
+  {
+   "en": "She is going to study tonight, and I promise I will not disturb her.",
+   "vi": "Cô ấy đã định học tối nay, và tôi hứa sẽ không làm phiền cô ấy.",
+   "accepted": [
+    "She's going to study tonight, and I promise I won't disturb her.",
+    "She's going to study tonight, and I promise I will not disturb her.",
+    "She is going to study tonight, and I promise I won't disturb her.",
+    "She is going to study tonight, and I promise I will not bother her.",
+    "She's going to study tonight, and I promise I won't bother her."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "study",
+     "verb"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "promise",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "disturb",
+     "verb"
+    ],
+    [
+     "her",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "is going to study tonight",
+     "vi": "đã định học tối nay",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "I promise",
+     "vi": "tôi hứa",
+     "role": "verb"
+    },
+    {
+     "en": "I will not disturb her",
+     "vi": "tôi sẽ không làm phiền cô ấy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "disturb",
+     "vi": "làm phiền",
+     "pos": "verb"
+    },
+    {
+     "en": "promise",
+     "vi": "hứa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to chỉ kế hoạch đã định; will not được dùng để hứa không làm một việc."
+  },
+  {
+   "en": "You are going to move; will you let me help?",
+   "vi": "Bạn đã định chuyển nhà rồi; bạn sẽ để tôi giúp chứ?",
+   "accepted": [
+    "You're going to move; will you let me help?",
+    "You are going to move house; will you let me help?",
+    "You're going to move house; will you let me help?"
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "let",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "help",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "are going to move",
+     "vi": "đã định chuyển nhà",
+     "role": "verb"
+    },
+    {
+     "en": "will you let me help",
+     "vi": "bạn sẽ để tôi giúp chứ",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "move",
+     "vi": "chuyển nhà",
+     "pos": "verb"
+    },
+    {
+     "en": "let",
+     "vi": "cho phép, để cho",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to nói về kế hoạch chuyển nhà; Will you ...? hỏi sự đồng ý của người nghe."
+  },
+  {
+   "en": "I will pay this time because you are going to buy the tickets.",
+   "vi": "Để tôi trả tiền lần này vì bạn đã định mua vé rồi.",
+   "accepted": [
+    "I'll pay this time because you're going to buy the tickets.",
+    "I'll pay this time because you are going to buy the tickets.",
+    "I will pay this time because you're going to buy the tickets."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "pay",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tickets",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will pay",
+     "vi": "sẽ trả tiền",
+     "role": "verb"
+    },
+    {
+     "en": "this time",
+     "vi": "lần này",
+     "role": "adverbial"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "you are going to buy the tickets",
+     "vi": "bạn đã định mua vé",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pay",
+     "vi": "trả tiền",
+     "pos": "verb"
+    },
+    {
+     "en": "ticket",
+     "vi": "vé",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will diễn tả lời đề nghị trả tiền, còn be going to diễn tả dự định mua vé có trước."
+  },
+  {
+   "en": "The battery is going to die; I will get my charger.",
+   "vi": "Pin sắp hết rồi, để tôi đi lấy bộ sạc của mình.",
+   "accepted": [
+    "The battery is going to die; I'll get my charger.",
+    "The battery's going to die; I will get my charger.",
+    "The battery's going to die; I'll get my charger.",
+    "The battery is going to run out; I will get my charger.",
+    "The battery is going to run out; I'll get my charger.",
+    "The battery's going to run out; I'll get my charger."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "battery",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "die",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "charger",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The battery",
+     "vi": "pin",
+     "role": "subject"
+    },
+    {
+     "en": "is going to die",
+     "vi": "sắp hết rồi",
+     "role": "verb"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will get",
+     "vi": "sẽ đi lấy",
+     "role": "verb"
+    },
+    {
+     "en": "my charger",
+     "vi": "bộ sạc của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "battery",
+     "vi": "pin",
+     "pos": "noun"
+    },
+    {
+     "en": "charger",
+     "vi": "bộ sạc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Be going to chỉ dự đoán dựa trên tình trạng pin; will chỉ quyết định đi lấy bộ sạc."
+  },
+  {
+   "en": "I think he will enjoy the book he is going to read.",
+   "vi": "Tôi nghĩ anh ấy sẽ thích cuốn sách mà anh ấy đã định đọc.",
+   "accepted": [
+    "I think he'll enjoy the book he's going to read.",
+    "I think he'll enjoy the book he is going to read.",
+    "I think he will enjoy the book he's going to read.",
+    "I think he will like the book he is going to read.",
+    "I think he'll like the book he's going to read.",
+    "I think he will enjoy the book that he is going to read."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "enjoy",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "book",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "read",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "think",
+     "vi": "nghĩ",
+     "role": "verb"
+    },
+    {
+     "en": "he",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "will enjoy",
+     "vi": "sẽ thích",
+     "role": "verb"
+    },
+    {
+     "en": "the book he is going to read",
+     "vi": "cuốn sách mà anh ấy đã định đọc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "enjoy",
+     "vi": "thích, cảm thấy thích thú",
+     "pos": "verb"
+    }
+   ],
+   "note": "Will diễn tả dự đoán theo ý kiến cá nhân, còn be going to chỉ dự định đọc sách."
+  },
+  {
+   "en": "We are not going to drive, so I will check the train times.",
+   "vi": "Chúng tôi đã quyết định không lái xe, vậy thì tôi sẽ xem giờ tàu chạy.",
+   "accepted": [
+    "We're not going to drive, so I'll check the train times.",
+    "We aren't going to drive, so I'll check the train times.",
+    "We aren't going to drive, so I will check the train times.",
+    "We're not going to drive, so I will check the train times.",
+    "We are not going to drive, so I'll check the train times.",
+    "We're not going to drive, so I'll check the train schedule."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "drive",
+     "verb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "times",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are not going to drive",
+     "vi": "đã quyết định không lái xe",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "vậy thì",
+     "role": "connector"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will check the train times",
+     "vi": "sẽ xem giờ tàu chạy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "train times",
+     "vi": "giờ tàu chạy",
+     "pos": "noun"
+    },
+    {
+     "en": "check",
+     "vi": "kiểm tra, xem",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be not going to chỉ việc đã quyết định không làm; will chỉ quyết định mới đưa ra."
+  },
+  {
+   "en": "I am going to wash the car; will you lend me a bucket?",
+   "vi": "Tôi đã định rửa xe; bạn cho tôi mượn một cái xô được không?",
+   "accepted": [
+    "I'm going to wash the car; will you lend me a bucket?"
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "wash",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "lend",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bucket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am going to wash",
+     "vi": "đã định rửa",
+     "role": "verb"
+    },
+    {
+     "en": "the car",
+     "vi": "chiếc xe",
+     "role": "object"
+    },
+    {
+     "en": "will you lend me a bucket",
+     "vi": "bạn cho tôi mượn một cái xô được không",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "lend",
+     "vi": "cho mượn",
+     "pos": "verb"
+    },
+    {
+     "en": "bucket",
+     "vi": "cái xô",
+     "pos": "noun"
+    }
+   ],
+   "note": "Be going to chỉ kế hoạch rửa xe; Will you + động từ nguyên mẫu dùng để nhờ người khác làm việc gì."
+  },
+  {
+   "en": "The milk is going to boil over; I will turn off the stove.",
+   "vi": "Sữa sắp sôi trào rồi, để tôi tắt bếp.",
+   "accepted": [
+    "The milk is going to boil over; I'll turn off the stove.",
+    "The milk's going to boil over; I will turn off the stove.",
+    "The milk's going to boil over; I'll turn off the stove.",
+    "The milk is going to boil over; I will turn the stove off.",
+    "The milk is going to boil over; I'll turn the stove off."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "boil",
+     "verb"
+    ],
+    [
+     "over",
+     "particle"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "turn",
+     "verb"
+    ],
+    [
+     "off",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stove",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The milk",
+     "vi": "sữa",
+     "role": "subject"
+    },
+    {
+     "en": "is going to boil over",
+     "vi": "sắp sôi trào rồi",
+     "role": "verb"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will turn off",
+     "vi": "sẽ tắt",
+     "role": "verb"
+    },
+    {
+     "en": "the stove",
+     "vi": "cái bếp",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "boil over",
+     "vi": "sôi trào ra ngoài",
+     "pos": "verb"
+    },
+    {
+     "en": "stove",
+     "vi": "bếp nấu ăn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Be going to chỉ sự việc sắp xảy ra có dấu hiệu rõ; will chỉ quyết định tắt bếp ngay."
+  },
+  {
+   "en": "They are going to sell their car, but I doubt they will get much.",
+   "vi": "Họ đã định bán xe, nhưng tôi không nghĩ họ sẽ thu được nhiều tiền.",
+   "accepted": [
+    "They're going to sell their car, but I doubt they'll get much.",
+    "They're going to sell their car, but I doubt they will get much.",
+    "They are going to sell their car, but I doubt they'll get much.",
+    "They are going to sell their car, but I don't think they'll get much.",
+    "They're going to sell their car, but I don't think they'll get much."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "sell",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "doubt",
+     "verb"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "much",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They",
+     "vi": "họ",
+     "role": "subject"
+    },
+    {
+     "en": "are going to sell their car",
+     "vi": "đã định bán xe của mình",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I doubt",
+     "vi": "tôi không nghĩ",
+     "role": "verb"
+    },
+    {
+     "en": "they will get much",
+     "vi": "họ sẽ thu được nhiều tiền",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "sell",
+     "vi": "bán",
+     "pos": "verb"
+    },
+    {
+     "en": "doubt",
+     "vi": "nghi ngờ, không tin rằng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to chỉ kế hoạch bán xe, còn will sau I doubt diễn tả dự đoán thiếu chắc chắn."
+  },
+  {
+   "en": "I think prices will rise, but we are going to keep our shop open.",
+   "vi": "Tôi nghĩ giá cả sẽ tăng, nhưng chúng tôi đã định tiếp tục mở cửa hàng.",
+   "accepted": [
+    "I think prices will rise, but we're going to keep our shop open.",
+    "I think prices will go up, but we are going to keep our shop open.",
+    "I think prices will go up, but we're going to keep our shop open.",
+    "I think prices will rise, but we're going to keep our store open."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "prices",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "rise",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "keep",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "open",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I think",
+     "vi": "tôi nghĩ",
+     "role": "verb"
+    },
+    {
+     "en": "prices will rise",
+     "vi": "giá cả sẽ tăng",
+     "role": "object"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are going to keep our shop open",
+     "vi": "đã định tiếp tục mở cửa hàng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "price",
+     "vi": "giá cả",
+     "pos": "noun"
+    },
+    {
+     "en": "rise",
+     "vi": "tăng lên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Will dùng cho dự đoán về giá cả, còn be going to dùng cho kế hoạch kinh doanh đã định."
+  },
+  {
+   "en": "Are you going to use the printer, or will it be free?",
+   "vi": "Bạn có định dùng máy in không, hay là máy sẽ rảnh?",
+   "accepted": [
+    "Are you going to use the printer, or will it be available?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "free",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you going to use",
+     "vi": "bạn có định dùng không",
+     "role": "question"
+    },
+    {
+     "en": "the printer",
+     "vi": "máy in",
+     "role": "object"
+    },
+    {
+     "en": "or",
+     "vi": "hay là",
+     "role": "connector"
+    },
+    {
+     "en": "will it be free",
+     "vi": "máy sẽ rảnh",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "free",
+     "vi": "rảnh, không có người sử dụng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Are you going to ...? hỏi dự định; Will it ...? hỏi về tình trạng trong tương lai."
+  },
+  {
+   "en": "This bag is going to tear; I will carry the bottles.",
+   "vi": "Cái túi này sắp rách rồi, để tôi xách mấy chai này.",
+   "accepted": [
+    "This bag is going to tear; I'll carry the bottles.",
+    "This bag's going to tear; I will carry the bottles.",
+    "This bag's going to tear; I'll carry the bottles.",
+    "This bag is going to rip; I'll carry the bottles.",
+    "This bag is going to rip; I will carry the bottles."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "bag",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "tear",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "carry",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bottles",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This bag",
+     "vi": "cái túi này",
+     "role": "subject"
+    },
+    {
+     "en": "is going to tear",
+     "vi": "sắp rách rồi",
+     "role": "verb"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will carry",
+     "vi": "sẽ xách",
+     "role": "verb"
+    },
+    {
+     "en": "the bottles",
+     "vi": "mấy chai này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "tear",
+     "vi": "rách",
+     "pos": "verb"
+    },
+    {
+     "en": "carry",
+     "vi": "mang, xách",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to chỉ nguy cơ túi bị rách có thể nhận thấy; will dùng khi đề nghị giúp ngay lúc nói."
+  },
+  {
+   "en": "He is going to see a dentist, so he will probably miss class.",
+   "vi": "Anh ấy đã định đi khám nha sĩ, nên có lẽ anh ấy sẽ vắng buổi học.",
+   "accepted": [
+    "He's going to see a dentist, so he'll probably miss class.",
+    "He's going to see a dentist, so he will probably miss class.",
+    "He is going to see a dentist, so he'll probably miss class.",
+    "He is going to see a dentist, so he will probably miss the class.",
+    "He's going to see a dentist, so he'll probably miss the class."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "see",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "dentist",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "probably",
+     "adverb"
+    ],
+    [
+     "miss",
+     "verb"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "is going to see a dentist",
+     "vi": "đã định đi khám nha sĩ",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "he",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "will probably miss class",
+     "vi": "có lẽ sẽ vắng buổi học",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "dentist",
+     "vi": "nha sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "miss class",
+     "vi": "vắng buổi học",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to chỉ dự định khám răng, còn will probably diễn tả dự đoán có khả năng xảy ra."
+  },
+  {
+   "en": "I promise I will not miss the race you are going to run.",
+   "vi": "Tôi hứa sẽ không bỏ lỡ cuộc đua mà bạn đã định tham gia chạy.",
+   "accepted": [
+    "I promise I won't miss the race you're going to run.",
+    "I promise I won't miss the race you are going to run.",
+    "I promise I will not miss the race you're going to run.",
+    "I promise I won't miss the race that you're going to run."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "promise",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "miss",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "race",
+     "noun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "run",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "promise",
+     "vi": "hứa",
+     "role": "verb"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will not miss",
+     "vi": "sẽ không bỏ lỡ",
+     "role": "verb"
+    },
+    {
+     "en": "the race you are going to run",
+     "vi": "cuộc đua mà bạn đã định tham gia chạy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "race",
+     "vi": "cuộc đua",
+     "pos": "noun"
+    },
+    {
+     "en": "miss",
+     "vi": "bỏ lỡ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Will not dùng để đưa ra lời hứa phủ định; be going to chỉ dự định tham gia cuộc đua."
+  },
+  {
+   "en": "Look at the time; you are going to be late, so I will drive.",
+   "vi": "Nhìn giờ xem; bạn sắp muộn rồi, vậy thì để tôi lái xe.",
+   "accepted": [
+    "Look at the time; you're going to be late, so I'll drive.",
+    "Look at the time; you're going to be late, so I will drive.",
+    "Look at the time; you are going to be late, so I'll drive."
+   ],
+   "tokens": [
+    [
+     "Look",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "late",
+     "adjective"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "drive",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Look at the time",
+     "vi": "nhìn giờ xem",
+     "role": "verb"
+    },
+    {
+     "en": "you",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "are going to be late",
+     "vi": "sắp muộn rồi",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "vậy thì",
+     "role": "connector"
+    },
+    {
+     "en": "I will drive",
+     "vi": "để tôi lái xe",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "be late",
+     "vi": "đến muộn, bị trễ",
+     "pos": "verb"
+    },
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    }
+   ],
+   "note": "Giờ hiện tại là dấu hiệu cho be going to; will diễn tả quyết định lái xe ngay lúc nói."
+  },
+  {
+   "en": "We are going to leave early; will you wake us up?",
+   "vi": "Chúng tôi đã định khởi hành sớm; bạn đánh thức chúng tôi được không?",
+   "accepted": [
+    "We're going to leave early; will you wake us up?",
+    "We are going to set off early; will you wake us up?",
+    "We're going to set off early; will you wake us up?"
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "early",
+     "adverb"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "wake",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "up",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are going to leave",
+     "vi": "đã định khởi hành",
+     "role": "verb"
+    },
+    {
+     "en": "early",
+     "vi": "sớm",
+     "role": "adverbial"
+    },
+    {
+     "en": "will you wake us up",
+     "vi": "bạn đánh thức chúng tôi được không",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "wake up",
+     "vi": "thức dậy, đánh thức",
+     "pos": "verb"
+    },
+    {
+     "en": "leave",
+     "vi": "rời đi, khởi hành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Be going to diễn tả kế hoạch khởi hành; Will you ...? dùng để đưa ra lời nhờ vả."
+  },
+  {
+   "en": "I do not think anyone will eat the fish we are going to cook.",
+   "vi": "Tôi không nghĩ sẽ có ai ăn món cá mà chúng tôi đã định nấu.",
+   "accepted": [
+    "I don't think anyone will eat the fish we're going to cook.",
+    "I don't think anyone will eat the fish we are going to cook.",
+    "I do not think anyone will eat the fish we're going to cook.",
+    "I don't think anybody will eat the fish we're going to cook.",
+    "I don't think anyone will eat the fish that we're going to cook.",
+    "I do not think anybody will eat the fish we are going to cook."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "anyone",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fish",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "going",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "cook",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "do not think",
+     "vi": "không nghĩ rằng",
+     "role": "verb"
+    },
+    {
+     "en": "anyone",
+     "vi": "bất kỳ ai",
+     "role": "subject"
+    },
+    {
+     "en": "will eat",
+     "vi": "sẽ ăn",
+     "role": "verb"
+    },
+    {
+     "en": "the fish we are going to cook",
+     "vi": "món cá mà chúng tôi đã định nấu",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "anyone",
+     "vi": "bất kỳ ai",
+     "pos": "pronoun"
+    }
+   ],
+   "note": "I do not think + will diễn tả dự đoán phủ định, còn be going to chỉ kế hoạch nấu ăn."
+  }
+ ]
+}

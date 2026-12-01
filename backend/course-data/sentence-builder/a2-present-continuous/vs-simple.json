@@ -1,0 +1,1944 @@
+{
+ "point": "a2-present-continuous",
+ "lesson": "vs-simple",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I usually cook, but I am ordering dinner because I need a break.",
+   "vi": "Tôi thường nấu ăn, nhưng tôi đang đặt đồ ăn tối vì cần nghỉ ngơi một chút.",
+   "accepted": [
+    "I usually cook, but I'm ordering dinner because I need a break.",
+    "I normally cook, but I am ordering dinner because I need a break.",
+    "I normally cook, but I'm ordering dinner because I need a break.",
+    "I usually cook, but I am ordering dinner because I need some rest.",
+    "I usually cook, but I'm ordering dinner because I need some rest."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "cook",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "ordering",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "break",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I usually cook",
+     "vi": "tôi thường nấu ăn",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I am ordering",
+     "vi": "tôi đang đặt",
+     "role": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "đồ ăn tối",
+     "role": "object"
+    },
+    {
+     "en": "because I need a break",
+     "vi": "vì tôi cần nghỉ ngơi một chút",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "order",
+     "vi": "đặt món",
+     "pos": "verb"
+    },
+    {
+     "en": "break",
+     "vi": "khoảng nghỉ",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Usually cook' là thói quen; 'am ordering' là việc đang làm; 'need' chỉ trạng thái nên dùng hiện tại đơn."
+  },
+  {
+   "en": "Lan likes bright clothes, but she is choosing a black dress.",
+   "vi": "Lan thích quần áo màu tươi sáng, nhưng cô ấy đang chọn một chiếc váy liền màu đen.",
+   "accepted": [
+    "Lan likes bright clothes, but she's choosing a black dress.",
+    "Lan likes bright clothes, but she is picking a black dress.",
+    "Lan likes bright clothes, but she's picking a black dress."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "likes",
+     "verb"
+    ],
+    [
+     "bright",
+     "adjective"
+    ],
+    [
+     "clothes",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "choosing",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "black",
+     "adjective"
+    ],
+    [
+     "dress",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "likes bright clothes",
+     "vi": "thích quần áo màu tươi sáng",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "she is choosing",
+     "vi": "cô ấy đang chọn",
+     "role": "verb"
+    },
+    {
+     "en": "a black dress",
+     "vi": "một chiếc váy liền màu đen",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "bright",
+     "vi": "tươi sáng",
+     "pos": "adjective"
+    },
+    {
+     "en": "choose",
+     "vi": "chọn",
+     "pos": "verb"
+    }
+   ],
+   "note": "'Likes' chỉ sở thích; 'is choosing' diễn tả việc Lan đang chọn một chiếc váy lúc này."
+  },
+  {
+   "en": "Tom usually cycles, but he needs help because his bike isn't working.",
+   "vi": "Tom thường đi xe đạp, nhưng cậu ấy cần giúp đỡ vì hiện giờ xe đạp của cậu ấy không hoạt động.",
+   "accepted": [
+    "Tom usually cycles, but he needs help because his bike is not working.",
+    "Tom usually cycles, but he needs help because his bicycle isn't working.",
+    "Tom usually cycles, but he needs help because his bicycle is not working.",
+    "Tom normally cycles, but he needs help because his bike isn't working.",
+    "Tom normally cycles, but he needs help because his bike is not working.",
+    "Tom usually rides a bike, but he needs help because his bike isn't working."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "cycles",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "help",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "bike",
+     "noun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "working",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom usually cycles",
+     "vi": "Tom thường đi xe đạp",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "he needs",
+     "vi": "cậu ấy cần",
+     "role": "verb"
+    },
+    {
+     "en": "help",
+     "vi": "sự giúp đỡ",
+     "role": "object"
+    },
+    {
+     "en": "because his bike isn't working",
+     "vi": "vì xe đạp của cậu ấy hiện không hoạt động",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cycle",
+     "vi": "đi xe đạp",
+     "pos": "verb"
+    }
+   ],
+   "note": "'Usually cycles' là thói quen; 'needs' chỉ nhu cầu; 'isn't working' nói xe hiện đang không hoạt động."
+  },
+  {
+   "en": "Do you know why the printer is making that noise?",
+   "vi": "Bạn có biết tại sao máy in đang phát ra tiếng ồn đó không?",
+   "accepted": [
+    "Do you know why the printer's making that noise?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "why",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you know",
+     "vi": "bạn có biết không",
+     "role": "question"
+    },
+    {
+     "en": "why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "the printer",
+     "vi": "máy in",
+     "role": "subject"
+    },
+    {
+     "en": "is making",
+     "vi": "đang phát ra",
+     "role": "verb"
+    },
+    {
+     "en": "that noise",
+     "vi": "tiếng ồn đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng ồn",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Know' chỉ sự biết nên dùng hiện tại đơn; 'is making' diễn tả tiếng máy in đang phát ra."
+  },
+  {
+   "en": "We normally eat rice, but we are having pasta because Anna wants it.",
+   "vi": "Chúng tôi thường ăn cơm, nhưng hiện giờ chúng tôi đang ăn mì Ý vì Anna muốn ăn món đó.",
+   "accepted": [
+    "We normally eat rice, but we're having pasta because Anna wants it.",
+    "We usually eat rice, but we are having pasta because Anna wants it.",
+    "We usually eat rice, but we're having pasta because Anna wants it.",
+    "We normally eat rice, but we are eating pasta because Anna wants it.",
+    "We normally eat rice, but we're eating pasta because Anna wants it.",
+    "We normally eat rice, but we're having pasta because Anna wants to eat it."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "normally",
+     "adverb"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "rice",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "having",
+     "verb"
+    ],
+    [
+     "pasta",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "wants",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We normally eat rice",
+     "vi": "chúng tôi thường ăn cơm",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "we are having",
+     "vi": "chúng tôi đang ăn",
+     "role": "verb"
+    },
+    {
+     "en": "pasta",
+     "vi": "mì Ý",
+     "role": "object"
+    },
+    {
+     "en": "because Anna wants it",
+     "vi": "vì Anna muốn ăn món đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pasta",
+     "vi": "mì Ý",
+     "pos": "noun"
+    },
+    {
+     "en": "normally",
+     "vi": "thông thường",
+     "pos": "adverb"
+    }
+   ],
+   "note": "'Normally eat' là thói quen; 'are having' là việc ăn đang diễn ra; 'wants' chỉ mong muốn."
+  },
+  {
+   "en": "My dad believes exercise helps, so he is walking to work today.",
+   "vi": "Bố tôi tin rằng tập thể dục có ích, nên hôm nay ông ấy đang đi bộ đi làm.",
+   "accepted": [
+    "My dad believes exercise helps, so he's walking to work today.",
+    "My father believes exercise helps, so he is walking to work today.",
+    "My father believes exercise helps, so he's walking to work today.",
+    "My dad believes that exercise helps, so he is walking to work today.",
+    "My dad believes that exercise helps, so he's walking to work today.",
+    "My father believes that exercise helps, so he is walking to work today."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "dad",
+     "noun"
+    ],
+    [
+     "believes",
+     "verb"
+    ],
+    [
+     "exercise",
+     "noun"
+    ],
+    [
+     "helps",
+     "verb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "walking",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My dad",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "believes exercise helps",
+     "vi": "tin rằng tập thể dục có ích",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "he is walking to work",
+     "vi": "ông ấy đang đi bộ đi làm",
+     "role": "verb"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "believe",
+     "vi": "tin",
+     "pos": "verb"
+    },
+    {
+     "en": "exercise",
+     "vi": "việc tập thể dục",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Believes' nêu niềm tin, 'helps' nêu nhận định chung; 'is walking' nói việc bố đang làm hôm nay."
+  },
+  {
+   "en": "I know the answer, but I am waiting for my turn.",
+   "vi": "Tôi biết câu trả lời, nhưng tôi đang đợi đến lượt mình.",
+   "accepted": [
+    "I know the answer, but I'm waiting for my turn.",
+    "I know the answer, but I am waiting my turn.",
+    "I know the answer, but I'm waiting my turn."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answer",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "turn",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I know",
+     "vi": "tôi biết",
+     "role": "verb"
+    },
+    {
+     "en": "the answer",
+     "vi": "câu trả lời",
+     "role": "object"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I am waiting for",
+     "vi": "tôi đang đợi đến",
+     "role": "verb"
+    },
+    {
+     "en": "my turn",
+     "vi": "lượt của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "turn",
+     "vi": "lượt",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Know' chỉ sự biết, không dùng tiếp diễn; 'am waiting' là hành động đang diễn ra."
+  },
+  {
+   "en": "Why are you buying biscuits when you do not like sweet food?",
+   "vi": "Tại sao bạn đang mua bánh quy trong khi bạn không thích đồ ngọt?",
+   "accepted": [
+    "Why are you buying biscuits when you don't like sweet food?",
+    "Why are you buying cookies when you do not like sweet food?",
+    "Why are you buying cookies when you don't like sweet food?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "buying",
+     "verb"
+    ],
+    [
+     "biscuits",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "sweet",
+     "adjective"
+    ],
+    [
+     "food",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why are you buying",
+     "vi": "tại sao bạn đang mua",
+     "role": "question"
+    },
+    {
+     "en": "biscuits",
+     "vi": "bánh quy",
+     "role": "object"
+    },
+    {
+     "en": "when",
+     "vi": "trong khi",
+     "role": "connector"
+    },
+    {
+     "en": "you do not like",
+     "vi": "bạn không thích",
+     "role": "verb"
+    },
+    {
+     "en": "sweet food",
+     "vi": "đồ ngọt",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "biscuit",
+     "vi": "bánh quy",
+     "pos": "noun"
+    },
+    {
+     "en": "sweet",
+     "vi": "ngọt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "'Do not like' chỉ trạng thái không thích; 'are buying' hỏi về hành động mua đang diễn ra."
+  },
+  {
+   "en": "She usually teaches adults, but today she is helping children who need support.",
+   "vi": "Cô ấy thường dạy người lớn, nhưng hôm nay cô ấy đang giúp những trẻ em cần hỗ trợ.",
+   "accepted": [
+    "She usually teaches adults, but today she's helping children who need support.",
+    "She usually teaches adults, but today she is helping children who need help.",
+    "She usually teaches adults, but today she's helping children who need help.",
+    "She usually teaches adults, but today she is helping kids who need support.",
+    "She usually teaches adults, but today she's helping kids who need support.",
+    "She normally teaches adults, but today she is helping children who need support."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "teaches",
+     "verb"
+    ],
+    [
+     "adults",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "today",
+     "adverb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "helping",
+     "verb"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "support",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She usually teaches adults",
+     "vi": "cô ấy thường dạy người lớn",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "she is helping",
+     "vi": "cô ấy đang giúp",
+     "role": "verb"
+    },
+    {
+     "en": "children who need support",
+     "vi": "những trẻ em cần hỗ trợ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "adult",
+     "vi": "người lớn",
+     "pos": "noun"
+    },
+    {
+     "en": "support",
+     "vi": "sự hỗ trợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Usually teaches' là thói quen; 'is helping' nói việc hôm nay; 'need' diễn tả nhu cầu."
+  },
+  {
+   "en": "We need more space, so we are looking for a bigger flat.",
+   "vi": "Chúng tôi cần thêm không gian nên chúng tôi đang tìm một căn hộ lớn hơn.",
+   "accepted": [
+    "We need more space, so we're looking for a bigger flat.",
+    "We need more space, so we are looking for a bigger apartment.",
+    "We need more space, so we're looking for a bigger apartment.",
+    "We need more space, so we are looking for a larger flat.",
+    "We need more space, so we're looking for a larger flat.",
+    "We need more room, so we are looking for a bigger flat."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "space",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "looking",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bigger",
+     "adjective"
+    ],
+    [
+     "flat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "need more space",
+     "vi": "cần thêm không gian",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "we are looking for",
+     "vi": "chúng tôi đang tìm",
+     "role": "verb"
+    },
+    {
+     "en": "a bigger flat",
+     "vi": "một căn hộ lớn hơn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "look for",
+     "vi": "tìm kiếm",
+     "pos": "verb"
+    },
+    {
+     "en": "flat",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Need' chỉ nhu cầu nên dùng hiện tại đơn; 'are looking for' nói việc tìm nhà đang diễn ra."
+  },
+  {
+   "en": "I want to sleep, but the children are playing loudly.",
+   "vi": "Tôi muốn ngủ, nhưng bọn trẻ đang chơi đùa ầm ĩ.",
+   "accepted": [
+    "I want to sleep, but the kids are playing loudly.",
+    "I want to sleep, but the children are playing noisily.",
+    "I want to sleep, but the kids are playing noisily."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "want",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "sleep",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "playing",
+     "verb"
+    ],
+    [
+     "loudly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "want to sleep",
+     "vi": "muốn ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "are playing loudly",
+     "vi": "đang chơi đùa ầm ĩ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "loudly",
+     "vi": "một cách ầm ĩ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "'Want' chỉ mong muốn nên dùng hiện tại đơn; 'are playing' nói bọn trẻ đang chơi."
+  },
+  {
+   "en": "Are you saving money because you want a new laptop?",
+   "vi": "Bạn đang tiết kiệm tiền vì muốn có một chiếc máy tính xách tay mới à?",
+   "accepted": [
+    "Are you saving up money because you want a new laptop?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "saving",
+     "verb"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "want",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "laptop",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you saving",
+     "vi": "bạn đang tiết kiệm à",
+     "role": "question"
+    },
+    {
+     "en": "money",
+     "vi": "tiền",
+     "role": "object"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "you want",
+     "vi": "bạn muốn có",
+     "role": "verb"
+    },
+    {
+     "en": "a new laptop",
+     "vi": "một chiếc máy tính xách tay mới",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "save",
+     "vi": "tiết kiệm",
+     "pos": "verb"
+    },
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Want' diễn tả mong muốn; 'are saving' hỏi về việc tiết kiệm đang diễn ra trong giai đoạn này."
+  },
+  {
+   "en": "My brother wants to travel, but he is studying at the moment.",
+   "vi": "Anh trai tôi muốn đi du lịch, nhưng hiện giờ anh ấy đang học.",
+   "accepted": [
+    "My brother wants to travel, but he's studying at the moment.",
+    "My brother wants to travel, but he is studying now.",
+    "My brother wants to travel, but he's studying now.",
+    "My brother wants to travel, but he is studying right now.",
+    "My brother wants to travel, but he's studying right now.",
+    "My older brother wants to travel, but he is studying at the moment."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "wants",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "travel",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "studying",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "moment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wants to travel",
+     "vi": "muốn đi du lịch",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "he is studying",
+     "vi": "anh ấy đang học",
+     "role": "verb"
+    },
+    {
+     "en": "at the moment",
+     "vi": "hiện giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "travel",
+     "vi": "đi du lịch",
+     "pos": "verb"
+    }
+   ],
+   "note": "'Wants' chỉ mong muốn; 'is studying' kèm 'at the moment' diễn tả việc học đang diễn ra."
+  },
+  {
+   "en": "I do not believe him, so I am checking the details.",
+   "vi": "Tôi không tin lời anh ấy nên tôi đang kiểm tra các chi tiết.",
+   "accepted": [
+    "I don't believe him, so I am checking the details.",
+    "I do not believe him, so I'm checking the details.",
+    "I don't believe him, so I'm checking the details."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "believe",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "checking",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "details",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I do not believe",
+     "vi": "tôi không tin lời",
+     "role": "verb"
+    },
+    {
+     "en": "him",
+     "vi": "anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "I am checking",
+     "vi": "tôi đang kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the details",
+     "vi": "các chi tiết",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "believe",
+     "vi": "tin",
+     "pos": "verb"
+    },
+    {
+     "en": "detail",
+     "vi": "chi tiết",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Do not believe' diễn tả trạng thái không tin; 'am checking' là hành động đang thực hiện."
+  },
+  {
+   "en": "He usually watches cartoons, but he is reading a story he likes.",
+   "vi": "Cậu ấy thường xem phim hoạt hình, nhưng cậu ấy đang đọc một câu chuyện mình thích.",
+   "accepted": [
+    "He usually watches cartoons, but he's reading a story he likes.",
+    "He usually watches cartoons, but he is reading a story that he likes.",
+    "He usually watches cartoons, but he's reading a story that he likes.",
+    "He normally watches cartoons, but he is reading a story he likes.",
+    "He normally watches cartoons, but he's reading a story he likes."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "watches",
+     "verb"
+    ],
+    [
+     "cartoons",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "reading",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "story",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "likes",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "cậu ấy",
+     "role": "subject"
+    },
+    {
+     "en": "usually watches cartoons",
+     "vi": "thường xem phim hoạt hình",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "he is reading",
+     "vi": "cậu ấy đang đọc",
+     "role": "verb"
+    },
+    {
+     "en": "a story he likes",
+     "vi": "một câu chuyện cậu ấy thích",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "cartoon",
+     "vi": "phim hoạt hình",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Usually watches' là thói quen; 'is reading' là việc đang làm; 'likes' chỉ sở thích."
+  },
+  {
+   "en": "I do not like crowds, so I am shopping online today.",
+   "vi": "Tôi không thích đám đông nên hôm nay tôi đang mua sắm trên mạng.",
+   "accepted": [
+    "I don't like crowds, so I am shopping online today.",
+    "I do not like crowds, so I'm shopping online today.",
+    "I don't like crowds, so I'm shopping online today."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "crowds",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "shopping",
+     "verb"
+    ],
+    [
+     "online",
+     "adverb"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I do not like",
+     "vi": "tôi không thích",
+     "role": "verb"
+    },
+    {
+     "en": "crowds",
+     "vi": "đám đông",
+     "role": "object"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "I am shopping online",
+     "vi": "tôi đang mua sắm trên mạng",
+     "role": "verb"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "crowd",
+     "vi": "đám đông",
+     "pos": "noun"
+    },
+    {
+     "en": "online",
+     "vi": "trên mạng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "'Do not like' chỉ sở thích ở dạng phủ định; 'am shopping' nói việc mua sắm hôm nay."
+  },
+  {
+   "en": "We like quiet places, so we are staying outside the city this week.",
+   "vi": "Chúng tôi thích những nơi yên tĩnh nên tuần này chúng tôi đang ở tạm ngoài thành phố.",
+   "accepted": [
+    "We like quiet places, so we're staying outside the city this week."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "places",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "staying",
+     "verb"
+    ],
+    [
+     "outside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "city",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We like quiet places",
+     "vi": "chúng tôi thích những nơi yên tĩnh",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "we are staying",
+     "vi": "chúng tôi đang ở tạm",
+     "role": "verb"
+    },
+    {
+     "en": "outside the city",
+     "vi": "ngoài thành phố",
+     "role": "adverbial"
+    },
+    {
+     "en": "this week",
+     "vi": "tuần này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh",
+     "pos": "adjective"
+    },
+    {
+     "en": "stay",
+     "vi": "ở tạm",
+     "pos": "verb"
+    }
+   ],
+   "note": "'Like' nêu sở thích chung; 'are staying' kèm 'this week' nói chỗ ở tạm thời."
+  },
+  {
+   "en": "Do you usually work here, or are you visiting because you need help?",
+   "vi": "Bạn thường làm việc ở đây, hay bạn đang ghé qua vì cần giúp đỡ?",
+   "accepted": [
+    "Do you normally work here, or are you visiting because you need help?",
+    "Do you usually work here, or are you visiting because you need some help?",
+    "Do you usually work here, or are you stopping by because you need help?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "here",
+     "adverb"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "visiting",
+     "verb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "help",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you usually work here",
+     "vi": "bạn thường làm việc ở đây à",
+     "role": "question"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "are you visiting",
+     "vi": "bạn đang ghé qua",
+     "role": "question"
+    },
+    {
+     "en": "because you need help",
+     "vi": "vì bạn cần giúp đỡ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "visit",
+     "vi": "ghé qua",
+     "pos": "verb"
+    }
+   ],
+   "note": "'Usually work' hỏi thói quen; 'are visiting' hỏi việc hiện tại; 'need' là động từ trạng thái."
+  },
+  {
+   "en": "I want some fresh air, so I am opening the window.",
+   "vi": "Tôi muốn có chút không khí trong lành nên tôi đang mở cửa sổ.",
+   "accepted": [
+    "I want some fresh air, so I'm opening the window.",
+    "I want a little fresh air, so I am opening the window.",
+    "I want a little fresh air, so I'm opening the window."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "want",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "air",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "opening",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "window",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "want some fresh air",
+     "vi": "muốn có chút không khí trong lành",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "I am opening",
+     "vi": "tôi đang mở",
+     "role": "verb"
+    },
+    {
+     "en": "the window",
+     "vi": "cửa sổ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "trong lành",
+     "pos": "adjective"
+    },
+    {
+     "en": "air",
+     "vi": "không khí",
+     "pos": "noun"
+    }
+   ],
+   "note": "'Want' chỉ mong muốn nên dùng hiện tại đơn; 'am opening' nói việc đang làm."
+  },
+  {
+   "en": "They know the rules, but they are not following them now.",
+   "vi": "Họ biết các quy tắc, nhưng hiện giờ họ không làm theo.",
+   "accepted": [
+    "They know the rules, but they aren't following them now.",
+    "They know the rules, but they're not following them now.",
+    "They know the rules, but they are not obeying them now.",
+    "They know the rules, but they aren't obeying them now.",
+    "They know the rules, but they're not obeying them now.",
+    "They know the rules, but they are not following them right now."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rules",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "following",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They know the rules",
+     "vi": "họ biết các quy tắc",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "they are not following",
+     "vi": "họ hiện không làm theo",
+     "role": "verb"
+    },
+    {
+     "en": "them",
+     "vi": "các quy tắc đó",
+     "role": "object"
+    },
+    {
+     "en": "now",
+     "vi": "hiện giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rule",
+     "vi": "quy tắc",
+     "pos": "noun"
+    },
+    {
+     "en": "follow",
+     "vi": "tuân theo",
+     "pos": "verb"
+    }
+   ],
+   "note": "'Know' nêu sự hiểu biết; 'are not following' nói việc hiện giờ họ không tuân theo các quy tắc."
+  }
+ ]
+}

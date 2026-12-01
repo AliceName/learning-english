@@ -1,0 +1,1679 @@
+{
+ "point": "a2-comparatives",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "This jacket is as warm as my winter coat.",
+   "vi": "Chiếc áo khoác này ấm bằng chiếc áo khoác mùa đông của tôi.",
+   "accepted": [
+    "This jacket's as warm as my winter coat."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "jacket",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "warm",
+     "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "winter",
+     "noun"
+    ],
+    [
+     "coat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This jacket",
+     "vi": "chiếc áo khoác này",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "as warm as my winter coat",
+     "vi": "ấm bằng áo khoác mùa đông của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "jacket",
+     "vi": "áo khoác",
+     "pos": "noun"
+    },
+    {
+     "en": "winter coat",
+     "vi": "áo khoác mùa đông",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng as + tính từ nguyên dạng + as để diễn tả hai vật có mức độ ngang nhau."
+  },
+  {
+   "en": "The blue sofa is cheaper but just as comfortable.",
+   "vi": "Chiếc ghế sofa màu xanh dương rẻ hơn nhưng cũng thoải mái không kém.",
+   "accepted": [
+    "The blue couch is cheaper but just as comfortable."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "blue",
+     "adjective"
+    ],
+    [
+     "sofa",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "cheaper",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "comfortable",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The blue sofa",
+     "vi": "chiếc ghế sofa màu xanh dương",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "cheaper",
+     "vi": "rẻ hơn",
+     "role": "complement"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "just as comfortable",
+     "vi": "thoải mái không kém",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sofa",
+     "vi": "ghế sofa",
+     "pos": "noun"
+    },
+    {
+     "en": "comfortable",
+     "vi": "thoải mái",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Cheaper là so sánh hơn, còn just as comfortable diễn tả mức độ thoải mái tương đương."
+  },
+  {
+   "en": "My bedroom isn't as bright as the kitchen.",
+   "vi": "Phòng ngủ của tôi không sáng bằng nhà bếp.",
+   "accepted": [
+    "My bedroom is not as bright as the kitchen."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "bedroom",
+     "noun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "bright",
+     "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My bedroom",
+     "vi": "phòng ngủ của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "isn't",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "as bright as the kitchen",
+     "vi": "sáng bằng nhà bếp",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "bright",
+     "vi": "sáng, có nhiều ánh sáng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng not as + tính từ + as để diễn tả một vật không bằng vật khác về một đặc điểm."
+  },
+  {
+   "en": "Which of these three subjects is the hardest for you?",
+   "vi": "Trong ba môn học này, môn nào khó nhất đối với bạn?",
+   "accepted": [
+    "Which of these three subjects is the most difficult for you?"
+   ],
+   "tokens": [
+    [
+     "Which",
+     "pronoun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "subjects",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hardest",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "you",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Which of these three subjects",
+     "vi": "môn nào trong ba môn học này",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "the hardest",
+     "vi": "khó nhất",
+     "role": "complement"
+    },
+    {
+     "en": "for you",
+     "vi": "đối với bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "subject",
+     "vi": "môn học",
+     "pos": "noun"
+    },
+    {
+     "en": "hard",
+     "vi": "khó",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hard chuyển thành the hardest khi so sánh một môn học với tất cả các môn còn lại trong nhóm."
+  },
+  {
+   "en": "I feel much better now, but I'm not as strong as before.",
+   "vi": "Bây giờ tôi cảm thấy khỏe hơn nhiều, nhưng tôi không khỏe mạnh bằng trước đây.",
+   "accepted": [
+    "I feel much better now, but I am not as strong as before."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "much",
+     "adverb"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I'm",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "strong",
+     "adjective"
+    ],
+    [
+     "as",
+     "conjunction"
+    ],
+    [
+     "before",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "feel much better",
+     "vi": "cảm thấy khỏe hơn nhiều",
+     "role": "verb"
+    },
+    {
+     "en": "now",
+     "vi": "bây giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I'm not as strong as before",
+     "vi": "tôi không khỏe mạnh bằng trước đây",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "strong",
+     "vi": "khỏe mạnh",
+     "pos": "adjective"
+    },
+    {
+     "en": "before",
+     "vi": "trước đây",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Much better nhấn mạnh sự cải thiện, còn not as strong as diễn tả mức độ sức khỏe chưa bằng trước đây."
+  },
+  {
+   "en": "Is this camera as good as the expensive one?",
+   "vi": "Chiếc máy ảnh này có tốt bằng chiếc đắt tiền không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "camera",
+     "noun"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "good",
+     "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "expensive",
+     "adjective"
+    ],
+    [
+     "one",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is",
+     "vi": "có ... không",
+     "role": "verb"
+    },
+    {
+     "en": "this camera",
+     "vi": "chiếc máy ảnh này",
+     "role": "subject"
+    },
+    {
+     "en": "as good as the expensive one",
+     "vi": "tốt bằng chiếc đắt tiền",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "camera",
+     "vi": "máy ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "expensive",
+     "vi": "đắt tiền",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Đưa is lên đầu câu để hỏi về sự ngang bằng; giữ nguyên good trong cấu trúc as good as."
+  },
+  {
+   "en": "Of all these hotels, this one is the closest to the beach.",
+   "vi": "Trong tất cả những khách sạn này, khách sạn này gần bãi biển nhất.",
+   "accepted": [
+    "Of all these hotels, this one is the nearest to the beach."
+   ],
+   "tokens": [
+    [
+     "Of",
+     "preposition"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "hotels",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "one",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "closest",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Of all these hotels",
+     "vi": "trong tất cả những khách sạn này",
+     "role": "adverbial"
+    },
+    {
+     "en": "this one",
+     "vi": "khách sạn này",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "the closest to the beach",
+     "vi": "gần bãi biển nhất",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "close",
+     "vi": "gần",
+     "pos": "adjective"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the closest để chỉ vị trí gần nhất; of all these hotels xác định nhóm được so sánh."
+  },
+  {
+   "en": "Fresh fruit isn't as sweet as this chocolate.",
+   "vi": "Trái cây tươi không ngọt bằng loại sô cô la này.",
+   "accepted": [
+    "Fresh fruit is not as sweet as this chocolate."
+   ],
+   "tokens": [
+    [
+     "Fresh",
+     "adjective"
+    ],
+    [
+     "fruit",
+     "noun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "sweet",
+     "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "chocolate",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Fresh fruit",
+     "vi": "trái cây tươi",
+     "role": "subject"
+    },
+    {
+     "en": "isn't",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "as sweet as this chocolate",
+     "vi": "ngọt bằng loại sô cô la này",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    },
+    {
+     "en": "sweet",
+     "vi": "ngọt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Isn't as sweet as diễn tả độ ngọt thấp hơn mà không cần dùng dạng sweeter."
+  },
+  {
+   "en": "Our garden is smaller than yours, but it's just as beautiful.",
+   "vi": "Khu vườn của chúng tôi nhỏ hơn khu vườn của bạn, nhưng cũng đẹp không kém.",
+   "accepted": [
+    "Our garden is smaller than yours, but it is just as beautiful."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "smaller",
+     "adjective"
+    ],
+    [
+     "than",
+     "preposition"
+    ],
+    [
+     "yours",
+     "pronoun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "it's",
+     "verb"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "beautiful",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our garden",
+     "vi": "khu vườn của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "smaller than yours",
+     "vi": "nhỏ hơn khu vườn của bạn",
+     "role": "complement"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "it's just as beautiful",
+     "vi": "nó cũng đẹp không kém",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    },
+    {
+     "en": "beautiful",
+     "vi": "đẹp",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Smaller than so sánh kích thước; just as beautiful chỉ vẻ đẹp ngang bằng với đối tượng đã nhắc đến."
+  },
+  {
+   "en": "Who is the most patient teacher at your school?",
+   "vi": "Ai là giáo viên kiên nhẫn nhất ở trường bạn?",
+   "accepted": [
+    "Who's the most patient teacher at your school?",
+    "Who is the most patient teacher in your school?"
+   ],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "most",
+     "adverb"
+    ],
+    [
+     "patient",
+     "adjective"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who",
+     "vi": "ai",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "the most patient teacher",
+     "vi": "giáo viên kiên nhẫn nhất",
+     "role": "complement"
+    },
+    {
+     "en": "at your school",
+     "vi": "ở trường bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "patient",
+     "vi": "kiên nhẫn",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Patient dùng the most patient ở dạng so sánh nhất, không thêm -est vào tính từ."
+  },
+  {
+   "en": "Can you swim as fast as your cousin?",
+   "vi": "Bạn có thể bơi nhanh bằng anh chị em họ của mình không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "swim",
+     "verb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "fast",
+     "adverb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "cousin",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can",
+     "vi": "có thể ... không",
+     "role": "verb"
+    },
+    {
+     "en": "you",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "swim",
+     "vi": "bơi",
+     "role": "verb"
+    },
+    {
+     "en": "as fast as your cousin",
+     "vi": "nhanh bằng anh chị em họ của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cousin",
+     "vi": "anh, chị hoặc em họ",
+     "pos": "noun"
+    }
+   ],
+   "note": "As + trạng từ + as cũng dùng để so sánh mức độ thực hiện hành động, như as fast as."
+  },
+  {
+   "en": "This puzzle is harder than the first but easier than the last.",
+   "vi": "Câu đố này khó hơn câu đầu tiên nhưng dễ hơn câu cuối cùng.",
+   "accepted": [
+    "This puzzle is more difficult than the first but easier than the last."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "puzzle",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "harder",
+     "adjective"
+    ],
+    [
+     "than",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "first",
+     "numeral"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "easier",
+     "adjective"
+    ],
+    [
+     "than",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This puzzle",
+     "vi": "câu đố này",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "harder than the first",
+     "vi": "khó hơn câu đầu tiên",
+     "role": "complement"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "easier than the last",
+     "vi": "dễ hơn câu cuối cùng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "puzzle",
+     "vi": "câu đố",
+     "pos": "noun"
+    },
+    {
+     "en": "hard",
+     "vi": "khó",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hard thêm -er thành harder, còn easy đổi -y thành -ier; cả hai đều đi với than."
+  },
+  {
+   "en": "The lift isn't always as quick as taking the stairs.",
+   "vi": "Đi thang máy không phải lúc nào cũng nhanh bằng đi cầu thang bộ.",
+   "accepted": [
+    "The lift is not always as quick as taking the stairs.",
+    "The elevator isn't always as quick as taking the stairs.",
+    "The elevator is not always as quick as taking the stairs.",
+    "The lift isn't always as fast as taking the stairs.",
+    "The elevator isn't always as fast as taking the stairs."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "lift",
+     "noun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "always",
+     "adverb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "quick",
+     "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The lift",
+     "vi": "việc đi thang máy",
+     "role": "subject"
+    },
+    {
+     "en": "isn't",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "always",
+     "vi": "phải lúc nào cũng",
+     "role": "adverbial"
+    },
+    {
+     "en": "as quick as taking the stairs",
+     "vi": "nhanh bằng đi cầu thang bộ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "lift",
+     "vi": "thang máy",
+     "pos": "noun"
+    },
+    {
+     "en": "stairs",
+     "vi": "cầu thang bộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Not always as quick as nghĩa là không phải lúc nào cũng nhanh bằng, khác với việc luôn chậm hơn."
+  },
+  {
+   "en": "These gloves are the cheapest, but are they as warm as yours?",
+   "vi": "Đôi găng tay này rẻ nhất, nhưng chúng có ấm bằng đôi của bạn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "gloves",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cheapest",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "warm",
+     "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "yours",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These gloves",
+     "vi": "đôi găng tay này",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "the cheapest",
+     "vi": "rẻ nhất",
+     "role": "complement"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "are they as warm as yours",
+     "vi": "chúng có ấm bằng đôi của bạn không",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "glove",
+     "vi": "găng tay",
+     "pos": "noun"
+    },
+    {
+     "en": "warm",
+     "vi": "ấm",
+     "pos": "adjective"
+    }
+   ],
+   "note": "The cheapest chỉ giá thấp nhất, còn are they as warm as dùng để hỏi về độ ấm ngang bằng."
+  },
+  {
+   "en": "This restaurant serves the freshest seafood in town.",
+   "vi": "Nhà hàng này phục vụ hải sản tươi nhất trong thị trấn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "restaurant",
+     "noun"
+    ],
+    [
+     "serves",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "freshest",
+     "adjective"
+    ],
+    [
+     "seafood",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "town",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This restaurant",
+     "vi": "nhà hàng này",
+     "role": "subject"
+    },
+    {
+     "en": "serves",
+     "vi": "phục vụ",
+     "role": "verb"
+    },
+    {
+     "en": "the freshest seafood",
+     "vi": "hải sản tươi nhất",
+     "role": "object"
+    },
+    {
+     "en": "in town",
+     "vi": "trong thị trấn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "seafood",
+     "vi": "hải sản",
+     "pos": "noun"
+    },
+    {
+     "en": "serve",
+     "vi": "phục vụ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Fresh thêm -est thành freshest; dùng the trước cụm danh từ chứa tính từ so sánh nhất."
+  },
+  {
+   "en": "Does this battery last as long as the original one?",
+   "vi": "Viên pin này có dùng được lâu bằng viên pin gốc không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "battery",
+     "noun"
+    ],
+    [
+     "last",
+     "verb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "original",
+     "adjective"
+    ],
+    [
+     "one",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does",
+     "vi": "có ... không",
+     "role": "verb"
+    },
+    {
+     "en": "this battery",
+     "vi": "viên pin này",
+     "role": "subject"
+    },
+    {
+     "en": "last",
+     "vi": "dùng được",
+     "role": "verb"
+    },
+    {
+     "en": "as long as the original one",
+     "vi": "lâu bằng viên pin gốc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "battery",
+     "vi": "pin",
+     "pos": "noun"
+    },
+    {
+     "en": "original",
+     "vi": "nguyên bản, ban đầu",
+     "pos": "adjective"
+    }
+   ],
+   "note": "As long as so sánh thời lượng ngang bằng; trong câu hỏi với does, động từ last giữ nguyên dạng."
+  },
+  {
+   "en": "Nobody in our group sings as well as Lan.",
+   "vi": "Không ai trong nhóm chúng tôi hát hay bằng Lan.",
+   "accepted": [
+    "No one in our group sings as well as Lan."
+   ],
+   "tokens": [
+    [
+     "Nobody",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "group",
+     "noun"
+    ],
+    [
+     "sings",
+     "verb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "well",
+     "adverb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "Lan",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Nobody in our group",
+     "vi": "không ai trong nhóm chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "sings",
+     "vi": "hát",
+     "role": "verb"
+    },
+    {
+     "en": "as well as Lan",
+     "vi": "hay bằng Lan",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nobody",
+     "vi": "không ai",
+     "pos": "pronoun"
+    },
+    {
+     "en": "well",
+     "vi": "tốt, hay",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng as well as để so sánh khả năng thực hiện hành động; nobody tạo nghĩa phủ định."
+  },
+  {
+   "en": "Friday is our busiest day, and Monday isn't nearly as busy.",
+   "vi": "Thứ Sáu là ngày bận rộn nhất của chúng tôi, còn thứ Hai không bận rộn bằng chút nào.",
+   "accepted": [
+    "Friday is our busiest day, and Monday is not nearly as busy."
+   ],
+   "tokens": [
+    [
+     "Friday",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "busiest",
+     "adjective"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "Monday",
+     "noun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "nearly",
+     "adverb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "busy",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Friday",
+     "vi": "thứ Sáu",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "our busiest day",
+     "vi": "ngày bận rộn nhất của chúng tôi",
+     "role": "complement"
+    },
+    {
+     "en": "and",
+     "vi": "còn",
+     "role": "connector"
+    },
+    {
+     "en": "Monday isn't nearly as busy",
+     "vi": "thứ Hai không bận rộn bằng chút nào",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "busy",
+     "vi": "bận rộn",
+     "pos": "adjective"
+    },
+    {
+     "en": "nearly",
+     "vi": "gần như",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Our busiest không cần the vì đã có our; not nearly as busy nhấn mạnh mức độ bận rộn thấp hơn nhiều."
+  },
+  {
+   "en": "Minh is taller than Tom, but Anna is the tallest of the three.",
+   "vi": "Minh cao hơn Tom, nhưng Anna là người cao nhất trong ba người.",
+   "accepted": [
+    "Minh is taller than Tom, but Anna's the tallest of the three."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "taller",
+     "adjective"
+    ],
+    [
+     "than",
+     "preposition"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tallest",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "three",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh",
+     "vi": "Minh",
+     "role": "subject"
+    },
+    {
+     "en": "is taller than Tom",
+     "vi": "cao hơn Tom",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "is the tallest of the three",
+     "vi": "là người cao nhất trong ba người",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "tall",
+     "vi": "cao",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Taller than so sánh hai người, còn the tallest of the three xác định người cao nhất trong nhóm ba người."
+  },
+  {
+   "en": "Even the best speakers were once as nervous as you are now.",
+   "vi": "Ngay cả những người diễn thuyết giỏi nhất cũng từng hồi hộp như bạn bây giờ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Even",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "best",
+     "adjective"
+    ],
+    [
+     "speakers",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "once",
+     "adverb"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "nervous",
+     "adjective"
+    ],
+    [
+     "as",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Even the best speakers",
+     "vi": "ngay cả những người diễn thuyết giỏi nhất",
+     "role": "subject"
+    },
+    {
+     "en": "were",
+     "vi": "đã",
+     "role": "verb"
+    },
+    {
+     "en": "once",
+     "vi": "từng",
+     "role": "adverbial"
+    },
+    {
+     "en": "as nervous as you are now",
+     "vi": "hồi hộp như bạn bây giờ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "speaker",
+     "vi": "người diễn thuyết",
+     "pos": "noun"
+    },
+    {
+     "en": "nervous",
+     "vi": "hồi hộp, lo lắng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Best là dạng so sánh nhất bất quy tắc của good; as nervous as diễn tả mức độ hồi hộp ngang bằng."
+  }
+ ]
+}

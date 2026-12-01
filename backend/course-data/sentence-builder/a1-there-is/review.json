@@ -1,0 +1,1482 @@
+{
+ "point": "a1-there-is",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "In my bag there are three notebooks and a ruler.",
+   "vi": "Trong cặp của tôi có ba quyển vở và một cây thước.",
+   "accepted": [
+    "There are three notebooks and a ruler in my bag.",
+    "In my schoolbag there are three notebooks and a ruler.",
+    "There are three notebooks and a ruler in my schoolbag."
+   ],
+   "tokens": [
+    [
+     "In",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "bag",
+     "noun"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "notebooks",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "ruler",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "In my bag",
+     "vi": "trong cặp của tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "there are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "three notebooks and a ruler",
+     "vi": "ba quyển vở và một cây thước",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "notebook",
+     "vi": "quyển vở",
+     "pos": "noun"
+    },
+    {
+     "en": "ruler",
+     "vi": "cây thước",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng there are với danh từ số nhiều; cụm chỉ nơi chốn có thể đứng đầu câu."
+  },
+  {
+   "en": "There is some money in the front pocket.",
+   "vi": "Có một ít tiền trong ngăn phía trước.",
+   "accepted": [
+    "There's some money in the front pocket.",
+    "There is a little money in the front pocket.",
+    "There's a little money in the front pocket."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "front",
+     "adjective"
+    ],
+    [
+     "pocket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "some money",
+     "vi": "một ít tiền",
+     "role": "subject"
+    },
+    {
+     "en": "in the front pocket",
+     "vi": "trong ngăn phía trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "money",
+     "vi": "tiền",
+     "pos": "noun"
+    },
+    {
+     "en": "front pocket",
+     "vi": "ngăn phía trước",
+     "pos": "noun"
+    }
+   ],
+   "note": "Money là danh từ không đếm được nên dùng there is some trong câu khẳng định."
+  },
+  {
+   "en": "There aren't any pillows on the bed.",
+   "vi": "Không có cái gối nào trên giường.",
+   "accepted": [
+    "There are not any pillows on the bed.",
+    "There are no pillows on the bed."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "pillows",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bed",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any pillows",
+     "vi": "cái gối nào",
+     "role": "subject"
+    },
+    {
+     "en": "on the bed",
+     "vi": "trên giường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pillow",
+     "vi": "cái gối",
+     "pos": "noun"
+    }
+   ],
+   "note": "There aren't any + danh từ số nhiều diễn tả sự không tồn tại của đồ vật."
+  },
+  {
+   "en": "Is there a mirror in your room?",
+   "vi": "Trong phòng của bạn có một chiếc gương không?",
+   "accepted": [
+    "Is there a mirror in your bedroom?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "mirror",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có hay không",
+     "role": "question"
+    },
+    {
+     "en": "a mirror",
+     "vi": "một chiếc gương",
+     "role": "subject"
+    },
+    {
+     "en": "in your room",
+     "vi": "trong phòng của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mirror",
+     "vi": "chiếc gương",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng Is there + a + danh từ số ít để hỏi xem một đồ vật có tồn tại không."
+  },
+  {
+   "en": "How many bridges are there in this town?",
+   "vi": "Có bao nhiêu cây cầu trong thị trấn này?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "bridges",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "town",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many bridges",
+     "vi": "bao nhiêu cây cầu",
+     "role": "question"
+    },
+    {
+     "en": "are there",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "in this town",
+     "vi": "trong thị trấn này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bridge",
+     "vi": "cây cầu",
+     "pos": "noun"
+    },
+    {
+     "en": "town",
+     "vi": "thị trấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many + danh từ số nhiều + are there dùng để hỏi số lượng."
+  },
+  {
+   "en": "There are two chairs but only one desk.",
+   "vi": "Có hai chiếc ghế nhưng chỉ có một chiếc bàn học.",
+   "accepted": [
+    "There are two chairs but there is only one desk.",
+    "There are two chairs but there's only one desk."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "chairs",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "only",
+     "adverb"
+    ],
+    [
+     "one",
+     "numeral"
+    ],
+    [
+     "desk",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "two chairs",
+     "vi": "hai chiếc ghế",
+     "role": "subject"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "only one desk",
+     "vi": "chỉ một chiếc bàn học",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "desk",
+     "vi": "bàn học",
+     "pos": "noun"
+    },
+    {
+     "en": "only",
+     "vi": "chỉ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng there are với two chairs; sau but có thể lược bỏ there is trước only one desk."
+  },
+  {
+   "en": "There isn't any soap by the shower.",
+   "vi": "Không có chút xà phòng nào cạnh vòi sen.",
+   "accepted": [
+    "There is not any soap by the shower.",
+    "There is no soap by the shower.",
+    "There's no soap by the shower.",
+    "There isn't any soap next to the shower.",
+    "There is no soap next to the shower."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "soap",
+     "noun"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shower",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any soap",
+     "vi": "chút xà phòng nào",
+     "role": "subject"
+    },
+    {
+     "en": "by the shower",
+     "vi": "cạnh vòi sen",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "soap",
+     "vi": "xà phòng",
+     "pos": "noun"
+    },
+    {
+     "en": "shower",
+     "vi": "vòi sen",
+     "pos": "noun"
+    }
+   ],
+   "note": "Soap là danh từ không đếm được nên dùng there isn't any trong câu phủ định."
+  },
+  {
+   "en": "Are there any banks in the town centre?",
+   "vi": "Có ngân hàng nào ở trung tâm thị trấn không?",
+   "accepted": [
+    "Are there any banks in the town center?",
+    "Are there any banks in the centre of town?",
+    "Are there any banks in the center of town?",
+    "Are there any banks in the centre of the town?",
+    "Are there any banks in the center of the town?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "banks",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "town",
+     "noun"
+    ],
+    [
+     "centre",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are there",
+     "vi": "có hay không",
+     "role": "question"
+    },
+    {
+     "en": "any banks",
+     "vi": "ngân hàng nào",
+     "role": "subject"
+    },
+    {
+     "en": "in the town centre",
+     "vi": "ở trung tâm thị trấn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bank",
+     "vi": "ngân hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "town centre",
+     "vi": "trung tâm thị trấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are there any + danh từ số nhiều dùng để hỏi về sự tồn tại của người hoặc vật."
+  },
+  {
+   "en": "There is a clock between the two doors.",
+   "vi": "Có một chiếc đồng hồ nằm giữa hai cánh cửa.",
+   "accepted": [
+    "There's a clock between the two doors."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "clock",
+     "noun"
+    ],
+    [
+     "between",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "doors",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "a clock",
+     "vi": "một chiếc đồng hồ",
+     "role": "subject"
+    },
+    {
+     "en": "between the two doors",
+     "vi": "giữa hai cánh cửa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "clock",
+     "vi": "đồng hồ",
+     "pos": "noun"
+    },
+    {
+     "en": "between",
+     "vi": "ở giữa",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Dùng there is vì a clock là danh từ số ít, dù cụm chỉ vị trí có danh từ số nhiều."
+  },
+  {
+   "en": "There isn't a ball in the sports bag.",
+   "vi": "Không có một quả bóng nào trong túi thể thao.",
+   "accepted": [
+    "There is not a ball in the sports bag.",
+    "There is no ball in the sports bag.",
+    "There's no ball in the sports bag.",
+    "There aren't any balls in the sports bag.",
+    "There are not any balls in the sports bag.",
+    "There are no balls in the sports bag."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "ball",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sports",
+     "noun"
+    ],
+    [
+     "bag",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "a ball",
+     "vi": "một quả bóng",
+     "role": "subject"
+    },
+    {
+     "en": "in the sports bag",
+     "vi": "trong túi thể thao",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sports bag",
+     "vi": "túi thể thao",
+     "pos": "noun"
+    }
+   ],
+   "note": "There isn't a + danh từ đếm được số ít diễn tả việc không có một đồ vật nào thuộc loại đó."
+  },
+  {
+   "en": "There are some photos on my phone.",
+   "vi": "Có một vài bức ảnh trong điện thoại của tôi.",
+   "accepted": [
+    "There are some pictures on my phone.",
+    "There are a few photos on my phone.",
+    "There are a few pictures on my phone."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "photos",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "some photos",
+     "vi": "một vài bức ảnh",
+     "role": "subject"
+    },
+    {
+     "en": "on my phone",
+     "vi": "trong điện thoại của tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "photo",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are some + danh từ số nhiều diễn tả một số lượng không xác định trong câu khẳng định."
+  },
+  {
+   "en": "Is there any cheese in your sandwich?",
+   "vi": "Có chút phô mai nào trong bánh mì kẹp của bạn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "cheese",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "sandwich",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có hay không",
+     "role": "question"
+    },
+    {
+     "en": "any cheese",
+     "vi": "chút phô mai nào",
+     "role": "subject"
+    },
+    {
+     "en": "in your sandwich",
+     "vi": "trong bánh mì kẹp của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cheese",
+     "vi": "phô mai",
+     "pos": "noun"
+    },
+    {
+     "en": "sandwich",
+     "vi": "bánh mì kẹp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng Is there any với danh từ không đếm được như cheese trong câu hỏi."
+  },
+  {
+   "en": "There is some juice, but there aren't any glasses.",
+   "vi": "Có một ít nước ép, nhưng không có chiếc ly nào.",
+   "accepted": [
+    "There's some juice, but there aren't any glasses.",
+    "There is some juice, but there are not any glasses.",
+    "There's some juice, but there are not any glasses.",
+    "There is some juice, but there are no glasses.",
+    "There's some juice, but there are no glasses.",
+    "There is a little juice, but there aren't any glasses."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "juice",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "glasses",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "some juice",
+     "vi": "một ít nước ép",
+     "role": "subject"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "there aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any glasses",
+     "vi": "chiếc ly nào",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "juice",
+     "vi": "nước ép",
+     "pos": "noun"
+    },
+    {
+     "en": "glass",
+     "vi": "chiếc ly",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng there is some với danh từ không đếm được và there aren't any với danh từ số nhiều."
+  },
+  {
+   "en": "Are there any pencils or pens in your pencil case?",
+   "vi": "Có bút chì hoặc bút mực nào trong hộp bút của bạn không?",
+   "accepted": [
+    "Are there any pens or pencils in your pencil case?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "pencils",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "pens",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "pencil",
+     "noun"
+    ],
+    [
+     "case",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are there",
+     "vi": "có hay không",
+     "role": "question"
+    },
+    {
+     "en": "any pencils or pens",
+     "vi": "bút chì hoặc bút mực nào",
+     "role": "subject"
+    },
+    {
+     "en": "in your pencil case",
+     "vi": "trong hộp bút của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pencil",
+     "vi": "bút chì",
+     "pos": "noun"
+    },
+    {
+     "en": "pencil case",
+     "vi": "hộp bút",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng Are there any trước các danh từ số nhiều được nối bằng or trong câu hỏi."
+  },
+  {
+   "en": "There aren't any cars in the car park today.",
+   "vi": "Hôm nay không có chiếc ô tô nào trong bãi đỗ xe.",
+   "accepted": [
+    "There are not any cars in the car park today.",
+    "There are no cars in the car park today.",
+    "There aren't any cars in the parking lot today.",
+    "There are not any cars in the parking lot today.",
+    "There are no cars in the parking lot today.",
+    "Today there aren't any cars in the car park."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "cars",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "park",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any cars",
+     "vi": "chiếc ô tô nào",
+     "role": "subject"
+    },
+    {
+     "en": "in the car park",
+     "vi": "trong bãi đỗ xe",
+     "role": "adverbial"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "car park",
+     "vi": "bãi đỗ xe",
+     "pos": "noun"
+    }
+   ],
+   "note": "There aren't any cars và There are no cars đều diễn tả việc không có chiếc ô tô nào."
+  },
+  {
+   "en": "How many pockets are there in your backpack?",
+   "vi": "Có bao nhiêu ngăn trong ba lô của bạn?",
+   "accepted": [
+    "How many pockets are there on your backpack?",
+    "How many pockets are there in your rucksack?",
+    "How many pockets are there on your rucksack?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "pockets",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "backpack",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many pockets",
+     "vi": "bao nhiêu ngăn",
+     "role": "question"
+    },
+    {
+     "en": "are there",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "in your backpack",
+     "vi": "trong ba lô của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pocket",
+     "vi": "ngăn túi",
+     "pos": "noun"
+    },
+    {
+     "en": "backpack",
+     "vi": "ba lô",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau How many phải dùng danh từ đếm được số nhiều và đặt are trước there."
+  },
+  {
+   "en": "There is only one hotel in our town.",
+   "vi": "Chỉ có một khách sạn trong thị trấn của chúng tôi.",
+   "accepted": [
+    "There's only one hotel in our town.",
+    "In our town there is only one hotel.",
+    "In our town there's only one hotel."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "only",
+     "adverb"
+    ],
+    [
+     "one",
+     "numeral"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "town",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "only one hotel",
+     "vi": "chỉ một khách sạn",
+     "role": "subject"
+    },
+    {
+     "en": "in our town",
+     "vi": "trong thị trấn của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    },
+    {
+     "en": "only",
+     "vi": "chỉ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng there is với one hotel; only one nhấn mạnh số lượng duy nhất là một."
+  },
+  {
+   "en": "Under the stairs, there are some old boxes.",
+   "vi": "Bên dưới cầu thang có một vài chiếc hộp cũ.",
+   "accepted": [
+    "There are some old boxes under the stairs.",
+    "Under the stairs, there are a few old boxes.",
+    "There are a few old boxes under the stairs."
+   ],
+   "tokens": [
+    [
+     "Under",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "boxes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Under the stairs",
+     "vi": "bên dưới cầu thang",
+     "role": "adverbial"
+    },
+    {
+     "en": "there are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "some old boxes",
+     "vi": "một vài chiếc hộp cũ",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "stairs",
+     "vi": "cầu thang",
+     "pos": "noun"
+    },
+    {
+     "en": "box",
+     "vi": "chiếc hộp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dù cụm chỉ nơi chốn đứng đầu câu, vẫn cần there are trước danh từ số nhiều."
+  },
+  {
+   "en": "Is there room for two more bags in the car?",
+   "vi": "Có chỗ cho thêm hai chiếc túi trong ô tô không?",
+   "accepted": [
+    "Is there space for two more bags in the car?",
+    "Is there any room for two more bags in the car?",
+    "Is there any space for two more bags in the car?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có hay không",
+     "role": "question"
+    },
+    {
+     "en": "room",
+     "vi": "chỗ trống",
+     "role": "subject"
+    },
+    {
+     "en": "for two more bags",
+     "vi": "cho thêm hai chiếc túi",
+     "role": "complement"
+    },
+    {
+     "en": "in the car",
+     "vi": "trong ô tô",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "room",
+     "vi": "chỗ trống",
+     "pos": "noun"
+    },
+    {
+     "en": "more",
+     "vi": "thêm",
+     "pos": "determiner"
+    }
+   ],
+   "note": "Room mang nghĩa chỗ trống là danh từ không đếm được nên dùng Is there mà không cần a."
+  },
+  {
+   "en": "There is no hot water in our bathroom.",
+   "vi": "Không có nước nóng trong phòng tắm của chúng tôi.",
+   "accepted": [
+    "There's no hot water in our bathroom.",
+    "There isn't any hot water in our bathroom.",
+    "There is not any hot water in our bathroom."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "no",
+     "determiner"
+    ],
+    [
+     "hot",
+     "adjective"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "bathroom",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "no hot water",
+     "vi": "không có nước nóng",
+     "role": "subject"
+    },
+    {
+     "en": "in our bathroom",
+     "vi": "trong phòng tắm của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hot water",
+     "vi": "nước nóng",
+     "pos": "noun"
+    },
+    {
+     "en": "bathroom",
+     "vi": "phòng tắm",
+     "pos": "noun"
+    }
+   ],
+   "note": "There is no + danh từ không đếm được có nghĩa tương đương với there isn't any."
+  }
+ ]
+}

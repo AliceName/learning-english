@@ -1,0 +1,1952 @@
+{
+ "point": "b2-reported-speech",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "The engineer explained that the device had overheated because of poor ventilation.",
+   "vi": "Kỹ sư giải thích rằng thiết bị đã bị quá nhiệt do thông gió kém.",
+   "accepted": [
+    "The engineer explained the device had overheated because of poor ventilation."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "engineer",
+     "noun"
+    ],
+    [
+     "explained",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "device",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "overheated",
+     "verb"
+    ],
+    [
+     "because",
+     "preposition"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "poor",
+     "adjective"
+    ],
+    [
+     "ventilation",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The engineer",
+     "vi": "kỹ sư",
+     "role": "subject"
+    },
+    {
+     "en": "explained",
+     "vi": "giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "that the device had overheated",
+     "vi": "rằng thiết bị đã bị quá nhiệt",
+     "role": "object"
+    },
+    {
+     "en": "because of poor ventilation",
+     "vi": "do thông gió kém",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "overheat",
+     "vi": "bị quá nhiệt",
+     "pos": "verb"
+    },
+    {
+     "en": "ventilation",
+     "vi": "sự thông gió",
+     "pos": "noun"
+    }
+   ],
+   "note": "Explained + that + mệnh đề; dùng had + V3 để tường thuật sự việc xảy ra trước lời giải thích."
+  },
+  {
+   "en": "Lan suggested postponing the presentation until everyone had recovered.",
+   "vi": "Lan đề nghị hoãn buổi thuyết trình cho đến khi mọi người đã hồi phục.",
+   "accepted": [
+    "Lan suggested putting off the presentation until everyone had recovered.",
+    "Lan suggested postponing the presentation until everybody had recovered.",
+    "Lan suggested putting off the presentation until everybody had recovered."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "suggested",
+     "verb"
+    ],
+    [
+     "postponing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "presentation",
+     "noun"
+    ],
+    [
+     "until",
+     "conjunction"
+    ],
+    [
+     "everyone",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "recovered",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "suggested postponing",
+     "vi": "đề nghị hoãn",
+     "role": "verb"
+    },
+    {
+     "en": "the presentation",
+     "vi": "buổi thuyết trình",
+     "role": "object"
+    },
+    {
+     "en": "until everyone had recovered",
+     "vi": "cho đến khi mọi người đã hồi phục",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "postpone",
+     "vi": "trì hoãn",
+     "pos": "verb"
+    },
+    {
+     "en": "recover",
+     "vi": "hồi phục",
+     "pos": "verb"
+    }
+   ],
+   "note": "Suggest + V-ing dùng để tường thuật lời đề xuất; không dùng suggest + to V."
+  },
+  {
+   "en": "The landlord promised that he would replace the damaged flooring at his own expense.",
+   "vi": "Chủ nhà hứa rằng ông ấy sẽ thay phần sàn bị hư hỏng bằng chi phí của chính mình.",
+   "accepted": [
+    "The landlord promised he would replace the damaged flooring at his own expense.",
+    "The landlord promised that he'd replace the damaged flooring at his own expense.",
+    "The landlord promised he'd replace the damaged flooring at his own expense."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "landlord",
+     "noun"
+    ],
+    [
+     "promised",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "replace",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "damaged",
+     "adjective"
+    ],
+    [
+     "flooring",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "own",
+     "adjective"
+    ],
+    [
+     "expense",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The landlord",
+     "vi": "chủ nhà",
+     "role": "subject"
+    },
+    {
+     "en": "promised",
+     "vi": "hứa",
+     "role": "verb"
+    },
+    {
+     "en": "that he would replace the damaged flooring",
+     "vi": "rằng ông ấy sẽ thay phần sàn bị hư hỏng",
+     "role": "object"
+    },
+    {
+     "en": "at his own expense",
+     "vi": "bằng chi phí của chính mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "flooring",
+     "vi": "vật liệu lát sàn",
+     "pos": "noun"
+    },
+    {
+     "en": "at one's expense",
+     "vi": "do ai đó tự chịu chi phí",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Promise + that + mệnh đề; will thường chuyển thành would khi tường thuật lời hứa trong quá khứ."
+  },
+  {
+   "en": "The accountant admitted that she had overlooked an important detail in the financial report.",
+   "vi": "Nữ kế toán thừa nhận rằng cô ấy đã bỏ sót một chi tiết quan trọng trong báo cáo tài chính.",
+   "accepted": [
+    "The accountant admitted she had overlooked an important detail in the financial report.",
+    "The accountant admitted that she'd overlooked an important detail in the financial report.",
+    "The accountant admitted she'd overlooked an important detail in the financial report."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "accountant",
+     "noun"
+    ],
+    [
+     "admitted",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "overlooked",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "detail",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "financial",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The accountant",
+     "vi": "nữ kế toán",
+     "role": "subject"
+    },
+    {
+     "en": "admitted",
+     "vi": "thừa nhận",
+     "role": "verb"
+    },
+    {
+     "en": "that she had overlooked an important detail",
+     "vi": "rằng cô ấy đã bỏ sót một chi tiết quan trọng",
+     "role": "object"
+    },
+    {
+     "en": "in the financial report",
+     "vi": "trong báo cáo tài chính",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "overlook",
+     "vi": "bỏ sót",
+     "pos": "verb"
+    },
+    {
+     "en": "financial report",
+     "vi": "báo cáo tài chính",
+     "pos": "noun"
+    }
+   ],
+   "note": "Admit + that + mệnh đề dùng để tường thuật lời thừa nhận; had overlooked diễn tả hành động xảy ra trước đó."
+  },
+  {
+   "en": "The instructor recommended that we practise negotiating with a partner before the assessment.",
+   "vi": "Người hướng dẫn khuyên chúng tôi nên luyện tập đàm phán với một bạn cùng cặp trước buổi đánh giá.",
+   "accepted": [
+    "The instructor recommended that we practice negotiating with a partner before the assessment.",
+    "The instructor recommended we practise negotiating with a partner before the assessment.",
+    "The instructor recommended we practice negotiating with a partner before the assessment.",
+    "The instructor recommended that we should practise negotiating with a partner before the assessment.",
+    "The instructor recommended that we should practice negotiating with a partner before the assessment."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "instructor",
+     "noun"
+    ],
+    [
+     "recommended",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "practise",
+     "verb"
+    ],
+    [
+     "negotiating",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "partner",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "assessment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The instructor",
+     "vi": "người hướng dẫn",
+     "role": "subject"
+    },
+    {
+     "en": "recommended",
+     "vi": "khuyên",
+     "role": "verb"
+    },
+    {
+     "en": "that we practise negotiating",
+     "vi": "chúng tôi nên luyện tập đàm phán",
+     "role": "object"
+    },
+    {
+     "en": "with a partner",
+     "vi": "với một bạn cùng cặp",
+     "role": "adverbial"
+    },
+    {
+     "en": "before the assessment",
+     "vi": "trước buổi đánh giá",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "negotiate",
+     "vi": "đàm phán",
+     "pos": "verb"
+    },
+    {
+     "en": "assessment",
+     "vi": "sự đánh giá",
+     "pos": "noun"
+    }
+   ],
+   "note": "Recommend + that + chủ ngữ + động từ nguyên mẫu hoặc should + V dùng để tường thuật lời khuyên."
+  },
+  {
+   "en": "My aunt warned me not to underestimate the cost of renovating an old house.",
+   "vi": "Dì tôi cảnh báo tôi không được đánh giá thấp chi phí cải tạo một ngôi nhà cũ.",
+   "accepted": [
+    "My aunt warned me not to underestimate the cost of renovating an older house."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ],
+    [
+     "warned",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "underestimate",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cost",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "renovating",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My aunt",
+     "vi": "dì tôi",
+     "role": "subject"
+    },
+    {
+     "en": "warned",
+     "vi": "cảnh báo",
+     "role": "verb"
+    },
+    {
+     "en": "me",
+     "vi": "tôi",
+     "role": "object"
+    },
+    {
+     "en": "not to underestimate",
+     "vi": "không được đánh giá thấp",
+     "role": "complement"
+    },
+    {
+     "en": "the cost of renovating an old house",
+     "vi": "chi phí cải tạo một ngôi nhà cũ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "underestimate",
+     "vi": "đánh giá thấp",
+     "pos": "verb"
+    },
+    {
+     "en": "renovate",
+     "vi": "cải tạo",
+     "pos": "verb"
+    }
+   ],
+   "note": "Warn + người + not to V dùng để tường thuật lời cảnh báo không nên làm một việc."
+  },
+  {
+   "en": "The journalist wanted to know what had caused the sudden decline in tourism.",
+   "vi": "Nhà báo muốn biết điều gì đã gây ra sự suy giảm đột ngột của ngành du lịch.",
+   "accepted": [
+    "The journalist wanted to know what had caused the sudden drop in tourism."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "journalist",
+     "noun"
+    ],
+    [
+     "wanted",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "what",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "caused",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sudden",
+     "adjective"
+    ],
+    [
+     "decline",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "tourism",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The journalist",
+     "vi": "nhà báo",
+     "role": "subject"
+    },
+    {
+     "en": "wanted to know",
+     "vi": "muốn biết",
+     "role": "verb"
+    },
+    {
+     "en": "what had caused",
+     "vi": "điều gì đã gây ra",
+     "role": "question"
+    },
+    {
+     "en": "the sudden decline in tourism",
+     "vi": "sự suy giảm đột ngột của ngành du lịch",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "decline",
+     "vi": "sự suy giảm",
+     "pos": "noun"
+    },
+    {
+     "en": "tourism",
+     "vi": "ngành du lịch",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wanted to know + what + had + V3 tường thuật câu hỏi quá khứ có what làm chủ ngữ."
+  },
+  {
+   "en": "Anna denied that she had deliberately ignored the safety instructions.",
+   "vi": "Anna phủ nhận rằng cô ấy đã cố tình phớt lờ các hướng dẫn an toàn.",
+   "accepted": [
+    "Anna denied she had deliberately ignored the safety instructions.",
+    "Anna denied that she'd deliberately ignored the safety instructions.",
+    "Anna denied she'd deliberately ignored the safety instructions.",
+    "Anna denied that she had intentionally ignored the safety instructions."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "denied",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "deliberately",
+     "adverb"
+    ],
+    [
+     "ignored",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "safety",
+     "noun"
+    ],
+    [
+     "instructions",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "denied",
+     "vi": "phủ nhận",
+     "role": "verb"
+    },
+    {
+     "en": "that she had deliberately ignored",
+     "vi": "rằng cô ấy đã cố tình phớt lờ",
+     "role": "object"
+    },
+    {
+     "en": "the safety instructions",
+     "vi": "các hướng dẫn an toàn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "deny",
+     "vi": "phủ nhận",
+     "pos": "verb"
+    },
+    {
+     "en": "deliberately",
+     "vi": "một cách cố ý",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Deny + that + mệnh đề tường thuật lời phủ nhận; dùng had + V3 cho hành động xảy ra trước đó."
+  },
+  {
+   "en": "The dentist advised me to cut down on sugary snacks between meals.",
+   "vi": "Nha sĩ khuyên tôi hạn chế đồ ăn vặt có đường giữa các bữa ăn.",
+   "accepted": [
+    "The dentist advised me to cut back on sugary snacks between meals.",
+    "The dentist advised me to reduce my intake of sugary snacks between meals."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dentist",
+     "noun"
+    ],
+    [
+     "advised",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "cut",
+     "verb"
+    ],
+    [
+     "down",
+     "particle"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "sugary",
+     "adjective"
+    ],
+    [
+     "snacks",
+     "noun"
+    ],
+    [
+     "between",
+     "preposition"
+    ],
+    [
+     "meals",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dentist",
+     "vi": "nha sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "advised",
+     "vi": "khuyên",
+     "role": "verb"
+    },
+    {
+     "en": "me",
+     "vi": "tôi",
+     "role": "object"
+    },
+    {
+     "en": "to cut down on sugary snacks",
+     "vi": "hạn chế đồ ăn vặt có đường",
+     "role": "complement"
+    },
+    {
+     "en": "between meals",
+     "vi": "giữa các bữa ăn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cut down on",
+     "vi": "cắt giảm, hạn chế",
+     "pos": "verb"
+    },
+    {
+     "en": "sugary",
+     "vi": "chứa nhiều đường",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Advise + người + to V dùng để chuyển lời khuyên trực tiếp thành lời tường thuật."
+  },
+  {
+   "en": "The shop assistant asked whether I was looking for something more affordable.",
+   "vi": "Nhân viên bán hàng hỏi liệu tôi có đang tìm thứ gì đó có giá phải chăng hơn không.",
+   "accepted": [
+    "The shop assistant asked if I was looking for something more affordable.",
+    "The sales assistant asked whether I was looking for something more affordable.",
+    "The sales assistant asked if I was looking for something more affordable."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "assistant",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "looking",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "something",
+     "pronoun"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "affordable",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The shop assistant",
+     "vi": "nhân viên bán hàng",
+     "role": "subject"
+    },
+    {
+     "en": "asked",
+     "vi": "hỏi",
+     "role": "verb"
+    },
+    {
+     "en": "whether I was looking for",
+     "vi": "liệu tôi có đang tìm",
+     "role": "question"
+    },
+    {
+     "en": "something more affordable",
+     "vi": "thứ gì đó có giá phải chăng hơn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop assistant",
+     "vi": "nhân viên bán hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "affordable",
+     "vi": "có giá phải chăng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Câu hỏi Yes/No gián tiếp dùng if hoặc whether; giữ trật tự chủ ngữ + động từ và lùi am looking thành was looking."
+  },
+  {
+   "en": "Minh reminded his roommate to cancel the subscription before it renewed automatically.",
+   "vi": "Minh nhắc bạn cùng phòng hủy gói đăng ký trước khi nó tự động gia hạn.",
+   "accepted": [
+    "Minh reminded his roommate to cancel the subscription before it automatically renewed.",
+    "Minh reminded his flatmate to cancel the subscription before it renewed automatically.",
+    "Minh reminded his flatmate to cancel the subscription before it automatically renewed."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "reminded",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "roommate",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "cancel",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "subscription",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "renewed",
+     "verb"
+    ],
+    [
+     "automatically",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh",
+     "vi": "Minh",
+     "role": "subject"
+    },
+    {
+     "en": "reminded",
+     "vi": "nhắc",
+     "role": "verb"
+    },
+    {
+     "en": "his roommate",
+     "vi": "bạn cùng phòng của mình",
+     "role": "object"
+    },
+    {
+     "en": "to cancel the subscription",
+     "vi": "hủy gói đăng ký",
+     "role": "complement"
+    },
+    {
+     "en": "before it renewed automatically",
+     "vi": "trước khi nó tự động gia hạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "subscription",
+     "vi": "gói đăng ký định kỳ",
+     "pos": "noun"
+    },
+    {
+     "en": "renew",
+     "vi": "gia hạn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Remind + người + to V dùng để tường thuật lời nhắc nhở thực hiện một hành động."
+  },
+  {
+   "en": "The pharmacist explained why the medicine could not be taken on an empty stomach.",
+   "vi": "Dược sĩ giải thích tại sao không thể uống thuốc khi bụng đói.",
+   "accepted": [
+    "The pharmacist explained why the medicine couldn't be taken on an empty stomach.",
+    "The pharmacist explained why the medication could not be taken on an empty stomach.",
+    "The pharmacist explained why the medication couldn't be taken on an empty stomach."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "pharmacist",
+     "noun"
+    ],
+    [
+     "explained",
+     "verb"
+    ],
+    [
+     "why",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "empty",
+     "adjective"
+    ],
+    [
+     "stomach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The pharmacist",
+     "vi": "dược sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "explained",
+     "vi": "giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "why the medicine could not be taken",
+     "vi": "tại sao không thể uống thuốc",
+     "role": "object"
+    },
+    {
+     "en": "on an empty stomach",
+     "vi": "khi bụng đói",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pharmacist",
+     "vi": "dược sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "empty stomach",
+     "vi": "bụng đói",
+     "pos": "noun"
+    }
+   ],
+   "note": "Explain + why + chủ ngữ + động từ giữ trật tự câu kể; can chuyển thành could khi lùi thì."
+  },
+  {
+   "en": "Did the organiser mention whether the admission fee included refreshments?",
+   "vi": "Người tổ chức có đề cập đến việc liệu phí vào cửa có bao gồm đồ ăn nhẹ và thức uống không?",
+   "accepted": [
+    "Did the organizer mention whether the admission fee included refreshments?",
+    "Did the organiser mention if the admission fee included refreshments?",
+    "Did the organizer mention if the admission fee included refreshments?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "organiser",
+     "noun"
+    ],
+    [
+     "mention",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "admission",
+     "noun"
+    ],
+    [
+     "fee",
+     "noun"
+    ],
+    [
+     "included",
+     "verb"
+    ],
+    [
+     "refreshments",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did the organiser mention",
+     "vi": "người tổ chức có đề cập không",
+     "role": "question"
+    },
+    {
+     "en": "whether the admission fee",
+     "vi": "liệu phí vào cửa",
+     "role": "subject"
+    },
+    {
+     "en": "included",
+     "vi": "có bao gồm",
+     "role": "verb"
+    },
+    {
+     "en": "refreshments",
+     "vi": "đồ ăn nhẹ và thức uống",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "admission fee",
+     "vi": "phí vào cửa",
+     "pos": "noun"
+    },
+    {
+     "en": "refreshments",
+     "vi": "đồ ăn nhẹ và thức uống",
+     "pos": "noun"
+    }
+   ],
+   "note": "Chỉ đảo trợ động từ did ở câu hỏi chính; mệnh đề gián tiếp sau whether vẫn giữ trật tự câu kể."
+  },
+  {
+   "en": "My brother offered to assemble the new wardrobe while I was at work.",
+   "vi": "Anh trai tôi ngỏ ý lắp ráp chiếc tủ quần áo mới trong lúc tôi đang ở chỗ làm.",
+   "accepted": [
+    "My brother offered to put together the new wardrobe while I was at work.",
+    "My older brother offered to assemble the new wardrobe while I was at work.",
+    "My older brother offered to put together the new wardrobe while I was at work."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "offered",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "assemble",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "wardrobe",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "offered to assemble",
+     "vi": "ngỏ ý lắp ráp",
+     "role": "verb"
+    },
+    {
+     "en": "the new wardrobe",
+     "vi": "chiếc tủ quần áo mới",
+     "role": "object"
+    },
+    {
+     "en": "while I was at work",
+     "vi": "trong lúc tôi đang ở chỗ làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "assemble",
+     "vi": "lắp ráp",
+     "pos": "verb"
+    },
+    {
+     "en": "wardrobe",
+     "vi": "tủ quần áo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Offer + to V dùng để tường thuật lời đề nghị tự mình thực hiện một việc cho người khác."
+  },
+  {
+   "en": "The committee suggested that the council introduce stricter regulations on waste disposal.",
+   "vi": "Ủy ban đề xuất rằng hội đồng nên ban hành các quy định nghiêm ngặt hơn về xử lý rác thải.",
+   "accepted": [
+    "The committee suggested that the council should introduce stricter regulations on waste disposal.",
+    "The committee suggested the council introduce stricter regulations on waste disposal.",
+    "The committee suggested the council should introduce stricter regulations on waste disposal."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "committee",
+     "noun"
+    ],
+    [
+     "suggested",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "council",
+     "noun"
+    ],
+    [
+     "introduce",
+     "verb"
+    ],
+    [
+     "stricter",
+     "adjective"
+    ],
+    [
+     "regulations",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "waste",
+     "noun"
+    ],
+    [
+     "disposal",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The committee",
+     "vi": "ủy ban",
+     "role": "subject"
+    },
+    {
+     "en": "suggested",
+     "vi": "đề xuất",
+     "role": "verb"
+    },
+    {
+     "en": "that the council introduce",
+     "vi": "rằng hội đồng nên ban hành",
+     "role": "object"
+    },
+    {
+     "en": "stricter regulations",
+     "vi": "các quy định nghiêm ngặt hơn",
+     "role": "object"
+    },
+    {
+     "en": "on waste disposal",
+     "vi": "về xử lý rác thải",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "regulation",
+     "vi": "quy định",
+     "pos": "noun"
+    },
+    {
+     "en": "waste disposal",
+     "vi": "việc xử lý rác thải",
+     "pos": "noun"
+    }
+   ],
+   "note": "Suggest + that + chủ ngữ + V nguyên mẫu hoặc should + V dùng để tường thuật đề xuất."
+  },
+  {
+   "en": "The cyclist insisted that he had not exceeded the speed limit.",
+   "vi": "Người đi xe đạp khẳng định rằng anh ấy đã không vượt quá giới hạn tốc độ.",
+   "accepted": [
+    "The cyclist insisted that he hadn't exceeded the speed limit.",
+    "The cyclist insisted he had not exceeded the speed limit.",
+    "The cyclist insisted he hadn't exceeded the speed limit."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "cyclist",
+     "noun"
+    ],
+    [
+     "insisted",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "exceeded",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "speed",
+     "noun"
+    ],
+    [
+     "limit",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The cyclist",
+     "vi": "người đi xe đạp",
+     "role": "subject"
+    },
+    {
+     "en": "insisted",
+     "vi": "khẳng định",
+     "role": "verb"
+    },
+    {
+     "en": "that he had not exceeded",
+     "vi": "rằng anh ấy đã không vượt quá",
+     "role": "object"
+    },
+    {
+     "en": "the speed limit",
+     "vi": "giới hạn tốc độ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "insist",
+     "vi": "khăng khăng khẳng định",
+     "pos": "verb"
+    },
+    {
+     "en": "exceed",
+     "vi": "vượt quá",
+     "pos": "verb"
+    }
+   ],
+   "note": "Insist + that + mệnh đề tường thuật lời khẳng định; had not + V3 diễn tả sự phủ định trong quá khứ."
+  },
+  {
+   "en": "The software developer promised to resolve the accessibility issues before the next release.",
+   "vi": "Nhà phát triển phần mềm hứa sẽ giải quyết các vấn đề về khả năng tiếp cận trước bản phát hành tiếp theo.",
+   "accepted": [
+    "The software developer promised to fix the accessibility issues before the next release.",
+    "The software developer promised to resolve the accessibility problems before the next release.",
+    "The software developer promised to fix the accessibility problems before the next release."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "software",
+     "noun"
+    ],
+    [
+     "developer",
+     "noun"
+    ],
+    [
+     "promised",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "resolve",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "accessibility",
+     "noun"
+    ],
+    [
+     "issues",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "release",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The software developer",
+     "vi": "nhà phát triển phần mềm",
+     "role": "subject"
+    },
+    {
+     "en": "promised to resolve",
+     "vi": "hứa sẽ giải quyết",
+     "role": "verb"
+    },
+    {
+     "en": "the accessibility issues",
+     "vi": "các vấn đề về khả năng tiếp cận",
+     "role": "object"
+    },
+    {
+     "en": "before the next release",
+     "vi": "trước bản phát hành tiếp theo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "accessibility",
+     "vi": "khả năng tiếp cận và sử dụng",
+     "pos": "noun"
+    },
+    {
+     "en": "resolve",
+     "vi": "giải quyết",
+     "pos": "verb"
+    }
+   ],
+   "note": "Promise + to V dùng để tường thuật lời hứa thực hiện hành động của chính người đưa ra lời hứa."
+  },
+  {
+   "en": "The passenger complained that nobody had informed him about the additional charges.",
+   "vi": "Hành khách phàn nàn rằng không ai đã thông báo cho anh ấy về các khoản phụ phí.",
+   "accepted": [
+    "The passenger complained nobody had informed him about the additional charges.",
+    "The passenger complained that no one had informed him about the additional charges.",
+    "The passenger complained that nobody had informed him about the extra charges.",
+    "The passenger complained that no one had informed him about the extra charges.",
+    "The passenger complained that nobody had told him about the additional charges.",
+    "The passenger complained that no one had told him about the additional charges."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "passenger",
+     "noun"
+    ],
+    [
+     "complained",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "nobody",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "informed",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "additional",
+     "adjective"
+    ],
+    [
+     "charges",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The passenger",
+     "vi": "hành khách",
+     "role": "subject"
+    },
+    {
+     "en": "complained",
+     "vi": "phàn nàn",
+     "role": "verb"
+    },
+    {
+     "en": "that nobody had informed him",
+     "vi": "rằng không ai đã thông báo cho anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "about the additional charges",
+     "vi": "về các khoản phụ phí",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "complain",
+     "vi": "phàn nàn",
+     "pos": "verb"
+    },
+    {
+     "en": "additional charge",
+     "vi": "khoản phụ phí",
+     "pos": "noun"
+    }
+   ],
+   "note": "Complain + that + mệnh đề tường thuật lời phàn nàn; had informed chỉ hành động được nhắc đến trước đó."
+  },
+  {
+   "en": "The researcher wondered how the participants would react if their identities were revealed.",
+   "vi": "Nhà nghiên cứu tự hỏi những người tham gia sẽ phản ứng thế nào nếu danh tính của họ bị tiết lộ.",
+   "accepted": [
+    "The researcher wondered how the participants would react if their identities were disclosed.",
+    "The researcher wondered how the participants would respond if their identities were revealed.",
+    "The researcher wondered how the participants would respond if their identities were disclosed."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "researcher",
+     "noun"
+    ],
+    [
+     "wondered",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "participants",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "react",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "identities",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "revealed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The researcher",
+     "vi": "nhà nghiên cứu",
+     "role": "subject"
+    },
+    {
+     "en": "wondered",
+     "vi": "tự hỏi",
+     "role": "verb"
+    },
+    {
+     "en": "how the participants would react",
+     "vi": "những người tham gia sẽ phản ứng thế nào",
+     "role": "question"
+    },
+    {
+     "en": "if their identities were revealed",
+     "vi": "nếu danh tính của họ bị tiết lộ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "participant",
+     "vi": "người tham gia",
+     "pos": "noun"
+    },
+    {
+     "en": "reveal",
+     "vi": "tiết lộ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Wonder + từ để hỏi + chủ ngữ + động từ dùng để tường thuật câu tự hỏi, không đảo would lên trước chủ ngữ."
+  },
+  {
+   "en": "Tom apologised for missing the appointment and assured me that it would not happen again.",
+   "vi": "Tom xin lỗi vì đã bỏ lỡ cuộc hẹn và cam đoan với tôi rằng việc đó sẽ không xảy ra lần nữa.",
+   "accepted": [
+    "Tom apologized for missing the appointment and assured me that it would not happen again.",
+    "Tom apologised for missing the appointment and assured me that it wouldn't happen again.",
+    "Tom apologized for missing the appointment and assured me that it wouldn't happen again.",
+    "Tom apologised for missing the appointment and assured me it would not happen again.",
+    "Tom apologized for missing the appointment and assured me it would not happen again.",
+    "Tom apologised for missing the appointment and assured me it wouldn't happen again."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "apologised",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "missing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "appointment",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "assured",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "happen",
+     "verb"
+    ],
+    [
+     "again",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "apologised for missing the appointment",
+     "vi": "xin lỗi vì đã bỏ lỡ cuộc hẹn",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "assured me",
+     "vi": "cam đoan với tôi",
+     "role": "verb"
+    },
+    {
+     "en": "that it would not happen again",
+     "vi": "rằng việc đó sẽ không xảy ra lần nữa",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "apologise",
+     "vi": "xin lỗi",
+     "pos": "verb"
+    },
+    {
+     "en": "assure",
+     "vi": "cam đoan, bảo đảm với ai",
+     "pos": "verb"
+    }
+   ],
+   "note": "Apologise for + V-ing tường thuật lời xin lỗi; assure + người + that tường thuật lời cam đoan, với will not thành would not."
+  }
+ ]
+}

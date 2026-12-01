@@ -1,0 +1,1438 @@
+{
+ "point": "a1-present-simple",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "My uncle always reads the news online.",
+   "vi": "Chú tôi luôn đọc tin tức trên mạng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "uncle",
+     "noun"
+    ],
+    [
+     "always",
+     "adverb"
+    ],
+    [
+     "reads",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "news",
+     "noun"
+    ],
+    [
+     "online",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My uncle",
+     "vi": "chú tôi",
+     "role": "subject"
+    },
+    {
+     "en": "always reads",
+     "vi": "luôn đọc",
+     "role": "verb"
+    },
+    {
+     "en": "the news",
+     "vi": "tin tức",
+     "role": "object"
+    },
+    {
+     "en": "online",
+     "vi": "trên mạng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "news",
+     "vi": "tin tức",
+     "pos": "noun"
+    },
+    {
+     "en": "online",
+     "vi": "trực tuyến, trên mạng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Always đứng trước động từ thường; chủ ngữ My uncle là ngôi thứ ba số ít nên read thêm -s."
+  },
+  {
+   "en": "Lan usually makes her bed before breakfast.",
+   "vi": "Lan thường dọn giường của mình trước bữa sáng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "makes",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "bed",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "usually makes",
+     "vi": "thường dọn",
+     "role": "verb"
+    },
+    {
+     "en": "her bed",
+     "vi": "giường của mình",
+     "role": "object"
+    },
+    {
+     "en": "before breakfast",
+     "vi": "trước bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "make one's bed",
+     "vi": "dọn dẹp giường ngủ",
+     "pos": "verb"
+    },
+    {
+     "en": "usually",
+     "vi": "thường",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Usually đứng trước động từ makes; chủ ngữ Lan là ngôi thứ ba số ít nên make thêm -s."
+  },
+  {
+   "en": "We often borrow books from the library.",
+   "vi": "Chúng tôi thường xuyên mượn sách từ thư viện.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "borrow",
+     "verb"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "often borrow",
+     "vi": "thường xuyên mượn",
+     "role": "verb"
+    },
+    {
+     "en": "books",
+     "vi": "sách",
+     "role": "object"
+    },
+    {
+     "en": "from the library",
+     "vi": "từ thư viện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "borrow",
+     "vi": "mượn",
+     "pos": "verb"
+    },
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Often đứng trước động từ thường; với chủ ngữ We, động từ borrow giữ nguyên mẫu."
+  },
+  {
+   "en": "Sometimes my sister misses the last bus.",
+   "vi": "Đôi khi chị gái tôi lỡ chuyến xe buýt cuối cùng.",
+   "accepted": [
+    "My sister sometimes misses the last bus.",
+    "My sister misses the last bus sometimes."
+   ],
+   "tokens": [
+    [
+     "Sometimes",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "misses",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "bus",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Sometimes",
+     "vi": "đôi khi",
+     "role": "adverbial"
+    },
+    {
+     "en": "my sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "misses",
+     "vi": "lỡ",
+     "role": "verb"
+    },
+    {
+     "en": "the last bus",
+     "vi": "chuyến xe buýt cuối cùng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "miss",
+     "vi": "bỏ lỡ",
+     "pos": "verb"
+    },
+    {
+     "en": "sometimes",
+     "vi": "đôi khi",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Sometimes có thể đứng đầu câu; miss kết thúc bằng -ss nên thêm -es khi chủ ngữ là My sister."
+  },
+  {
+   "en": "The children never leave their toys on the stairs.",
+   "vi": "Bọn trẻ không bao giờ để đồ chơi của mình trên cầu thang.",
+   "accepted": [
+    "The kids never leave their toys on the stairs."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "toys",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "never leave",
+     "vi": "không bao giờ để",
+     "role": "verb"
+    },
+    {
+     "en": "their toys",
+     "vi": "đồ chơi của mình",
+     "role": "object"
+    },
+    {
+     "en": "on the stairs",
+     "vi": "trên cầu thang",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stairs",
+     "vi": "cầu thang",
+     "pos": "noun"
+    },
+    {
+     "en": "toy",
+     "vi": "đồ chơi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Never mang nghĩa phủ định nên không cần don't; children là danh từ số nhiều nên leave giữ nguyên mẫu."
+  },
+  {
+   "en": "He usually takes a short walk at lunchtime.",
+   "vi": "Anh ấy thường đi dạo một lát vào giờ ăn trưa.",
+   "accepted": [
+    "He usually goes for a short walk at lunchtime.",
+    "He usually takes a short walk at lunch time.",
+    "He usually goes for a short walk at lunch time."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "takes",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "walk",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "lunchtime",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "usually takes a short walk",
+     "vi": "thường đi dạo một lát",
+     "role": "verb"
+    },
+    {
+     "en": "at lunchtime",
+     "vi": "vào giờ ăn trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take a walk",
+     "vi": "đi dạo",
+     "pos": "verb"
+    },
+    {
+     "en": "lunchtime",
+     "vi": "giờ ăn trưa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Usually đứng trước động từ takes; với chủ ngữ He, động từ take phải thêm -s."
+  },
+  {
+   "en": "Our dog often catches the ball.",
+   "vi": "Chú chó của chúng tôi thường xuyên bắt được quả bóng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "catches",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "ball",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our dog",
+     "vi": "chú chó của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "often catches",
+     "vi": "thường xuyên bắt được",
+     "role": "verb"
+    },
+    {
+     "en": "the ball",
+     "vi": "quả bóng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "catch",
+     "vi": "bắt, đón lấy",
+     "pos": "verb"
+    },
+    {
+     "en": "often",
+     "vi": "thường xuyên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Often đứng trước động từ thường; catch kết thúc bằng -ch nên thêm -es với chủ ngữ số ít Our dog."
+  },
+  {
+   "en": "This computer sometimes makes a strange noise.",
+   "vi": "Chiếc máy tính này đôi khi phát ra một tiếng động lạ.",
+   "accepted": [
+    "Sometimes this computer makes a strange noise.",
+    "This computer makes a strange noise sometimes."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "sometimes",
+     "adverb"
+    ],
+    [
+     "makes",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "strange",
+     "adjective"
+    ],
+    [
+     "noise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This computer",
+     "vi": "chiếc máy tính này",
+     "role": "subject"
+    },
+    {
+     "en": "sometimes makes",
+     "vi": "đôi khi phát ra",
+     "role": "verb"
+    },
+    {
+     "en": "a strange noise",
+     "vi": "một tiếng động lạ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "strange",
+     "vi": "lạ, khác thường",
+     "pos": "adjective"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng động, tiếng ồn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sometimes có thể đứng trước động từ; This computer là chủ ngữ số ít nên make thêm -s."
+  },
+  {
+   "en": "I don't usually turn on the lights during the day.",
+   "vi": "Tôi thường không bật đèn vào ban ngày.",
+   "accepted": [
+    "I do not usually turn on the lights during the day.",
+    "I usually don't turn on the lights during the day.",
+    "I usually do not turn on the lights during the day."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "turn",
+     "verb"
+    ],
+    [
+     "on",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lights",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't usually turn on",
+     "vi": "thường không bật",
+     "role": "verb"
+    },
+    {
+     "en": "the lights",
+     "vi": "đèn",
+     "role": "object"
+    },
+    {
+     "en": "during the day",
+     "vi": "vào ban ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "turn on",
+     "vi": "bật",
+     "pos": "verb"
+    },
+    {
+     "en": "during",
+     "vi": "trong khoảng thời gian",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Câu phủ định với I dùng don't; usually có thể đứng sau don't và trước động từ nguyên mẫu."
+  },
+  {
+   "en": "He doesn't always answer my calls.",
+   "vi": "Anh ấy không phải lúc nào cũng nghe điện thoại của tôi.",
+   "accepted": [
+    "He does not always answer my calls.",
+    "He doesn't always answer my phone calls.",
+    "He does not always answer my phone calls."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "always",
+     "adverb"
+    ],
+    [
+     "answer",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "calls",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't always answer",
+     "vi": "không phải lúc nào cũng nghe",
+     "role": "verb"
+    },
+    {
+     "en": "my calls",
+     "vi": "các cuộc gọi của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "answer",
+     "vi": "trả lời, nghe điện thoại",
+     "pos": "verb"
+    },
+    {
+     "en": "call",
+     "vi": "cuộc gọi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Doesn't always nghĩa là không phải lúc nào cũng; động từ answer sau doesn't phải giữ nguyên mẫu."
+  },
+  {
+   "en": "My grandmother doesn't often eat sweets.",
+   "vi": "Bà tôi không thường xuyên ăn kẹo.",
+   "accepted": [
+    "My grandmother does not often eat sweets.",
+    "My grandmother doesn't often eat candy.",
+    "My grandmother does not often eat candy.",
+    "My grandma doesn't often eat sweets.",
+    "My grandma doesn't often eat candy.",
+    "My grandma does not often eat sweets."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "sweets",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My grandmother",
+     "vi": "bà tôi",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't often eat",
+     "vi": "không thường xuyên ăn",
+     "role": "verb"
+    },
+    {
+     "en": "sweets",
+     "vi": "kẹo",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pos": "noun"
+    },
+    {
+     "en": "sweets",
+     "vi": "kẹo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Chủ ngữ My grandmother dùng doesn't; often đứng trước động từ nguyên mẫu eat."
+  },
+  {
+   "en": "They don't usually pay in cash.",
+   "vi": "Họ thường không thanh toán bằng tiền mặt.",
+   "accepted": [
+    "They do not usually pay in cash.",
+    "They usually don't pay in cash.",
+    "They usually do not pay in cash.",
+    "They don't usually pay with cash.",
+    "They do not usually pay with cash."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "pay",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "cash",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They",
+     "vi": "họ",
+     "role": "subject"
+    },
+    {
+     "en": "don't usually pay",
+     "vi": "thường không thanh toán",
+     "role": "verb"
+    },
+    {
+     "en": "in cash",
+     "vi": "bằng tiền mặt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pay",
+     "vi": "thanh toán",
+     "pos": "verb"
+    },
+    {
+     "en": "cash",
+     "vi": "tiền mặt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với chủ ngữ They, dùng don't để phủ định; usually đứng trước động từ nguyên mẫu pay."
+  },
+  {
+   "en": "We don't always sit at the same table.",
+   "vi": "Chúng tôi không phải lúc nào cũng ngồi ở cùng một bàn.",
+   "accepted": [
+    "We do not always sit at the same table."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "always",
+     "adverb"
+    ],
+    [
+     "sit",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "same",
+     "adjective"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't always sit",
+     "vi": "không phải lúc nào cũng ngồi",
+     "role": "verb"
+    },
+    {
+     "en": "at the same table",
+     "vi": "ở cùng một bàn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "same",
+     "vi": "cùng một, giống nhau",
+     "pos": "adjective"
+    },
+    {
+     "en": "always",
+     "vi": "luôn luôn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Don't always diễn tả một việc không phải lúc nào cũng xảy ra; động từ sit giữ nguyên mẫu."
+  },
+  {
+   "en": "Does your aunt often work from home?",
+   "vi": "Cô của bạn có thường xuyên làm việc tại nhà không?",
+   "accepted": [
+    "Does your aunt often work at home?",
+    "Does your aunt work from home often?",
+    "Does your aunt work at home often?"
+   ],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "home",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "your aunt",
+     "vi": "cô của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "often work",
+     "vi": "thường xuyên làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "from home",
+     "vi": "tại nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "aunt",
+     "vi": "cô, dì, bác gái",
+     "pos": "noun"
+    },
+    {
+     "en": "work from home",
+     "vi": "làm việc tại nhà",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi với chủ ngữ số ít dùng Does; often đứng sau chủ ngữ và trước động từ nguyên mẫu work."
+  },
+  {
+   "en": "Do you usually set an alarm for school?",
+   "vi": "Bạn có thường đặt báo thức để đi học không?",
+   "accepted": [
+    "Do you usually set an alarm clock for school?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "set",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "alarm",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "you",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "usually set",
+     "vi": "thường đặt",
+     "role": "verb"
+    },
+    {
+     "en": "an alarm",
+     "vi": "báo thức",
+     "role": "object"
+    },
+    {
+     "en": "for school",
+     "vi": "để đi học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "set an alarm",
+     "vi": "đặt báo thức",
+     "pos": "verb"
+    },
+    {
+     "en": "alarm",
+     "vi": "báo thức",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi với You bắt đầu bằng Do; usually đứng giữa chủ ngữ và động từ nguyên mẫu set."
+  },
+  {
+   "en": "Why does he always sit near the door?",
+   "vi": "Tại sao anh ấy luôn ngồi gần cửa ra vào?",
+   "accepted": [
+    "Why does he always sit close to the door?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "always",
+     "adverb"
+    ],
+    [
+     "sit",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why does",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "he",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "always sit",
+     "vi": "luôn ngồi",
+     "role": "verb"
+    },
+    {
+     "en": "near the door",
+     "vi": "gần cửa ra vào",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "near",
+     "vi": "gần",
+     "pos": "preposition"
+    },
+    {
+     "en": "always",
+     "vi": "luôn luôn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Câu hỏi Why + does + chủ ngữ + always + động từ nguyên mẫu; không thêm -s vào sit."
+  },
+  {
+   "en": "What do you usually order for lunch?",
+   "vi": "Bạn thường gọi món gì cho bữa trưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "order",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What do",
+     "vi": "món gì",
+     "role": "question"
+    },
+    {
+     "en": "you",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "usually order",
+     "vi": "thường gọi món",
+     "role": "verb"
+    },
+    {
+     "en": "for lunch",
+     "vi": "cho bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "order",
+     "vi": "gọi món, đặt món",
+     "pos": "verb"
+    },
+    {
+     "en": "usually",
+     "vi": "thường",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Câu hỏi với What và You dùng trợ động từ do; usually đứng trước động từ nguyên mẫu order."
+  },
+  {
+   "en": "Does your phone sometimes get hot?",
+   "vi": "Điện thoại của bạn có đôi khi bị nóng lên không?",
+   "accepted": [
+    "Does your phone get hot sometimes?",
+    "Does your mobile phone sometimes get hot?",
+    "Does your cell phone sometimes get hot?",
+    "Does your phone sometimes heat up?",
+    "Does your phone heat up sometimes?"
+   ],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "sometimes",
+     "adverb"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "hot",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "your phone",
+     "vi": "điện thoại của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "sometimes get",
+     "vi": "đôi khi trở nên",
+     "role": "verb"
+    },
+    {
+     "en": "hot",
+     "vi": "nóng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "get hot",
+     "vi": "nóng lên",
+     "pos": "verb"
+    },
+    {
+     "en": "sometimes",
+     "vi": "đôi khi",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Your phone là chủ ngữ số ít nên câu hỏi dùng Does; sometimes đứng trước động từ nguyên mẫu get."
+  },
+  {
+   "en": "Where do your cousins usually stay on holiday?",
+   "vi": "Các anh chị em họ của bạn thường ở đâu khi đi nghỉ?",
+   "accepted": [
+    "Where do your cousins usually stay on vacation?",
+    "Where do your cousins usually stay during their holiday?",
+    "Where do your cousins usually stay during their vacation?"
+   ],
+   "tokens": [
+    [
+     "Where",
+     "adverb"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "cousins",
+     "noun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "stay",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Where do",
+     "vi": "ở đâu",
+     "role": "question"
+    },
+    {
+     "en": "your cousins",
+     "vi": "các anh chị em họ của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "usually stay",
+     "vi": "thường ở",
+     "role": "verb"
+    },
+    {
+     "en": "on holiday",
+     "vi": "khi đi nghỉ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cousin",
+     "vi": "anh, chị hoặc em họ",
+     "pos": "noun"
+    },
+    {
+     "en": "on holiday",
+     "vi": "đang đi nghỉ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Your cousins là chủ ngữ số nhiều nên dùng do trong câu hỏi; usually đứng trước động từ nguyên mẫu stay."
+  },
+  {
+   "en": "Who usually feeds the cat?",
+   "vi": "Ai thường cho mèo ăn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "feeds",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who",
+     "vi": "ai",
+     "role": "subject"
+    },
+    {
+     "en": "usually feeds",
+     "vi": "thường cho ăn",
+     "role": "verb"
+    },
+    {
+     "en": "the cat",
+     "vi": "con mèo",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "feed",
+     "vi": "cho ăn",
+     "pos": "verb"
+    },
+    {
+     "en": "usually",
+     "vi": "thường",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Who hỏi về chủ ngữ nên không cần do/does; feed thêm -s và usually đứng trước feeds."
+  }
+ ]
+}

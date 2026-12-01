@@ -251,7 +251,10 @@ def validate_lesson(data, points, origin):
             for chunk in chunks:
                 text = chunk.get('en') if isinstance(chunk, dict) else None
                 part = words(text or '')
-                start = next((i for i in range(len(target) - len(part) + 1) if part and target[i:i + len(part)] == part), None)
+                # The first place the words occur that no earlier chunk uses ("I" in "If I knew, I would ...").
+                places = [i for i in range(len(target) - len(part) + 1) if part and target[i:i + len(part)] == part]
+                start = next((i for i in places if not any(set(range(i, i + len(part))) & other for other in used)),
+                             places[0] if places else None)
                 # One-word chunks ("I", "Lan") are fine for the breakdown; the API does not turn them into practice items.
                 if not isinstance(text, str) or not 1 <= len(part) <= 10 or start is None:
                     err(where, f'chunk {text!r} must be 1-10 consecutive words of en'); continue

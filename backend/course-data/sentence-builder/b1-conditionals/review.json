@@ -1,0 +1,1786 @@
+{
+ "point": "b1-conditionals",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "If you enter the wrong password three times, the account locks automatically.",
+   "vi": "Nếu bạn nhập sai mật khẩu ba lần, tài khoản sẽ tự động bị khóa.",
+   "accepted": [
+    "The account locks automatically if you enter the wrong password three times."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "enter",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "password",
+     "noun"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "times",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "account",
+     "noun"
+    ],
+    [
+     "locks",
+     "verb"
+    ],
+    [
+     "automatically",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you enter the wrong password three times",
+     "vi": "nếu bạn nhập sai mật khẩu ba lần",
+     "role": "adverbial"
+    },
+    {
+     "en": "the account",
+     "vi": "tài khoản",
+     "role": "subject"
+    },
+    {
+     "en": "locks automatically",
+     "vi": "tự động bị khóa",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    },
+    {
+     "en": "automatically",
+     "vi": "một cách tự động",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Loại 0 dùng hiện tại đơn ở cả hai mệnh đề để diễn tả một quy tắc luôn được áp dụng."
+  },
+  {
+   "en": "If the app crashes again, I will report the problem.",
+   "vi": "Nếu ứng dụng lại bị lỗi, tôi sẽ báo cáo sự cố.",
+   "accepted": [
+    "If the app crashes again, I'll report the problem.",
+    "If the application crashes again, I will report the problem.",
+    "If the application crashes again, I'll report the problem."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "crashes",
+     "verb"
+    ],
+    [
+     "again",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "report",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "problem",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the app crashes again",
+     "vi": "nếu ứng dụng lại bị lỗi",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will report",
+     "vi": "sẽ báo cáo",
+     "role": "verb"
+    },
+    {
+     "en": "the problem",
+     "vi": "sự cố",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "crash",
+     "vi": "bị lỗi và ngừng hoạt động",
+     "pos": "verb"
+    },
+    {
+     "en": "report",
+     "vi": "báo cáo",
+     "pos": "verb"
+    }
+   ],
+   "note": "Loại 1 dùng crashes trong mệnh đề if và will report cho kết quả có thể xảy ra trong tương lai."
+  },
+  {
+   "en": "I would switch to another app if this one kept crashing.",
+   "vi": "Tôi sẽ chuyển sang ứng dụng khác nếu ứng dụng này cứ liên tục bị lỗi.",
+   "accepted": [
+    "I'd switch to another app if this one kept crashing.",
+    "I would switch to another application if this one kept crashing.",
+    "I'd switch to another application if this one kept crashing."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "switch",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "one",
+     "pronoun"
+    ],
+    [
+     "kept",
+     "verb"
+    ],
+    [
+     "crashing",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would switch",
+     "vi": "sẽ chuyển",
+     "role": "verb"
+    },
+    {
+     "en": "to another app",
+     "vi": "sang ứng dụng khác",
+     "role": "complement"
+    },
+    {
+     "en": "if this one kept crashing",
+     "vi": "nếu ứng dụng này cứ liên tục bị lỗi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "switch to",
+     "vi": "chuyển sang",
+     "pos": "verb"
+    },
+    {
+     "en": "keep",
+     "vi": "tiếp tục làm gì",
+     "pos": "verb"
+    }
+   ],
+   "note": "Loại 2 dùng would switch và kept crashing để diễn tả một tình huống giả định, không phải kế hoạch chắc chắn."
+  },
+  {
+   "en": "We will book a campsite if there are still spaces tomorrow.",
+   "vi": "Chúng tôi sẽ đặt chỗ tại một khu cắm trại nếu ngày mai vẫn còn chỗ trống.",
+   "accepted": [
+    "We'll book a campsite if there are still spaces tomorrow.",
+    "We will book a campsite if there are still places tomorrow.",
+    "We'll book a campsite if there are still places tomorrow."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "book",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "campsite",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "spaces",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will book",
+     "vi": "sẽ đặt chỗ",
+     "role": "verb"
+    },
+    {
+     "en": "a campsite",
+     "vi": "một khu cắm trại",
+     "role": "object"
+    },
+    {
+     "en": "if there are still spaces tomorrow",
+     "vi": "nếu ngày mai vẫn còn chỗ trống",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "campsite",
+     "vi": "khu cắm trại",
+     "pos": "noun"
+    },
+    {
+     "en": "book",
+     "vi": "đặt chỗ trước",
+     "pos": "verb"
+    }
+   ],
+   "note": "Loại 1 diễn tả khả năng có thật vào ngày mai; mệnh đề if đứng sau và vẫn dùng hiện tại đơn."
+  },
+  {
+   "en": "If we owned a tent, we would not need to rent one.",
+   "vi": "Nếu chúng tôi có lều riêng thì đã không cần thuê lều.",
+   "accepted": [
+    "If we owned a tent, we wouldn't need to rent one.",
+    "If we had a tent, we would not need to rent one.",
+    "If we had a tent, we wouldn't need to rent one."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "owned",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "tent",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "rent",
+     "verb"
+    ],
+    [
+     "one",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If we owned a tent",
+     "vi": "nếu chúng tôi có lều riêng",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would not need to rent",
+     "vi": "sẽ không cần thuê",
+     "role": "verb"
+    },
+    {
+     "en": "one",
+     "vi": "một chiếc lều",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "own",
+     "vi": "sở hữu",
+     "pos": "verb"
+    },
+    {
+     "en": "rent",
+     "vi": "thuê",
+     "pos": "verb"
+    }
+   ],
+   "note": "Loại 2 dùng owned và would not need để giả định một điều trái với hoàn cảnh hiện tại."
+  },
+  {
+   "en": "Bread goes stale if you leave it uncovered.",
+   "vi": "Bánh mì bị ỉu nếu bạn để nó mà không che đậy.",
+   "accepted": [
+    "If you leave bread uncovered, it goes stale.",
+    "Bread becomes stale if you leave it uncovered."
+   ],
+   "tokens": [
+    [
+     "Bread",
+     "noun"
+    ],
+    [
+     "goes",
+     "verb"
+    ],
+    [
+     "stale",
+     "adjective"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "uncovered",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Bread",
+     "vi": "bánh mì",
+     "role": "subject"
+    },
+    {
+     "en": "goes stale",
+     "vi": "bị ỉu",
+     "role": "verb"
+    },
+    {
+     "en": "if you leave it uncovered",
+     "vi": "nếu bạn để nó mà không che đậy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stale",
+     "vi": "không còn tươi hoặc giòn",
+     "pos": "adjective"
+    },
+    {
+     "en": "uncovered",
+     "vi": "không được che đậy",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Loại 0 dùng goes và leave ở hiện tại đơn để diễn tả một kết quả thường xảy ra."
+  },
+  {
+   "en": "If the bakery is still open after work, I will pick up some rolls.",
+   "vi": "Nếu tiệm bánh vẫn mở cửa sau giờ làm, tôi sẽ ghé mua vài chiếc bánh mì nhỏ.",
+   "accepted": [
+    "If the bakery is still open after work, I'll pick up some rolls.",
+    "If the bakery is still open after work, I will buy some rolls.",
+    "If the bakery is still open after work, I'll buy some rolls.",
+    "If the bakery is still open after work, I will pick up some bread rolls.",
+    "If the bakery is still open after work, I'll pick up some bread rolls."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bakery",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "open",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "pick",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "rolls",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the bakery is still open after work",
+     "vi": "nếu tiệm bánh vẫn mở cửa sau giờ làm",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will pick up",
+     "vi": "sẽ ghé mua",
+     "role": "verb"
+    },
+    {
+     "en": "some rolls",
+     "vi": "vài chiếc bánh mì nhỏ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "pick up",
+     "vi": "ghé mua hoặc lấy",
+     "pos": "verb"
+    },
+    {
+     "en": "roll",
+     "vi": "bánh mì nhỏ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 1 dùng is trong điều kiện có thể xảy ra sau giờ làm và will pick up trong mệnh đề kết quả."
+  },
+  {
+   "en": "I would bake my own bread if I had an oven.",
+   "vi": "Tôi sẽ tự nướng bánh mì nếu tôi có lò nướng, nhưng hiện giờ tôi không có.",
+   "accepted": [
+    "I'd bake my own bread if I had an oven."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "bake",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "own",
+     "adjective"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "oven",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would bake",
+     "vi": "sẽ nướng",
+     "role": "verb"
+    },
+    {
+     "en": "my own bread",
+     "vi": "bánh mì do mình tự làm",
+     "role": "object"
+    },
+    {
+     "en": "if I had an oven",
+     "vi": "nếu tôi có lò nướng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bake",
+     "vi": "nướng bánh",
+     "pos": "verb"
+    },
+    {
+     "en": "oven",
+     "vi": "lò nướng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 2 dùng had và would bake vì người nói giả định mình có một chiếc lò nướng."
+  },
+  {
+   "en": "If my appointment runs late on Friday, will you cover my shift?",
+   "vi": "Nếu cuộc hẹn của tôi kéo dài quá giờ vào thứ Sáu, bạn sẽ làm thay ca của tôi chứ?",
+   "accepted": [
+    "Will you cover my shift if my appointment runs late on Friday?"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "appointment",
+     "noun"
+    ],
+    [
+     "runs",
+     "verb"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "cover",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "shift",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my appointment runs late on Friday",
+     "vi": "nếu cuộc hẹn của tôi kéo dài quá giờ vào thứ Sáu",
+     "role": "adverbial"
+    },
+    {
+     "en": "will you cover my shift",
+     "vi": "bạn sẽ làm thay ca của tôi chứ",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "run late",
+     "vi": "kéo dài quá giờ dự kiến",
+     "pos": "verb"
+    },
+    {
+     "en": "cover a shift",
+     "vi": "làm thay một ca",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi loại 1 đảo will lên trước chủ ngữ you; mệnh đề if vẫn dùng hiện tại đơn với runs."
+  },
+  {
+   "en": "If I worked from home, I would spend less on transport.",
+   "vi": "Giả sử tôi làm việc tại nhà, tôi sẽ tốn ít tiền đi lại hơn.",
+   "accepted": [
+    "If I worked from home, I'd spend less on transport.",
+    "If I worked from home, I would spend less on transportation.",
+    "If I worked from home, I'd spend less on transportation."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "worked",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "home",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "spend",
+     "verb"
+    ],
+    [
+     "less",
+     "pronoun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "transport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I worked from home",
+     "vi": "giả sử tôi làm việc tại nhà",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would spend less",
+     "vi": "sẽ chi tiêu ít hơn",
+     "role": "verb"
+    },
+    {
+     "en": "on transport",
+     "vi": "cho việc đi lại",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "work from home",
+     "vi": "làm việc tại nhà",
+     "pos": "verb"
+    },
+    {
+     "en": "transport",
+     "vi": "việc đi lại, phương tiện giao thông",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 2 dùng worked và would spend để nói về lợi ích của một hoàn cảnh làm việc giả định."
+  },
+  {
+   "en": "If our team wins on Saturday, we will celebrate at my place.",
+   "vi": "Nếu đội chúng ta thắng vào thứ Bảy, chúng ta sẽ ăn mừng tại nhà tôi.",
+   "accepted": [
+    "If our team wins on Saturday, we'll celebrate at my place.",
+    "If our team wins on Saturday, we will celebrate at my house.",
+    "If our team wins on Saturday, we'll celebrate at my house.",
+    "If our team wins on Saturday, we will celebrate at my home.",
+    "If our team wins on Saturday, we'll celebrate at my home."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "wins",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Saturday",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "celebrate",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "place",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If our team wins on Saturday",
+     "vi": "nếu đội chúng ta thắng vào thứ Bảy",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "will celebrate",
+     "vi": "sẽ ăn mừng",
+     "role": "verb"
+    },
+    {
+     "en": "at my place",
+     "vi": "tại nhà tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "celebrate",
+     "vi": "ăn mừng",
+     "pos": "verb"
+    },
+    {
+     "en": "my place",
+     "vi": "nhà tôi, chỗ ở của tôi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 1 dùng wins thay vì will win sau if vì chiến thắng vào thứ Bảy là một khả năng thực tế."
+  },
+  {
+   "en": "Would you join the team if the coach invited you?",
+   "vi": "Giả sử huấn luyện viên mời bạn, bạn có tham gia đội không?",
+   "accepted": [
+    "If the coach invited you, would you join the team?"
+   ],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "join",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ],
+    [
+     "invited",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would you join the team",
+     "vi": "bạn có tham gia đội không",
+     "role": "question"
+    },
+    {
+     "en": "if the coach invited you",
+     "vi": "giả sử huấn luyện viên mời bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "coach",
+     "vi": "huấn luyện viên",
+     "pos": "noun"
+    },
+    {
+     "en": "join",
+     "vi": "tham gia, gia nhập",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi loại 2 bắt đầu bằng would và dùng invited ở quá khứ đơn để hỏi về một khả năng giả định."
+  },
+  {
+   "en": "I will lend you my notes if you miss tomorrow's lecture.",
+   "vi": "Tôi sẽ cho bạn mượn vở ghi chép của tôi nếu bạn bỏ lỡ buổi học ngày mai.",
+   "accepted": [
+    "I'll lend you my notes if you miss tomorrow's lecture.",
+    "I will lend you my notes if you miss tomorrow's class.",
+    "I'll lend you my notes if you miss tomorrow's class."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "lend",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "notes",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "miss",
+     "verb"
+    ],
+    [
+     "tomorrow's",
+     "noun"
+    ],
+    [
+     "lecture",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will lend",
+     "vi": "sẽ cho mượn",
+     "role": "verb"
+    },
+    {
+     "en": "you",
+     "vi": "bạn",
+     "role": "object"
+    },
+    {
+     "en": "my notes",
+     "vi": "vở ghi chép của tôi",
+     "role": "object"
+    },
+    {
+     "en": "if you miss tomorrow's lecture",
+     "vi": "nếu bạn bỏ lỡ buổi học ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lend",
+     "vi": "cho mượn",
+     "pos": "verb"
+    },
+    {
+     "en": "lecture",
+     "vi": "buổi giảng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 1 dùng will lend cho lời hứa và miss ở hiện tại đơn cho điều kiện có thể xảy ra ngày mai."
+  },
+  {
+   "en": "If the course were shorter, I would sign up for it.",
+   "vi": "Nếu khóa học ngắn hơn thì tôi đã đăng ký tham gia rồi.",
+   "accepted": [
+    "If the course were shorter, I'd sign up for it.",
+    "If the course were shorter, I would enrol in it.",
+    "If the course were shorter, I'd enrol in it.",
+    "If the course were shorter, I would enroll in it.",
+    "If the course were shorter, I'd enroll in it."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "course",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "shorter",
+     "adjective"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "sign",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "it",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the course were shorter",
+     "vi": "nếu khóa học ngắn hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would sign up",
+     "vi": "sẽ đăng ký",
+     "role": "verb"
+    },
+    {
+     "en": "for it",
+     "vi": "tham gia khóa học đó",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sign up for",
+     "vi": "đăng ký tham gia",
+     "pos": "verb"
+    },
+    {
+     "en": "course",
+     "vi": "khóa học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 2 dùng were dù the course là chủ ngữ số ít vì độ dài ngắn hơn chỉ là một giả định."
+  },
+  {
+   "en": "If my knee still hurts tomorrow, I will cancel the hike.",
+   "vi": "Nếu ngày mai đầu gối tôi vẫn đau, tôi sẽ hủy chuyến đi bộ đường dài.",
+   "accepted": [
+    "If my knee still hurts tomorrow, I'll cancel the hike.",
+    "If my knee still hurts tomorrow, I will call off the hike.",
+    "If my knee still hurts tomorrow, I'll call off the hike."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "knee",
+     "noun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "hurts",
+     "verb"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "cancel",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hike",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my knee still hurts tomorrow",
+     "vi": "nếu ngày mai đầu gối tôi vẫn đau",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will cancel",
+     "vi": "sẽ hủy",
+     "role": "verb"
+    },
+    {
+     "en": "the hike",
+     "vi": "chuyến đi bộ đường dài",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "cancel",
+     "vi": "hủy bỏ",
+     "pos": "verb"
+    },
+    {
+     "en": "hike",
+     "vi": "chuyến đi bộ đường dài",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 1 dùng hurts trong mệnh đề if dù có tomorrow; kết quả tương lai dùng will cancel."
+  },
+  {
+   "en": "I would go jogging more often if my knees were stronger.",
+   "vi": "Tôi sẽ chạy bộ thường xuyên hơn nếu đầu gối của tôi khỏe hơn hiện tại.",
+   "accepted": [
+    "I'd go jogging more often if my knees were stronger.",
+    "I would jog more often if my knees were stronger.",
+    "I'd jog more often if my knees were stronger."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "go",
+     "verb"
+    ],
+    [
+     "jogging",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "knees",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "stronger",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would go jogging",
+     "vi": "sẽ chạy bộ",
+     "role": "verb"
+    },
+    {
+     "en": "more often",
+     "vi": "thường xuyên hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "if my knees were stronger",
+     "vi": "nếu đầu gối của tôi khỏe hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "go jogging",
+     "vi": "đi chạy bộ",
+     "pos": "verb"
+    },
+    {
+     "en": "knee",
+     "vi": "đầu gối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 2 dùng were stronger để giả định tình trạng sức khỏe tốt hơn hiện tại và would cho kết quả."
+  },
+  {
+   "en": "We will skip dessert if we are still full after the main course.",
+   "vi": "Chúng ta sẽ bỏ qua món tráng miệng nếu vẫn còn no sau món chính.",
+   "accepted": [
+    "We'll skip dessert if we are still full after the main course.",
+    "We will skip dessert if we're still full after the main course.",
+    "We'll skip dessert if we're still full after the main course."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "skip",
+     "verb"
+    ],
+    [
+     "dessert",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "full",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "main",
+     "adjective"
+    ],
+    [
+     "course",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "will skip",
+     "vi": "sẽ bỏ qua",
+     "role": "verb"
+    },
+    {
+     "en": "dessert",
+     "vi": "món tráng miệng",
+     "role": "object"
+    },
+    {
+     "en": "if we are still full after the main course",
+     "vi": "nếu vẫn còn no sau món chính",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "skip",
+     "vi": "bỏ qua",
+     "pos": "verb"
+    },
+    {
+     "en": "main course",
+     "vi": "món ăn chính",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loại 1 dùng will skip cho quyết định phụ thuộc vào một điều kiện thực tế, diễn đạt bằng are sau if."
+  },
+  {
+   "en": "If this restaurant served smaller portions, we would waste less food.",
+   "vi": "Giả sử nhà hàng này phục vụ các phần ăn nhỏ hơn, chúng ta sẽ lãng phí ít thức ăn hơn.",
+   "accepted": [
+    "If this restaurant served smaller portions, we'd waste less food."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "restaurant",
+     "noun"
+    ],
+    [
+     "served",
+     "verb"
+    ],
+    [
+     "smaller",
+     "adjective"
+    ],
+    [
+     "portions",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "waste",
+     "verb"
+    ],
+    [
+     "less",
+     "determiner"
+    ],
+    [
+     "food",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If this restaurant served smaller portions",
+     "vi": "giả sử nhà hàng này phục vụ các phần ăn nhỏ hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "would waste",
+     "vi": "sẽ lãng phí",
+     "role": "verb"
+    },
+    {
+     "en": "less food",
+     "vi": "ít thức ăn hơn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "portion",
+     "vi": "khẩu phần, phần ăn",
+     "pos": "noun"
+    },
+    {
+     "en": "waste",
+     "vi": "lãng phí",
+     "pos": "verb"
+    }
+   ],
+   "note": "Loại 2 dùng served và would waste để diễn tả kết quả của một thay đổi giả định ở hiện tại."
+  },
+  {
+   "en": "What will you do if your suitcase does not arrive tonight?",
+   "vi": "Bạn sẽ làm gì nếu vali của bạn không đến nơi vào tối nay?",
+   "accepted": [
+    "What will you do if your suitcase doesn't arrive tonight?",
+    "What will you do if your suitcase does not arrive this evening?",
+    "What will you do if your suitcase doesn't arrive this evening?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "do",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "suitcase",
+     "noun"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "arrive",
+     "verb"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What will you do",
+     "vi": "bạn sẽ làm gì",
+     "role": "question"
+    },
+    {
+     "en": "if your suitcase does not arrive tonight",
+     "vi": "nếu vali của bạn không đến nơi vào tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "suitcase",
+     "vi": "vali",
+     "pos": "noun"
+    },
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi loại 1 dùng What will you do và điều kiện phủ định does not arrive, không dùng will not sau if."
+  },
+  {
+   "en": "If checked luggage were free, I would bring an extra suitcase.",
+   "vi": "Giả sử hành lý ký gửi được miễn phí, tôi sẽ mang thêm một chiếc vali.",
+   "accepted": [
+    "If checked luggage were free, I'd bring an extra suitcase.",
+    "If checked baggage were free, I would bring an extra suitcase.",
+    "If checked baggage were free, I'd bring an extra suitcase.",
+    "If checked luggage were free, I would take an extra suitcase.",
+    "If checked luggage were free, I'd take an extra suitcase."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "checked",
+     "adjective"
+    ],
+    [
+     "luggage",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "bring",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "extra",
+     "adjective"
+    ],
+    [
+     "suitcase",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If checked luggage were free",
+     "vi": "giả sử hành lý ký gửi được miễn phí",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would bring",
+     "vi": "sẽ mang",
+     "role": "verb"
+    },
+    {
+     "en": "an extra suitcase",
+     "vi": "thêm một chiếc vali",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "checked luggage",
+     "vi": "hành lý ký gửi",
+     "pos": "noun"
+    },
+    {
+     "en": "extra",
+     "vi": "thêm, bổ sung",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Loại 2 dùng were free và would bring vì việc miễn phí hành lý ký gửi chỉ là một giả định."
+  }
+ ]
+}
