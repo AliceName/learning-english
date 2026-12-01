@@ -1,5 +1,7 @@
 "use client";
 
+import { recordLearningInteraction } from "@/lib/learning-activity";
+
 import Image from "next/image";
 import { useEffect, useState, type RefObject } from "react";
 import Icon from "@/components/site-icon";
@@ -48,6 +50,11 @@ export default function StudyCard({ account, card, direction = "en-vi", flipped,
     ? flipped ? `Đang xem từ tiếng Anh. ${flipInstruction} để xem nghĩa.` : `${flipInstruction} để lật thẻ và xem từ tiếng Anh.`
     : flipped ? `Đang xem nghĩa. ${flipInstruction} để xem từ.` : `${flipInstruction} để lật thẻ và xem nghĩa.`;
 
+  function flip(toBack: boolean) {
+    if (toBack) void recordLearningInteraction("flashcards");
+    onFlip(toBack);
+  }
+
   return <>
     <div className={styles.studyScene}>
       <Image src="/illustrations/speaking-reading-books.webp" alt="" width={320} height={320} className={styles.studyBooks} />
@@ -56,8 +63,8 @@ export default function StudyCard({ account, card, direction = "en-vi", flipped,
         <span className={styles.binderRings} aria-hidden="true"><i /><i /></span>
         <div className={styles.studyPaper} data-flipped={flipped}>
           <button ref={flipRef} type="button" className={styles.flipCard} disabled={busy}
-            onClick={event => { if (!flipOnDoubleClick || event.detail === 0) onFlip(!flipped); }}
-            onDoubleClick={flipOnDoubleClick ? () => onFlip(!flipped) : undefined}
+            onClick={event => { if (!flipOnDoubleClick || event.detail === 0) flip(!flipped); }}
+            onDoubleClick={flipOnDoubleClick ? () => flip(!flipped) : undefined}
             aria-label={flipLabel} aria-pressed={flipped} />
           <div className={styles.studyContent}>
             <span className={styles.studyRibbon}>{flipped ? `Mặt sau · ${back}` : `Mặt trước · ${front}`}</span>
@@ -89,8 +96,8 @@ export default function StudyCard({ account, card, direction = "en-vi", flipped,
       <Image src="/illustrations/speaking-reading-books.webp" alt="" width={320} height={320} className={`${styles.studyBooks} ${styles.studyBooksRight}`} />
     </div>
     <div className={styles.studyFaces} role="group" aria-label="Mặt thẻ đang xem">
-      <button type="button" aria-label="Xem mặt trước" aria-pressed={!flipped} disabled={busy} onClick={() => onFlip(false)}>Mặt trước</button>
-      <button type="button" aria-label="Xem mặt sau" aria-pressed={flipped} disabled={busy} onClick={() => onFlip(true)}>Mặt sau</button>
+      <button type="button" aria-label="Xem mặt trước" aria-pressed={!flipped} disabled={busy} onClick={() => flip(false)}>Mặt trước</button>
+      <button type="button" aria-label="Xem mặt sau" aria-pressed={flipped} disabled={busy} onClick={() => flip(true)}>Mặt sau</button>
     </div>
     {issue && <p className={styles.error} role="status">{issue}</p>}
   </>;

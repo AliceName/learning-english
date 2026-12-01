@@ -99,6 +99,7 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_profile_details_and_security.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
 ```
 
 | Script | Mục đích |
@@ -109,8 +110,9 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `004_profile_details_and_security.sql` | Thông tin cá nhân, mục tiêu học và thu hồi phiên bảo mật |
 | `004_add_translation_practice.sql` | Tạo kho câu, kho đáp án và lịch sử phát đề cho Luyện phiên dịch |
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
+| `006_add_learning_activity.sql` | Tạo bảng lưu loại hoạt động theo ngày và tài khoản cho chuỗi ngày học |
 
-Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 005. Script 005 cần cả `Courses` và `FlashcardDecks` đã được tạo bởi baseline 001.
+Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 006.
 
 Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Dùng các script trên cho quy trình cài mới; không dùng `EnsureCreated` thay migration. Máy đã quản lý lịch sử bằng EF có migration `ProfileDetailsAndSecurity` tương ứng để đồng bộ các thay đổi 003–004; xem [PROFILE.md](PROFILE.md). Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
 
@@ -178,6 +180,27 @@ Hai lệnh ghi đè model chỉ cần chạy khi đổi cấu hình mặc địn
 Tạo bài Listening cần **cả Gemini TTS và Cloudinary đã bật** để sinh/lưu audio. Nếu chưa cấu hình media/TTS, bỏ chọn Listening trước khi tạo; các kỹ năng khác dùng model văn bản. Chức năng này gửi văn bản trích xuất từ tài liệu đến Gemini và có thể sử dụng hạn mức/chi phí của API key của bạn.
 
 Nếu chưa có key, bạn vẫn chạy ứng dụng, học khóa có sẵn và dùng các chức năng không gọi Gemini. Trang tạo khóa học AI sẽ báo chưa khả dụng.
+
+### Chấm Writing bằng Gemini — phương án B (tùy chọn)
+
+Mặc định, trang Luyện viết dùng model của LEWA (phương án A). Có thể chuyển phần **sửa lỗi** sang Gemini. Gemini còn trả thêm **gợi ý nâng cấp** cho những phần đã đúng. CEFR vẫn do model LEWA chấm, nên **dịch vụ AI Writing Python (cổng 8000) vẫn phải chạy** ở cả hai phương án.
+
+```powershell
+# local (mặc định): chỉ model LEWA · api: sửa lỗi bằng Gemini · auto: thử Gemini, lỗi thì dùng model LEWA
+dotnet user-secrets set 'WritingAi:Provider' 'auto' --project backend/EnglishLearning.Api
+# Key riêng cho Writing (không bắt buộc); nếu bỏ trống sẽ lần lượt dùng TranslationAi:ApiKey, CourseGenerationAi:ApiKey, GEMINI_API_KEY
+dotnet user-secrets set 'WritingAi:Api:ApiKey' 'THAY_BANG_GEMINI_API_KEY_CUA_BAN' --project backend/EnglishLearning.Api
+```
+
+- **Quay lại phương án A:** `dotnet user-secrets remove 'WritingAi:Provider' --project backend/EnglishLearning.Api`.
+- **Áp dụng thay đổi:** đổi `WritingAi:Provider` có hiệu lực ngay, không cần khởi động lại backend. Đổi model hoặc hạn mức thì phải khởi động lại.
+- **Tùy chọn khác:**
+  - `WritingAi:Api:Model`: mặc định dùng model Gemini của phần Dịch.
+  - `WritingAi:Api:CallsPerDay`: mặc định 200 lượt mỗi ngày, đếm trong bộ nhớ của backend.
+  - `WritingAi:Api:TimeoutSeconds`: mặc định 45.
+- **Dữ liệu và chi phí:** bài viết của học viên được gửi tới Gemini và tốn hạn mức của API key. Mỗi lần nộp bài có bật sửa lỗi là một lượt gọi.
+- **Kiểm tra cấu hình:** trang Admin → Tổng quan có dòng "AI sửa bài viết (Gemini)", cho biết đã có key chưa và đang ở chế độ nào. Dòng này không gọi API.
+- **Khi chạy test:** project test luôn ép `WritingAi:Provider=local`, nên chạy test không bao giờ gọi Gemini thật.
 
 ## 7. Chạy ứng dụng local
 
@@ -318,10 +341,11 @@ npm --prefix frontend ci
 
 Nếu clone cũ chưa có nhánh `Dat`, sau `git fetch origin`, dùng `git switch --track origin/Dat` thay cho `git switch Dat`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin Dat` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
 
-**Nâng cấp từ bản đã chạy script 001–004:** khai báo lại instance SQL của bạn và chạy bổ sung:
+**Nâng cấp database đã có:** nếu database mới có script 001–003, chạy tiếp 004 rồi 005. Nếu đã chạy 004, chỉ cần chạy 005. Dùng instance và tên database mà backend đang kết nối:
 
 ```powershell
 $sqlServerInstance = '.\SQLEXPRESS'
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
 ```
 
@@ -357,6 +381,8 @@ Các lệnh `test:ai-courses`, `test:reading`, `test:grammar`, `test:speaking` v
 ## 12. AI Writing (GEC/CEFR) — nghiên cứu tùy chọn
 
 Tính năng Writing chạy qua ba thành phần local: trang Next.js `/writing`, API .NET và dịch vụ Python FastAPI tại `127.0.0.1:8000`. Dịch vụ Python dùng checkpoint đã huấn luyện; cài package không tự cung cấp checkpoint. Trang Writing là công cụ gợi ý sửa và phản hồi theo khả năng được bật, không phải chứng nhận CEFR/IELTS/TOEFL. Kết quả phụ thuộc dữ liệu, checkpoint và cấu hình local; cần tự xem xét trước khi áp dụng.
+
+> **Cài đặt và chạy Writing trên máy mới (dành cho agent/người mới):** làm theo [docs/WRITING_SETUP_FOR_AGENTS.md](docs/WRITING_SETUP_FOR_AGENTS.md). Tài liệu này gồm thư viện đề, điểm bám đề, giải thích lỗi v2, kịch bản nghiệm thu và các quy tắc giấy phép.
 
 ### Quyền dữ liệu và mô hình
 

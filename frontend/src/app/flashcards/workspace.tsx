@@ -1,5 +1,7 @@
 "use client";
 
+import { notifyLearningActivity } from "@/lib/learning-activity";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import BookmarkButton from "@/components/bookmarks/bookmark-button";
@@ -319,6 +321,7 @@ export default function FlashcardsWorkspace({ initialDecks, initialDetail, linke
     void perform(async () => {
       if (study.mode === "today" || study.mode === "deck") {
         const result = await api<Flashcard>("cards/" + current.cardId + "/review", "POST", { rating, expectedUpdatedAt: current.updatedAt });
+        notifyLearningActivity();
         if (detail?.deck.deckId === current.deckId) {
           applyCards(detail, detail.cards.map(item => item.cardId === result.cardId ? result : item));
         }

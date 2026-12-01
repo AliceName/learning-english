@@ -24,6 +24,7 @@ public sealed class AuthController(
     RefreshSessions refreshSessions,
     LoginAttemptLimiter loginAttemptLimiter,
     EnglishLearningDbContext dbContext,
+    LearningActivityService learningActivity,
     ILogger<AuthController> logger) : ControllerBase
 {
     [AllowAnonymous]
@@ -102,6 +103,11 @@ public sealed class AuthController(
             if (request.PreviousRefreshToken is not null) refreshSessions.Revoke(request.PreviousRefreshToken);
             return Ok(tokenService.CreateToken(user, session));
         }
+        catch (AccountLockedException)
+        {
+            return Problem(statusCode: StatusCodes.Status403Forbidden,
+                title: "Tài khoản đã bị khóa.", detail: "Vui lòng liên hệ quản trị viên để được hỗ trợ.");
+        }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             return StatusCode(StatusCodes.Status499ClientClosedRequest);
@@ -176,6 +182,7 @@ public sealed class AuthController(
         {
             var user = await dbContext.Users.SingleOrDefaultAsync(item => item.UserId == userId && item.IsActive, cancellationToken);
             if (user is null) return Unauthorized();
+            var streak = await learningActivity.SummaryAsync(userId, learningActivity.Today, cancellationToken);
             user.FullName = request.FullName;
             user.TargetLevel = request.TargetLevel;
             user.AvatarUrl = request.AvatarUrl;
@@ -193,7 +200,7 @@ public sealed class AuthController(
             }
             user.UpdatedAt = DateTime.UtcNow;
             await dbContext.SaveChangesAsync(cancellationToken);
-            return Ok(CurrentUserResponse.From(user));
+            return Ok(CurrentUserResponse.From(user) with { CurrentStreak = streak.CurrentStreak });
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -225,7 +232,8 @@ public sealed class AuthController(
         {
             var user = await dbContext.Users.AsNoTracking().SingleOrDefaultAsync(item => item.UserId == userId && item.IsActive, cancellationToken);
             if (user is null) return Unauthorized();
-            return Ok(CurrentUserResponse.From(user));
+            var streak = await learningActivity.SummaryAsync(userId, learningActivity.Today, cancellationToken);
+            return Ok(CurrentUserResponse.From(user) with { CurrentStreak = streak.CurrentStreak });
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

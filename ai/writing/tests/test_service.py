@@ -200,7 +200,7 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(len(result["errors"]), 1)
         self.assertEqual(result["errors"][0]["suggestion"], "She goes home.")
         self.assertEqual(result["correctedText"], original.replace("She go home.", "She goes home.", 1))
-        self.assertEqual(result["provenance"]["guardVersion"], "gec-safety-v2")
+        self.assertEqual(result["provenance"]["guardVersion"], "gec-safety-v5")
 
     def test_coverage_for_twenty_twenty_one_and_twenty_two_repeated_sentences(self):
         for count in (20, 21, 22):
@@ -323,6 +323,44 @@ class EngineTests(unittest.TestCase):
                 self.assertEqual(received, [body])
                 self.assertEqual(len(result["errors"]), 1)
 
+    def test_informal_sign_offs_titles_and_headings_are_not_sent_to_model(self):
+        received = []
+        def correct(text):
+            received.append(text)
+            return text.replace("I likes", "I like") + ("" if text.endswith((".", "!", "?")) else ".")
+        engine, _ = self.engine(correct)
+        original = ("My Plans and Goals\n\nIntroduction\nI likes books.\n\nWhat I liked\nI likes films.\n\n"
+                    "Can You Imagine Life Without Music?\nI likes songs.\nLove,\nMinh")
+        result = engine.analyze(original, True)
+        self.assertEqual(received, ["I likes books.", "I likes films.", "I likes songs."])
+        self.assertEqual(result["correctedText"], original.replace("I likes", "I like"))
+        for closing in ("See you soon,", "Write back soon,", "Thanks a lot,", "Take care!", "Bye,"):
+            with self.subTest(closing=closing):
+                received.clear()
+                engine.analyze("Hi Sam,\nI likes books.\n" + closing + "\nAn", True)
+                self.assertEqual(received, ["I likes books."])
+
+    def test_rule_fix_is_suggested_when_the_model_changes_nothing(self):
+        engine, _ = self.engine(lambda text: text)
+        result = engine.analyze("After that we drinked some juice.", True)
+        self.assertEqual(result["correctedText"], "After that we drank some juice.")
+        self.assertEqual(result["gecCoverage"]["changed"], 1)
+
+    def test_invented_word_is_dropped_but_other_edits_in_the_sentence_stay(self):
+        engine, _ = self.engine(lambda text: text.replace("a animation", "an animation").replace("try", "trys"))
+        result = engine.analyze("It is a animation film and his father try hard.", True)
+        self.assertEqual(result["correctedText"], "It is an animation film and his father try hard.")
+        self.assertEqual(result["gecCoverage"]["rejected"], 0)
+        self.assertTrue(any("rủi ro" in warning for warning in result["warnings"]))
+
+    def test_prose_line_missing_its_full_stop_is_still_corrected(self):
+        received = []
+        engine, _ = self.engine(lambda text: received.append(text) or text)
+        engine.analyze("I like Hue.\nLast year I went to Hue\nIt was nice.", True)
+        engine.analyze("Sometimes I play games\nI also read.", True)
+        self.assertIn("Last year I went to Hue", received)
+        self.assertIn("Sometimes I play games", received)
+
     def test_name_role_and_contact_signature_tail_is_protected(self):
         for tail in ("Catherine", "Linh Nguyen\nsoftware developer\nEmail: linh@example.com",
                      "Dr. Linh Nguyen\nPhone: +84 912 345 678\nhttps://example.com"):
@@ -340,3 +378,43 @@ class EngineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")
+class RelevanceServiceTests(unittest.TestCase):
+    def app(self, scorer):
+        return create_app(lambda: SimpleNamespace(gec=None, lock=SimpleNamespace(locked=lambda: False),
+                                                  processing_limits=lambda: {}), relevance_factory=lambda: scorer)
+
+    def test_relevance_scores_essay_against_the_prompt_and_reports_capability(self):
+        calls = []
+        scorer = SimpleNamespace(score=lambda text, prompt: calls.append((text, prompt)) or {"score": 4, "offTopic": False})
+        with TestClient(self.app(scorer)) as client:
+            self.assertTrue(client.get("/internal/writing/capabilities").json()["relevanceEnabled"])
+            response = client.post("/internal/writing/relevance", json={"text": "Hi Ken, thanks.", "prompt": "Write to Ken."})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["score"], 4)
+        self.assertEqual(calls, [("Hi Ken, thanks.", "Write to Ken.")])
+
+    def test_relevance_rejects_extra_fields_and_reports_disabled_scorer(self):
+        with TestClient(self.app(None)) as client:
+            self.assertFalse(client.get("/internal/writing/capabilities").json()["relevanceEnabled"])
+            self.assertEqual(client.post("/internal/writing/relevance", json={"text": "x", "prompt": "y"}).status_code, 503)
+            self.assertEqual(client.post("/internal/writing/relevance", json={"text": "x", "prompt": "y", "extra": 1}).status_code, 422)
+
+    def test_relevance_errors_do_not_echo_details(self):
+        def boom(text, prompt):
+            raise RuntimeError("secret detail")
+        with TestClient(self.app(SimpleNamespace(score=boom))) as client:
+            response = client.post("/internal/writing/relevance", json={"text": "x", "prompt": "y"})
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("secret", response.text)
+
+
+@unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")
+class HealthReportsOptionalPartsTests(unittest.TestCase):
+    def test_health_names_explanation_mode_and_relevance(self):
+        with TestClient(create_app(lambda: SimpleNamespace(gec=None), relevance_factory=lambda: None)) as client:
+            body = client.get("/health").json()
+        self.assertIn(body["explanations"], ("v2-errant", "v1-only (install requirements-service.txt)"))
+        self.assertFalse(body["relevanceEnabled"])

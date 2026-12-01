@@ -130,9 +130,18 @@ builder.Services.AddDbContext<EnglishLearningDbContext>(options =>
     options.UseSqlServer(connectionString, sql => sql.CommandTimeout(10)));
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<RegistrationService>();
+builder.Services.AddScoped<LearningActivityService>();
 builder.Services.AddScoped<LoginService>();
 builder.Services.AddScoped<CourseCatalogService>();
 builder.Services.AddScoped<CourseAuthoringService>();
+builder.Services.AddScoped<AdminUserService>();
+builder.Services.AddSingleton<AdminAuditLog>();
+builder.Services.AddSingleton<AdminLearnerFilter>();
+builder.Services.AddScoped<AdminOverviewService>();
+builder.Services.AddScoped<AdminContentStatsService>();
+builder.Services.AddSingleton<AdminServiceHealth>();
+builder.Services.AddHttpClient(AdminServiceHealth.SpeakingClient, client => client.Timeout = TimeSpan.FromSeconds(10))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 builder.Services.AddSingleton<AiCourseStore>();
 builder.Services.AddSingleton<AiApiGateway>();
 builder.Services.AddHttpClient<GeminiCourseClient>(client =>
@@ -148,6 +157,11 @@ builder.Services.AddHttpClient<WritingAiClient>(client =>
     client.BaseAddress = new Uri(builder.Configuration["WritingAi:BaseUrl"] ?? "http://127.0.0.1:8000/");
     client.Timeout = TimeSpan.FromSeconds(90);
 });
+builder.Services.Configure<WritingApiOptions>(builder.Configuration.GetSection("WritingAi:Api"));
+builder.Services.AddSingleton<WritingApiBudget>();
+builder.Services.AddHttpClient<WritingApiClient>(client => client.Timeout = Timeout.InfiniteTimeSpan)
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
+builder.Services.AddScoped<WritingAnalysisRouter>();
 if (builder.Environment.IsDevelopment() && Assembly.GetEntryAssembly() == typeof(Program).Assembly &&
     string.IsNullOrEmpty(Environment.GetEnvironmentVariable("CI")) &&
     builder.Configuration.GetValue("WritingAi:AutoStart", true))
@@ -169,7 +183,8 @@ builder.Services.AddScoped<CourseReadingGrading>();
 builder.Services.AddScoped<CourseTextLessonService>();
 builder.Services.AddScoped<CourseVocabularyService>();
 builder.Services.AddScoped<SpeakingLessonService>();
-builder.Services.AddSingleton<SpeakingStorage>();
+builder.Services.AddSingleton(services => new SpeakingStorage(services.GetRequiredService<IConfiguration>(), services.GetRequiredService<IWebHostEnvironment>(),
+    services.GetRequiredService<IOptions<CloudinarySettings>>(), () => services.GetRequiredService<ICloudMediaStore>(), services.GetRequiredService<ILogger<SpeakingStorage>>()));
 builder.Services.AddHttpClient<ISpeakingScorer, SpeakingScorerClient>((services, client) =>
 {
     var configuration = services.GetRequiredService<IConfiguration>();

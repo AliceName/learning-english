@@ -131,7 +131,7 @@ public sealed class FlashcardsController(EnglishLearningDbContext db, TimeProvid
         var submission = await FindWriting(owner, submissionId, ct);
         if (submission is null) return NotFound();
         var analysis = WritingController.ReadAnalysis(submission);
-        var candidates = WritingCardCandidates.Find(submission.OriginalText, analysis.Errors);
+        var candidates = WritingCardCandidates.Find(submission.OriginalText, analysis.Errors, analysis.Upgrades);
         if (candidates.Length > 0)
         {
             var cards = await OwnedCards(owner).AsNoTracking().OrderBy(c => c.CardId)
@@ -149,7 +149,7 @@ public sealed class FlashcardsController(EnglishLearningDbContext db, TimeProvid
         var submission = await FindWriting(owner, submissionId, ct);
         if (submission is null) return NotFound();
         var analysis = WritingController.ReadAnalysis(submission);
-        var candidate = WritingCardCandidates.Find(submission.OriginalText, analysis.Errors)
+        var candidate = WritingCardCandidates.Find(submission.OriginalText, analysis.Errors, analysis.Upgrades)
             .FirstOrDefault(candidate => candidate.Term == request.SourceTerm);
         if (candidate is null)
             return BadRequest(new { detail = "Gợi ý không thuộc phiên bản Writing này." });
@@ -214,7 +214,7 @@ public sealed class FlashcardsController(EnglishLearningDbContext db, TimeProvid
         db.Flashcards.Remove(card); await db.SaveChangesAsync(ct); return NoContent();
     }, ct);
 
-    [HttpPost("cards/{id:int:min(1)}/review")]
+    [HttpPost("cards/{id:int:min(1)}/review"), LearningActivity(LearningKind.Flashcards)]
     public Task<IActionResult> Review(int id, ReviewCardRequest request, CancellationToken ct) => Run(async owner => {
         await using var transaction = db.Database.IsRelational() ? await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct) : null;
         var card = await OwnedCards(owner).SingleOrDefaultAsync(c => c.CardId == id, ct); if (card is null) return NotFound();

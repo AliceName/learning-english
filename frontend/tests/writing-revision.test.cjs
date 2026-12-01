@@ -11,7 +11,7 @@ function load(file) {
     {module:mod,exports:mod.exports,Uint32Array,require:name=>load(name.replace('./',''))},{filename});
   return mod.exports;
 }
-const {writingEdits,applyWritingEdits,currentEditPosition}=load('writing-revision');
+const {writingEdits,applyWritingEdits,currentEditPosition,editInDraft}=load('writing-revision');
 const {writingReviewItems,writingReviewView,restoreWritingReview}=load('writing-review');
 const {loadWritingDraft,saveWritingDraft}=load('writing-draft');
 test('accepts a verb without accepting the incorrect name capitalization',()=>{
@@ -84,12 +84,23 @@ test('review types require exact, versioned evidence for the individual change',
   };
   const { edits } = writingEdits(result);
   const items = writingReviewItems(result.errors, edits);
-  assert.deepEqual(Array.from(items, item => item.type), ['grammar', 'unclassified', 'unclassified']);
+  assert.deepEqual(Array.from(items, item => item.type), ['grammar', 'mechanics', 'unclassified']);
   assert.equal(items[2].edit, null);
   assert.equal(writingReviewView(items, [], 'vocabulary', 'all').visible.length, 0);
   assert.equal(writingReviewView(items, [], 'expression', 'all').visible.length, 0);
   result.errors[0].explanations[0].templateVersion = 'unknown';
   assert.equal(writingReviewItems(result.errors, edits)[0].type, 'unclassified');
+});
+
+for (const [name, v2] of [['ERRANT-typed (v2)', 'vi-edit-templates-v2'], ['Gemini (plan B)', 'gemini-writing-v1']])
+test(`${name} explanations map to grammar, vocabulary or mechanics`, () => {
+  const result = { originalText: 'They was here. It is funny. Hi Ken.', correctedText: null, errors: [
+    { original: 'They was here.', suggestion: 'They were here.', explanations: [{ original: 'was', suggestion: 'were', category: 'VERB:SVA', templateVersion: v2 }] },
+    { original: 'It is funny.', suggestion: 'It is fun.', explanations: [{ original: 'funny', suggestion: 'fun', category: 'ADJ', templateVersion: v2 }] },
+    { original: 'Hi Ken.', suggestion: 'Hi Ken!', explanations: [{ original: '.', suggestion: '!', category: 'PUNCT', templateVersion: v2 }] },
+  ] };
+  const { edits } = writingEdits(result);
+  assert.deepEqual(Array.from(writingReviewItems(result.errors, edits), item => item.type), ['grammar', 'vocabulary', 'mechanics']);
 });
 
 test('combined filters select the same stable IDs and leave progress and draft decisions intact', () => {
@@ -134,4 +145,43 @@ test('session draft restores ordered review decisions only for the owner and mat
   const invalid = loadWritingDraft(store, 5, 9);
   assert.equal(invalid.text, input.text);
   assert.equal(invalid.review, undefined);
+});
+
+test('self-fixed suggestions count as reviewed, filter separately and survive a draft round trip', () => {
+  const items = [{ id: '0:1', type: 'grammar' }, { id: '1:unmapped', type: 'unclassified' }, { id: '2:1', type: 'grammar' }];
+  const decisions = [{ id: '0:1', status: 'selfFixed' }, { id: '1:unmapped', status: 'skipped' }];
+  const view = writingReviewView(items, decisions, 'all', 'all');
+  assert.deepEqual([view.total, view.selfFixed, view.skipped, view.accepted, view.pending, Math.round(view.percent)], [3, 1, 1, 0, 1, 67]);
+  assert.deepEqual(Array.from(writingReviewView(items, decisions, 'all', 'selfFixed').visibleIds), ['0:1']);
+  const values = new Map();
+  const store = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  const input = { topic: '', text: 'Draft.', corrections: true, baseSubmissionId: 9, review: decisions, shownAnswers: ['2:1'] };
+  assert.equal(saveWritingDraft(store, 5, input), true);
+  const restored = loadWritingDraft(store, 5, 9);
+  assert.equal(JSON.stringify(restored.review), JSON.stringify(decisions));
+  assert.equal(JSON.stringify(restored.shownAnswers), JSON.stringify(['2:1']));
+  const [key, raw] = [...values.entries()][0];
+  values.set(key, JSON.stringify({ ...JSON.parse(raw), shownAnswers: ['bad id', '2:1'] }));
+  assert.equal(loadWritingDraft(store, 5, 9).shownAnswers, undefined);
+});
+
+test('hand edits elsewhere keep untouched suggestions acceptable and undoable; a hand-fixed spot is not',()=>{
+  const originalText='She go home. We eats rice. They plays well.';
+  const r={originalText,correctedText:'She goes home. We eat rice. They play well.',errors:[
+    {original:'She go home.',suggestion:'She goes home.',sourceStart:0,sourceEnd:12},
+    {original:'We eats rice.',suggestion:'We eat rice.',sourceStart:13,sourceEnd:26},
+    {original:'They plays well.',suggestion:'They play well.',sourceStart:27,sourceEnd:43}]};
+  const {edits}=writingEdits(r);
+  const [go,eats,plays]=edits;
+  // The learner fixed "go" by hand and added a word at the end: exact positions are gone.
+  const draft='She goes home. We eats rice. They plays very well.';
+  assert.equal(editInDraft(originalText,draft,go,edits,[]),null);
+  const span=editInDraft(originalText,draft,eats,edits,[]);
+  assert.deepEqual({...span},{start:18,end:22});
+  const accepted=draft.slice(0,span.start)+eats.after+draft.slice(span.end);
+  assert.equal(accepted,'She goes home. We eat rice. They plays very well.');
+  // Undo finds the accepted text in the same hand-edited draft.
+  const back=editInDraft(originalText,accepted,eats,edits,[eats.id]);
+  assert.equal(accepted.slice(back.start,back.end),'eat');
+  assert.ok(editInDraft(originalText,accepted,plays,edits,[eats.id]));
 });

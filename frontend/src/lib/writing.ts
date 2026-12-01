@@ -101,9 +101,57 @@ export type WritingResult = {
     explanationVersion: string | null;
     guardVersion?: string | null;
     inputPolicyVersion?: string | null;
+    /** "gemini" when corrections came from the outside API (plan B); absent or null means the LEWA model. */
+    provider?: string | null;
   } | null;
   feedback?: WritingFeedback | null;
+  relevance?: WritingRelevance | null;
+  /** Plan B (Gemini): better ways to write already-correct parts. Advice only, never applied or counted as errors. */
+  upgrades?: WritingUpgrade[] | null;
 };
+
+export type WritingUpgrade = {
+  original: string; suggestion: string; kind: "grammar" | "vocabulary" | "cohesion";
+  level: string | null; term: string | null; message: string; sourceStart: number; sourceEnd: number;
+};
+
+function validUpgrades(value: unknown, text: string): boolean {
+  if (value == null) return true;
+  return Array.isArray(value) && value.length <= 10 && value.every(raw => {
+    if (!raw || typeof raw !== "object") return false;
+    const item = raw as Record<string, unknown>;
+    return boundedText(item.original, 400) && boundedText(item.suggestion, 400)
+      && (item.kind === "grammar" || item.kind === "vocabulary" || item.kind === "cohesion")
+      && (item.level == null || (typeof item.level === "string" && ["B1", "B2", "C1", "C2"].includes(item.level)))
+      && (item.term == null || boundedText(item.term, 60)) && boundedText(item.message, 600)
+      && Number.isInteger(item.sourceStart) && Number.isInteger(item.sourceEnd)
+      && text.slice(item.sourceStart as number, item.sourceEnd as number) === item.original;
+  });
+}
+
+/** Prompt relevance from the local embedding model (library tasks only). */
+export type WritingRelevance = {
+  score: number; offTopic: boolean; topicSimilarity: number; pointsCovered: number | null; pointsTotal: number | null;
+  points: { point: string; covered: boolean; evidence: string | null }[]; keywords: string[];
+  thresholdsVersion: string; model: string;
+};
+
+function validRelevance(value: unknown, text: string): boolean {
+  if (value == null) return true;
+  if (typeof value !== "object") return false;
+  const r = value as Record<string, unknown>;
+  const points = r.points, keywords = r.keywords;
+  return Number.isInteger(r.score) && Number(r.score) >= 0 && Number(r.score) <= 5 && r.offTopic === (r.score === 0)
+    && typeof r.topicSimilarity === "number" && Number.isFinite(r.topicSimilarity)
+    && Array.isArray(points) && points.length <= 20 && points.every(p => p && typeof p === "object"
+      && boundedText((p as Record<string, unknown>).point, 400) && typeof (p as Record<string, unknown>).covered === "boolean"
+      && ((p as Record<string, unknown>).evidence == null || ((p as Record<string, unknown>).covered === true
+        && typeof (p as Record<string, unknown>).evidence === "string" && text.includes((p as Record<string, unknown>).evidence as string))))
+    && (r.pointsTotal == null ? r.pointsCovered == null && points.length === 0
+      : r.pointsTotal === points.length && r.pointsCovered === points.filter(p => (p as Record<string, unknown>).covered).length)
+    && Array.isArray(keywords) && keywords.length <= 12 && keywords.every(k => boundedText(k, 40))
+    && boundedText(r.thresholdsVersion, 80) && boundedText(r.model, 160);
+}
 
 const levels = new Set(["A1", "A2", "B1", "B2", "C1", "C2"]);
 export function isCefrLevel(value: unknown): value is string {
@@ -257,6 +305,10 @@ export function isWritingResult(value: unknown): value is WritingResult {
       && ((item.provenance as Record<string, unknown>).guardVersion == null
         || boundedText((item.provenance as Record<string, unknown>).guardVersion, 100))
       && ((item.provenance as Record<string, unknown>).inputPolicyVersion == null
-        || boundedText((item.provenance as Record<string, unknown>).inputPolicyVersion, 100))))
-    && validFeedback(item.feedback, item.originalText as string, item.topic, item.errors as WritingSuggestion[]);
+        || boundedText((item.provenance as Record<string, unknown>).inputPolicyVersion, 100))
+      && ((item.provenance as Record<string, unknown>).provider == null
+        || boundedText((item.provenance as Record<string, unknown>).provider, 40))))
+    && validUpgrades(item.upgrades, item.originalText as string)
+    && validFeedback(item.feedback, item.originalText as string, item.topic, item.errors as WritingSuggestion[])
+    && validRelevance(item.relevance, item.originalText as string);
 }
