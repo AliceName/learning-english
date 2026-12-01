@@ -61,3 +61,8 @@
 .catalogWorkspace .unavailable { color: #6e819e; }
 .catalogWorkspace .unavailable small { background: #e5edf9; color: #6c809f; }
 .catalogWorkspace .navigation > :last-child { margin-top: 14px; border-top: 1px solid #dae6f7; border-radius: 0; padding-top: 20px; }
+@media print {
+  .sidebar, .header, .drawer, .skipLink { display: none !important; }
+  .content { margin: 0; padding: 0; }
+  .workspace { background: #fff; }
+}

@@ -47,6 +47,16 @@ export function isWritingPractices(value: unknown): value is WritingPractices {
     && (p.nextBeforeId === null || p.items.length > 0 && p.nextBeforeId === p.items[p.items.length - 1].latestSubmissionId);
 }
 
+/** Counts of saved Writing activity. Deliberately no score: progress is shown as practice done and revised. */
+export type WritingSummary = { rounds: number; submissions: number; revisedRounds: number; tasks: number; lastSubmittedAt: string | null };
+export function isWritingSummary(value: unknown): value is WritingSummary {
+  if (!record(value)) return false;
+  const { rounds, submissions, revisedRounds, tasks, lastSubmittedAt } = value;
+  return integer(rounds, 0, 2147483647) && integer(submissions, 0, 2147483647) && integer(revisedRounds, 0, 2147483647)
+    && integer(tasks, 0, 2147483647) && submissions >= rounds && revisedRounds <= rounds && tasks <= rounds
+    && (lastSubmittedAt === null ? rounds === 0 : typeof lastSubmittedAt === "string" && rounds > 0 && Number.isFinite(Date.parse(lastSubmittedAt)));
+}
+
 const integer = (value: unknown, min: number, max: number): value is number =>
   Number.isInteger(value) && Number(value) >= min && Number(value) <= max;
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object";
