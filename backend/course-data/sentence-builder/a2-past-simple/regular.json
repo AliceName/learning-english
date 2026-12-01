@@ -1,0 +1,1539 @@
+{
+ "point": "a2-past-simple",
+ "lesson": "regular",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I worked late at the office yesterday.",
+   "vi": "Hôm qua tôi đã làm việc muộn ở văn phòng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "worked",
+     "verb"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I worked",
+     "vi": "Tôi đã làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "late at the office",
+     "vi": "muộn ở văn phòng",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    },
+    {
+     "en": "late",
+     "vi": "muộn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Động từ work thêm -ed thành worked để diễn tả hành động đã hoàn thành hôm qua."
+  },
+  {
+   "en": "My grandparents lived near the beach last summer.",
+   "vi": "Ông bà tôi đã sống gần bãi biển vào mùa hè năm ngoái.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "lived",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "summer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My grandparents",
+     "vi": "Ông bà tôi",
+     "role": "subject"
+    },
+    {
+     "en": "lived near the beach",
+     "vi": "đã sống gần bãi biển",
+     "role": "verb"
+    },
+    {
+     "en": "last summer",
+     "vi": "mùa hè năm ngoái",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandparents",
+     "vi": "ông bà",
+     "pos": "noun"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ live bỏ e rồi thêm -ed thành lived."
+  },
+  {
+   "en": "The shop stopped selling fresh bread last week.",
+   "vi": "Cửa hàng đã ngừng bán bánh mì tươi vào tuần trước.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "selling",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The shop",
+     "vi": "Cửa hàng",
+     "role": "subject"
+    },
+    {
+     "en": "stopped selling fresh bread",
+     "vi": "đã ngừng bán bánh mì tươi",
+     "role": "verb"
+    },
+    {
+     "en": "last week",
+     "vi": "tuần trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Động từ stop gấp đôi chữ p rồi thêm -ed thành stopped."
+  },
+  {
+   "en": "Mai studied English for her final exam yesterday.",
+   "vi": "Hôm qua Mai đã học tiếng Anh để chuẩn bị cho kỳ thi cuối kỳ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Mai",
+     "noun"
+    ],
+    [
+     "studied",
+     "verb"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "exam",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Mai",
+     "vi": "Mai",
+     "role": "subject"
+    },
+    {
+     "en": "studied English",
+     "vi": "đã học tiếng Anh",
+     "role": "verb"
+    },
+    {
+     "en": "for her final exam",
+     "vi": "để chuẩn bị cho kỳ thi cuối kỳ",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "study",
+     "vi": "học",
+     "pos": "verb"
+    },
+    {
+     "en": "exam",
+     "vi": "kỳ thi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ study đổi y thành i rồi thêm -ed thành studied."
+  },
+  {
+   "en": "We cleaned the kitchen together two days ago.",
+   "vi": "Chúng tôi đã cùng nhau dọn dẹp nhà bếp cách đây hai ngày.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "cleaned",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "together",
+     "adverb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "days",
+     "noun"
+    ],
+    [
+     "ago",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "Chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "cleaned the kitchen",
+     "vi": "đã dọn dẹp nhà bếp",
+     "role": "verb"
+    },
+    {
+     "en": "together",
+     "vi": "cùng nhau",
+     "role": "adverbial"
+    },
+    {
+     "en": "two days ago",
+     "vi": "cách đây hai ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "clean",
+     "vi": "dọn dẹp",
+     "pos": "verb"
+    },
+    {
+     "en": "kitchen",
+     "vi": "nhà bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ clean thêm -ed thành cleaned để nói về việc đã xong trong quá khứ."
+  },
+  {
+   "en": "My sister carried those heavy bags upstairs yesterday.",
+   "vi": "Hôm qua chị gái tôi đã mang những chiếc túi nặng đó lên tầng trên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "carried",
+     "verb"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "upstairs",
+     "adverb"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "Chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "carried those heavy bags",
+     "vi": "đã mang những chiếc túi nặng đó",
+     "role": "verb"
+    },
+    {
+     "en": "upstairs",
+     "vi": "lên tầng trên",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "carry",
+     "vi": "mang, xách",
+     "pos": "verb"
+    },
+    {
+     "en": "upstairs",
+     "vi": "tầng trên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Động từ carry đổi y thành i rồi thêm -ed thành carried."
+  },
+  {
+   "en": "Tom visited his cousins in Hanoi last month.",
+   "vi": "Tom đã đến thăm các anh chị em họ ở Hà Nội vào tháng trước.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "cousins",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Hanoi",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "visited his cousins",
+     "vi": "đã đến thăm các anh chị em họ",
+     "role": "verb"
+    },
+    {
+     "en": "in Hanoi",
+     "vi": "ở Hà Nội",
+     "role": "adverbial"
+    },
+    {
+     "en": "last month",
+     "vi": "tháng trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "visit",
+     "vi": "thăm",
+     "pos": "verb"
+    },
+    {
+     "en": "cousin",
+     "vi": "anh, chị, em họ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ visit thêm -ed thành visited và đi với thời gian last month."
+  },
+  {
+   "en": "The students practised their speaking skills last Friday.",
+   "vi": "Các học sinh đã luyện tập kỹ năng nói vào thứ Sáu tuần trước.",
+   "accepted": [
+    "The students practiced their speaking skills last Friday."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "practised",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "speaking",
+     "noun"
+    ],
+    [
+     "skills",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "Friday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The students",
+     "vi": "Các học sinh",
+     "role": "subject"
+    },
+    {
+     "en": "practised their speaking skills",
+     "vi": "đã luyện tập kỹ năng nói",
+     "role": "verb"
+    },
+    {
+     "en": "last Friday",
+     "vi": "thứ Sáu tuần trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "practise",
+     "vi": "luyện tập",
+     "pos": "verb"
+    },
+    {
+     "en": "skill",
+     "vi": "kỹ năng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ practise thêm -ed thành practised trong cách viết tiếng Anh-Anh."
+  },
+  {
+   "en": "Anna planned a small birthday party in 2019.",
+   "vi": "Anna đã lên kế hoạch cho một bữa tiệc sinh nhật nhỏ vào năm 2019.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "planned",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "birthday",
+     "noun"
+    ],
+    [
+     "party",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2019",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "planned a small birthday party",
+     "vi": "đã lên kế hoạch cho một bữa tiệc sinh nhật nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "in 2019",
+     "vi": "vào năm 2019",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "plan",
+     "vi": "lên kế hoạch",
+     "pos": "verb"
+    },
+    {
+     "en": "birthday",
+     "vi": "sinh nhật",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ plan gấp đôi chữ n rồi thêm -ed thành planned."
+  },
+  {
+   "en": "Our teacher explained the new lesson yesterday morning.",
+   "vi": "Giáo viên của chúng tôi đã giải thích bài học mới vào sáng hôm qua.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "explained",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "lesson",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "Giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "explained the new lesson",
+     "vi": "đã giải thích bài học mới",
+     "role": "verb"
+    },
+    {
+     "en": "yesterday morning",
+     "vi": "sáng hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "explain",
+     "vi": "giải thích",
+     "pos": "verb"
+    },
+    {
+     "en": "lesson",
+     "vi": "bài học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ explain thêm -ed thành explained để diễn tả hành động đã hoàn tất."
+  },
+  {
+   "en": "Dad repaired the broken garden gate last weekend.",
+   "vi": "Bố đã sửa chiếc cổng vườn bị hỏng vào cuối tuần trước.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "broken",
+     "adjective"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "gate",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad",
+     "vi": "Bố",
+     "role": "subject"
+    },
+    {
+     "en": "repaired the broken garden gate",
+     "vi": "đã sửa chiếc cổng vườn bị hỏng",
+     "role": "verb"
+    },
+    {
+     "en": "last weekend",
+     "vi": "cuối tuần trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "gate",
+     "vi": "cổng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ repair thêm -ed thành repaired và chỉ hành động đã xong cuối tuần trước."
+  },
+  {
+   "en": "The nurse checked my temperature two hours ago.",
+   "vi": "Y tá đã kiểm tra nhiệt độ của tôi cách đây hai tiếng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "temperature",
+     "noun"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "hours",
+     "noun"
+    ],
+    [
+     "ago",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse",
+     "vi": "Y tá",
+     "role": "subject"
+    },
+    {
+     "en": "checked my temperature",
+     "vi": "đã kiểm tra nhiệt độ của tôi",
+     "role": "verb"
+    },
+    {
+     "en": "two hours ago",
+     "vi": "cách đây hai tiếng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "temperature",
+     "vi": "nhiệt độ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ check thêm -ed thành checked để diễn tả việc đã xảy ra cách đây hai tiếng."
+  },
+  {
+   "en": "We enjoyed the quiet countryside during our trip in 2020.",
+   "vi": "Chúng tôi đã tận hưởng vùng nông thôn yên tĩnh trong chuyến đi vào năm 2020.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "enjoyed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "countryside",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2020",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "Chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "enjoyed the quiet countryside",
+     "vi": "đã tận hưởng vùng nông thôn yên tĩnh",
+     "role": "verb"
+    },
+    {
+     "en": "during our trip",
+     "vi": "trong chuyến đi của chúng tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "in 2020",
+     "vi": "vào năm 2020",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enjoy",
+     "vi": "tận hưởng",
+     "pos": "verb"
+    },
+    {
+     "en": "countryside",
+     "vi": "vùng nông thôn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ enjoy thêm -ed thành enjoyed khi kể về một chuyến đi đã kết thúc."
+  },
+  {
+   "en": "My brother borrowed my bicycle for the afternoon yesterday.",
+   "vi": "Hôm qua em trai tôi đã mượn xe đạp của tôi trong buổi chiều.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "borrowed",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "Em trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "borrowed my bicycle",
+     "vi": "đã mượn xe đạp của tôi",
+     "role": "verb"
+    },
+    {
+     "en": "for the afternoon",
+     "vi": "trong buổi chiều",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "borrow",
+     "vi": "mượn",
+     "pos": "verb"
+    },
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ borrow thêm -ed thành borrowed để nói về việc đã xảy ra hôm qua."
+  },
+  {
+   "en": "The family moved into a larger apartment last April.",
+   "vi": "Gia đình đã chuyển vào một căn hộ rộng hơn vào tháng Tư năm ngoái.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "moved",
+     "verb"
+    ],
+    [
+     "into",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "larger",
+     "adjective"
+    ],
+    [
+     "apartment",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "April",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The family",
+     "vi": "Gia đình",
+     "role": "subject"
+    },
+    {
+     "en": "moved into a larger apartment",
+     "vi": "đã chuyển vào một căn hộ rộng hơn",
+     "role": "verb"
+    },
+    {
+     "en": "last April",
+     "vi": "tháng Tư năm ngoái",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "move",
+     "vi": "chuyển nhà",
+     "pos": "verb"
+    },
+    {
+     "en": "apartment",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ move bỏ e rồi thêm -ed thành moved."
+  },
+  {
+   "en": "Minh worried about his driving test all last week.",
+   "vi": "Minh đã lo lắng về bài thi lái xe suốt tuần trước.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "worried",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "driving",
+     "noun"
+    ],
+    [
+     "test",
+     "noun"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh",
+     "vi": "Minh",
+     "role": "subject"
+    },
+    {
+     "en": "worried about his driving test",
+     "vi": "đã lo lắng về bài thi lái xe",
+     "role": "verb"
+    },
+    {
+     "en": "all last week",
+     "vi": "suốt tuần trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "worry",
+     "vi": "lo lắng",
+     "pos": "verb"
+    },
+    {
+     "en": "driving",
+     "vi": "việc lái xe",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ worry đổi y thành i rồi thêm -ed thành worried."
+  },
+  {
+   "en": "I downloaded the travel photos on my laptop last night.",
+   "vi": "Tối qua tôi đã tải ảnh du lịch xuống máy tính xách tay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "downloaded",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "travel",
+     "noun"
+    ],
+    [
+     "photos",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "Tôi",
+     "role": "subject"
+    },
+    {
+     "en": "downloaded the travel photos",
+     "vi": "đã tải ảnh du lịch xuống",
+     "role": "verb"
+    },
+    {
+     "en": "on my laptop",
+     "vi": "trên máy tính xách tay của tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "last night",
+     "vi": "tối qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "download",
+     "vi": "tải xuống",
+     "pos": "verb"
+    },
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ download thêm -ed thành downloaded khi kể về việc đã hoàn thành tối qua."
+  },
+  {
+   "en": "The children painted colourful pictures at school yesterday.",
+   "vi": "Hôm qua các em nhỏ đã vẽ những bức tranh đầy màu sắc ở trường.",
+   "accepted": [
+    "The children painted colorful pictures at school yesterday."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "painted",
+     "verb"
+    ],
+    [
+     "colourful",
+     "adjective"
+    ],
+    [
+     "pictures",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "Các em nhỏ",
+     "role": "subject"
+    },
+    {
+     "en": "painted colourful pictures",
+     "vi": "đã vẽ những bức tranh đầy màu sắc",
+     "role": "verb"
+    },
+    {
+     "en": "at school",
+     "vi": "ở trường",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "paint",
+     "vi": "vẽ, sơn",
+     "pos": "verb"
+    },
+    {
+     "en": "colourful",
+     "vi": "đầy màu sắc",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Động từ paint thêm -ed thành painted; colourful là cách viết tiếng Anh-Anh."
+  },
+  {
+   "en": "Our neighbours celebrated their wedding anniversary in 2015.",
+   "vi": "Những người hàng xóm của chúng tôi đã kỷ niệm ngày cưới vào năm 2015.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "celebrated",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "wedding",
+     "noun"
+    ],
+    [
+     "anniversary",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2015",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbours",
+     "vi": "Những người hàng xóm của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "celebrated their wedding anniversary",
+     "vi": "đã kỷ niệm ngày cưới",
+     "role": "verb"
+    },
+    {
+     "en": "in 2015",
+     "vi": "vào năm 2015",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "anniversary",
+     "vi": "ngày kỷ niệm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ celebrate bỏ e rồi thêm -ed thành celebrated."
+  },
+  {
+   "en": "She received a useful message from her manager yesterday.",
+   "vi": "Hôm qua cô ấy đã nhận được một tin nhắn hữu ích từ người quản lý.",
+   "accepted": [],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "useful",
+     "adjective"
+    ],
+    [
+     "message",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "Cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "received a useful message",
+     "vi": "đã nhận được một tin nhắn hữu ích",
+     "role": "verb"
+    },
+    {
+     "en": "from her manager",
+     "vi": "từ người quản lý của cô ấy",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receive",
+     "vi": "nhận",
+     "pos": "verb"
+    },
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ receive thêm -ed thành received để diễn tả việc đã xảy ra hôm qua."
+  },
+  {
+   "en": "The bus arrived twenty minutes late yesterday afternoon.",
+   "vi": "Chiếc xe buýt đã đến muộn hai mươi phút vào chiều hôm qua.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "twenty",
+     "numeral"
+    ],
+    [
+     "minutes",
+     "noun"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The bus",
+     "vi": "Chiếc xe buýt",
+     "role": "subject"
+    },
+    {
+     "en": "arrived",
+     "vi": "đã đến",
+     "role": "verb"
+    },
+    {
+     "en": "twenty minutes late",
+     "vi": "muộn hai mươi phút",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday afternoon",
+     "vi": "chiều hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    },
+    {
+     "en": "minute",
+     "vi": "phút",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ arrive bỏ e rồi thêm -ed thành arrived."
+  }
+ ]
+}

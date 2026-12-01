@@ -1,0 +1,2493 @@
+{
+ "point": "b2-third-conditional",
+ "lesson": "mixed",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "If I had accepted that promotion, I would be managing the whole department now.",
+   "vi": "Nếu tôi đã nhận lời thăng chức đó, thì bây giờ tôi đã là người quản lý toàn bộ phòng ban rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "accepted",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "promotion",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "managing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "whole",
+     "adjective"
+    ],
+    [
+     "department",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I had accepted",
+     "vi": "nếu tôi đã chấp nhận",
+     "role": "connector"
+    },
+    {
+     "en": "that promotion",
+     "vi": "lời thăng chức đó",
+     "role": "object"
+    },
+    {
+     "en": "I would be managing",
+     "vi": "bây giờ tôi sẽ đang quản lý",
+     "role": "verb"
+    },
+    {
+     "en": "the whole department now",
+     "vi": "toàn bộ phòng ban vào lúc này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "promotion",
+     "vi": "sự thăng chức",
+     "pos": "noun"
+    },
+    {
+     "en": "department",
+     "vi": "phòng ban",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mệnh đề if dùng had + V3 để giả định quá khứ; mệnh đề chính dùng would be + V-ing cho kết quả hiện tại."
+  },
+  {
+   "en": "If Anna had learned to drive earlier, she would own a car by now.",
+   "vi": "Nếu Anna đã học lái xe sớm hơn, thì đến bây giờ cô ấy đã sở hữu một chiếc ô tô rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "learned",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "drive",
+     "verb"
+    ],
+    [
+     "earlier",
+     "adverb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "own",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Anna had learned",
+     "vi": "nếu Anna đã học",
+     "role": "connector"
+    },
+    {
+     "en": "to drive earlier",
+     "vi": "lái xe sớm hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "she would own",
+     "vi": "cô ấy sẽ sở hữu",
+     "role": "verb"
+    },
+    {
+     "en": "a car by now",
+     "vi": "một chiếc ô tô tính đến bây giờ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "own",
+     "vi": "sở hữu",
+     "pos": "verb"
+    },
+    {
+     "en": "earlier",
+     "vi": "sớm hơn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Had + V3 diễn tả điều kiện trái với quá khứ; would + động từ nguyên mẫu diễn tả kết quả ở hiện tại."
+  },
+  {
+   "en": "If we had booked the hotel sooner, we would have a room overlooking the sea now.",
+   "vi": "Nếu chúng tôi đã đặt khách sạn sớm hơn, thì bây giờ chúng tôi đã có một phòng nhìn ra biển rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "sooner",
+     "adverb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "overlooking",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sea",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If we had booked",
+     "vi": "nếu chúng tôi đã đặt",
+     "role": "connector"
+    },
+    {
+     "en": "the hotel sooner",
+     "vi": "khách sạn sớm hơn",
+     "role": "object"
+    },
+    {
+     "en": "we would have",
+     "vi": "chúng tôi sẽ có",
+     "role": "verb"
+    },
+    {
+     "en": "a room overlooking the sea",
+     "vi": "một căn phòng nhìn ra biển",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    },
+    {
+     "en": "overlook",
+     "vi": "nhìn ra, hướng ra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had + V3 diễn tả việc không xảy ra trong quá khứ; would + have diễn tả thứ hiện tại lẽ ra đã có."
+  },
+  {
+   "en": "If Minh had studied engineering, he would probably work in renewable energy today.",
+   "vi": "Nếu Minh đã học ngành kỹ thuật, thì có lẽ hôm nay anh ấy đang làm việc trong lĩnh vực năng lượng tái tạo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "studied",
+     "verb"
+    ],
+    [
+     "engineering",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "probably",
+     "adverb"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "renewable",
+     "adjective"
+    ],
+    [
+     "energy",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Minh had studied",
+     "vi": "nếu Minh đã học",
+     "role": "connector"
+    },
+    {
+     "en": "engineering",
+     "vi": "ngành kỹ thuật",
+     "role": "object"
+    },
+    {
+     "en": "he would probably work",
+     "vi": "có lẽ anh ấy sẽ làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "in renewable energy today",
+     "vi": "trong lĩnh vực năng lượng tái tạo ngày nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "engineering",
+     "vi": "ngành kỹ thuật",
+     "pos": "noun"
+    },
+    {
+     "en": "renewable",
+     "vi": "có thể tái tạo",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Had + V3 nói về điều kiện không có trong quá khứ; would + V nguyên mẫu nêu kết quả ở hiện tại."
+  },
+  {
+   "en": "If my parents had moved abroad, I might speak another language fluently now.",
+   "vi": "Nếu bố mẹ tôi đã chuyển ra nước ngoài, thì có thể bây giờ tôi đã nói thành thạo một ngôn ngữ khác.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "moved",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "speak",
+     "verb"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "language",
+     "noun"
+    ],
+    [
+     "fluently",
+     "adverb"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my parents had moved",
+     "vi": "nếu bố mẹ tôi đã chuyển đi",
+     "role": "connector"
+    },
+    {
+     "en": "abroad",
+     "vi": "ra nước ngoài",
+     "role": "adverbial"
+    },
+    {
+     "en": "I might speak",
+     "vi": "có thể tôi sẽ nói",
+     "role": "verb"
+    },
+    {
+     "en": "another language fluently now",
+     "vi": "một ngôn ngữ khác thành thạo vào lúc này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài, ra nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "fluently",
+     "vi": "một cách lưu loát",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Had + V3 diễn tả giả định quá khứ; might + V nguyên mẫu diễn tả một kết quả hiện tại có thể xảy ra."
+  },
+  {
+   "en": "If the company had invested in better software, its employees would be more productive today.",
+   "vi": "Nếu công ty đã đầu tư vào phần mềm tốt hơn, thì ngày nay nhân viên của công ty sẽ làm việc hiệu quả hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "invested",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "software",
+     "noun"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "employees",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "productive",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the company had invested",
+     "vi": "nếu công ty đã đầu tư",
+     "role": "connector"
+    },
+    {
+     "en": "in better software",
+     "vi": "vào phần mềm tốt hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "its employees would be",
+     "vi": "nhân viên của công ty sẽ trở nên",
+     "role": "subject"
+    },
+    {
+     "en": "more productive today",
+     "vi": "hiệu quả hơn ngày nay",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "invest",
+     "vi": "đầu tư",
+     "pos": "verb"
+    },
+    {
+     "en": "productive",
+     "vi": "có năng suất, hiệu quả",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Had + V3 diễn tả điều kiện quá khứ không có thật; would be + tính từ mô tả kết quả hiện tại."
+  },
+  {
+   "en": "If Tom had repaired the roof last summer, we wouldn't be dealing with leaks now.",
+   "vi": "Nếu Tom đã sửa mái nhà vào mùa hè năm ngoái, thì bây giờ chúng tôi đã không phải xử lý những chỗ dột.",
+   "accepted": [
+    "we would not be dealing with leaks now."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "roof",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "summer",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "dealing",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "leaks",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Tom had repaired",
+     "vi": "nếu Tom đã sửa",
+     "role": "connector"
+    },
+    {
+     "en": "the roof last summer",
+     "vi": "mái nhà vào mùa hè năm ngoái",
+     "role": "object"
+    },
+    {
+     "en": "we wouldn't be dealing",
+     "vi": "chúng tôi sẽ không phải đối phó",
+     "role": "verb"
+    },
+    {
+     "en": "with leaks now",
+     "vi": "với những chỗ dột lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "leak",
+     "vi": "chỗ rò rỉ, chỗ dột",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had + V3 chỉ điều kiện trái với quá khứ; wouldn't be + V-ing diễn tả tình trạng hiện tại lẽ ra không xảy ra."
+  },
+  {
+   "en": "If Sarah had kept her old laptop, she wouldn't need to borrow mine now.",
+   "vi": "Nếu Sarah đã giữ lại chiếc máy tính xách tay cũ, thì bây giờ cô ấy đã không cần mượn máy của tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Sarah",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "kept",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "borrow",
+     "verb"
+    ],
+    [
+     "mine",
+     "pronoun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Sarah had kept",
+     "vi": "nếu Sarah đã giữ lại",
+     "role": "connector"
+    },
+    {
+     "en": "her old laptop",
+     "vi": "chiếc máy tính xách tay cũ của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "she wouldn't need",
+     "vi": "cô ấy sẽ không cần",
+     "role": "verb"
+    },
+    {
+     "en": "to borrow mine now",
+     "vi": "mượn máy của tôi lúc này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    },
+    {
+     "en": "borrow",
+     "vi": "mượn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had + V3 diễn tả việc đã không xảy ra; wouldn't + V nguyên mẫu nêu kết quả giả định ở hiện tại."
+  },
+  {
+   "en": "If the children had received proper training, they could compete at a higher level now.",
+   "vi": "Nếu bọn trẻ đã được huấn luyện bài bản, thì bây giờ chúng có thể thi đấu ở cấp độ cao hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "proper",
+     "adjective"
+    ],
+    [
+     "training",
+     "noun"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "compete",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "higher",
+     "adjective"
+    ],
+    [
+     "level",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the children had received",
+     "vi": "nếu bọn trẻ đã nhận được",
+     "role": "connector"
+    },
+    {
+     "en": "proper training",
+     "vi": "sự huấn luyện bài bản",
+     "role": "object"
+    },
+    {
+     "en": "they could compete",
+     "vi": "chúng có thể thi đấu",
+     "role": "verb"
+    },
+    {
+     "en": "at a higher level now",
+     "vi": "ở cấp độ cao hơn hiện nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "proper",
+     "vi": "đúng mức, phù hợp, bài bản",
+     "pos": "adjective"
+    },
+    {
+     "en": "compete",
+     "vi": "thi đấu, cạnh tranh",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had + V3 diễn tả điều kiện không có trong quá khứ; could + V nguyên mẫu nêu khả năng hiện tại."
+  },
+  {
+   "en": "If I had taken better care of my health, I might feel less exhausted these days.",
+   "vi": "Nếu tôi đã chăm sóc sức khỏe tốt hơn, thì dạo này có lẽ tôi đã cảm thấy ít kiệt sức hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "care",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "health",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "less",
+     "adverb"
+    ],
+    [
+     "exhausted",
+     "adjective"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "days",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I had taken",
+     "vi": "nếu tôi đã dành",
+     "role": "connector"
+    },
+    {
+     "en": "better care of my health",
+     "vi": "sự chăm sóc sức khỏe tốt hơn",
+     "role": "object"
+    },
+    {
+     "en": "I might feel",
+     "vi": "có lẽ tôi sẽ cảm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "less exhausted these days",
+     "vi": "ít kiệt sức hơn trong những ngày này",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "exhausted",
+     "vi": "kiệt sức",
+     "pos": "adjective"
+    },
+    {
+     "en": "health",
+     "vi": "sức khỏe",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had + V3 diễn tả giả định trái với quá khứ; might + V nguyên mẫu diễn tả trạng thái hiện tại có thể có."
+  },
+  {
+   "en": "If I were more confident, I would have applied for that scholarship last year.",
+   "vi": "Nếu tôi tự tin hơn, thì năm ngoái tôi đã nộp đơn xin học bổng đó rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "confident",
+     "adjective"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "applied",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "scholarship",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I were more confident",
+     "vi": "nếu tôi tự tin hơn",
+     "role": "connector"
+    },
+    {
+     "en": "I would have applied",
+     "vi": "tôi đã nộp đơn",
+     "role": "verb"
+    },
+    {
+     "en": "for that scholarship",
+     "vi": "xin học bổng đó",
+     "role": "adverbial"
+    },
+    {
+     "en": "last year",
+     "vi": "vào năm ngoái",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "confident",
+     "vi": "tự tin",
+     "pos": "adjective"
+    },
+    {
+     "en": "scholarship",
+     "vi": "học bổng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Were + tính từ diễn tả điều kiện giả định ở hiện tại; would have + V3 nêu kết quả trái với quá khứ."
+  },
+  {
+   "en": "If Lan spoke French, she would have enjoyed our trip to Paris much more.",
+   "vi": "Nếu Lan biết nói tiếng Pháp, thì cô ấy đã tận hưởng chuyến đi Paris của chúng tôi nhiều hơn rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "spoke",
+     "verb"
+    ],
+    [
+     "French",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "enjoyed",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "Paris",
+     "noun"
+    ],
+    [
+     "much",
+     "adverb"
+    ],
+    [
+     "more",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Lan spoke French",
+     "vi": "nếu Lan biết nói tiếng Pháp",
+     "role": "connector"
+    },
+    {
+     "en": "she would have enjoyed",
+     "vi": "cô ấy đã tận hưởng",
+     "role": "verb"
+    },
+    {
+     "en": "our trip to Paris",
+     "vi": "chuyến đi Paris của chúng tôi",
+     "role": "object"
+    },
+    {
+     "en": "much more",
+     "vi": "nhiều hơn rất nhiều",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enjoy",
+     "vi": "tận hưởng",
+     "pos": "verb"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Spoke (V2) diễn tả điều kiện không có thật ở hiện tại; would have + V3 diễn tả kết quả trong quá khứ."
+  },
+  {
+   "en": "If my brother weren't so stubborn, he would have listened to our advice yesterday.",
+   "vi": "Nếu anh trai tôi không quá bướng bỉnh, thì hôm qua anh ấy đã nghe lời khuyên của chúng tôi rồi.",
+   "accepted": [
+    "If my brother were not so stubborn, he would have listened to our advice yesterday."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "stubborn",
+     "adjective"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "listened",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "advice",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my brother weren't",
+     "vi": "nếu anh trai tôi không",
+     "role": "connector"
+    },
+    {
+     "en": "so stubborn",
+     "vi": "quá bướng bỉnh",
+     "role": "complement"
+    },
+    {
+     "en": "he would have listened",
+     "vi": "anh ấy đã lắng nghe",
+     "role": "verb"
+    },
+    {
+     "en": "to our advice yesterday",
+     "vi": "lời khuyên của chúng tôi hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stubborn",
+     "vi": "bướng bỉnh, cứng đầu",
+     "pos": "adjective"
+    },
+    {
+     "en": "advice",
+     "vi": "lời khuyên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Weren't + tính từ mô tả đặc điểm hiện tại; would have + V3 diễn tả hành động đã không xảy ra trong quá khứ."
+  },
+  {
+   "en": "If the manager trusted his team, he would have delegated more tasks during the project.",
+   "vi": "Nếu người quản lý tin tưởng đội ngũ của mình, thì ông ấy đã giao nhiều nhiệm vụ hơn trong dự án rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "trusted",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "delegated",
+     "verb"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "tasks",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "project",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the manager trusted",
+     "vi": "nếu người quản lý tin tưởng",
+     "role": "connector"
+    },
+    {
+     "en": "his team",
+     "vi": "đội ngũ của ông ấy",
+     "role": "object"
+    },
+    {
+     "en": "he would have delegated",
+     "vi": "ông ấy đã giao",
+     "role": "verb"
+    },
+    {
+     "en": "more tasks during the project",
+     "vi": "nhiều nhiệm vụ hơn trong dự án",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "delegate",
+     "vi": "ủy quyền, giao nhiệm vụ",
+     "pos": "verb"
+    },
+    {
+     "en": "task",
+     "vi": "nhiệm vụ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trusted (V2) diễn tả điều kiện hiện tại không có thật; would have + V3 nêu kết quả giả định trong quá khứ."
+  },
+  {
+   "en": "If I weren't afraid of flying, I would have visited my relatives in Australia.",
+   "vi": "Nếu tôi không sợ đi máy bay, thì tôi đã đến thăm họ hàng ở Úc rồi.",
+   "accepted": [
+    "If I were not afraid of flying, I would have visited my relatives in Australia."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "afraid",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "flying",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "relatives",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Australia",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I weren't afraid",
+     "vi": "nếu tôi không sợ",
+     "role": "connector"
+    },
+    {
+     "en": "of flying",
+     "vi": "việc đi máy bay",
+     "role": "complement"
+    },
+    {
+     "en": "I would have visited",
+     "vi": "tôi đã đến thăm",
+     "role": "verb"
+    },
+    {
+     "en": "my relatives in Australia",
+     "vi": "họ hàng của tôi ở Úc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "afraid",
+     "vi": "sợ hãi",
+     "pos": "adjective"
+    },
+    {
+     "en": "relative",
+     "vi": "họ hàng, người thân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Weren't + tính từ diễn tả tình trạng hiện tại; would have + V3 chỉ kết quả trái với quá khứ."
+  },
+  {
+   "en": "If she had more free time, she would have joined the volunteer programme last month.",
+   "vi": "Nếu cô ấy có nhiều thời gian rảnh hơn, thì tháng trước cô ấy đã tham gia chương trình tình nguyện rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "more",
+     "adjective"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "joined",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "volunteer",
+     "noun"
+    ],
+    [
+     "programme",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If she had",
+     "vi": "nếu cô ấy có",
+     "role": "connector"
+    },
+    {
+     "en": "more free time",
+     "vi": "nhiều thời gian rảnh hơn",
+     "role": "object"
+    },
+    {
+     "en": "she would have joined",
+     "vi": "cô ấy đã tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "the volunteer programme last month",
+     "vi": "chương trình tình nguyện vào tháng trước",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "volunteer",
+     "vi": "tình nguyện viên, tình nguyện",
+     "pos": "noun"
+    },
+    {
+     "en": "programme",
+     "vi": "chương trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had ở đây là động từ chính ở dạng V2, diễn tả điều kiện hiện tại; would have + V3 chỉ kết quả quá khứ."
+  },
+  {
+   "en": "If our neighbours were quieter, we would have slept better last night.",
+   "vi": "Nếu hàng xóm của chúng tôi yên tĩnh hơn, thì đêm qua chúng tôi đã ngủ ngon hơn rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "quieter",
+     "adjective"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "slept",
+     "verb"
+    ],
+    [
+     "better",
+     "adverb"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If our neighbours were",
+     "vi": "nếu hàng xóm của chúng tôi",
+     "role": "connector"
+    },
+    {
+     "en": "quieter",
+     "vi": "yên tĩnh hơn",
+     "role": "complement"
+    },
+    {
+     "en": "we would have slept",
+     "vi": "chúng tôi đã ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "better last night",
+     "vi": "ngon hơn vào đêm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Were + tính từ diễn tả giả định hiện tại; would have + V3 diễn tả kết quả không xảy ra trong quá khứ."
+  },
+  {
+   "en": "If you understood the instructions, you would have completed the form correctly yesterday.",
+   "vi": "Nếu bạn hiểu những hướng dẫn đó, thì hôm qua bạn đã hoàn thành biểu mẫu một cách chính xác rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "understood",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "instructions",
+     "noun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "completed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "form",
+     "noun"
+    ],
+    [
+     "correctly",
+     "adverb"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you understood",
+     "vi": "nếu bạn hiểu",
+     "role": "connector"
+    },
+    {
+     "en": "the instructions",
+     "vi": "những hướng dẫn đó",
+     "role": "object"
+    },
+    {
+     "en": "you would have completed",
+     "vi": "bạn đã hoàn thành",
+     "role": "verb"
+    },
+    {
+     "en": "the form correctly yesterday",
+     "vi": "biểu mẫu một cách chính xác hôm qua",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "instruction",
+     "vi": "hướng dẫn, chỉ dẫn",
+     "pos": "noun"
+    },
+    {
+     "en": "complete",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Understood (V2) diễn tả điều kiện hiện tại không có thật; would have + V3 nêu kết quả trong quá khứ."
+  },
+  {
+   "en": "If the road weren't so dangerous, we would have driven there after dark.",
+   "vi": "Nếu con đường không nguy hiểm đến thế, thì chúng tôi đã lái xe đến đó sau khi trời tối rồi.",
+   "accepted": [
+    "If the road were not so dangerous, we would have driven there after dark."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "road",
+     "noun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "dangerous",
+     "adjective"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "driven",
+     "verb"
+    ],
+    [
+     "there",
+     "adverb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "dark",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the road weren't",
+     "vi": "nếu con đường không",
+     "role": "connector"
+    },
+    {
+     "en": "so dangerous",
+     "vi": "nguy hiểm đến thế",
+     "role": "complement"
+    },
+    {
+     "en": "we would have driven",
+     "vi": "chúng tôi đã lái xe",
+     "role": "verb"
+    },
+    {
+     "en": "there after dark",
+     "vi": "đến đó sau khi trời tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dangerous",
+     "vi": "nguy hiểm",
+     "pos": "adjective"
+    },
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    }
+   ],
+   "note": "Weren't + tính từ nêu điều kiện trái với hiện tại; would have + V3 diễn tả hành động đã không xảy ra."
+  },
+  {
+   "en": "If I knew how to swim, I would have joined you at the beach yesterday.",
+   "vi": "Nếu tôi biết bơi, thì hôm qua tôi đã tham gia cùng các bạn ở bãi biển rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "knew",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "swim",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "joined",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I knew",
+     "vi": "nếu tôi biết",
+     "role": "connector"
+    },
+    {
+     "en": "how to swim",
+     "vi": "cách bơi",
+     "role": "object"
+    },
+    {
+     "en": "I would have joined",
+     "vi": "tôi đã tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "you at the beach yesterday",
+     "vi": "cùng các bạn ở bãi biển hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "swim",
+     "vi": "bơi",
+     "pos": "verb"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Knew (V2) giả định một khả năng hiện tại không có thật; would have + V3 nêu kết quả quá khứ."
+  },
+  {
+   "en": "If the children were more responsible, their parents wouldn't have cancelled the camping trip.",
+   "vi": "Nếu bọn trẻ có trách nhiệm hơn, thì bố mẹ chúng đã không hủy chuyến cắm trại rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "responsible",
+     "adjective"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "cancelled",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "camping",
+     "noun"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the children were",
+     "vi": "nếu bọn trẻ",
+     "role": "connector"
+    },
+    {
+     "en": "more responsible",
+     "vi": "có trách nhiệm hơn",
+     "role": "complement"
+    },
+    {
+     "en": "their parents wouldn't have cancelled",
+     "vi": "bố mẹ chúng đã không hủy",
+     "role": "verb"
+    },
+    {
+     "en": "the camping trip",
+     "vi": "chuyến cắm trại",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "responsible",
+     "vi": "có trách nhiệm",
+     "pos": "adjective"
+    },
+    {
+     "en": "cancel",
+     "vi": "hủy bỏ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Were + tính từ mô tả điều kiện hiện tại giả định; wouldn't have + V3 diễn tả kết quả trái với quá khứ."
+  },
+  {
+   "en": "If he weren't allergic to seafood, he would have tried the local dishes during our holiday.",
+   "vi": "Nếu anh ấy không bị dị ứng hải sản, thì anh ấy đã thử các món ăn địa phương trong kỳ nghỉ của chúng tôi rồi.",
+   "accepted": [
+    "If he were not allergic to seafood, he would have tried the local dishes during our holiday."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "allergic",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "seafood",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "dishes",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If he weren't allergic",
+     "vi": "nếu anh ấy không bị dị ứng",
+     "role": "connector"
+    },
+    {
+     "en": "to seafood",
+     "vi": "với hải sản",
+     "role": "complement"
+    },
+    {
+     "en": "he would have tried",
+     "vi": "anh ấy đã thử",
+     "role": "verb"
+    },
+    {
+     "en": "the local dishes",
+     "vi": "các món ăn địa phương",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "allergic",
+     "vi": "bị dị ứng",
+     "pos": "adjective"
+    },
+    {
+     "en": "seafood",
+     "vi": "hải sản",
+     "pos": "noun"
+    }
+   ],
+   "note": "Weren't + tính từ diễn tả tình trạng hiện tại giả định; would have + V3 chỉ kết quả trong quá khứ."
+  },
+  {
+   "en": "If you were less distracted, would you have noticed the warning sign?",
+   "vi": "Nếu bạn ít mất tập trung hơn, thì bạn đã nhận thấy biển cảnh báo chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "less",
+     "adverb"
+    ],
+    [
+     "distracted",
+     "adjective"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "warning",
+     "noun"
+    ],
+    [
+     "sign",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you were less distracted",
+     "vi": "nếu bạn ít mất tập trung hơn",
+     "role": "connector"
+    },
+    {
+     "en": "would you have noticed",
+     "vi": "liệu bạn đã nhận thấy",
+     "role": "question"
+    },
+    {
+     "en": "the warning sign",
+     "vi": "biển cảnh báo",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "distracted",
+     "vi": "mất tập trung",
+     "pos": "adjective"
+    },
+    {
+     "en": "warning",
+     "vi": "cảnh báo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Were + tính từ diễn tả điều kiện hiện tại; would + have + V3 tạo câu hỏi về kết quả trái với quá khứ."
+  },
+  {
+   "en": "If our internet connection were faster, we would have finished the online exam on time.",
+   "vi": "Nếu kết nối Internet của chúng tôi nhanh hơn, thì chúng tôi đã hoàn thành bài thi trực tuyến đúng giờ rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "connection",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "faster",
+     "adjective"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "exam",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "time",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If our internet connection",
+     "vi": "nếu kết nối Internet của chúng tôi",
+     "role": "connector"
+    },
+    {
+     "en": "were faster",
+     "vi": "nhanh hơn",
+     "role": "verb"
+    },
+    {
+     "en": "we would have finished",
+     "vi": "chúng tôi đã hoàn thành",
+     "role": "verb"
+    },
+    {
+     "en": "the online exam on time",
+     "vi": "bài thi trực tuyến đúng giờ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "connection",
+     "vi": "kết nối",
+     "pos": "noun"
+    },
+    {
+     "en": "online",
+     "vi": "trực tuyến",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Were + tính từ nêu giả định về hiện tại; would have + V3 diễn tả kết quả đã không đạt được trong quá khứ."
+  },
+  {
+   "en": "If I weren't such a light sleeper, I would have stayed at your house last night.",
+   "vi": "Nếu tôi không phải là người dễ tỉnh giấc như vậy, thì đêm qua tôi đã ở lại nhà bạn rồi.",
+   "accepted": [
+    "If I were not such a light sleeper, I would have stayed at your house last night."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "such",
+     "determiner"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "light",
+     "adjective"
+    ],
+    [
+     "sleeper",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "stayed",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I weren't",
+     "vi": "nếu tôi không phải là",
+     "role": "connector"
+    },
+    {
+     "en": "such a light sleeper",
+     "vi": "một người dễ tỉnh giấc như vậy",
+     "role": "complement"
+    },
+    {
+     "en": "I would have stayed",
+     "vi": "tôi đã ở lại",
+     "role": "verb"
+    },
+    {
+     "en": "at your house last night",
+     "vi": "ở nhà bạn vào đêm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sleeper",
+     "vi": "người ngủ",
+     "pos": "noun"
+    },
+    {
+     "en": "light",
+     "vi": "nhẹ, dễ tỉnh giấc",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Weren't + cụm danh từ mô tả đặc điểm hiện tại; would have + V3 diễn tả kết quả giả định trong quá khứ."
+  }
+ ]
+}

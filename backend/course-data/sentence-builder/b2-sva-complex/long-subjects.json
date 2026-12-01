@@ -1,0 +1,1976 @@
+{
+ "point": "b2-sva-complex",
+ "lesson": "long-subjects",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "The list of ingredients on the kitchen shelf is missing two essential items.",
+   "vi": "Danh sách các nguyên liệu trên kệ bếp đang thiếu hai món thiết yếu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "list",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "ingredients",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "shelf",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "missing",
+     "adjective"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "essential",
+     "adjective"
+    ],
+    [
+     "items",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The list of ingredients",
+     "vi": "Danh sách các nguyên liệu",
+     "role": "subject"
+    },
+    {
+     "en": "on the kitchen shelf",
+     "vi": "trên kệ bếp",
+     "role": "adverbial"
+    },
+    {
+     "en": "is missing",
+     "vi": "đang thiếu",
+     "role": "verb"
+    },
+    {
+     "en": "two essential items",
+     "vi": "hai món thiết yếu",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "ingredient",
+     "vi": "nguyên liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "essential",
+     "vi": "thiết yếu",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Động từ is chia theo danh từ chính list ở số ít, không theo ingredients ở số nhiều."
+  },
+  {
+   "en": "The results of the recent survey are surprising to most employees.",
+   "vi": "Kết quả của cuộc khảo sát gần đây khiến hầu hết nhân viên ngạc nhiên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "results",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "recent",
+     "adjective"
+    ],
+    [
+     "survey",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "surprising",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "most",
+     "determiner"
+    ],
+    [
+     "employees",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The results of the recent survey",
+     "vi": "Kết quả của cuộc khảo sát gần đây",
+     "role": "subject"
+    },
+    {
+     "en": "are surprising",
+     "vi": "gây ngạc nhiên",
+     "role": "verb"
+    },
+    {
+     "en": "to most employees",
+     "vi": "đối với hầu hết nhân viên",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "survey",
+     "vi": "cuộc khảo sát",
+     "pos": "noun"
+    },
+    {
+     "en": "employee",
+     "vi": "nhân viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ chính results ở số nhiều nên động từ phải là are, dù survey đứng gần hơn."
+  },
+  {
+   "en": "The manager, along with two senior colleagues, is attending the international conference.",
+   "vi": "Người quản lý, cùng với hai đồng nghiệp cấp cao, đang tham dự hội nghị quốc tế.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "along",
+     "adverb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "senior",
+     "adjective"
+    ],
+    [
+     "colleagues",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "attending",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "international",
+     "adjective"
+    ],
+    [
+     "conference",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The manager",
+     "vi": "Người quản lý",
+     "role": "subject"
+    },
+    {
+     "en": "along with two senior colleagues",
+     "vi": "cùng với hai đồng nghiệp cấp cao",
+     "role": "connector"
+    },
+    {
+     "en": "is attending",
+     "vi": "đang tham dự",
+     "role": "verb"
+    },
+    {
+     "en": "the international conference",
+     "vi": "hội nghị quốc tế",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "senior",
+     "vi": "cấp cao",
+     "pos": "adjective"
+    },
+    {
+     "en": "conference",
+     "vi": "hội nghị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Cụm along with không làm thay đổi chủ ngữ chính manager ở số ít, nên dùng is."
+  },
+  {
+   "en": "The quality of the vegetables sold at this market has improved considerably.",
+   "vi": "Chất lượng của các loại rau được bán ở khu chợ này đã cải thiện đáng kể.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "quality",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "sold",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "improved",
+     "verb"
+    ],
+    [
+     "considerably",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The quality of the vegetables",
+     "vi": "Chất lượng của các loại rau",
+     "role": "subject"
+    },
+    {
+     "en": "sold at this market",
+     "vi": "được bán ở khu chợ này",
+     "role": "adverbial"
+    },
+    {
+     "en": "has improved",
+     "vi": "đã cải thiện",
+     "role": "verb"
+    },
+    {
+     "en": "considerably",
+     "vi": "đáng kể",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "quality",
+     "vi": "chất lượng",
+     "pos": "noun"
+    },
+    {
+     "en": "considerably",
+     "vi": "đáng kể",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Danh từ chính quality là số ít nên dùng has, dù vegetables là danh từ số nhiều."
+  },
+  {
+   "en": "The students in the advanced English class are preparing for their final presentations.",
+   "vi": "Các học sinh trong lớp tiếng Anh nâng cao đang chuẩn bị cho những bài thuyết trình cuối kỳ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "advanced",
+     "adjective"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "class",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "presentations",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The students in the advanced English class",
+     "vi": "Các học sinh trong lớp tiếng Anh nâng cao",
+     "role": "subject"
+    },
+    {
+     "en": "are preparing",
+     "vi": "đang chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "for their final presentations",
+     "vi": "cho những bài thuyết trình cuối kỳ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "advanced",
+     "vi": "nâng cao",
+     "pos": "adjective"
+    },
+    {
+     "en": "presentation",
+     "vi": "bài thuyết trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ chính students là số nhiều nên dùng are, không chia theo class ở cuối cụm."
+  },
+  {
+   "en": "The cost of repairing the damaged equipment is higher than we expected.",
+   "vi": "Chi phí sửa chữa thiết bị bị hỏng cao hơn mức chúng tôi đã dự kiến.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "cost",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "repairing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "damaged",
+     "adjective"
+    ],
+    [
+     "equipment",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "higher",
+     "adjective"
+    ],
+    [
+     "than",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "expected",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The cost of repairing the damaged equipment",
+     "vi": "Chi phí sửa chữa thiết bị bị hỏng",
+     "role": "subject"
+    },
+    {
+     "en": "is higher",
+     "vi": "cao hơn",
+     "role": "verb"
+    },
+    {
+     "en": "than we expected",
+     "vi": "so với mức chúng tôi dự kiến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "equipment",
+     "vi": "thiết bị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Cost là danh từ chính số ít nên động từ là is, dù equipment đứng ngay trước động từ."
+  },
+  {
+   "en": "The photographs from our family holiday, together with the old letters, are stored upstairs.",
+   "vi": "Những bức ảnh từ kỳ nghỉ gia đình, cùng với những lá thư cũ, đang được cất trên tầng trên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "photographs",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "holiday",
+     "noun"
+    ],
+    [
+     "together",
+     "adverb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "letters",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "stored",
+     "verb"
+    ],
+    [
+     "upstairs",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The photographs from our family holiday",
+     "vi": "Những bức ảnh từ kỳ nghỉ gia đình",
+     "role": "subject"
+    },
+    {
+     "en": "together with the old letters",
+     "vi": "cùng với những lá thư cũ",
+     "role": "connector"
+    },
+    {
+     "en": "are stored",
+     "vi": "đang được cất giữ",
+     "role": "verb"
+    },
+    {
+     "en": "upstairs",
+     "vi": "trên tầng trên",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "photograph",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "upstairs",
+     "vi": "trên tầng trên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Photographs là danh từ chính số nhiều nên dùng are; cụm together with không quyết định sự hòa hợp."
+  },
+  {
+   "en": "The teacher, as well as several parents, is concerned about the sudden change in schedule.",
+   "vi": "Giáo viên, cũng như một vài phụ huynh, đang lo ngại về sự thay đổi lịch trình đột ngột.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "well",
+     "adverb"
+    ],
+    [
+     "as",
+     "conjunction"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "concerned",
+     "adjective"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sudden",
+     "adjective"
+    ],
+    [
+     "change",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "schedule",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The teacher",
+     "vi": "Giáo viên",
+     "role": "subject"
+    },
+    {
+     "en": "as well as several parents",
+     "vi": "cũng như một vài phụ huynh",
+     "role": "connector"
+    },
+    {
+     "en": "is concerned",
+     "vi": "đang lo ngại",
+     "role": "verb"
+    },
+    {
+     "en": "about the sudden change in schedule",
+     "vi": "về sự thay đổi lịch trình đột ngột",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "concerned",
+     "vi": "lo ngại",
+     "pos": "adjective"
+    },
+    {
+     "en": "schedule",
+     "vi": "lịch trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Chủ ngữ chính teacher ở số ít nên dùng is, không dùng are theo parents."
+  },
+  {
+   "en": "The benefits of regular exercise for older adults are often underestimated.",
+   "vi": "Những lợi ích của việc tập thể dục thường xuyên đối với người lớn tuổi thường bị đánh giá thấp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "benefits",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "regular",
+     "adjective"
+    ],
+    [
+     "exercise",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "older",
+     "adjective"
+    ],
+    [
+     "adults",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "underestimated",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The benefits of regular exercise",
+     "vi": "Những lợi ích của việc tập thể dục thường xuyên",
+     "role": "subject"
+    },
+    {
+     "en": "for older adults",
+     "vi": "đối với người lớn tuổi",
+     "role": "adverbial"
+    },
+    {
+     "en": "are often underestimated",
+     "vi": "thường bị đánh giá thấp",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "benefit",
+     "vi": "lợi ích",
+     "pos": "noun"
+    },
+    {
+     "en": "underestimate",
+     "vi": "đánh giá thấp",
+     "pos": "verb"
+    }
+   ],
+   "note": "Benefits là danh từ chính số nhiều nên dùng are, dù exercise là danh từ không đếm được."
+  },
+  {
+   "en": "The percentage of students who commute by bus is increasing every semester.",
+   "vi": "Tỷ lệ học sinh đi học bằng xe buýt đang tăng lên sau mỗi học kỳ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "percentage",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "commute",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "increasing",
+     "verb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "semester",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The percentage of students",
+     "vi": "Tỷ lệ học sinh",
+     "role": "subject"
+    },
+    {
+     "en": "who commute by bus",
+     "vi": "những người đi học bằng xe buýt",
+     "role": "adverbial"
+    },
+    {
+     "en": "is increasing",
+     "vi": "đang tăng lên",
+     "role": "verb"
+    },
+    {
+     "en": "every semester",
+     "vi": "mỗi học kỳ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "percentage",
+     "vi": "tỷ lệ phần trăm",
+     "pos": "noun"
+    },
+    {
+     "en": "commute",
+     "vi": "đi lại thường xuyên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Percentage là danh từ chính số ít nên dùng is, dù students trong cụm of ở số nhiều."
+  },
+  {
+   "en": "The package of documents required for the visa application was delivered this morning.",
+   "vi": "Bộ hồ sơ cần thiết cho đơn xin thị thực đã được giao vào sáng nay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "package",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "documents",
+     "noun"
+    ],
+    [
+     "required",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "visa",
+     "noun"
+    ],
+    [
+     "application",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "delivered",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The package of documents",
+     "vi": "Bộ hồ sơ tài liệu",
+     "role": "subject"
+    },
+    {
+     "en": "required for the visa application",
+     "vi": "cần thiết cho đơn xin thị thực",
+     "role": "adverbial"
+    },
+    {
+     "en": "was delivered",
+     "vi": "đã được giao",
+     "role": "verb"
+    },
+    {
+     "en": "this morning",
+     "vi": "vào sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "package",
+     "vi": "bộ hồ sơ",
+     "pos": "noun"
+    },
+    {
+     "en": "application",
+     "vi": "đơn đăng ký",
+     "pos": "noun"
+    }
+   ],
+   "note": "Package là danh từ chính số ít nên dùng was, không chia theo documents."
+  },
+  {
+   "en": "Are the instructions on the back of the medicine bottle clear enough for everyone?",
+   "vi": "Những hướng dẫn ở mặt sau chai thuốc có đủ rõ ràng cho mọi người không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "instructions",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "back",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ],
+    [
+     "bottle",
+     "noun"
+    ],
+    [
+     "clear",
+     "adjective"
+    ],
+    [
+     "enough",
+     "adverb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "everyone",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are",
+     "vi": "Có phải",
+     "role": "question"
+    },
+    {
+     "en": "the instructions on the back of the medicine bottle",
+     "vi": "những hướng dẫn ở mặt sau chai thuốc",
+     "role": "subject"
+    },
+    {
+     "en": "clear enough",
+     "vi": "đủ rõ ràng",
+     "role": "complement"
+    },
+    {
+     "en": "for everyone",
+     "vi": "cho mọi người",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "instruction",
+     "vi": "hướng dẫn",
+     "pos": "noun"
+    },
+    {
+     "en": "medicine",
+     "vi": "thuốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Instructions là danh từ chính số nhiều nên câu hỏi đảo trợ động từ Are lên đầu."
+  },
+  {
+   "en": "The impact of rising housing prices on young families is becoming increasingly serious.",
+   "vi": "Tác động của giá nhà đang tăng đối với các gia đình trẻ đang ngày càng trở nên nghiêm trọng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "impact",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "rising",
+     "adjective"
+    ],
+    [
+     "housing",
+     "noun"
+    ],
+    [
+     "prices",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "young",
+     "adjective"
+    ],
+    [
+     "families",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "becoming",
+     "verb"
+    ],
+    [
+     "increasingly",
+     "adverb"
+    ],
+    [
+     "serious",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The impact of rising housing prices",
+     "vi": "Tác động của giá nhà đang tăng",
+     "role": "subject"
+    },
+    {
+     "en": "on young families",
+     "vi": "đối với các gia đình trẻ",
+     "role": "adverbial"
+    },
+    {
+     "en": "is becoming",
+     "vi": "đang trở nên",
+     "role": "verb"
+    },
+    {
+     "en": "increasingly serious",
+     "vi": "ngày càng nghiêm trọng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "impact",
+     "vi": "tác động",
+     "pos": "noun"
+    },
+    {
+     "en": "increasingly",
+     "vi": "ngày càng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Impact là danh từ chính số ít nên dùng is, dù prices và families đều ở số nhiều."
+  },
+  {
+   "en": "My brother, despite his demanding work schedule, is planning a short trip abroad.",
+   "vi": "Anh trai tôi, bất chấp lịch làm việc bận rộn, đang lên kế hoạch cho một chuyến đi ngắn ra nước ngoài.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "despite",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "demanding",
+     "adjective"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "schedule",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "planning",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "Anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "despite his demanding work schedule",
+     "vi": "bất chấp lịch làm việc bận rộn",
+     "role": "connector"
+    },
+    {
+     "en": "is planning",
+     "vi": "đang lên kế hoạch",
+     "role": "verb"
+    },
+    {
+     "en": "a short trip abroad",
+     "vi": "một chuyến đi ngắn ra nước ngoài",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "demanding",
+     "vi": "đòi hỏi nhiều thời gian và công sức",
+     "pos": "adjective"
+    },
+    {
+     "en": "abroad",
+     "vi": "ra nước ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Brother là danh từ chính số ít; cụm chen giữa despite his demanding work schedule không ảnh hưởng đến is."
+  },
+  {
+   "en": "The number of complaints about the new transport service has fallen since last month.",
+   "vi": "Số lượng khiếu nại về dịch vụ giao thông mới đã giảm kể từ tháng trước.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "complaints",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "transport",
+     "noun"
+    ],
+    [
+     "service",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "fallen",
+     "verb"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The number of complaints",
+     "vi": "Số lượng khiếu nại",
+     "role": "subject"
+    },
+    {
+     "en": "about the new transport service",
+     "vi": "về dịch vụ giao thông mới",
+     "role": "adverbial"
+    },
+    {
+     "en": "has fallen",
+     "vi": "đã giảm",
+     "role": "verb"
+    },
+    {
+     "en": "since last month",
+     "vi": "kể từ tháng trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "complaint",
+     "vi": "lời khiếu nại",
+     "pos": "noun"
+    },
+    {
+     "en": "transport",
+     "vi": "giao thông vận tải",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong cấu trúc này, number là danh từ chính số ít nên dùng has, không dùng have theo complaints."
+  },
+  {
+   "en": "The paintings in the hallway, including the one from my grandmother, look remarkably realistic.",
+   "vi": "Những bức tranh trong hành lang, bao gồm cả bức do bà tôi tặng, trông chân thực đến kinh ngạc.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "paintings",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hallway",
+     "noun"
+    ],
+    [
+     "including",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "one",
+     "pronoun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "remarkably",
+     "adverb"
+    ],
+    [
+     "realistic",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The paintings in the hallway",
+     "vi": "Những bức tranh trong hành lang",
+     "role": "subject"
+    },
+    {
+     "en": "including the one from my grandmother",
+     "vi": "bao gồm cả bức do bà tôi tặng",
+     "role": "connector"
+    },
+    {
+     "en": "look remarkably realistic",
+     "vi": "trông chân thực đến kinh ngạc",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "hallway",
+     "vi": "hành lang",
+     "pos": "noun"
+    },
+    {
+     "en": "remarkably",
+     "vi": "đáng kinh ngạc",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Paintings là danh từ chính số nhiều nên dùng look, không chia theo one đứng gần động từ."
+  },
+  {
+   "en": "Why is the battery in my old laptop losing power so quickly?",
+   "vi": "Tại sao pin trong chiếc máy tính xách tay cũ của tôi lại đang hết điện nhanh như vậy?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "battery",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "losing",
+     "verb"
+    ],
+    [
+     "power",
+     "noun"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "quickly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "Tại sao",
+     "role": "question"
+    },
+    {
+     "en": "is",
+     "vi": "có phải đang",
+     "role": "question"
+    },
+    {
+     "en": "the battery in my old laptop",
+     "vi": "pin trong chiếc máy tính xách tay cũ của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "losing power so quickly",
+     "vi": "đang hết điện nhanh như vậy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "battery",
+     "vi": "pin",
+     "pos": "noun"
+    },
+    {
+     "en": "quickly",
+     "vi": "nhanh chóng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Battery là danh từ chính số ít nên câu hỏi dùng is, không chia theo laptop hay danh từ khác trong cụm."
+  },
+  {
+   "en": "The captain of the two competing teams, together with his assistant, was interviewed after the match.",
+   "vi": "Đội trưởng của hai đội đang thi đấu, cùng với trợ lý của mình, đã được phỏng vấn sau trận đấu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "captain",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "competing",
+     "adjective"
+    ],
+    [
+     "teams",
+     "noun"
+    ],
+    [
+     "together",
+     "adverb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "assistant",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "interviewed",
+     "verb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "match",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The captain of the two competing teams",
+     "vi": "Đội trưởng của hai đội đang thi đấu",
+     "role": "subject"
+    },
+    {
+     "en": "together with his assistant",
+     "vi": "cùng với trợ lý của mình",
+     "role": "connector"
+    },
+    {
+     "en": "was interviewed",
+     "vi": "đã được phỏng vấn",
+     "role": "verb"
+    },
+    {
+     "en": "after the match",
+     "vi": "sau trận đấu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "captain",
+     "vi": "đội trưởng",
+     "pos": "noun"
+    },
+    {
+     "en": "competing",
+     "vi": "đang cạnh tranh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Captain là danh từ chính số ít nên dùng was; teams và assistant nằm trong các cụm bổ sung."
+  },
+  {
+   "en": "The reasons for delaying the construction project are still unclear to local residents.",
+   "vi": "Những lý do trì hoãn dự án xây dựng vẫn chưa rõ ràng đối với cư dân địa phương.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "reasons",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "delaying",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "construction",
+     "noun"
+    ],
+    [
+     "project",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "unclear",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "residents",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The reasons for delaying the construction project",
+     "vi": "Những lý do trì hoãn dự án xây dựng",
+     "role": "subject"
+    },
+    {
+     "en": "are still unclear",
+     "vi": "vẫn chưa rõ ràng",
+     "role": "verb"
+    },
+    {
+     "en": "to local residents",
+     "vi": "đối với cư dân địa phương",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "delay",
+     "vi": "trì hoãn",
+     "pos": "verb"
+    },
+    {
+     "en": "construction",
+     "vi": "sự xây dựng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Reasons là danh từ chính số nhiều nên dùng are, không chia theo project ở gần động từ hơn."
+  },
+  {
+   "en": "A detailed report on the effects of air pollution has been sent to the health department.",
+   "vi": "Một báo cáo chi tiết về những ảnh hưởng của ô nhiễm không khí đã được gửi đến sở y tế.",
+   "accepted": [],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "detailed",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "effects",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "air",
+     "noun"
+    ],
+    [
+     "pollution",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "sent",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "health",
+     "noun"
+    ],
+    [
+     "department",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A detailed report",
+     "vi": "Một báo cáo chi tiết",
+     "role": "subject"
+    },
+    {
+     "en": "on the effects of air pollution",
+     "vi": "về những ảnh hưởng của ô nhiễm không khí",
+     "role": "adverbial"
+    },
+    {
+     "en": "has been sent",
+     "vi": "đã được gửi",
+     "role": "verb"
+    },
+    {
+     "en": "to the health department",
+     "vi": "đến sở y tế",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "detailed",
+     "vi": "chi tiết",
+     "pos": "adjective"
+    },
+    {
+     "en": "pollution",
+     "vi": "sự ô nhiễm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Report là danh từ chính số ít nên dùng has, dù effects và pollution xuất hiện trong cụm chen giữa."
+  },
+  {
+   "en": "The houses near the river, despite recent improvements to the drainage system, remain vulnerable to flooding.",
+   "vi": "Những ngôi nhà gần con sông, bất chấp những cải thiện gần đây đối với hệ thống thoát nước, vẫn dễ bị ngập lụt.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "houses",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "river",
+     "noun"
+    ],
+    [
+     "despite",
+     "preposition"
+    ],
+    [
+     "recent",
+     "adjective"
+    ],
+    [
+     "improvements",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "drainage",
+     "noun"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "remain",
+     "verb"
+    ],
+    [
+     "vulnerable",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "flooding",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The houses near the river",
+     "vi": "Những ngôi nhà gần con sông",
+     "role": "subject"
+    },
+    {
+     "en": "despite recent improvements to the drainage system",
+     "vi": "bất chấp những cải thiện gần đây đối với hệ thống thoát nước",
+     "role": "connector"
+    },
+    {
+     "en": "remain vulnerable",
+     "vi": "vẫn dễ bị ảnh hưởng",
+     "role": "verb"
+    },
+    {
+     "en": "to flooding",
+     "vi": "bởi tình trạng ngập lụt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "drainage",
+     "vi": "sự thoát nước",
+     "pos": "noun"
+    },
+    {
+     "en": "vulnerable",
+     "vi": "dễ bị tổn thương hoặc ảnh hưởng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Houses là danh từ chính số nhiều nên dùng remain, không chia theo system ở cuối cụm chen giữa."
+  }
+ ]
+}

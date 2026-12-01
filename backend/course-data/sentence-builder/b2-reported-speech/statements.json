@@ -1,0 +1,1662 @@
+{
+ "point": "b2-reported-speech",
+ "lesson": "statements",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "Maya said that she was exhausted then.",
+   "vi": "Maya nói rằng lúc đó cô ấy đã kiệt sức.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Maya",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "exhausted",
+     "adjective"
+    ],
+    [
+     "then",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Maya said",
+     "vi": "Maya nói",
+     "role": "verb"
+    },
+    {
+     "en": "that she was exhausted",
+     "vi": "rằng cô ấy đã kiệt sức",
+     "role": "object"
+    },
+    {
+     "en": "then",
+     "vi": "lúc đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "exhausted",
+     "vi": "kiệt sức",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Am chuyển thành was khi tường thuật ở quá khứ; I đổi thành she và now đổi thành then."
+  },
+  {
+   "en": "Dad told us he would collect the parcel the next day.",
+   "vi": "Bố nói với chúng tôi rằng ông ấy sẽ lấy bưu kiện vào ngày hôm sau.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "collect",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "parcel",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad told us",
+     "vi": "Bố nói với chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "he would collect",
+     "vi": "ông ấy sẽ lấy",
+     "role": "verb"
+    },
+    {
+     "en": "the parcel",
+     "vi": "bưu kiện",
+     "role": "object"
+    },
+    {
+     "en": "the next day",
+     "vi": "vào ngày hôm sau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "collect",
+     "vi": "lấy, nhận",
+     "pos": "verb"
+    },
+    {
+     "en": "parcel",
+     "vi": "bưu kiện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will chuyển thành would; tomorrow đổi thành the next day khi tường thuật ở quá khứ."
+  },
+  {
+   "en": "Lan said she had submitted the form the day before.",
+   "vi": "Lan nói rằng cô ấy đã nộp biểu mẫu vào ngày hôm trước rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "submitted",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "form",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "before",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan said",
+     "vi": "Lan nói",
+     "role": "verb"
+    },
+    {
+     "en": "she had submitted",
+     "vi": "cô ấy đã nộp",
+     "role": "verb"
+    },
+    {
+     "en": "the form",
+     "vi": "biểu mẫu",
+     "role": "object"
+    },
+    {
+     "en": "the day before",
+     "vi": "vào ngày hôm trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "submit",
+     "vi": "nộp",
+     "pos": "verb"
+    },
+    {
+     "en": "form",
+     "vi": "biểu mẫu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành chuyển thành quá khứ hoàn thành: have submitted thành had submitted."
+  },
+  {
+   "en": "The guide told visitors that the museum was closed that day.",
+   "vi": "Hướng dẫn viên nói với khách tham quan rằng bảo tàng đóng cửa vào ngày hôm đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "guide",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "visitors",
+     "noun"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "closed",
+     "adjective"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The guide told visitors",
+     "vi": "Hướng dẫn viên nói với khách tham quan",
+     "role": "verb"
+    },
+    {
+     "en": "the museum was closed",
+     "vi": "bảo tàng đã đóng cửa",
+     "role": "complement"
+    },
+    {
+     "en": "that day",
+     "vi": "vào ngày hôm đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "guide",
+     "vi": "hướng dẫn viên",
+     "pos": "noun"
+    },
+    {
+     "en": "visitor",
+     "vi": "khách tham quan",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is chuyển thành was; today đổi thành that day trong câu tường thuật."
+  },
+  {
+   "en": "Tom said he had never tried kayaking before.",
+   "vi": "Tom nói rằng trước đó anh ấy chưa bao giờ thử chèo thuyền kayak.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "kayaking",
+     "noun"
+    ],
+    [
+     "before",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom said",
+     "vi": "Tom nói",
+     "role": "verb"
+    },
+    {
+     "en": "he had never tried",
+     "vi": "anh ấy chưa bao giờ thử",
+     "role": "verb"
+    },
+    {
+     "en": "kayaking",
+     "vi": "chèo thuyền kayak",
+     "role": "object"
+    },
+    {
+     "en": "before",
+     "vi": "trước đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "kayaking",
+     "vi": "môn chèo thuyền kayak",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành chuyển thành quá khứ hoàn thành: have never tried thành had never tried."
+  },
+  {
+   "en": "Anna told me she was waiting for a taxi there.",
+   "vi": "Anna nói với tôi rằng lúc đó cô ấy đang đợi taxi ở đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "taxi",
+     "noun"
+    ],
+    [
+     "there",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna told me",
+     "vi": "Anna nói với tôi",
+     "role": "verb"
+    },
+    {
+     "en": "she was waiting",
+     "vi": "cô ấy đang đợi",
+     "role": "verb"
+    },
+    {
+     "en": "for a taxi",
+     "vi": "một chiếc taxi",
+     "role": "object"
+    },
+    {
+     "en": "there",
+     "vi": "ở đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wait",
+     "vi": "chờ đợi",
+     "pos": "verb"
+    },
+    {
+     "en": "taxi",
+     "vi": "xe taxi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại tiếp diễn chuyển thành quá khứ tiếp diễn: am waiting thành was waiting; here đổi thành there."
+  },
+  {
+   "en": "My manager said the deadline would move to Friday the following week.",
+   "vi": "Quản lý của tôi nói rằng hạn chót sẽ được chuyển sang thứ Sáu của tuần kế tiếp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "deadline",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "following",
+     "adjective"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My manager said",
+     "vi": "Quản lý của tôi nói",
+     "role": "verb"
+    },
+    {
+     "en": "the deadline would move",
+     "vi": "hạn chót sẽ được chuyển",
+     "role": "verb"
+    },
+    {
+     "en": "to Friday",
+     "vi": "sang thứ Sáu",
+     "role": "adverbial"
+    },
+    {
+     "en": "the following week",
+     "vi": "vào tuần kế tiếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "deadline",
+     "vi": "hạn chót",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will chuyển thành would; next week đổi thành the following week."
+  },
+  {
+   "en": "The nurse told him his temperature had risen since that morning.",
+   "vi": "Y tá nói với anh ấy rằng nhiệt độ cơ thể của anh ấy đã tăng từ sáng hôm đó rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "temperature",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "risen",
+     "verb"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse told him",
+     "vi": "Y tá nói với anh ấy",
+     "role": "verb"
+    },
+    {
+     "en": "his temperature had risen",
+     "vi": "nhiệt độ cơ thể của anh ấy đã tăng",
+     "role": "verb"
+    },
+    {
+     "en": "since that morning",
+     "vi": "từ sáng hôm đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "temperature",
+     "vi": "nhiệt độ",
+     "pos": "noun"
+    },
+    {
+     "en": "rise",
+     "vi": "tăng lên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại hoàn thành chuyển thành quá khứ hoàn thành: has risen thành had risen."
+  },
+  {
+   "en": "Our neighbour said the builders were repairing her roof that week.",
+   "vi": "Hàng xóm của chúng tôi nói rằng những người thợ xây đang sửa mái nhà của bà ấy trong tuần đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbour",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "builders",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "repairing",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "roof",
+     "noun"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbour said",
+     "vi": "Hàng xóm của chúng tôi nói",
+     "role": "verb"
+    },
+    {
+     "en": "the builders were repairing",
+     "vi": "những người thợ xây đang sửa",
+     "role": "verb"
+    },
+    {
+     "en": "her roof",
+     "vi": "mái nhà của bà ấy",
+     "role": "object"
+    },
+    {
+     "en": "that week",
+     "vi": "trong tuần đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "builder",
+     "vi": "thợ xây",
+     "pos": "noun"
+    },
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại tiếp diễn chuyển thành quá khứ tiếp diễn; my đổi thành her và this week đổi thành that week."
+  },
+  {
+   "en": "Minh told his sister he couldn't attend dinner that night.",
+   "vi": "Minh nói với chị/em gái rằng anh ấy không thể tham dự bữa tối vào tối hôm đó.",
+   "accepted": [
+    "Minh told his sister he could not attend dinner that night."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "couldn't",
+     "modal"
+    ],
+    [
+     "attend",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh told his sister",
+     "vi": "Minh nói với chị/em gái",
+     "role": "verb"
+    },
+    {
+     "en": "he couldn't attend",
+     "vi": "anh ấy không thể tham dự",
+     "role": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "role": "object"
+    },
+    {
+     "en": "that night",
+     "vi": "vào tối hôm đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "attend",
+     "vi": "tham dự",
+     "pos": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can chuyển thành could trong câu tường thuật; tonight đổi thành that night."
+  },
+  {
+   "en": "The pilot said the weather had worsened during the previous hour.",
+   "vi": "Phi công nói rằng thời tiết đã trở nên xấu hơn trong một giờ trước đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "pilot",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "worsened",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "previous",
+     "adjective"
+    ],
+    [
+     "hour",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The pilot said",
+     "vi": "Phi công nói",
+     "role": "verb"
+    },
+    {
+     "en": "the weather had worsened",
+     "vi": "thời tiết đã trở nên xấu hơn",
+     "role": "verb"
+    },
+    {
+     "en": "during the previous hour",
+     "vi": "trong một giờ trước đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pilot",
+     "vi": "phi công",
+     "pos": "noun"
+    },
+    {
+     "en": "worsen",
+     "vi": "trở nên tồi tệ hơn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Quá khứ đơn chuyển thành quá khứ hoàn thành: worsened thành had worsened."
+  },
+  {
+   "en": "The technician told us the system did not store passwords there.",
+   "vi": "Kỹ thuật viên nói với chúng tôi rằng hệ thống đó không lưu mật khẩu ở đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "store",
+     "verb"
+    ],
+    [
+     "passwords",
+     "noun"
+    ],
+    [
+     "there",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The technician told us",
+     "vi": "Kỹ thuật viên nói với chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "the system did not store",
+     "vi": "hệ thống đó không lưu",
+     "role": "verb"
+    },
+    {
+     "en": "passwords",
+     "vi": "mật khẩu",
+     "role": "object"
+    },
+    {
+     "en": "there",
+     "vi": "ở đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại đơn phủ định chuyển thành quá khứ đơn phủ định: doesn't thành did not; here đổi thành there."
+  },
+  {
+   "en": "Sarah said her parents were planning a short trip the following month.",
+   "vi": "Sarah nói rằng bố mẹ cô ấy đang lên kế hoạch cho một chuyến đi ngắn vào tháng tiếp theo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Sarah",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "planning",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "following",
+     "adjective"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Sarah said",
+     "vi": "Sarah nói",
+     "role": "verb"
+    },
+    {
+     "en": "her parents were planning",
+     "vi": "bố mẹ cô ấy đang lên kế hoạch",
+     "role": "verb"
+    },
+    {
+     "en": "a short trip",
+     "vi": "một chuyến đi ngắn",
+     "role": "object"
+    },
+    {
+     "en": "the following month",
+     "vi": "vào tháng tiếp theo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "plan",
+     "vi": "lên kế hoạch",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại tiếp diễn chuyển thành quá khứ tiếp diễn; next month đổi thành the following month."
+  },
+  {
+   "en": "The coach told players they had to warm up before every match.",
+   "vi": "Huấn luyện viên nói với các cầu thủ rằng họ phải khởi động trước mỗi trận đấu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "players",
+     "noun"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "warm",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "match",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The coach told players",
+     "vi": "Huấn luyện viên nói với các cầu thủ",
+     "role": "verb"
+    },
+    {
+     "en": "they had to warm up",
+     "vi": "họ phải khởi động",
+     "role": "verb"
+    },
+    {
+     "en": "before every match",
+     "vi": "trước mỗi trận đấu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "coach",
+     "vi": "huấn luyện viên",
+     "pos": "noun"
+    },
+    {
+     "en": "warm up",
+     "vi": "khởi động",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must chuyển thành had to khi tường thuật ở quá khứ."
+  },
+  {
+   "en": "The receptionist said our room was not ready yet.",
+   "vi": "Nhân viên lễ tân nói rằng phòng của chúng tôi vẫn chưa sẵn sàng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "receptionist",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "ready",
+     "adjective"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The receptionist said",
+     "vi": "Nhân viên lễ tân nói",
+     "role": "verb"
+    },
+    {
+     "en": "our room",
+     "vi": "phòng của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was not ready",
+     "vi": "vẫn chưa sẵn sàng",
+     "role": "complement"
+    },
+    {
+     "en": "yet",
+     "vi": "vẫn chưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receptionist",
+     "vi": "nhân viên lễ tân",
+     "pos": "noun"
+    },
+    {
+     "en": "ready",
+     "vi": "sẵn sàng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Isn't chuyển thành was not; your đổi thành our theo người được tường thuật."
+  },
+  {
+   "en": "My cousin told me she would send the photographs after lunch.",
+   "vi": "Em họ tôi nói với tôi rằng cô ấy sẽ gửi những bức ảnh sau bữa trưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "cousin",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "send",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "photographs",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My cousin told me",
+     "vi": "Em họ tôi nói với tôi",
+     "role": "verb"
+    },
+    {
+     "en": "she would send",
+     "vi": "cô ấy sẽ gửi",
+     "role": "verb"
+    },
+    {
+     "en": "the photographs",
+     "vi": "những bức ảnh",
+     "role": "object"
+    },
+    {
+     "en": "after lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cousin",
+     "vi": "anh, chị, em họ",
+     "pos": "noun"
+    },
+    {
+     "en": "photograph",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will chuyển thành would; I đổi thành she và you đổi thành me theo ngữ cảnh."
+  },
+  {
+   "en": "The lecturer said the research had revealed unexpected patterns.",
+   "vi": "Giảng viên nói rằng nghiên cứu đã phát hiện ra những quy luật bất ngờ rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "lecturer",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "research",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "revealed",
+     "verb"
+    ],
+    [
+     "unexpected",
+     "adjective"
+    ],
+    [
+     "patterns",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The lecturer said",
+     "vi": "Giảng viên nói",
+     "role": "verb"
+    },
+    {
+     "en": "the research had revealed",
+     "vi": "nghiên cứu đã phát hiện ra",
+     "role": "verb"
+    },
+    {
+     "en": "unexpected patterns",
+     "vi": "những quy luật bất ngờ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "lecturer",
+     "vi": "giảng viên",
+     "pos": "noun"
+    },
+    {
+     "en": "reveal",
+     "vi": "tiết lộ, phát hiện",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại hoàn thành chuyển thành quá khứ hoàn thành: has revealed thành had revealed."
+  },
+  {
+   "en": "The farmer told reporters he did not use chemicals on those fields.",
+   "vi": "Người nông dân nói với các phóng viên rằng ông ấy không sử dụng hóa chất trên những cánh đồng đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "farmer",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "reporters",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "chemicals",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "fields",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The farmer told reporters",
+     "vi": "Người nông dân nói với các phóng viên",
+     "role": "verb"
+    },
+    {
+     "en": "he did not use",
+     "vi": "ông ấy không sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "chemicals",
+     "vi": "hóa chất",
+     "role": "object"
+    },
+    {
+     "en": "on those fields",
+     "vi": "trên những cánh đồng đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "farmer",
+     "vi": "nông dân",
+     "pos": "noun"
+    },
+    {
+     "en": "chemical",
+     "vi": "hóa chất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại đơn phủ định chuyển thành quá khứ đơn phủ định; these đổi thành those."
+  },
+  {
+   "en": "The mechanic said my car had been making a strange noise since Monday.",
+   "vi": "Thợ sửa xe nói rằng chiếc xe của tôi đã phát ra tiếng động lạ kể từ thứ Hai rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "mechanic",
+     "noun"
+    ],
+    [
+     "said",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "strange",
+     "adjective"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "Monday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The mechanic said",
+     "vi": "Thợ sửa xe nói",
+     "role": "verb"
+    },
+    {
+     "en": "my car had been making",
+     "vi": "chiếc xe của tôi đã liên tục phát ra",
+     "role": "verb"
+    },
+    {
+     "en": "a strange noise",
+     "vi": "một tiếng động lạ",
+     "role": "object"
+    },
+    {
+     "en": "since Monday",
+     "vi": "kể từ thứ Hai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mechanic",
+     "vi": "thợ sửa xe",
+     "pos": "noun"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng ồn, tiếng động",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành tiếp diễn chuyển thành quá khứ hoàn thành tiếp diễn: has been making thành had been making."
+  },
+  {
+   "en": "Emma told her colleagues she would meet them there the next day.",
+   "vi": "Emma nói với các đồng nghiệp rằng cô ấy sẽ gặp họ ở đó vào ngày hôm sau.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Emma",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "colleagues",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "meet",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ],
+    [
+     "there",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Emma told her colleagues",
+     "vi": "Emma nói với các đồng nghiệp",
+     "role": "verb"
+    },
+    {
+     "en": "she would meet them",
+     "vi": "cô ấy sẽ gặp họ",
+     "role": "verb"
+    },
+    {
+     "en": "there",
+     "vi": "ở đó",
+     "role": "adverbial"
+    },
+    {
+     "en": "the next day",
+     "vi": "vào ngày hôm sau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "colleague",
+     "vi": "đồng nghiệp",
+     "pos": "noun"
+    },
+    {
+     "en": "meet",
+     "vi": "gặp gỡ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Will chuyển thành would; I đổi thành she, you thành them, here thành there và tomorrow thành the next day."
+  }
+ ]
+}

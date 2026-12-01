@@ -1,0 +1,1918 @@
+{
+ "point": "b2-past-perfect",
+ "lesson": "negative-questions",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "She hadn't received the revised schedule when the manager called.",
+   "vi": "Cô ấy vẫn chưa nhận được lịch trình đã chỉnh sửa khi người quản lý gọi điện.",
+   "accepted": [
+    "She had not received the revised schedule when the manager called."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "revised",
+     "adjective"
+    ],
+    [
+     "schedule",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "called",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She hadn't received",
+     "vi": "cô ấy vẫn chưa nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "the revised schedule",
+     "vi": "lịch trình đã chỉnh sửa",
+     "role": "object"
+    },
+    {
+     "en": "when the manager called",
+     "vi": "khi người quản lý gọi điện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "revise",
+     "vi": "chỉnh sửa",
+     "pos": "verb"
+    },
+    {
+     "en": "schedule",
+     "vi": "lịch trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't + V3 diễn tả việc chưa xảy ra trước một thời điểm hoặc sự việc trong quá khứ."
+  },
+  {
+   "en": "Had you backed up the files before the computer suddenly crashed?",
+   "vi": "Bạn đã sao lưu các tệp trước khi máy tính đột ngột bị hỏng chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "backed",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "files",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "suddenly",
+     "adverb"
+    ],
+    [
+     "crashed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had you backed up",
+     "vi": "bạn đã sao lưu chưa",
+     "role": "question"
+    },
+    {
+     "en": "the files",
+     "vi": "các tệp",
+     "role": "object"
+    },
+    {
+     "en": "before the computer",
+     "vi": "trước khi máy tính",
+     "role": "connector"
+    },
+    {
+     "en": "suddenly crashed",
+     "vi": "đột ngột bị hỏng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "back up",
+     "vi": "sao lưu",
+     "pos": "verb"
+    },
+    {
+     "en": "crash",
+     "vi": "bị hỏng đột ngột",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi quá khứ hoàn thành đảo Had lên trước chủ ngữ, theo sau là V3."
+  },
+  {
+   "en": "They hadn't booked a hotel because they were still comparing prices.",
+   "vi": "Họ vẫn chưa đặt khách sạn vì lúc đó họ vẫn đang so sánh giá cả.",
+   "accepted": [
+    "They had not booked a hotel because they were still comparing prices."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "comparing",
+     "verb"
+    ],
+    [
+     "prices",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They hadn't booked",
+     "vi": "họ vẫn chưa đặt",
+     "role": "verb"
+    },
+    {
+     "en": "a hotel",
+     "vi": "một khách sạn",
+     "role": "object"
+    },
+    {
+     "en": "because they were",
+     "vi": "bởi vì họ lúc đó đang",
+     "role": "connector"
+    },
+    {
+     "en": "still comparing prices",
+     "vi": "vẫn so sánh giá cả",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    },
+    {
+     "en": "compare",
+     "vi": "so sánh",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hadn't + V3 nhấn mạnh rằng việc đặt khách sạn chưa diễn ra trước thời điểm quá khứ được đề cập."
+  },
+  {
+   "en": "How long had Minh been working there when he received his promotion?",
+   "vi": "Minh đã làm việc ở đó được bao lâu khi anh ấy nhận được quyết định thăng chức?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "Minh",
+     "pronoun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "there",
+     "adverb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "promotion",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "trong bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "had Minh been working",
+     "vi": "Minh đã làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "there",
+     "vi": "ở đó",
+     "role": "adverbial"
+    },
+    {
+     "en": "when he received his promotion",
+     "vi": "khi anh ấy nhận được quyết định thăng chức",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "promotion",
+     "vi": "sự thăng chức",
+     "pos": "noun"
+    },
+    {
+     "en": "receive",
+     "vi": "nhận được",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had been + V-ing hỏi về khoảng thời gian một hành động đã diễn ra trước một mốc quá khứ."
+  },
+  {
+   "en": "I hadn't noticed the warning signs until my colleague pointed them out.",
+   "vi": "Tôi đã không nhận ra những dấu hiệu cảnh báo cho đến khi đồng nghiệp chỉ ra chúng.",
+   "accepted": [
+    "I had not noticed the warning signs until my colleague pointed them out."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "warning",
+     "adjective"
+    ],
+    [
+     "signs",
+     "noun"
+    ],
+    [
+     "until",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "colleague",
+     "noun"
+    ],
+    [
+     "pointed",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ],
+    [
+     "out",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I hadn't noticed",
+     "vi": "tôi đã không nhận ra",
+     "role": "verb"
+    },
+    {
+     "en": "the warning signs",
+     "vi": "những dấu hiệu cảnh báo",
+     "role": "object"
+    },
+    {
+     "en": "until my colleague",
+     "vi": "cho đến khi đồng nghiệp tôi",
+     "role": "connector"
+    },
+    {
+     "en": "pointed them out",
+     "vi": "chỉ ra chúng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "notice",
+     "vi": "nhận thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "colleague",
+     "vi": "đồng nghiệp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't + V3 diễn tả việc không nhận ra điều gì trước khi một sự việc khác xảy ra."
+  },
+  {
+   "en": "Had the children been sleeping long before the storm woke them?",
+   "vi": "Bọn trẻ đã ngủ được lâu chưa trước khi cơn bão đánh thức chúng?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "sleeping",
+     "verb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "storm",
+     "noun"
+    ],
+    [
+     "woke",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had the children",
+     "vi": "bọn trẻ đã",
+     "role": "question"
+    },
+    {
+     "en": "been sleeping long",
+     "vi": "ngủ được lâu",
+     "role": "verb"
+    },
+    {
+     "en": "before the storm",
+     "vi": "trước khi cơn bão",
+     "role": "connector"
+    },
+    {
+     "en": "woke them",
+     "vi": "đánh thức chúng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "storm",
+     "vi": "cơn bão",
+     "pos": "noun"
+    },
+    {
+     "en": "wake",
+     "vi": "đánh thức",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had been + V-ing kết hợp với long để hỏi thời lượng của hành động trước một mốc quá khứ."
+  },
+  {
+   "en": "We hadn't eaten anything since breakfast when the meeting finally ended.",
+   "vi": "Chúng tôi đã không ăn gì kể từ bữa sáng cho đến khi cuộc họp cuối cùng kết thúc.",
+   "accepted": [
+    "We had not eaten anything since breakfast when the meeting finally ended."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "eaten",
+     "verb"
+    ],
+    [
+     "anything",
+     "pronoun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "finally",
+     "adverb"
+    ],
+    [
+     "ended",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We hadn't eaten",
+     "vi": "chúng tôi đã không ăn",
+     "role": "verb"
+    },
+    {
+     "en": "anything",
+     "vi": "bất cứ thứ gì",
+     "role": "object"
+    },
+    {
+     "en": "since breakfast",
+     "vi": "kể từ bữa sáng",
+     "role": "adverbial"
+    },
+    {
+     "en": "when the meeting finally ended",
+     "vi": "khi cuộc họp cuối cùng kết thúc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    },
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't + V3 diễn tả việc chưa ăn gì trong khoảng thời gian trước khi cuộc họp kết thúc."
+  },
+  {
+   "en": "Had Anna been studying for several hours before her parents came home?",
+   "vi": "Anna đã học liên tục trong vài giờ trước khi bố mẹ cô ấy về nhà phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "Anna",
+     "pronoun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "studying",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "hours",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "came",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had Anna been studying",
+     "vi": "Anna đã học liên tục",
+     "role": "question"
+    },
+    {
+     "en": "for several hours",
+     "vi": "trong vài giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "before her parents",
+     "vi": "trước khi bố mẹ cô ấy",
+     "role": "connector"
+    },
+    {
+     "en": "came home",
+     "vi": "về nhà",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "several",
+     "vi": "một vài",
+     "pos": "determiner"
+    },
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had been + V-ing với for diễn tả thời lượng của việc học trước khi bố mẹ về."
+  },
+  {
+   "en": "The technician hadn't repaired the heating system when winter arrived.",
+   "vi": "Kỹ thuật viên vẫn chưa sửa xong hệ thống sưởi khi mùa đông đến.",
+   "accepted": [
+    "The technician had not repaired the heating system when winter arrived."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "heating",
+     "noun"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "winter",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The technician",
+     "vi": "kỹ thuật viên",
+     "role": "subject"
+    },
+    {
+     "en": "hadn't repaired",
+     "vi": "vẫn chưa sửa",
+     "role": "verb"
+    },
+    {
+     "en": "the heating system",
+     "vi": "hệ thống sưởi",
+     "role": "object"
+    },
+    {
+     "en": "when winter arrived",
+     "vi": "khi mùa đông đến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hadn't + V3 cho biết việc sửa chữa chưa hoàn thành tại thời điểm mùa đông bắt đầu."
+  },
+  {
+   "en": "Why hadn't Tom told us about the change before the deadline passed?",
+   "vi": "Tại sao Tom đã không báo cho chúng tôi về sự thay đổi trước khi thời hạn kết thúc?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "Tom",
+     "pronoun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "change",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "deadline",
+     "noun"
+    ],
+    [
+     "passed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why hadn't Tom told",
+     "vi": "tại sao Tom đã không nói",
+     "role": "question"
+    },
+    {
+     "en": "us",
+     "vi": "cho chúng tôi",
+     "role": "object"
+    },
+    {
+     "en": "about the change",
+     "vi": "về sự thay đổi",
+     "role": "adverbial"
+    },
+    {
+     "en": "before the deadline passed",
+     "vi": "trước khi thời hạn kết thúc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "deadline",
+     "vi": "thời hạn cuối",
+     "pos": "noun"
+    },
+    {
+     "en": "change",
+     "vi": "sự thay đổi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi phủ định dùng Why hadn't + chủ ngữ + V3 để hỏi lý do một việc không xảy ra trước mốc quá khứ."
+  },
+  {
+   "en": "My neighbours had been arguing for nearly an hour when someone called the police.",
+   "vi": "Hàng xóm của tôi đã cãi nhau gần một tiếng đồng hồ khi có người gọi cảnh sát.",
+   "accepted": [
+    "My neighbors had been arguing for nearly an hour when someone called the police."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "arguing",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "nearly",
+     "adverb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "hour",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "called",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "police",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My neighbours",
+     "vi": "hàng xóm của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "had been arguing",
+     "vi": "đã cãi nhau liên tục",
+     "role": "verb"
+    },
+    {
+     "en": "for nearly an hour",
+     "vi": "trong gần một tiếng đồng hồ",
+     "role": "adverbial"
+    },
+    {
+     "en": "when someone called the police",
+     "vi": "khi có người gọi cảnh sát",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "nearly",
+     "vi": "gần như, gần đến",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Had been + V-ing với for nhấn mạnh hành động cãi nhau kéo dài trước khi cảnh sát được gọi."
+  },
+  {
+   "en": "Had your sister been feeling unwell for days before she visited the doctor?",
+   "vi": "Chị hoặc em gái bạn đã cảm thấy không khỏe suốt nhiều ngày trước khi cô ấy đi khám bác sĩ phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "feeling",
+     "verb"
+    ],
+    [
+     "unwell",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "days",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had your sister",
+     "vi": "chị hoặc em gái bạn đã",
+     "role": "question"
+    },
+    {
+     "en": "been feeling unwell",
+     "vi": "cảm thấy không khỏe",
+     "role": "verb"
+    },
+    {
+     "en": "for days",
+     "vi": "suốt nhiều ngày",
+     "role": "adverbial"
+    },
+    {
+     "en": "before she visited the doctor",
+     "vi": "trước khi cô ấy đi khám bác sĩ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "unwell",
+     "vi": "không khỏe",
+     "pos": "adjective"
+    },
+    {
+     "en": "visit",
+     "vi": "đến thăm, đến khám",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had been + V-ing hỏi về tình trạng kéo dài trong nhiều ngày trước một sự kiện quá khứ."
+  },
+  {
+   "en": "We hadn't realised how expensive the repairs were until we received the bill.",
+   "vi": "Chúng tôi đã không nhận ra việc sửa chữa tốn kém đến mức nào cho đến khi nhận được hóa đơn.",
+   "accepted": [
+    "We had not realised how expensive the repairs were until we received the bill.",
+    "We hadn't realized how expensive the repairs were until we received the bill.",
+    "We had not realized how expensive the repairs were until we received the bill."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "realised",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "expensive",
+     "adjective"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "repairs",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "until",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bill",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We hadn't realised",
+     "vi": "chúng tôi đã không nhận ra",
+     "role": "verb"
+    },
+    {
+     "en": "how expensive the repairs were",
+     "vi": "việc sửa chữa tốn kém đến mức nào",
+     "role": "object"
+    },
+    {
+     "en": "until we received",
+     "vi": "cho đến khi chúng tôi nhận được",
+     "role": "connector"
+    },
+    {
+     "en": "the bill",
+     "vi": "hóa đơn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "realise",
+     "vi": "nhận ra",
+     "pos": "verb"
+    },
+    {
+     "en": "repair",
+     "vi": "việc sửa chữa",
+     "pos": "noun"
+    },
+    {
+     "en": "expensive",
+     "vi": "đắt đỏ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hadn't + V3 diễn tả việc chưa nhận ra một điều trước khi hóa đơn được gửi đến."
+  },
+  {
+   "en": "Had the flight already been delayed when you checked the departure board?",
+   "vi": "Chuyến bay đã bị hoãn trước đó khi bạn kiểm tra bảng thông tin khởi hành phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "delayed",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "departure",
+     "noun"
+    ],
+    [
+     "board",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had the flight",
+     "vi": "chuyến bay đã",
+     "role": "question"
+    },
+    {
+     "en": "already been delayed",
+     "vi": "bị hoãn trước đó",
+     "role": "verb"
+    },
+    {
+     "en": "when you checked",
+     "vi": "khi bạn kiểm tra",
+     "role": "adverbial"
+    },
+    {
+     "en": "the departure board",
+     "vi": "bảng thông tin khởi hành",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "delay",
+     "vi": "trì hoãn",
+     "pos": "verb"
+    },
+    {
+     "en": "departure",
+     "vi": "sự khởi hành",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had + chủ ngữ + V3 tạo câu hỏi về việc chuyến bay đã bị hoãn trước một mốc quá khứ hay chưa."
+  },
+  {
+   "en": "The researchers hadn't collected enough evidence when the funding was withdrawn.",
+   "vi": "Các nhà nghiên cứu vẫn chưa thu thập đủ bằng chứng khi nguồn tài trợ bị rút lại.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "researchers",
+     "noun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "collected",
+     "verb"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "evidence",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "funding",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "withdrawn",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The researchers",
+     "vi": "các nhà nghiên cứu",
+     "role": "subject"
+    },
+    {
+     "en": "hadn't collected",
+     "vi": "vẫn chưa thu thập",
+     "role": "verb"
+    },
+    {
+     "en": "enough evidence",
+     "vi": "đủ bằng chứng",
+     "role": "object"
+    },
+    {
+     "en": "when the funding was withdrawn",
+     "vi": "khi nguồn tài trợ bị rút lại",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "researcher",
+     "vi": "nhà nghiên cứu",
+     "pos": "noun"
+    },
+    {
+     "en": "withdraw",
+     "vi": "rút lại",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hadn't + V3 diễn tả việc chưa hoàn thành trước khi nguồn tài trợ bị rút."
+  },
+  {
+   "en": "How long had you been driving before you noticed the engine overheating?",
+   "vi": "Bạn đã lái xe liên tục bao lâu trước khi nhận thấy động cơ bị quá nhiệt?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "driving",
+     "verb"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "engine",
+     "noun"
+    ],
+    [
+     "overheating",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long",
+     "vi": "trong bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "had you been driving",
+     "vi": "bạn đã lái xe liên tục",
+     "role": "verb"
+    },
+    {
+     "en": "before you noticed",
+     "vi": "trước khi bạn nhận thấy",
+     "role": "adverbial"
+    },
+    {
+     "en": "the engine overheating",
+     "vi": "động cơ bị quá nhiệt",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "engine",
+     "vi": "động cơ",
+     "pos": "noun"
+    },
+    {
+     "en": "overheat",
+     "vi": "quá nhiệt",
+     "pos": "verb"
+    }
+   ],
+   "note": "How long + had + chủ ngữ + been + V-ing dùng để hỏi hành động kéo dài bao lâu trước một mốc quá khứ."
+  },
+  {
+   "en": "I hadn't spoken to my brother for months when he unexpectedly visited me.",
+   "vi": "Tôi đã không nói chuyện với anh trai suốt nhiều tháng cho đến khi anh ấy bất ngờ đến thăm tôi.",
+   "accepted": [
+    "I had not spoken to my brother for months when he unexpectedly visited me."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "spoken",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "months",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "unexpectedly",
+     "adverb"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I hadn't spoken",
+     "vi": "tôi đã không nói chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "to my brother",
+     "vi": "với anh trai tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "for months",
+     "vi": "suốt nhiều tháng",
+     "role": "adverbial"
+    },
+    {
+     "en": "when he unexpectedly visited me",
+     "vi": "khi anh ấy bất ngờ đến thăm tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "speak",
+     "vi": "nói chuyện",
+     "pos": "verb"
+    },
+    {
+     "en": "unexpectedly",
+     "vi": "một cách bất ngờ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Hadn't + V3 với for months nhấn mạnh khoảng thời gian không liên lạc trước một sự kiện quá khứ."
+  },
+  {
+   "en": "Had the team been discussing the proposal all morning before the director arrived?",
+   "vi": "Nhóm đã thảo luận về đề xuất suốt cả buổi sáng trước khi giám đốc đến phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "discussing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "proposal",
+     "noun"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "director",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had the team",
+     "vi": "nhóm đã",
+     "role": "question"
+    },
+    {
+     "en": "been discussing the proposal",
+     "vi": "thảo luận về đề xuất",
+     "role": "verb"
+    },
+    {
+     "en": "all morning",
+     "vi": "suốt cả buổi sáng",
+     "role": "adverbial"
+    },
+    {
+     "en": "before the director arrived",
+     "vi": "trước khi giám đốc đến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "proposal",
+     "vi": "đề xuất",
+     "pos": "noun"
+    },
+    {
+     "en": "director",
+     "vi": "giám đốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had been + V-ing với all morning nhấn mạnh hoạt động thảo luận kéo dài trước khi giám đốc đến."
+  },
+  {
+   "en": "She hadn't charged her phone, so the battery died during the journey.",
+   "vi": "Cô ấy đã không sạc điện thoại trước đó, vì vậy pin hết trong chuyến đi.",
+   "accepted": [
+    "She had not charged her phone, so the battery died during the journey."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "charged",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "battery",
+     "noun"
+    ],
+    [
+     "died",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "journey",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She hadn't charged",
+     "vi": "cô ấy đã không sạc",
+     "role": "verb"
+    },
+    {
+     "en": "her phone",
+     "vi": "điện thoại của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "so the battery died",
+     "vi": "vì vậy pin đã hết",
+     "role": "adverbial"
+    },
+    {
+     "en": "during the journey",
+     "vi": "trong chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "charge",
+     "vi": "sạc điện",
+     "pos": "verb"
+    },
+    {
+     "en": "battery",
+     "vi": "pin",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't + V3 cho biết việc sạc điện thoại chưa xảy ra trước khi pin hết."
+  },
+  {
+   "en": "Had nobody informed the passengers about the cancellation before they reached the airport?",
+   "vi": "Không ai đã thông báo cho hành khách về việc hủy chuyến trước khi họ đến sân bay sao?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "nobody",
+     "pronoun"
+    ],
+    [
+     "informed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "passengers",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cancellation",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "reached",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had nobody informed",
+     "vi": "không ai đã thông báo",
+     "role": "question"
+    },
+    {
+     "en": "the passengers",
+     "vi": "cho hành khách",
+     "role": "object"
+    },
+    {
+     "en": "about the cancellation",
+     "vi": "về việc hủy chuyến",
+     "role": "adverbial"
+    },
+    {
+     "en": "before they reached the airport",
+     "vi": "trước khi họ đến sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "inform",
+     "vi": "thông báo",
+     "pos": "verb"
+    },
+    {
+     "en": "cancellation",
+     "vi": "sự hủy bỏ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had + nobody + V3 tạo câu hỏi về việc không ai thực hiện hành động trước một thời điểm quá khứ."
+  },
+  {
+   "en": "By midnight, the nurses had been caring for the injured passengers for ten hours.",
+   "vi": "Đến nửa đêm, các y tá đã chăm sóc những hành khách bị thương liên tục suốt mười tiếng đồng hồ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "midnight",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "nurses",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "caring",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "injured",
+     "adjective"
+    ],
+    [
+     "passengers",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "ten",
+     "numeral"
+    ],
+    [
+     "hours",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "By midnight",
+     "vi": "đến nửa đêm",
+     "role": "adverbial"
+    },
+    {
+     "en": "the nurses",
+     "vi": "các y tá",
+     "role": "subject"
+    },
+    {
+     "en": "had been caring for",
+     "vi": "đã chăm sóc liên tục",
+     "role": "verb"
+    },
+    {
+     "en": "the injured passengers",
+     "vi": "những hành khách bị thương",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "injured",
+     "vi": "bị thương",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Had been + V-ing kết hợp với for ten hours diễn tả thời lượng chăm sóc kéo dài đến một mốc quá khứ."
+  }
+ ]
+}

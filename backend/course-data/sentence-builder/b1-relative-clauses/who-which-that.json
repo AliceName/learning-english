@@ -1,0 +1,1485 @@
+{
+ "point": "b1-relative-clauses",
+ "lesson": "who-which-that",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "The nurse who works nights lives near my school.",
+   "vi": "Y tá làm ca đêm sống gần trường học của tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "works",
+     "verb"
+    ],
+    [
+     "nights",
+     "noun"
+    ],
+    [
+     "lives",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse who works",
+     "vi": "người y tá làm việc",
+     "role": "subject"
+    },
+    {
+     "en": "lives near my school",
+     "vi": "sống gần trường học của tôi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "night",
+     "vi": "ca đêm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Who thay cho danh từ chỉ người và làm chủ ngữ trong mệnh đề quan hệ."
+  },
+  {
+   "en": "I thanked the neighbour who carried my bags upstairs.",
+   "vi": "Tôi cảm ơn người hàng xóm đã mang hành lý của tôi lên tầng trên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "thanked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "neighbour",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "carried",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "upstairs",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I thanked",
+     "vi": "tôi đã cảm ơn",
+     "role": "verb"
+    },
+    {
+     "en": "the neighbour who carried my bags",
+     "vi": "người hàng xóm đã mang hành lý của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "upstairs",
+     "vi": "ở tầng trên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Who thay cho người hàng xóm và làm chủ ngữ của mệnh đề quan hệ."
+  },
+  {
+   "en": "The student who sits beside me speaks three languages.",
+   "vi": "Học sinh ngồi bên cạnh tôi nói được ba ngôn ngữ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "student",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "sits",
+     "verb"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "speaks",
+     "verb"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "languages",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The student who sits",
+     "vi": "học sinh ngồi",
+     "role": "subject"
+    },
+    {
+     "en": "beside me",
+     "vi": "bên cạnh tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "speaks three languages",
+     "vi": "nói được ba ngôn ngữ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "language",
+     "vi": "ngôn ngữ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Who chỉ người và làm chủ ngữ cho động từ sits trong mệnh đề quan hệ."
+  },
+  {
+   "en": "Our manager praised the team that finished the project early.",
+   "vi": "Quản lý của chúng tôi khen ngợi đội đã hoàn thành dự án sớm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "praised",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "project",
+     "noun"
+    ],
+    [
+     "early",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our manager praised",
+     "vi": "quản lý của chúng tôi khen ngợi",
+     "role": "verb"
+    },
+    {
+     "en": "the team that finished",
+     "vi": "đội đã hoàn thành",
+     "role": "object"
+    },
+    {
+     "en": "the project early",
+     "vi": "dự án sớm",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "praise",
+     "vi": "khen ngợi",
+     "pos": "verb"
+    }
+   ],
+   "note": "That thay cho danh từ chỉ người hoặc vật và làm chủ ngữ trong mệnh đề xác định."
+  },
+  {
+   "en": "The app which tracks my spending sends weekly reports.",
+   "vi": "Ứng dụng theo dõi chi tiêu của tôi gửi báo cáo hằng tuần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "tracks",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "spending",
+     "noun"
+    ],
+    [
+     "sends",
+     "verb"
+    ],
+    [
+     "weekly",
+     "adjective"
+    ],
+    [
+     "reports",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The app which tracks",
+     "vi": "ứng dụng theo dõi",
+     "role": "subject"
+    },
+    {
+     "en": "my spending",
+     "vi": "chi tiêu của tôi",
+     "role": "object"
+    },
+    {
+     "en": "sends weekly reports",
+     "vi": "gửi báo cáo hằng tuần",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "track",
+     "vi": "theo dõi",
+     "pos": "verb"
+    },
+    {
+     "en": "spending",
+     "vi": "chi tiêu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Which thay cho danh từ chỉ vật và làm chủ ngữ của động từ tracks."
+  },
+  {
+   "en": "We need a charger that works with this tablet.",
+   "vi": "Chúng tôi cần một bộ sạc hoạt động được với máy tính bảng này.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "charger",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "works",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "tablet",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We need",
+     "vi": "chúng tôi cần",
+     "role": "verb"
+    },
+    {
+     "en": "a charger that works",
+     "vi": "một bộ sạc hoạt động được",
+     "role": "object"
+    },
+    {
+     "en": "with this tablet",
+     "vi": "với máy tính bảng này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "charger",
+     "vi": "bộ sạc",
+     "pos": "noun"
+    },
+    {
+     "en": "tablet",
+     "vi": "máy tính bảng",
+     "pos": "noun"
+    }
+   ],
+   "note": "That thay cho danh từ chỉ vật và làm chủ ngữ trong mệnh đề quan hệ."
+  },
+  {
+   "en": "The dog which follows my brother everywhere is very friendly.",
+   "vi": "Con chó luôn đi theo anh trai tôi khắp nơi rất thân thiện.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "follows",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "everywhere",
+     "adverb"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "very",
+     "adverb"
+    ],
+    [
+     "friendly",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dog which follows",
+     "vi": "con chó đi theo",
+     "role": "subject"
+    },
+    {
+     "en": "my brother everywhere",
+     "vi": "anh trai tôi khắp nơi",
+     "role": "adverbial"
+    },
+    {
+     "en": "is very friendly",
+     "vi": "rất thân thiện",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "follow",
+     "vi": "đi theo",
+     "pos": "verb"
+    },
+    {
+     "en": "friendly",
+     "vi": "thân thiện",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Which thay cho danh từ chỉ con vật và làm chủ ngữ của động từ follows."
+  },
+  {
+   "en": "The woman who I met at reception was very helpful.",
+   "vi": "Người phụ nữ mà tôi đã gặp ở quầy lễ tân rất nhiệt tình giúp đỡ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "woman",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "met",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "reception",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "very",
+     "adverb"
+    ],
+    [
+     "helpful",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The woman",
+     "vi": "người phụ nữ",
+     "role": "subject"
+    },
+    {
+     "en": "who I met",
+     "vi": "người mà tôi đã gặp",
+     "role": "connector"
+    },
+    {
+     "en": "at reception",
+     "vi": "ở quầy lễ tân",
+     "role": "adverbial"
+    },
+    {
+     "en": "was very helpful",
+     "vi": "rất nhiệt tình giúp đỡ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "reception",
+     "vi": "quầy lễ tân",
+     "pos": "noun"
+    },
+    {
+     "en": "helpful",
+     "vi": "nhiệt tình giúp đỡ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Who thay cho người và làm tân ngữ của met; đại từ này có thể được lược bỏ."
+  },
+  {
+   "en": "Have you called the doctor I recommended?",
+   "vi": "Bạn đã gọi cho bác sĩ mà tôi giới thiệu chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "called",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "recommended",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you called",
+     "vi": "bạn đã gọi chưa",
+     "role": "question"
+    },
+    {
+     "en": "the doctor I recommended",
+     "vi": "bác sĩ mà tôi đã giới thiệu",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "recommend",
+     "vi": "giới thiệu",
+     "pos": "verb"
+    }
+   ],
+   "note": "Có thể lược bỏ that hoặc who khi đại từ quan hệ làm tân ngữ của mệnh đề."
+  },
+  {
+   "en": "The film which we watched on Friday made everyone laugh.",
+   "vi": "Bộ phim mà chúng tôi đã xem vào thứ Sáu khiến mọi người bật cười.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "film",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "watched",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "everyone",
+     "pronoun"
+    ],
+    [
+     "laugh",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The film",
+     "vi": "bộ phim",
+     "role": "subject"
+    },
+    {
+     "en": "which we watched",
+     "vi": "bộ phim mà chúng tôi đã xem",
+     "role": "connector"
+    },
+    {
+     "en": "on Friday",
+     "vi": "vào thứ Sáu",
+     "role": "adverbial"
+    },
+    {
+     "en": "made everyone laugh",
+     "vi": "khiến mọi người bật cười",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "film",
+     "vi": "bộ phim",
+     "pos": "noun"
+    },
+    {
+     "en": "laugh",
+     "vi": "cười",
+     "pos": "verb"
+    }
+   ],
+   "note": "Which thay cho vật và làm tân ngữ của watched; có thể lược bỏ trong mệnh đề xác định."
+  },
+  {
+   "en": "Minh repaired the bicycle that his cousin gave him.",
+   "vi": "Minh đã sửa chiếc xe đạp mà anh họ tặng cậu ấy.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "cousin",
+     "noun"
+    ],
+    [
+     "gave",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh repaired",
+     "vi": "Minh đã sửa",
+     "role": "verb"
+    },
+    {
+     "en": "the bicycle",
+     "vi": "chiếc xe đạp",
+     "role": "object"
+    },
+    {
+     "en": "that his cousin gave him",
+     "vi": "mà anh họ đã tặng cậu ấy",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "That thay cho vật và làm tân ngữ của gave nên có thể được lược bỏ."
+  },
+  {
+   "en": "This is the jacket I bought during our trip.",
+   "vi": "Đây là chiếc áo khoác mà tôi đã mua trong chuyến đi của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "jacket",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This is",
+     "vi": "đây là",
+     "role": "verb"
+    },
+    {
+     "en": "the jacket I bought",
+     "vi": "chiếc áo khoác mà tôi đã mua",
+     "role": "complement"
+    },
+    {
+     "en": "during our trip",
+     "vi": "trong chuyến đi của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "jacket",
+     "vi": "áo khoác",
+     "pos": "noun"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đại từ quan hệ that hoặc which làm tân ngữ của bought có thể được lược bỏ."
+  },
+  {
+   "en": "The recipe that Anna shared with me uses fresh herbs.",
+   "vi": "Công thức nấu ăn mà Anna chia sẻ với tôi sử dụng các loại rau thơm tươi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "recipe",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "shared",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "uses",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "herbs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The recipe",
+     "vi": "công thức nấu ăn",
+     "role": "subject"
+    },
+    {
+     "en": "that Anna shared with me",
+     "vi": "mà Anna đã chia sẻ với tôi",
+     "role": "connector"
+    },
+    {
+     "en": "uses fresh herbs",
+     "vi": "sử dụng các loại rau thơm tươi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "recipe",
+     "vi": "công thức nấu ăn",
+     "pos": "noun"
+    },
+    {
+     "en": "herb",
+     "vi": "rau thơm",
+     "pos": "noun"
+    }
+   ],
+   "note": "That thay cho vật và làm tân ngữ của shared; có thể lược bỏ đại từ quan hệ này."
+  },
+  {
+   "en": "I can't find the email which you sent yesterday.",
+   "vi": "Tôi không thể tìm thấy email mà bạn đã gửi hôm qua.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "can't",
+     "auxiliary"
+    ],
+    [
+     "find",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "email",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "sent",
+     "verb"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I can't find",
+     "vi": "tôi không thể tìm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "the email",
+     "vi": "email đó",
+     "role": "object"
+    },
+    {
+     "en": "which you sent",
+     "vi": "mà bạn đã gửi",
+     "role": "connector"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "email",
+     "vi": "thư điện tử",
+     "pos": "noun"
+    },
+    {
+     "en": "find",
+     "vi": "tìm thấy",
+     "pos": "verb"
+    }
+   ],
+   "note": "Which làm tân ngữ của sent nên có thể được lược bỏ trong mệnh đề quan hệ xác định."
+  },
+  {
+   "en": "The hotel that we chose was close to the beach.",
+   "vi": "Khách sạn mà chúng tôi đã chọn nằm gần bãi biển.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "chose",
+     "verb"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "close",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The hotel",
+     "vi": "khách sạn",
+     "role": "subject"
+    },
+    {
+     "en": "that we chose",
+     "vi": "mà chúng tôi đã chọn",
+     "role": "connector"
+    },
+    {
+     "en": "was close",
+     "vi": "nằm gần",
+     "role": "verb"
+    },
+    {
+     "en": "to the beach",
+     "vi": "bãi biển",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "That thay cho vật và làm tân ngữ của chose nên có thể được lược bỏ."
+  },
+  {
+   "en": "The coach who our school hired teaches swimming.",
+   "vi": "Huấn luyện viên mà trường chúng tôi đã thuê dạy bơi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "hired",
+     "verb"
+    ],
+    [
+     "teaches",
+     "verb"
+    ],
+    [
+     "swimming",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The coach",
+     "vi": "huấn luyện viên",
+     "role": "subject"
+    },
+    {
+     "en": "who our school hired",
+     "vi": "người mà trường chúng tôi đã thuê",
+     "role": "connector"
+    },
+    {
+     "en": "teaches swimming",
+     "vi": "dạy bơi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "coach",
+     "vi": "huấn luyện viên",
+     "pos": "noun"
+    },
+    {
+     "en": "hire",
+     "vi": "thuê",
+     "pos": "verb"
+    }
+   ],
+   "note": "Who chỉ người và làm tân ngữ của hired nên có thể được lược bỏ."
+  },
+  {
+   "en": "Did you meet the engineer who designed this bridge?",
+   "vi": "Bạn đã gặp kỹ sư thiết kế cây cầu này chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "meet",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "engineer",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "designed",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "bridge",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did you meet",
+     "vi": "bạn đã gặp chưa",
+     "role": "question"
+    },
+    {
+     "en": "the engineer who designed",
+     "vi": "kỹ sư đã thiết kế",
+     "role": "object"
+    },
+    {
+     "en": "this bridge",
+     "vi": "cây cầu này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "engineer",
+     "vi": "kỹ sư",
+     "pos": "noun"
+    },
+    {
+     "en": "bridge",
+     "vi": "cây cầu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Who thay cho người và làm chủ ngữ của designed trong mệnh đề quan hệ."
+  },
+  {
+   "en": "The laptop which stopped working belongs to my sister.",
+   "vi": "Chiếc máy tính xách tay đã ngừng hoạt động thuộc về chị gái tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "belongs",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The laptop which stopped",
+     "vi": "chiếc máy tính xách tay đã ngừng",
+     "role": "subject"
+    },
+    {
+     "en": "working",
+     "vi": "hoạt động",
+     "role": "complement"
+    },
+    {
+     "en": "belongs to my sister",
+     "vi": "thuộc về chị gái tôi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    },
+    {
+     "en": "belong",
+     "vi": "thuộc về",
+     "pos": "verb"
+    }
+   ],
+   "note": "Which thay cho vật và làm chủ ngữ của stopped trong mệnh đề quan hệ."
+  },
+  {
+   "en": "The photos that Tom took at the wedding look beautiful.",
+   "vi": "Những bức ảnh mà Tom chụp tại đám cưới trông rất đẹp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "photos",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "took",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wedding",
+     "noun"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "beautiful",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The photos",
+     "vi": "những bức ảnh",
+     "role": "subject"
+    },
+    {
+     "en": "that Tom took",
+     "vi": "mà Tom đã chụp",
+     "role": "connector"
+    },
+    {
+     "en": "at the wedding",
+     "vi": "tại đám cưới",
+     "role": "adverbial"
+    },
+    {
+     "en": "look beautiful",
+     "vi": "trông rất đẹp",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "photo",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "wedding",
+     "vi": "đám cưới",
+     "pos": "noun"
+    }
+   ],
+   "note": "That thay cho vật và làm tân ngữ của took nên có thể được lược bỏ."
+  },
+  {
+   "en": "Is this the book you told me about?",
+   "vi": "Đây có phải là cuốn sách mà bạn đã kể cho tôi nghe không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "book",
+     "noun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "about",
+     "preposition"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is this",
+     "vi": "đây có phải là",
+     "role": "question"
+    },
+    {
+     "en": "the book you told me",
+     "vi": "cuốn sách mà bạn đã kể cho tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "cuốn sách",
+     "pos": "noun"
+    },
+    {
+     "en": "tell",
+     "vi": "kể",
+     "pos": "verb"
+    }
+   ],
+   "note": "That hoặc which làm tân ngữ của about có thể được lược bỏ trong mệnh đề quan hệ xác định."
+  }
+ ]
+}

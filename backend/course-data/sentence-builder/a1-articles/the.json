@@ -1,0 +1,1342 @@
+{
+ "point": "a1-articles",
+ "lesson": "the",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "The dog is sleeping under the table.",
+   "vi": "Con chó đó đang ngủ dưới cái bàn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "sleeping",
+     "verb"
+    ],
+    [
+     "under",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dog",
+     "vi": "con chó đó",
+     "role": "subject"
+    },
+    {
+     "en": "is sleeping",
+     "vi": "đang ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "under the table",
+     "vi": "dưới cái bàn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sleep",
+     "vi": "ngủ",
+     "pos": "verb"
+    },
+    {
+     "en": "table",
+     "vi": "cái bàn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước dog và table vì cả người nói và người nghe đều biết đang nói đến vật nào."
+  },
+  {
+   "en": "I bought a cake yesterday, and the cake was delicious.",
+   "vi": "Hôm qua tôi mua một chiếc bánh, và chiếc bánh đó rất ngon.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cake",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cake",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "delicious",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I bought a cake",
+     "vi": "tôi đã mua một chiếc bánh",
+     "role": "verb"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    },
+    {
+     "en": "the cake",
+     "vi": "chiếc bánh đó",
+     "role": "subject"
+    },
+    {
+     "en": "was delicious",
+     "vi": "rất ngon",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "buy",
+     "vi": "mua",
+     "pos": "verb"
+    },
+    {
+     "en": "delicious",
+     "vi": "ngon",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng the trước cake khi nhắc lại chiếc bánh đã được giới thiệu bằng a cake."
+  },
+  {
+   "en": "The sun makes the garden warm.",
+   "vi": "Mặt trời làm cho khu vườn ấm áp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "sun",
+     "noun"
+    ],
+    [
+     "makes",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "warm",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The sun",
+     "vi": "mặt trời",
+     "role": "subject"
+    },
+    {
+     "en": "makes",
+     "vi": "làm cho",
+     "role": "verb"
+    },
+    {
+     "en": "the garden",
+     "vi": "khu vườn",
+     "role": "object"
+    },
+    {
+     "en": "warm",
+     "vi": "ấm áp",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sun",
+     "vi": "mặt trời",
+     "pos": "noun"
+    },
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước sun vì mặt trời là vật duy nhất."
+  },
+  {
+   "en": "Can you close the window, please?",
+   "vi": "Bạn có thể đóng cửa sổ đó giúp tôi được không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "close",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "window",
+     "noun"
+    ],
+    [
+     "please",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can you",
+     "vi": "bạn có thể",
+     "role": "question"
+    },
+    {
+     "en": "close the window",
+     "vi": "đóng cửa sổ đó",
+     "role": "verb"
+    },
+    {
+     "en": "please",
+     "vi": "làm ơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "close",
+     "vi": "đóng",
+     "pos": "verb"
+    },
+    {
+     "en": "window",
+     "vi": "cửa sổ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước window vì người nói và người nghe đều biết cửa sổ nào."
+  },
+  {
+   "en": "The moon looks bright tonight.",
+   "vi": "Mặt trăng trông sáng vào tối nay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "moon",
+     "noun"
+    ],
+    [
+     "looks",
+     "verb"
+    ],
+    [
+     "bright",
+     "adjective"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The moon",
+     "vi": "mặt trăng",
+     "role": "subject"
+    },
+    {
+     "en": "looks bright",
+     "vi": "trông sáng",
+     "role": "verb"
+    },
+    {
+     "en": "tonight",
+     "vi": "vào tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "moon",
+     "vi": "mặt trăng",
+     "pos": "noun"
+    },
+    {
+     "en": "bright",
+     "vi": "sáng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng the trước moon vì mặt trăng là vật duy nhất."
+  },
+  {
+   "en": "We left the bags beside the door.",
+   "vi": "Chúng tôi đã để những chiếc túi cạnh cửa ra vào đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "left",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We left",
+     "vi": "chúng tôi đã để",
+     "role": "verb"
+    },
+    {
+     "en": "the bags",
+     "vi": "những chiếc túi đó",
+     "role": "object"
+    },
+    {
+     "en": "beside the door",
+     "vi": "cạnh cửa ra vào đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "leave",
+     "vi": "để lại",
+     "pos": "verb"
+    },
+    {
+     "en": "beside",
+     "vi": "bên cạnh",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Dùng the trước bags và door vì cả hai bên đều biết những chiếc túi và cánh cửa nào."
+  },
+  {
+   "en": "Anna found a key, but the key was rusty.",
+   "vi": "Anna tìm thấy một chiếc chìa khóa, nhưng chiếc chìa khóa đó bị gỉ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "key",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "key",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "rusty",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna found a key",
+     "vi": "Anna tìm thấy một chiếc chìa khóa",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the key",
+     "vi": "chiếc chìa khóa đó",
+     "role": "subject"
+    },
+    {
+     "en": "was rusty",
+     "vi": "bị gỉ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "key",
+     "vi": "chìa khóa",
+     "pos": "noun"
+    },
+    {
+     "en": "rusty",
+     "vi": "bị gỉ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng the trước key khi nhắc lại chiếc chìa khóa đã được giới thiệu bằng a key."
+  },
+  {
+   "en": "Please put the milk in the fridge.",
+   "vi": "Làm ơn đặt sữa vào tủ lạnh đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Please",
+     "adverb"
+    ],
+    [
+     "put",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Please put",
+     "vi": "làm ơn đặt",
+     "role": "verb"
+    },
+    {
+     "en": "the milk",
+     "vi": "sữa đó",
+     "role": "object"
+    },
+    {
+     "en": "in the fridge",
+     "vi": "vào tủ lạnh đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "milk",
+     "vi": "sữa",
+     "pos": "noun"
+    },
+    {
+     "en": "fridge",
+     "vi": "tủ lạnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước milk và fridge vì đang nói đến sữa và tủ lạnh cụ thể mà hai bên đều biết."
+  },
+  {
+   "en": "My father is waiting in the kitchen.",
+   "vi": "Bố tôi đang đợi trong căn bếp đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My father",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is waiting",
+     "vi": "đang đợi",
+     "role": "verb"
+    },
+    {
+     "en": "in the kitchen",
+     "vi": "trong căn bếp đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "father",
+     "vi": "bố",
+     "pos": "noun"
+    },
+    {
+     "en": "kitchen",
+     "vi": "nhà bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước kitchen vì người nghe biết căn bếp cụ thể nào đang được nhắc đến."
+  },
+  {
+   "en": "The bus stops near our school.",
+   "vi": "Xe buýt đó dừng gần trường học của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "stops",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The bus",
+     "vi": "xe buýt đó",
+     "role": "subject"
+    },
+    {
+     "en": "stops",
+     "vi": "dừng lại",
+     "role": "verb"
+    },
+    {
+     "en": "near our school",
+     "vi": "gần trường học của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    },
+    {
+     "en": "near",
+     "vi": "gần",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Dùng the trước bus khi cả người nói và người nghe đều biết chiếc xe buýt nào."
+  },
+  {
+   "en": "I saw a bird, and the bird flew away.",
+   "vi": "Tôi nhìn thấy một con chim, và con chim đó bay đi mất.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "saw",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bird",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bird",
+     "noun"
+    ],
+    [
+     "flew",
+     "verb"
+    ],
+    [
+     "away",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I saw a bird",
+     "vi": "tôi nhìn thấy một con chim",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "the bird",
+     "vi": "con chim đó",
+     "role": "subject"
+    },
+    {
+     "en": "flew away",
+     "vi": "bay đi mất",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "bird",
+     "vi": "con chim",
+     "pos": "noun"
+    },
+    {
+     "en": "fly",
+     "vi": "bay",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng the trước bird khi nhắc lại con chim đã được giới thiệu bằng a bird."
+  },
+  {
+   "en": "Does the train leave from this station?",
+   "vi": "Chuyến tàu đó có khởi hành từ nhà ga này không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does the train",
+     "vi": "chuyến tàu đó có",
+     "role": "question"
+    },
+    {
+     "en": "leave",
+     "vi": "khởi hành",
+     "role": "verb"
+    },
+    {
+     "en": "from this station",
+     "vi": "từ nhà ga này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    },
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước train vì người nói và người nghe đều biết chuyến tàu nào."
+  },
+  {
+   "en": "The children are playing in the park.",
+   "vi": "Những đứa trẻ đó đang chơi trong công viên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "playing",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "park",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "những đứa trẻ đó",
+     "role": "subject"
+    },
+    {
+     "en": "are playing",
+     "vi": "đang chơi",
+     "role": "verb"
+    },
+    {
+     "en": "in the park",
+     "vi": "trong công viên đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "children",
+     "vi": "trẻ em",
+     "pos": "noun"
+    },
+    {
+     "en": "park",
+     "vi": "công viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước children và park vì đang nói đến những đứa trẻ và công viên cụ thể."
+  },
+  {
+   "en": "Water is important for our health.",
+   "vi": "Nước rất quan trọng đối với sức khỏe của chúng ta.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Water",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "health",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Water",
+     "vi": "nước",
+     "role": "subject"
+    },
+    {
+     "en": "is important",
+     "vi": "rất quan trọng",
+     "role": "complement"
+    },
+    {
+     "en": "for our health",
+     "vi": "đối với sức khỏe của chúng ta",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "important",
+     "vi": "quan trọng",
+     "pos": "adjective"
+    },
+    {
+     "en": "health",
+     "vi": "sức khỏe",
+     "pos": "noun"
+    }
+   ],
+   "note": "Không dùng mạo từ trước water vì đây là danh từ không đếm được mang nghĩa chung."
+  },
+  {
+   "en": "We don't feed the cats at night.",
+   "vi": "Chúng tôi không cho những con mèo đó ăn vào ban đêm.",
+   "accepted": [
+    "We do not feed the cats at night."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "feed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cats",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We don't feed",
+     "vi": "chúng tôi không cho ăn",
+     "role": "verb"
+    },
+    {
+     "en": "the cats",
+     "vi": "những con mèo đó",
+     "role": "object"
+    },
+    {
+     "en": "at night",
+     "vi": "vào ban đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "feed",
+     "vi": "cho ăn",
+     "pos": "verb"
+    },
+    {
+     "en": "cat",
+     "vi": "con mèo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước cats vì đang nói đến những con mèo cụ thể mà cả hai bên đều biết."
+  },
+  {
+   "en": "The doctor checked my arm after lunch.",
+   "vi": "Bác sĩ đó đã kiểm tra cánh tay tôi sau bữa trưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "arm",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The doctor",
+     "vi": "bác sĩ đó",
+     "role": "subject"
+    },
+    {
+     "en": "checked my arm",
+     "vi": "đã kiểm tra cánh tay tôi",
+     "role": "verb"
+    },
+    {
+     "en": "after lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng the trước doctor vì người nghe biết bác sĩ cụ thể nào đang được nhắc đến."
+  },
+  {
+   "en": "Do you remember the hotel near the beach?",
+   "vi": "Bạn có nhớ khách sạn gần bãi biển đó không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you remember",
+     "vi": "bạn có nhớ",
+     "role": "question"
+    },
+    {
+     "en": "the hotel",
+     "vi": "khách sạn đó",
+     "role": "object"
+    },
+    {
+     "en": "near the beach",
+     "vi": "gần bãi biển đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "remember",
+     "vi": "nhớ",
+     "pos": "verb"
+    },
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước hotel và beach vì cả hai người đều biết những địa điểm cụ thể này."
+  },
+  {
+   "en": "I opened the app, but the screen stayed black.",
+   "vi": "Tôi đã mở ứng dụng, nhưng màn hình đó vẫn đen.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "opened",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "screen",
+     "noun"
+    ],
+    [
+     "stayed",
+     "verb"
+    ],
+    [
+     "black",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I opened the app",
+     "vi": "tôi đã mở ứng dụng đó",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the screen",
+     "vi": "màn hình đó",
+     "role": "subject"
+    },
+    {
+     "en": "stayed black",
+     "vi": "vẫn đen",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "app",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    },
+    {
+     "en": "screen",
+     "vi": "màn hình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước app và screen vì đang nói đến ứng dụng và màn hình cụ thể."
+  },
+  {
+   "en": "Dogs need exercise every day.",
+   "vi": "Chó cần được vận động mỗi ngày.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dogs",
+     "noun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "exercise",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dogs",
+     "vi": "loài chó",
+     "role": "subject"
+    },
+    {
+     "en": "need exercise",
+     "vi": "cần vận động",
+     "role": "verb"
+    },
+    {
+     "en": "every day",
+     "vi": "mỗi ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "exercise",
+     "vi": "sự vận động",
+     "pos": "noun"
+    }
+   ],
+   "note": "Không dùng the trước dogs vì danh từ số nhiều đang nói về loài chó nói chung."
+  },
+  {
+   "en": "The teacher wrote the answer on the board.",
+   "vi": "Giáo viên đó đã viết đáp án lên bảng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "wrote",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answer",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "board",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The teacher",
+     "vi": "giáo viên đó",
+     "role": "subject"
+    },
+    {
+     "en": "wrote the answer",
+     "vi": "đã viết đáp án đó",
+     "role": "verb"
+    },
+    {
+     "en": "on the board",
+     "vi": "lên bảng đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teacher",
+     "vi": "giáo viên",
+     "pos": "noun"
+    },
+    {
+     "en": "board",
+     "vi": "bảng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the trước teacher, answer và board vì các đối tượng cụ thể đều đã được xác định."
+  }
+ ]
+}

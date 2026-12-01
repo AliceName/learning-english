@@ -1,0 +1,1430 @@
+{
+ "point": "a2-countable",
+ "lesson": "much-many",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "We don't have much time before the bus leaves.",
+   "vi": "Chúng tôi không có nhiều thời gian trước khi xe buýt khởi hành.",
+   "accepted": [
+    "We do not have much time before the bus leaves."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "leaves",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We don't have",
+     "vi": "chúng tôi không có",
+     "role": "verb"
+    },
+    {
+     "en": "much time",
+     "vi": "nhiều thời gian",
+     "role": "object"
+    },
+    {
+     "en": "before the bus leaves",
+     "vi": "trước khi xe buýt khởi hành",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "time",
+     "vi": "thời gian",
+     "pos": "noun"
+    },
+    {
+     "en": "leave",
+     "vi": "khởi hành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Much đi với danh từ không đếm được, thường dùng trong câu phủ định."
+  },
+  {
+   "en": "There isn't much milk left in the fridge.",
+   "vi": "Không còn nhiều sữa trong tủ lạnh.",
+   "accepted": [
+    "There is not much milk left in the fridge."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "left",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't much milk",
+     "vi": "không có nhiều sữa",
+     "role": "verb"
+    },
+    {
+     "en": "left",
+     "vi": "còn lại",
+     "role": "complement"
+    },
+    {
+     "en": "in the fridge",
+     "vi": "trong tủ lạnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "milk",
+     "vi": "sữa",
+     "pos": "noun"
+    },
+    {
+     "en": "fridge",
+     "vi": "tủ lạnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Much đứng trước danh từ không đếm được milk trong câu phủ định."
+  },
+  {
+   "en": "How much rice should I cook for dinner?",
+   "vi": "Tôi nên nấu bao nhiêu cơm cho bữa tối?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "rice",
+     "noun"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "cook",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much rice",
+     "vi": "bao nhiêu cơm",
+     "role": "question"
+    },
+    {
+     "en": "should I cook",
+     "vi": "tôi nên nấu",
+     "role": "verb"
+    },
+    {
+     "en": "for dinner",
+     "vi": "cho bữa tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rice",
+     "vi": "gạo, cơm",
+     "pos": "noun"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "How much dùng để hỏi số lượng của danh từ không đếm được như rice."
+  },
+  {
+   "en": "How much money do you need for the trip?",
+   "vi": "Bạn cần bao nhiêu tiền cho chuyến đi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much money",
+     "vi": "bao nhiêu tiền",
+     "role": "question"
+    },
+    {
+     "en": "do you need",
+     "vi": "bạn cần",
+     "role": "verb"
+    },
+    {
+     "en": "for the trip",
+     "vi": "cho chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "money",
+     "vi": "tiền",
+     "pos": "noun"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "How much đi với money vì đây là danh từ không đếm được."
+  },
+  {
+   "en": "How many emails did you get this morning?",
+   "vi": "Sáng nay bạn đã nhận được bao nhiêu email?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "emails",
+     "noun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many emails",
+     "vi": "bao nhiêu email",
+     "role": "question"
+    },
+    {
+     "en": "did you get",
+     "vi": "bạn đã nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "this morning",
+     "vi": "sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "email",
+     "vi": "thư điện tử",
+     "pos": "noun"
+    },
+    {
+     "en": "morning",
+     "vi": "buổi sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many dùng để hỏi số lượng danh từ đếm được số nhiều như emails."
+  },
+  {
+   "en": "How many chairs can fit around this table?",
+   "vi": "Có thể xếp được bao nhiêu chiếc ghế quanh chiếc bàn này?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "chairs",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "fit",
+     "verb"
+    ],
+    [
+     "around",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many chairs",
+     "vi": "bao nhiêu chiếc ghế",
+     "role": "question"
+    },
+    {
+     "en": "can fit",
+     "vi": "có thể xếp vừa",
+     "role": "verb"
+    },
+    {
+     "en": "around this table",
+     "vi": "quanh chiếc bàn này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "chair",
+     "vi": "chiếc ghế",
+     "pos": "noun"
+    },
+    {
+     "en": "fit",
+     "vi": "vừa, chứa vừa",
+     "pos": "verb"
+    }
+   ],
+   "note": "How many đứng trước danh từ đếm được số nhiều chairs để hỏi số lượng."
+  },
+  {
+   "en": "Many children enjoy stories before bedtime.",
+   "vi": "Nhiều trẻ em thích nghe những câu chuyện trước giờ đi ngủ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Many",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "enjoy",
+     "verb"
+    ],
+    [
+     "stories",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "bedtime",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Many children",
+     "vi": "nhiều trẻ em",
+     "role": "subject"
+    },
+    {
+     "en": "enjoy stories",
+     "vi": "thích những câu chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "before bedtime",
+     "vi": "trước giờ đi ngủ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enjoy",
+     "vi": "thích, tận hưởng",
+     "pos": "verb"
+    },
+    {
+     "en": "bedtime",
+     "vi": "giờ đi ngủ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Many đứng trước danh từ đếm được số nhiều children."
+  },
+  {
+   "en": "My brother doesn't read many books during the week.",
+   "vi": "Anh trai tôi không đọc nhiều sách trong tuần.",
+   "accepted": [
+    "My brother does not read many books during the week."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "read",
+     "verb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't read many books",
+     "vi": "không đọc nhiều sách",
+     "role": "verb"
+    },
+    {
+     "en": "during the week",
+     "vi": "trong tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh, em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "during",
+     "vi": "trong suốt",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Many đi với danh từ đếm được số nhiều books, kể cả trong câu phủ định."
+  },
+  {
+   "en": "A lot of people use phones to pay for things.",
+   "vi": "Rất nhiều người dùng điện thoại để thanh toán các món đồ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "phones",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "pay",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "things",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A lot of people",
+     "vi": "rất nhiều người",
+     "role": "subject"
+    },
+    {
+     "en": "use phones",
+     "vi": "dùng điện thoại",
+     "role": "verb"
+    },
+    {
+     "en": "to pay for things",
+     "vi": "để thanh toán các món đồ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    },
+    {
+     "en": "pay",
+     "vi": "thanh toán",
+     "pos": "verb"
+    }
+   ],
+   "note": "A lot of dùng được với danh từ đếm được số nhiều people."
+  },
+  {
+   "en": "We bought a lot of fresh fruit at the market.",
+   "vi": "Chúng tôi đã mua rất nhiều trái cây tươi ở chợ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "fruit",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We bought",
+     "vi": "chúng tôi đã mua",
+     "role": "verb"
+    },
+    {
+     "en": "a lot of fresh fruit",
+     "vi": "rất nhiều trái cây tươi",
+     "role": "object"
+    },
+    {
+     "en": "at the market",
+     "vi": "ở chợ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    },
+    {
+     "en": "market",
+     "vi": "khu chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "A lot of dùng được với fruit vì fruit là danh từ không đếm được trong câu này."
+  },
+  {
+   "en": "There is a lot of traffic near my office today.",
+   "vi": "Hôm nay có rất nhiều xe cộ gần văn phòng của tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "traffic",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is a lot of traffic",
+     "vi": "có rất nhiều xe cộ",
+     "role": "verb"
+    },
+    {
+     "en": "near my office",
+     "vi": "gần văn phòng của tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "traffic",
+     "vi": "giao thông, xe cộ",
+     "pos": "noun"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "A lot of đi với danh từ không đếm được traffic để chỉ số lượng lớn."
+  },
+  {
+   "en": "Our teacher gave us a lot of useful advice.",
+   "vi": "Giáo viên đã cho chúng tôi rất nhiều lời khuyên hữu ích.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "gave",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "useful",
+     "adjective"
+    ],
+    [
+     "advice",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "gave us",
+     "vi": "đã cho chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "a lot of useful advice",
+     "vi": "rất nhiều lời khuyên hữu ích",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "useful",
+     "vi": "hữu ích",
+     "pos": "adjective"
+    },
+    {
+     "en": "advice",
+     "vi": "lời khuyên",
+     "pos": "noun"
+    }
+   ],
+   "note": "A lot of dùng được với advice vì advice là danh từ không đếm được."
+  },
+  {
+   "en": "How many bags are you taking on holiday?",
+   "vi": "Bạn sẽ mang theo bao nhiêu chiếc túi trong kỳ nghỉ?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many bags",
+     "vi": "bao nhiêu chiếc túi",
+     "role": "question"
+    },
+    {
+     "en": "are you taking",
+     "vi": "bạn sẽ mang theo",
+     "role": "verb"
+    },
+    {
+     "en": "on holiday",
+     "vi": "trong kỳ nghỉ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bag",
+     "vi": "chiếc túi",
+     "pos": "noun"
+    },
+    {
+     "en": "holiday",
+     "vi": "kỳ nghỉ",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many dùng với danh từ đếm được số nhiều bags để hỏi số lượng."
+  },
+  {
+   "en": "How much water does this plant need each day?",
+   "vi": "Cây này cần bao nhiêu nước mỗi ngày?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "plant",
+     "noun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "each",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much water",
+     "vi": "bao nhiêu nước",
+     "role": "question"
+    },
+    {
+     "en": "does this plant need",
+     "vi": "cây này cần",
+     "role": "verb"
+    },
+    {
+     "en": "each day",
+     "vi": "mỗi ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "water",
+     "vi": "nước",
+     "pos": "noun"
+    },
+    {
+     "en": "plant",
+     "vi": "cây",
+     "pos": "noun"
+    }
+   ],
+   "note": "How much dùng với water vì đây là danh từ không đếm được."
+  },
+  {
+   "en": "I have a few questions about the homework.",
+   "vi": "Tôi có một vài câu hỏi về bài tập về nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "adjective"
+    ],
+    [
+     "questions",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I have",
+     "vi": "tôi có",
+     "role": "verb"
+    },
+    {
+     "en": "a few questions",
+     "vi": "một vài câu hỏi",
+     "role": "object"
+    },
+    {
+     "en": "about the homework",
+     "vi": "về bài tập về nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "question",
+     "vi": "câu hỏi",
+     "pos": "noun"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "A few đi với danh từ đếm được số nhiều questions, nghĩa là một vài."
+  },
+  {
+   "en": "There are a few clean cups in the cupboard.",
+   "vi": "Có một vài chiếc cốc sạch trong tủ bát.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "adjective"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "cups",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cupboard",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are a few clean cups",
+     "vi": "có một vài chiếc cốc sạch",
+     "role": "verb"
+    },
+    {
+     "en": "in the cupboard",
+     "vi": "trong tủ bát",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "clean",
+     "vi": "sạch",
+     "pos": "adjective"
+    },
+    {
+     "en": "cupboard",
+     "vi": "tủ bát",
+     "pos": "noun"
+    }
+   ],
+   "note": "A few đứng trước danh từ đếm được số nhiều cups để chỉ số lượng nhỏ."
+  },
+  {
+   "en": "Add a little salt to the soup before serving.",
+   "vi": "Hãy thêm một chút muối vào súp trước khi dọn ra.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Add",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "adjective"
+    ],
+    [
+     "salt",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "serving",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Add a little salt",
+     "vi": "thêm một chút muối",
+     "role": "verb"
+    },
+    {
+     "en": "to the soup",
+     "vi": "vào món súp",
+     "role": "adverbial"
+    },
+    {
+     "en": "before serving",
+     "vi": "trước khi dọn ra",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "salt",
+     "vi": "muối",
+     "pos": "noun"
+    },
+    {
+     "en": "serve",
+     "vi": "dọn món ăn, phục vụ",
+     "pos": "verb"
+    }
+   ],
+   "note": "A little đi với danh từ không đếm được salt, nghĩa là một chút."
+  },
+  {
+   "en": "We have a little time to visit the museum.",
+   "vi": "Chúng tôi có một chút thời gian để tham quan bảo tàng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "adjective"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "visit",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We have",
+     "vi": "chúng tôi có",
+     "role": "verb"
+    },
+    {
+     "en": "a little time",
+     "vi": "một chút thời gian",
+     "role": "object"
+    },
+    {
+     "en": "to visit the museum",
+     "vi": "để tham quan bảo tàng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "visit",
+     "vi": "tham quan",
+     "pos": "verb"
+    },
+    {
+     "en": "museum",
+     "vi": "bảo tàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "A little đi với danh từ không đếm được time để chỉ một lượng nhỏ."
+  },
+  {
+   "en": "The new laptop doesn't use much power.",
+   "vi": "Chiếc máy tính xách tay mới không tiêu thụ nhiều điện năng.",
+   "accepted": [
+    "The new laptop does not use much power."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "power",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The new laptop",
+     "vi": "chiếc máy tính xách tay mới",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't use much power",
+     "vi": "không tiêu thụ nhiều điện năng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    },
+    {
+     "en": "power",
+     "vi": "điện năng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Much đi với danh từ không đếm được power trong câu phủ định."
+  },
+  {
+   "en": "Many workers take a short break after lunch.",
+   "vi": "Nhiều công nhân nghỉ giải lao ngắn sau bữa trưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Many",
+     "determiner"
+    ],
+    [
+     "workers",
+     "noun"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "break",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Many workers",
+     "vi": "nhiều công nhân",
+     "role": "subject"
+    },
+    {
+     "en": "take a short break",
+     "vi": "nghỉ giải lao ngắn",
+     "role": "verb"
+    },
+    {
+     "en": "after lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "worker",
+     "vi": "công nhân, người lao động",
+     "pos": "noun"
+    },
+    {
+     "en": "break",
+     "vi": "giờ nghỉ giải lao",
+     "pos": "noun"
+    }
+   ],
+   "note": "Many đứng trước danh từ đếm được số nhiều workers để chỉ số lượng lớn."
+  }
+ ]
+}

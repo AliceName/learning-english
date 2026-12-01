@@ -1,0 +1,1849 @@
+{
+ "point": "b1-conditionals",
+ "lesson": "second",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "If I had more free time, I would take a cooking class.",
+   "vi": "Nếu tôi có nhiều thời gian rảnh hơn, tôi sẽ tham gia một lớp học nấu ăn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cooking",
+     "noun"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I had more free time",
+     "vi": "Nếu tôi có nhiều thời gian rảnh hơn",
+     "role": "connector"
+    },
+    {
+     "en": "I would take",
+     "vi": "tôi sẽ tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "a cooking class",
+     "vi": "một lớp học nấu ăn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "cooking",
+     "vi": "việc nấu ăn",
+     "pos": "noun"
+    },
+    {
+     "en": "class",
+     "vi": "lớp học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mệnh đề if dùng quá khứ đơn had, mệnh đề chính dùng would + động từ nguyên mẫu."
+  },
+  {
+   "en": "If Mai lived closer, she would visit her grandparents every weekend.",
+   "vi": "Nếu Mai sống gần hơn, cô ấy sẽ đến thăm ông bà mỗi cuối tuần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Mai",
+     "noun"
+    ],
+    [
+     "lived",
+     "verb"
+    ],
+    [
+     "closer",
+     "adverb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "visit",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Mai lived closer",
+     "vi": "Nếu Mai sống gần hơn",
+     "role": "connector"
+    },
+    {
+     "en": "she would visit",
+     "vi": "cô ấy sẽ đến thăm",
+     "role": "verb"
+    },
+    {
+     "en": "her grandparents",
+     "vi": "ông bà của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "every weekend",
+     "vi": "mỗi cuối tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "closer",
+     "vi": "gần hơn",
+     "pos": "adverb"
+    },
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Lived là quá khứ đơn trong giả định trái với thực tế hiện tại; would visit diễn tả kết quả giả định."
+  },
+  {
+   "en": "If I were you, I would talk to the manager about the problem.",
+   "vi": "Nếu tôi là bạn, tôi sẽ nói chuyện với người quản lý về vấn đề đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "talk",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "problem",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I were you",
+     "vi": "Nếu tôi là bạn",
+     "role": "connector"
+    },
+    {
+     "en": "I would talk",
+     "vi": "tôi sẽ nói chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "to the manager",
+     "vi": "với người quản lý",
+     "role": "object"
+    },
+    {
+     "en": "about the problem",
+     "vi": "về vấn đề đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "problem",
+     "vi": "vấn đề",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong lời khuyên giả định, dùng were với I và would + động từ nguyên mẫu."
+  },
+  {
+   "en": "Would you move abroad if you found a better job?",
+   "vi": "Bạn có chuyển ra nước ngoài không nếu bạn tìm được một công việc tốt hơn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "job",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would you move",
+     "vi": "Bạn có chuyển đi không",
+     "role": "question"
+    },
+    {
+     "en": "abroad",
+     "vi": "ra nước ngoài",
+     "role": "adverbial"
+    },
+    {
+     "en": "if you found",
+     "vi": "nếu bạn tìm được",
+     "role": "connector"
+    },
+    {
+     "en": "a better job",
+     "vi": "một công việc tốt hơn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "job",
+     "vi": "công việc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi điều kiện loại 2 đảo would lên trước chủ ngữ và dùng found trong mệnh đề if."
+  },
+  {
+   "en": "If our house had a garden, we would grow fresh vegetables.",
+   "vi": "Nếu ngôi nhà của chúng tôi có vườn, chúng tôi sẽ trồng rau tươi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "grow",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If our house had a garden",
+     "vi": "Nếu nhà chúng tôi có vườn",
+     "role": "connector"
+    },
+    {
+     "en": "we would grow",
+     "vi": "chúng tôi sẽ trồng",
+     "role": "verb"
+    },
+    {
+     "en": "fresh vegetables",
+     "vi": "rau tươi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    },
+    {
+     "en": "vegetable",
+     "vi": "rau củ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had là quá khứ đơn diễn tả điều kiện không có thật ở hiện tại; would grow nêu kết quả giả định."
+  },
+  {
+   "en": "If Tom studied harder, he wouldn't feel so nervous before exams.",
+   "vi": "Nếu Tom học chăm chỉ hơn, cậu ấy sẽ không cảm thấy lo lắng như vậy trước các kỳ thi.",
+   "accepted": [
+    "If Tom studied harder, he would not feel so nervous before exams."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "studied",
+     "verb"
+    ],
+    [
+     "harder",
+     "adverb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "nervous",
+     "adjective"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "exams",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Tom studied harder",
+     "vi": "Nếu Tom học chăm chỉ hơn",
+     "role": "connector"
+    },
+    {
+     "en": "he wouldn't feel",
+     "vi": "cậu ấy sẽ không cảm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "so nervous",
+     "vi": "lo lắng đến vậy",
+     "role": "complement"
+    },
+    {
+     "en": "before exams",
+     "vi": "trước các kỳ thi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nervous",
+     "vi": "lo lắng",
+     "pos": "adjective"
+    },
+    {
+     "en": "exam",
+     "vi": "kỳ thi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Studied là quá khứ đơn trong mệnh đề if; wouldn't + động từ nguyên mẫu diễn tả kết quả phủ định."
+  },
+  {
+   "en": "If I knew how to repair computers, I would help my neighbours.",
+   "vi": "Nếu tôi biết cách sửa máy tính, tôi sẽ giúp những người hàng xóm của mình.",
+   "accepted": [
+    "If I knew how to repair computers, I would help my neighbors."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "knew",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "repair",
+     "verb"
+    ],
+    [
+     "computers",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "help",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I knew",
+     "vi": "Nếu tôi biết",
+     "role": "connector"
+    },
+    {
+     "en": "how to repair computers",
+     "vi": "cách sửa máy tính",
+     "role": "object"
+    },
+    {
+     "en": "I would help",
+     "vi": "tôi sẽ giúp",
+     "role": "verb"
+    },
+    {
+     "en": "my neighbours",
+     "vi": "những người hàng xóm của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Knew là quá khứ đơn chỉ giả định hiện tại; would help diễn tả hành động có thể xảy ra trong giả định."
+  },
+  {
+   "en": "Anna would feel healthier if she walked to work instead of driving.",
+   "vi": "Anna sẽ cảm thấy khỏe mạnh hơn nếu cô ấy đi bộ đến chỗ làm thay vì lái xe.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "healthier",
+     "adjective"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "walked",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "instead",
+     "adverb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "driving",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna would feel",
+     "vi": "Anna sẽ cảm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "healthier",
+     "vi": "khỏe mạnh hơn",
+     "role": "complement"
+    },
+    {
+     "en": "if she walked",
+     "vi": "nếu cô ấy đi bộ",
+     "role": "connector"
+    },
+    {
+     "en": "to work instead of driving",
+     "vi": "đến chỗ làm thay vì lái xe",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "healthier",
+     "vi": "khỏe mạnh hơn",
+     "pos": "adjective"
+    },
+    {
+     "en": "instead",
+     "vi": "thay vào đó",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Walked là quá khứ đơn trong điều kiện giả định; would feel diễn tả kết quả không có thật ở hiện tại."
+  },
+  {
+   "en": "If the train were cheaper, more students would travel by rail.",
+   "vi": "Nếu tàu hỏa rẻ hơn, nhiều sinh viên hơn sẽ đi lại bằng đường sắt.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "cheaper",
+     "adjective"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "travel",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "rail",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the train were cheaper",
+     "vi": "Nếu tàu hỏa rẻ hơn",
+     "role": "connector"
+    },
+    {
+     "en": "more students",
+     "vi": "nhiều sinh viên hơn",
+     "role": "subject"
+    },
+    {
+     "en": "would travel",
+     "vi": "sẽ đi lại",
+     "role": "verb"
+    },
+    {
+     "en": "by rail",
+     "vi": "bằng đường sắt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cheaper",
+     "vi": "rẻ hơn",
+     "pos": "adjective"
+    },
+    {
+     "en": "rail",
+     "vi": "đường sắt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Were là dạng quá khứ của to be trong giả định; would travel diễn tả kết quả giả định."
+  },
+  {
+   "en": "What would you do if your phone stopped working during a trip?",
+   "vi": "Bạn sẽ làm gì nếu điện thoại của bạn ngừng hoạt động trong một chuyến đi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "do",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What would you do",
+     "vi": "Bạn sẽ làm gì",
+     "role": "question"
+    },
+    {
+     "en": "if your phone stopped working",
+     "vi": "nếu điện thoại của bạn ngừng hoạt động",
+     "role": "connector"
+    },
+    {
+     "en": "during a trip",
+     "vi": "trong một chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stop",
+     "vi": "ngừng",
+     "pos": "verb"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi dùng would + chủ ngữ + động từ; mệnh đề if dùng quá khứ đơn stopped."
+  },
+  {
+   "en": "If my brother weren't so busy, he would join our family dinners.",
+   "vi": "Nếu anh trai tôi không quá bận, anh ấy sẽ tham gia những bữa tối gia đình của chúng tôi.",
+   "accepted": [
+    "If my brother were not so busy, he would join our family dinners."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "busy",
+     "adjective"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "join",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "dinners",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my brother weren't so busy",
+     "vi": "Nếu anh trai tôi không quá bận",
+     "role": "connector"
+    },
+    {
+     "en": "he would join",
+     "vi": "anh ấy sẽ tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "our family dinners",
+     "vi": "những bữa tối gia đình của chúng tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "busy",
+     "vi": "bận rộn",
+     "pos": "adjective"
+    },
+    {
+     "en": "join",
+     "vi": "tham gia",
+     "pos": "verb"
+    }
+   ],
+   "note": "Weren't là dạng phủ định của were trong giả định; would join nêu kết quả giả định."
+  },
+  {
+   "en": "I would buy a bicycle if I didn't live so far from school.",
+   "vi": "Tôi sẽ mua một chiếc xe đạp nếu tôi không sống quá xa trường học.",
+   "accepted": [
+    "I would buy a bicycle if I did not live so far from school."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "far",
+     "adverb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I would buy",
+     "vi": "Tôi sẽ mua",
+     "role": "verb"
+    },
+    {
+     "en": "a bicycle",
+     "vi": "một chiếc xe đạp",
+     "role": "object"
+    },
+    {
+     "en": "if I didn't live",
+     "vi": "nếu tôi không sống",
+     "role": "connector"
+    },
+    {
+     "en": "so far from school",
+     "vi": "quá xa trường học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    },
+    {
+     "en": "far",
+     "vi": "xa",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Didn't + động từ nguyên mẫu live tạo điều kiện phủ định ở loại 2; would buy diễn tả kết quả."
+  },
+  {
+   "en": "If we owned a larger apartment, our children would have separate bedrooms.",
+   "vi": "Nếu chúng tôi sở hữu một căn hộ rộng hơn, các con sẽ có phòng ngủ riêng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "owned",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "larger",
+     "adjective"
+    ],
+    [
+     "apartment",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "separate",
+     "adjective"
+    ],
+    [
+     "bedrooms",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If we owned",
+     "vi": "Nếu chúng tôi sở hữu",
+     "role": "connector"
+    },
+    {
+     "en": "a larger apartment",
+     "vi": "một căn hộ rộng hơn",
+     "role": "object"
+    },
+    {
+     "en": "our children",
+     "vi": "các con của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "would have separate bedrooms",
+     "vi": "sẽ có phòng ngủ riêng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "apartment",
+     "vi": "căn hộ",
+     "pos": "noun"
+    },
+    {
+     "en": "separate",
+     "vi": "riêng biệt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Owned là quá khứ đơn diễn tả giả định hiện tại; would have + danh từ nêu kết quả."
+  },
+  {
+   "en": "If the weather were warmer, we could eat outside this evening.",
+   "vi": "Nếu thời tiết ấm hơn, tối nay chúng tôi có thể ăn ở ngoài trời.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "warmer",
+     "adjective"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "evening",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the weather were warmer",
+     "vi": "Nếu thời tiết ấm hơn",
+     "role": "connector"
+    },
+    {
+     "en": "we could eat",
+     "vi": "chúng tôi có thể ăn",
+     "role": "verb"
+    },
+    {
+     "en": "outside",
+     "vi": "ở ngoài trời",
+     "role": "adverbial"
+    },
+    {
+     "en": "this evening",
+     "vi": "tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "weather",
+     "vi": "thời tiết",
+     "pos": "noun"
+    },
+    {
+     "en": "warmer",
+     "vi": "ấm hơn",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Were diễn tả điều kiện trái với hiện tại; could + động từ nguyên mẫu cũng có thể nêu kết quả giả định."
+  },
+  {
+   "en": "If Lan spoke French, she would apply for that hotel job.",
+   "vi": "Nếu Lan nói được tiếng Pháp, cô ấy sẽ ứng tuyển vào công việc ở khách sạn đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "spoke",
+     "verb"
+    ],
+    [
+     "French",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "apply",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "job",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Lan spoke French",
+     "vi": "Nếu Lan nói tiếng Pháp",
+     "role": "connector"
+    },
+    {
+     "en": "she would apply",
+     "vi": "cô ấy sẽ ứng tuyển",
+     "role": "verb"
+    },
+    {
+     "en": "for that hotel job",
+     "vi": "vào công việc ở khách sạn đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "apply",
+     "vi": "ứng tuyển",
+     "pos": "verb"
+    },
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Spoke là quá khứ đơn trong giả định hiện tại; would apply diễn tả hành động có thể xảy ra."
+  },
+  {
+   "en": "Would your parents let you travel alone if you were older?",
+   "vi": "Bố mẹ bạn có cho phép bạn đi du lịch một mình không nếu bạn lớn tuổi hơn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "let",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "travel",
+     "verb"
+    ],
+    [
+     "alone",
+     "adverb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "older",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would your parents let",
+     "vi": "Bố mẹ bạn có cho phép không",
+     "role": "question"
+    },
+    {
+     "en": "you travel alone",
+     "vi": "bạn đi du lịch một mình",
+     "role": "object"
+    },
+    {
+     "en": "if you were older",
+     "vi": "nếu bạn lớn tuổi hơn",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "alone",
+     "vi": "một mình",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Câu hỏi điều kiện loại 2 dùng would ở đầu câu và were trong mệnh đề if."
+  },
+  {
+   "en": "If I didn't need to work tomorrow, I would stay up late tonight.",
+   "vi": "Nếu ngày mai tôi không phải đi làm, tối nay tôi sẽ thức khuya.",
+   "accepted": [
+    "If I did not need to work tomorrow, I would stay up late tonight."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "stay",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I didn't need",
+     "vi": "Nếu tôi không cần",
+     "role": "connector"
+    },
+    {
+     "en": "to work tomorrow",
+     "vi": "đi làm vào ngày mai",
+     "role": "object"
+    },
+    {
+     "en": "I would stay up",
+     "vi": "tôi sẽ thức",
+     "role": "verb"
+    },
+    {
+     "en": "late tonight",
+     "vi": "khuya tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "need",
+     "vi": "cần",
+     "pos": "verb"
+    },
+    {
+     "en": "late",
+     "vi": "muộn, khuya",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Didn't need diễn tả điều kiện phủ định giả định; would stay up nêu kết quả có thể xảy ra."
+  },
+  {
+   "en": "If our school had a swimming pool, more students would exercise regularly.",
+   "vi": "Nếu trường chúng tôi có hồ bơi, nhiều học sinh hơn sẽ tập thể dục thường xuyên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "swimming",
+     "noun"
+    ],
+    [
+     "pool",
+     "noun"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "exercise",
+     "verb"
+    ],
+    [
+     "regularly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If our school had",
+     "vi": "Nếu trường chúng tôi có",
+     "role": "connector"
+    },
+    {
+     "en": "a swimming pool",
+     "vi": "một hồ bơi",
+     "role": "object"
+    },
+    {
+     "en": "more students",
+     "vi": "nhiều học sinh hơn",
+     "role": "subject"
+    },
+    {
+     "en": "would exercise regularly",
+     "vi": "sẽ tập thể dục thường xuyên",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "pool",
+     "vi": "hồ bơi",
+     "pos": "noun"
+    },
+    {
+     "en": "regularly",
+     "vi": "thường xuyên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Had diễn tả một điều kiện không có thật ở hiện tại; would exercise nêu kết quả giả định."
+  },
+  {
+   "en": "I wouldn't complain about the noise if my neighbours were quieter.",
+   "vi": "Tôi sẽ không phàn nàn về tiếng ồn nếu hàng xóm của tôi yên tĩnh hơn.",
+   "accepted": [
+    "I would not complain about the noise if my neighbours were quieter.",
+    "I wouldn't complain about the noise if my neighbors were quieter.",
+    "I would not complain about the noise if my neighbors were quieter."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "complain",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "quieter",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I wouldn't complain",
+     "vi": "Tôi sẽ không phàn nàn",
+     "role": "verb"
+    },
+    {
+     "en": "about the noise",
+     "vi": "về tiếng ồn",
+     "role": "adverbial"
+    },
+    {
+     "en": "if my neighbours were quieter",
+     "vi": "nếu hàng xóm của tôi yên tĩnh hơn",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "complain",
+     "vi": "phàn nàn",
+     "pos": "verb"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng ồn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wouldn't + động từ nguyên mẫu diễn tả kết quả phủ định; were quieter là điều kiện giả định."
+  },
+  {
+   "en": "If Minh knew the answer, he would explain it to the whole class.",
+   "vi": "Nếu Minh biết câu trả lời, cậu ấy sẽ giải thích nó cho cả lớp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "knew",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answer",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "explain",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "whole",
+     "adjective"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Minh knew the answer",
+     "vi": "Nếu Minh biết câu trả lời",
+     "role": "connector"
+    },
+    {
+     "en": "he would explain",
+     "vi": "cậu ấy sẽ giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "it",
+     "vi": "nó",
+     "role": "object"
+    },
+    {
+     "en": "to the whole class",
+     "vi": "cho cả lớp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "explain",
+     "vi": "giải thích",
+     "pos": "verb"
+    },
+    {
+     "en": "whole",
+     "vi": "toàn bộ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Knew là quá khứ đơn trong mệnh đề if; would explain diễn tả kết quả giả định."
+  },
+  {
+   "en": "If people used less plastic, our beaches would look much cleaner.",
+   "vi": "Nếu mọi người sử dụng ít nhựa hơn, các bãi biển của chúng ta sẽ trông sạch hơn nhiều.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "used",
+     "verb"
+    ],
+    [
+     "less",
+     "determiner"
+    ],
+    [
+     "plastic",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "beaches",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "much",
+     "adverb"
+    ],
+    [
+     "cleaner",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If people used less plastic",
+     "vi": "Nếu mọi người sử dụng ít nhựa hơn",
+     "role": "connector"
+    },
+    {
+     "en": "our beaches",
+     "vi": "các bãi biển của chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "would look",
+     "vi": "sẽ trông",
+     "role": "verb"
+    },
+    {
+     "en": "much cleaner",
+     "vi": "sạch hơn nhiều",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "plastic",
+     "vi": "nhựa",
+     "pos": "noun"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Used là quá khứ đơn trong giả định; would look + tính từ diễn tả kết quả giả định."
+  }
+ ]
+}

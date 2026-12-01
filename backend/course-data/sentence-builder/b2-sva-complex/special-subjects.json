@@ -1,0 +1,1976 @@
+{
+ "point": "b2-sva-complex",
+ "lesson": "special-subjects",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "Each applicant needs to submit a recent photograph with the application.",
+   "vi": "Mỗi ứng viên cần nộp một bức ảnh gần đây kèm theo đơn đăng ký.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Each",
+     "determiner"
+    ],
+    [
+     "applicant",
+     "noun"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "submit",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "recent",
+     "adjective"
+    ],
+    [
+     "photograph",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "application",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Each applicant",
+     "vi": "Mỗi ứng viên",
+     "role": "subject"
+    },
+    {
+     "en": "needs to submit",
+     "vi": "cần nộp",
+     "role": "verb"
+    },
+    {
+     "en": "a recent photograph",
+     "vi": "một bức ảnh gần đây",
+     "role": "object"
+    },
+    {
+     "en": "with the application",
+     "vi": "kèm theo đơn đăng ký",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "applicant",
+     "vi": "ứng viên",
+     "pos": "noun"
+    },
+    {
+     "en": "photograph",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Each đứng trước danh từ số ít nên động từ needs được chia ở ngôi thứ ba số ít."
+  },
+  {
+   "en": "Every employee receives a detailed payslip at the end of the month.",
+   "vi": "Mỗi nhân viên đều nhận được một phiếu lương chi tiết vào cuối tháng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Every",
+     "determiner"
+    ],
+    [
+     "employee",
+     "noun"
+    ],
+    [
+     "receives",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "detailed",
+     "adjective"
+    ],
+    [
+     "payslip",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "end",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Every employee",
+     "vi": "Mỗi nhân viên",
+     "role": "subject"
+    },
+    {
+     "en": "receives a detailed payslip",
+     "vi": "nhận được một phiếu lương chi tiết",
+     "role": "verb"
+    },
+    {
+     "en": "at the end",
+     "vi": "vào cuối",
+     "role": "adverbial"
+    },
+    {
+     "en": "of the month",
+     "vi": "của tháng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "employee",
+     "vi": "nhân viên",
+     "pos": "noun"
+    },
+    {
+     "en": "payslip",
+     "vi": "phiếu lương",
+     "pos": "noun"
+    }
+   ],
+   "note": "Every employee được xem là chủ ngữ số ít nên động từ receives phải thêm -s."
+  },
+  {
+   "en": "Everyone in our neighbourhood enjoys the weekend street market.",
+   "vi": "Mọi người trong khu phố chúng tôi đều thích khu chợ đường phố cuối tuần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Everyone",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "neighbourhood",
+     "noun"
+    ],
+    [
+     "enjoys",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ],
+    [
+     "street",
+     "noun"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Everyone in our neighbourhood",
+     "vi": "Mọi người trong khu phố chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "enjoys",
+     "vi": "đều thích",
+     "role": "verb"
+    },
+    {
+     "en": "the weekend street market",
+     "vi": "khu chợ đường phố cuối tuần",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbourhood",
+     "vi": "khu phố",
+     "pos": "noun"
+    },
+    {
+     "en": "market",
+     "vi": "khu chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Everyone luôn được coi là chủ ngữ số ít nên phải dùng enjoys thay vì enjoy."
+  },
+  {
+   "en": "Neither the receptionist nor the guests were available to answer our questions.",
+   "vi": "Cả nhân viên lễ tân lẫn những vị khách đều không có mặt để trả lời các câu hỏi của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Neither",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "receptionist",
+     "noun"
+    ],
+    [
+     "nor",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "available",
+     "adjective"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "answer",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "questions",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Neither the receptionist nor the guests",
+     "vi": "Cả nhân viên lễ tân lẫn những vị khách đều không",
+     "role": "subject"
+    },
+    {
+     "en": "were available",
+     "vi": "có mặt",
+     "role": "verb"
+    },
+    {
+     "en": "to answer our questions",
+     "vi": "để trả lời các câu hỏi của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receptionist",
+     "vi": "nhân viên lễ tân",
+     "pos": "noun"
+    },
+    {
+     "en": "available",
+     "vi": "có mặt, sẵn sàng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Với neither...nor, động từ hòa hợp với chủ ngữ gần nhất là guests nên dùng were."
+  },
+  {
+   "en": "Either the drivers or the manager is responsible for checking the fuel levels.",
+   "vi": "Hoặc những tài xế hoặc người quản lý chịu trách nhiệm kiểm tra mức nhiên liệu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Either",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "drivers",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "responsible",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "checking",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fuel",
+     "noun"
+    ],
+    [
+     "levels",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Either the drivers or the manager",
+     "vi": "Hoặc những tài xế hoặc người quản lý",
+     "role": "subject"
+    },
+    {
+     "en": "is responsible",
+     "vi": "chịu trách nhiệm",
+     "role": "verb"
+    },
+    {
+     "en": "for checking the fuel levels",
+     "vi": "về việc kiểm tra mức nhiên liệu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "responsible",
+     "vi": "chịu trách nhiệm",
+     "pos": "adjective"
+    },
+    {
+     "en": "fuel",
+     "vi": "nhiên liệu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với either...or, động từ is hòa hợp với danh từ gần nhất là manager ở dạng số ít."
+  },
+  {
+   "en": "Neither the manager nor the assistants have received the updated schedule.",
+   "vi": "Cả người quản lý lẫn các trợ lý đều chưa nhận được lịch trình cập nhật.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Neither",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "nor",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "assistants",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "updated",
+     "adjective"
+    ],
+    [
+     "schedule",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Neither the manager nor the assistants",
+     "vi": "Cả người quản lý lẫn các trợ lý đều không",
+     "role": "subject"
+    },
+    {
+     "en": "have received",
+     "vi": "đã nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "the updated schedule",
+     "vi": "lịch trình cập nhật",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "assistant",
+     "vi": "trợ lý",
+     "pos": "noun"
+    },
+    {
+     "en": "schedule",
+     "vi": "lịch trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong cấu trúc neither...nor, assistants đứng gần động từ hơn nên dùng have."
+  },
+  {
+   "en": "The number of applications has increased significantly since the new course opened.",
+   "vi": "Số lượng đơn đăng ký đã tăng đáng kể kể từ khi khóa học mới mở.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "applications",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "increased",
+     "verb"
+    ],
+    [
+     "significantly",
+     "adverb"
+    ],
+    [
+     "since",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "course",
+     "noun"
+    ],
+    [
+     "opened",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The number of applications",
+     "vi": "Số lượng đơn đăng ký",
+     "role": "subject"
+    },
+    {
+     "en": "has increased",
+     "vi": "đã tăng",
+     "role": "verb"
+    },
+    {
+     "en": "significantly",
+     "vi": "đáng kể",
+     "role": "adverbial"
+    },
+    {
+     "en": "since the new course opened",
+     "vi": "kể từ khi khóa học mới mở",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "application",
+     "vi": "đơn đăng ký",
+     "pos": "noun"
+    },
+    {
+     "en": "significantly",
+     "vi": "đáng kể",
+     "pos": "adverb"
+    }
+   ],
+   "note": "The number of có danh từ chính là number ở số ít nên dùng has, không dùng have."
+  },
+  {
+   "en": "A number of residents have complained about the noise from nearby construction work.",
+   "vi": "Một số cư dân đã phàn nàn về tiếng ồn từ công trình xây dựng gần đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "residents",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "complained",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "nearby",
+     "adjective"
+    ],
+    [
+     "construction",
+     "noun"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A number of residents",
+     "vi": "Một số cư dân",
+     "role": "subject"
+    },
+    {
+     "en": "have complained",
+     "vi": "đã phàn nàn",
+     "role": "verb"
+    },
+    {
+     "en": "about the noise",
+     "vi": "về tiếng ồn",
+     "role": "adverbial"
+    },
+    {
+     "en": "from nearby construction work",
+     "vi": "từ công trình xây dựng gần đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "resident",
+     "vi": "cư dân",
+     "pos": "noun"
+    },
+    {
+     "en": "construction",
+     "vi": "việc xây dựng",
+     "pos": "noun"
+    }
+   ],
+   "note": "A number of mang nghĩa một số nên chủ ngữ được xem là số nhiều và đi với have."
+  },
+  {
+   "en": "The news about the delayed flights is disappointing for many travellers.",
+   "vi": "Tin tức về những chuyến bay bị hoãn thật đáng thất vọng đối với nhiều hành khách.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "news",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "delayed",
+     "adjective"
+    ],
+    [
+     "flights",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "disappointing",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "travellers",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The news about the delayed flights",
+     "vi": "Tin tức về những chuyến bay bị hoãn",
+     "role": "subject"
+    },
+    {
+     "en": "is disappointing",
+     "vi": "thật đáng thất vọng",
+     "role": "verb"
+    },
+    {
+     "en": "for many travellers",
+     "vi": "đối với nhiều hành khách",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "disappointing",
+     "vi": "đáng thất vọng",
+     "pos": "adjective"
+    },
+    {
+     "en": "traveller",
+     "vi": "hành khách",
+     "pos": "noun"
+    }
+   ],
+   "note": "News là danh từ không đếm được có hình thức kết thúc bằng -s nhưng vẫn dùng động từ số ít is."
+  },
+  {
+   "en": "This information was useful when we planned our family trip abroad.",
+   "vi": "Thông tin này đã hữu ích khi chúng tôi lên kế hoạch cho chuyến đi nước ngoài của gia đình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "information",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "useful",
+     "adjective"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "planned",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This information",
+     "vi": "Thông tin này",
+     "role": "subject"
+    },
+    {
+     "en": "was useful",
+     "vi": "đã hữu ích",
+     "role": "verb"
+    },
+    {
+     "en": "when we planned",
+     "vi": "khi chúng tôi lên kế hoạch",
+     "role": "adverbial"
+    },
+    {
+     "en": "our family trip abroad",
+     "vi": "chuyến đi nước ngoài của gia đình chúng tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "information",
+     "vi": "thông tin",
+     "pos": "noun"
+    },
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Information là danh từ không đếm được nên được xem là số ít và đi với was."
+  },
+  {
+   "en": "Her advice sounds practical, especially when you're dealing with difficult customers.",
+   "vi": "Lời khuyên của cô ấy nghe có vẻ thiết thực, đặc biệt khi bạn đang xử lý những khách hàng khó tính.",
+   "accepted": [
+    "Her advice sounds practical, especially when you are dealing with difficult customers."
+   ],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "advice",
+     "noun"
+    ],
+    [
+     "sounds",
+     "verb"
+    ],
+    [
+     "practical",
+     "adjective"
+    ],
+    [
+     "especially",
+     "adverb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "you're",
+     "pronoun"
+    ],
+    [
+     "dealing",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "customers",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her advice",
+     "vi": "Lời khuyên của cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "sounds practical",
+     "vi": "nghe có vẻ thiết thực",
+     "role": "verb"
+    },
+    {
+     "en": "especially when you're dealing",
+     "vi": "đặc biệt khi bạn đang xử lý",
+     "role": "adverbial"
+    },
+    {
+     "en": "with difficult customers",
+     "vi": "với những khách hàng khó tính",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "advice",
+     "vi": "lời khuyên",
+     "pos": "noun"
+    },
+    {
+     "en": "practical",
+     "vi": "thiết thực",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Advice là danh từ không đếm được nên động từ theo sau phải chia số ít, ở đây là sounds."
+  },
+  {
+   "en": "Swimming in cold water improves circulation and helps reduce stress.",
+   "vi": "Việc bơi trong nước lạnh cải thiện tuần hoàn máu và giúp giảm căng thẳng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Swimming",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "improves",
+     "verb"
+    ],
+    [
+     "circulation",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "helps",
+     "verb"
+    ],
+    [
+     "reduce",
+     "verb"
+    ],
+    [
+     "stress",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Swimming in cold water",
+     "vi": "Việc bơi trong nước lạnh",
+     "role": "subject"
+    },
+    {
+     "en": "improves circulation",
+     "vi": "cải thiện tuần hoàn máu",
+     "role": "verb"
+    },
+    {
+     "en": "and helps reduce stress",
+     "vi": "và giúp giảm căng thẳng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "circulation",
+     "vi": "sự tuần hoàn",
+     "pos": "noun"
+    },
+    {
+     "en": "stress",
+     "vi": "căng thẳng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Swimming là danh động từ làm chủ ngữ nên được xem là số ít và đi với improves."
+  },
+  {
+   "en": "Reading before bedtime helps me sleep more peacefully.",
+   "vi": "Việc đọc sách trước giờ đi ngủ giúp tôi ngủ yên bình hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Reading",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "bedtime",
+     "noun"
+    ],
+    [
+     "helps",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "sleep",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "peacefully",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Reading before bedtime",
+     "vi": "Việc đọc sách trước giờ đi ngủ",
+     "role": "subject"
+    },
+    {
+     "en": "helps me sleep",
+     "vi": "giúp tôi ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "more peacefully",
+     "vi": "một cách yên bình hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bedtime",
+     "vi": "giờ đi ngủ",
+     "pos": "noun"
+    },
+    {
+     "en": "peacefully",
+     "vi": "một cách yên bình",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Reading là danh động từ làm chủ ngữ nên động từ chính helps được chia ở dạng số ít."
+  },
+  {
+   "en": "Is either your brother or your parents collecting you from the airport tonight?",
+   "vi": "Tối nay có phải anh trai bạn hoặc bố mẹ bạn sẽ đón bạn ở sân bay không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "either",
+     "conjunction"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "collecting",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is either your brother or your parents",
+     "vi": "Có phải anh trai bạn hoặc bố mẹ bạn",
+     "role": "question"
+    },
+    {
+     "en": "collecting you",
+     "vi": "đang đón bạn",
+     "role": "verb"
+    },
+    {
+     "en": "from the airport",
+     "vi": "ở sân bay",
+     "role": "adverbial"
+    },
+    {
+     "en": "tonight",
+     "vi": "tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    },
+    {
+     "en": "collect",
+     "vi": "đón, đưa đón",
+     "pos": "verb"
+    }
+   ],
+   "note": "Trong câu hỏi với either...or, parents là chủ ngữ gần nhất nên phải dùng are thay vì is."
+  },
+  {
+   "en": "Do neither the coach nor the players understand the new training rules?",
+   "vi": "Cả huấn luyện viên lẫn các cầu thủ đều không hiểu những quy định tập luyện mới phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "neither",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ],
+    [
+     "nor",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "players",
+     "noun"
+    ],
+    [
+     "understand",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "training",
+     "noun"
+    ],
+    [
+     "rules",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do neither the coach nor the players",
+     "vi": "Cả huấn luyện viên lẫn các cầu thủ có",
+     "role": "question"
+    },
+    {
+     "en": "understand the new training rules",
+     "vi": "hiểu những quy định tập luyện mới",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "coach",
+     "vi": "huấn luyện viên",
+     "pos": "noun"
+    },
+    {
+     "en": "training",
+     "vi": "việc tập luyện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Players đứng gần động từ hơn và là chủ ngữ số nhiều nên câu hỏi dùng Do."
+  },
+  {
+   "en": "Each of these online platforms offers several free language courses.",
+   "vi": "Mỗi nền tảng trực tuyến này đều cung cấp một số khóa học ngôn ngữ miễn phí.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Each",
+     "determiner"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "platforms",
+     "noun"
+    ],
+    [
+     "offers",
+     "verb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "language",
+     "noun"
+    ],
+    [
+     "courses",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Each of these online platforms",
+     "vi": "Mỗi nền tảng trực tuyến này",
+     "role": "subject"
+    },
+    {
+     "en": "offers several free",
+     "vi": "cung cấp một số miễn phí",
+     "role": "verb"
+    },
+    {
+     "en": "language courses",
+     "vi": "các khóa học ngôn ngữ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "platform",
+     "vi": "nền tảng",
+     "pos": "noun"
+    },
+    {
+     "en": "course",
+     "vi": "khóa học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong cấu trúc each of + danh từ số nhiều, chủ ngữ chính vẫn là each nên dùng offers."
+  },
+  {
+   "en": "Every one of the hotel rooms has a small balcony overlooking the garden.",
+   "vi": "Mỗi phòng khách sạn đều có một ban công nhỏ nhìn ra khu vườn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Every",
+     "determiner"
+    ],
+    [
+     "one",
+     "pronoun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "rooms",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "balcony",
+     "noun"
+    ],
+    [
+     "overlooking",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Every one of the hotel rooms",
+     "vi": "Mỗi phòng khách sạn",
+     "role": "subject"
+    },
+    {
+     "en": "has a small balcony",
+     "vi": "đều có một ban công nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "overlooking the garden",
+     "vi": "nhìn ra khu vườn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "balcony",
+     "vi": "ban công",
+     "pos": "noun"
+    },
+    {
+     "en": "overlook",
+     "vi": "nhìn ra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Every one of + danh từ số nhiều vẫn mang nghĩa số ít nên động từ phải là has."
+  },
+  {
+   "en": "Nobody in my family wants to move to another city this year.",
+   "vi": "Không ai trong gia đình tôi muốn chuyển đến một thành phố khác trong năm nay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Nobody",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "wants",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "city",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Nobody in my family",
+     "vi": "Không ai trong gia đình tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wants to move",
+     "vi": "muốn chuyển đi",
+     "role": "verb"
+    },
+    {
+     "en": "to another city",
+     "vi": "đến một thành phố khác",
+     "role": "adverbial"
+    },
+    {
+     "en": "this year",
+     "vi": "trong năm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nobody",
+     "vi": "không ai",
+     "pos": "pronoun"
+    },
+    {
+     "en": "another",
+     "vi": "một ... khác",
+     "pos": "determiner"
+    }
+   ],
+   "note": "Nobody là đại từ bất định số ít nên động từ theo sau phải chia ở ngôi thứ ba số ít."
+  },
+  {
+   "en": "The committee has postponed its decision until further evidence becomes available.",
+   "vi": "Ủy ban đã hoãn quyết định của mình cho đến khi có thêm bằng chứng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "committee",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "postponed",
+     "verb"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "decision",
+     "noun"
+    ],
+    [
+     "until",
+     "conjunction"
+    ],
+    [
+     "further",
+     "adjective"
+    ],
+    [
+     "evidence",
+     "noun"
+    ],
+    [
+     "becomes",
+     "verb"
+    ],
+    [
+     "available",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The committee",
+     "vi": "Ủy ban",
+     "role": "subject"
+    },
+    {
+     "en": "has postponed",
+     "vi": "đã hoãn",
+     "role": "verb"
+    },
+    {
+     "en": "its decision",
+     "vi": "quyết định của mình",
+     "role": "object"
+    },
+    {
+     "en": "until further evidence becomes available",
+     "vi": "cho đến khi có thêm bằng chứng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "committee",
+     "vi": "ủy ban",
+     "pos": "noun"
+    },
+    {
+     "en": "postpone",
+     "vi": "trì hoãn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Committee được xem là một tập thể thống nhất trong câu này nên dùng has ở dạng số ít."
+  },
+  {
+   "en": "The staff are preparing their presentations for tomorrow's annual meeting.",
+   "vi": "Các nhân viên đang chuẩn bị bài thuyết trình của họ cho cuộc họp thường niên ngày mai.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "staff",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "presentations",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "tomorrow's",
+     "determiner"
+    ],
+    [
+     "annual",
+     "adjective"
+    ],
+    [
+     "meeting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The staff",
+     "vi": "Các nhân viên",
+     "role": "subject"
+    },
+    {
+     "en": "are preparing",
+     "vi": "đang chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "their presentations",
+     "vi": "bài thuyết trình của họ",
+     "role": "object"
+    },
+    {
+     "en": "for tomorrow's annual meeting",
+     "vi": "cho cuộc họp thường niên ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "staff",
+     "vi": "đội ngũ nhân viên",
+     "pos": "noun"
+    },
+    {
+     "en": "annual",
+     "vi": "hằng năm, thường niên",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Staff được hiểu là các thành viên riêng lẻ trong tập thể nên dùng are để nhấn mạnh số nhiều."
+  },
+  {
+   "en": "Either the washing machine or the kitchen appliances need replacing before the next holiday.",
+   "vi": "Hoặc máy giặt hoặc các thiết bị nhà bếp cần được thay thế trước kỳ nghỉ tiếp theo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Either",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "washing",
+     "noun"
+    ],
+    [
+     "machine",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "appliances",
+     "noun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "replacing",
+     "verb"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Either the washing machine or the kitchen appliances",
+     "vi": "Hoặc máy giặt hoặc các thiết bị nhà bếp",
+     "role": "subject"
+    },
+    {
+     "en": "need replacing",
+     "vi": "cần được thay thế",
+     "role": "verb"
+    },
+    {
+     "en": "before the next holiday",
+     "vi": "trước kỳ nghỉ tiếp theo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "appliance",
+     "vi": "thiết bị gia dụng",
+     "pos": "noun"
+    },
+    {
+     "en": "replace",
+     "vi": "thay thế",
+     "pos": "verb"
+    }
+   ],
+   "note": "Appliances là chủ ngữ gần động từ nhất và ở số nhiều nên động từ need không thêm -s."
+  },
+  {
+   "en": "A number of patients are waiting outside because the clinic is running behind schedule.",
+   "vi": "Một số bệnh nhân đang đợi bên ngoài vì phòng khám đang hoạt động chậm hơn lịch dự kiến.",
+   "accepted": [],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "patients",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "clinic",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "running",
+     "verb"
+    ],
+    [
+     "behind",
+     "preposition"
+    ],
+    [
+     "schedule",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A number of patients",
+     "vi": "Một số bệnh nhân",
+     "role": "subject"
+    },
+    {
+     "en": "are waiting outside",
+     "vi": "đang đợi bên ngoài",
+     "role": "verb"
+    },
+    {
+     "en": "because the clinic",
+     "vi": "vì phòng khám",
+     "role": "connector"
+    },
+    {
+     "en": "is running behind schedule",
+     "vi": "đang chậm hơn lịch dự kiến",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "patient",
+     "vi": "bệnh nhân",
+     "pos": "noun"
+    },
+    {
+     "en": "schedule",
+     "vi": "lịch trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "A number of patients mang nghĩa nhiều bệnh nhân nên chủ ngữ số nhiều đi với are."
+  },
+  {
+   "en": "Is the number of people using public transport rising in your area?",
+   "vi": "Số người sử dụng phương tiện giao thông công cộng ở khu vực của bạn có đang tăng lên không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "public",
+     "adjective"
+    ],
+    [
+     "transport",
+     "noun"
+    ],
+    [
+     "rising",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "area",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is the number of people",
+     "vi": "Số lượng người có",
+     "role": "question"
+    },
+    {
+     "en": "using public transport",
+     "vi": "đang sử dụng phương tiện giao thông công cộng",
+     "role": "adverbial"
+    },
+    {
+     "en": "rising",
+     "vi": "tăng lên",
+     "role": "verb"
+    },
+    {
+     "en": "in your area",
+     "vi": "ở khu vực của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "transport",
+     "vi": "giao thông, phương tiện đi lại",
+     "pos": "noun"
+    },
+    {
+     "en": "rise",
+     "vi": "tăng lên",
+     "pos": "verb"
+    }
+   ],
+   "note": "The number of có danh từ chính là number nên câu hỏi dùng Is dù people ở dạng số nhiều."
+  }
+ ]
+}

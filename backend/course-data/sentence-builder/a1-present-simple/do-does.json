@@ -1,0 +1,1269 @@
+{
+ "point": "a1-present-simple",
+ "lesson": "do-does",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I don't drink tea at breakfast.",
+   "vi": "Tôi không uống trà vào bữa sáng.",
+   "accepted": [
+    "I do not drink tea at breakfast."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "drink",
+     "verb"
+    ],
+    [
+     "tea",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I don't drink",
+     "vi": "tôi không uống",
+     "role": "verb"
+    },
+    {
+     "en": "tea",
+     "vi": "trà",
+     "role": "object"
+    },
+    {
+     "en": "at breakfast",
+     "vi": "vào bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "drink",
+     "vi": "uống",
+     "pos": "verb"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau don't, động từ drink giữ nguyên dạng nguyên mẫu."
+  },
+  {
+   "en": "She doesn't take the bus to work.",
+   "vi": "Cô ấy không đi xe buýt đến chỗ làm.",
+   "accepted": [
+    "She does not take the bus to work."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She doesn't take",
+     "vi": "cô ấy không đi",
+     "role": "verb"
+    },
+    {
+     "en": "the bus",
+     "vi": "xe buýt",
+     "role": "object"
+    },
+    {
+     "en": "to work",
+     "vi": "đến chỗ làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take",
+     "vi": "đi, bắt (xe)",
+     "pos": "verb"
+    },
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với she, dùng doesn't và động từ take không thêm -s."
+  },
+  {
+   "en": "We don't use phones in class.",
+   "vi": "Chúng tôi không sử dụng điện thoại trong lớp học.",
+   "accepted": [
+    "We do not use phones in class."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "phones",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We don't use",
+     "vi": "chúng tôi không sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "phones",
+     "vi": "điện thoại",
+     "role": "object"
+    },
+    {
+     "en": "in class",
+     "vi": "trong lớp học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "use",
+     "vi": "sử dụng",
+     "pos": "verb"
+    },
+    {
+     "en": "class",
+     "vi": "lớp học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với we, dùng don't trước động từ nguyên mẫu use."
+  },
+  {
+   "en": "Does your brother cook dinner?",
+   "vi": "Anh trai hoặc em trai của bạn có nấu bữa tối không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "cook",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does your brother cook",
+     "vi": "anh trai hoặc em trai bạn có nấu",
+     "role": "question"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi với chủ ngữ số ít dùng Does và động từ nguyên mẫu cook."
+  },
+  {
+   "en": "What time does the train leave?",
+   "vi": "Chuyến tàu rời đi lúc mấy giờ?",
+   "accepted": [],
+   "tokens": [
+    [
+     "What",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "leave",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What time",
+     "vi": "lúc mấy giờ",
+     "role": "question"
+    },
+    {
+     "en": "does the train leave",
+     "vi": "chuyến tàu có rời đi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    },
+    {
+     "en": "leave",
+     "vi": "rời đi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi What time dùng does với chủ ngữ số ít và động từ nguyên mẫu leave."
+  },
+  {
+   "en": "Why don't you wear a coat?",
+   "vi": "Tại sao bạn không mặc áo khoác?",
+   "accepted": [
+    "Why do you not wear a coat?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "wear",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "coat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why don't you wear",
+     "vi": "tại sao bạn không mặc",
+     "role": "question"
+    },
+    {
+     "en": "a coat",
+     "vi": "một chiếc áo khoác",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "wear",
+     "vi": "mặc, đeo",
+     "pos": "verb"
+    },
+    {
+     "en": "coat",
+     "vi": "áo khoác",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi phủ định dùng Why don't you và động từ nguyên mẫu wear."
+  },
+  {
+   "en": "He doesn't check his email at night.",
+   "vi": "Anh ấy không kiểm tra email vào buổi tối.",
+   "accepted": [
+    "He does not check his email at night."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "email",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He doesn't check",
+     "vi": "anh ấy không kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "his email",
+     "vi": "email của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "at night",
+     "vi": "vào buổi tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "email",
+     "vi": "thư điện tử",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với he, dùng doesn't và động từ nguyên mẫu check, không dùng checks."
+  },
+  {
+   "en": "Do they play tennis after school?",
+   "vi": "Họ có chơi quần vợt sau giờ học không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "tennis",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do they play",
+     "vi": "họ có chơi",
+     "role": "question"
+    },
+    {
+     "en": "tennis",
+     "vi": "quần vợt",
+     "role": "object"
+    },
+    {
+     "en": "after school",
+     "vi": "sau giờ học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tennis",
+     "vi": "quần vợt",
+     "pos": "noun"
+    },
+    {
+     "en": "school",
+     "vi": "trường học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi với they dùng Do và động từ nguyên mẫu play."
+  },
+  {
+   "en": "My parents don't watch TV during dinner.",
+   "vi": "Bố mẹ tôi không xem ti vi trong bữa tối.",
+   "accepted": [
+    "My parents do not watch TV during dinner."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "watch",
+     "verb"
+    ],
+    [
+     "TV",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't watch TV",
+     "vi": "không xem ti vi",
+     "role": "verb"
+    },
+    {
+     "en": "during dinner",
+     "vi": "trong bữa tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "parents",
+     "vi": "bố mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "during",
+     "vi": "trong suốt",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Với chủ ngữ số nhiều parents, dùng don't trước động từ nguyên mẫu watch."
+  },
+  {
+   "en": "Where does Anna buy fresh bread?",
+   "vi": "Anna mua bánh mì tươi ở đâu?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Where",
+     "adverb"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "bread",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Where",
+     "vi": "ở đâu",
+     "role": "question"
+    },
+    {
+     "en": "does Anna buy",
+     "vi": "Anna có mua",
+     "role": "verb"
+    },
+    {
+     "en": "fresh bread",
+     "vi": "bánh mì tươi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    },
+    {
+     "en": "bread",
+     "vi": "bánh mì",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Where dùng does với Anna và động từ nguyên mẫu buy."
+  },
+  {
+   "en": "The baby doesn't sleep in the car.",
+   "vi": "Em bé không ngủ trên xe ô tô.",
+   "accepted": [
+    "The baby does not sleep in the car."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "baby",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "sleep",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The baby",
+     "vi": "em bé",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't sleep",
+     "vi": "không ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "in the car",
+     "vi": "trên xe ô tô",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "baby",
+     "vi": "em bé",
+     "pos": "noun"
+    },
+    {
+     "en": "sleep",
+     "vi": "ngủ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Với chủ ngữ số ít the baby, dùng doesn't và động từ nguyên mẫu sleep."
+  },
+  {
+   "en": "Do I need my passport for this trip?",
+   "vi": "Tôi có cần hộ chiếu cho chuyến đi này không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "passport",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do I need",
+     "vi": "tôi có cần",
+     "role": "question"
+    },
+    {
+     "en": "my passport",
+     "vi": "hộ chiếu của tôi",
+     "role": "object"
+    },
+    {
+     "en": "for this trip",
+     "vi": "cho chuyến đi này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "passport",
+     "vi": "hộ chiếu",
+     "pos": "noun"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi với I dùng Do và động từ nguyên mẫu need."
+  },
+  {
+   "en": "How often does your dad visit the doctor?",
+   "vi": "Bố bạn thường đến gặp bác sĩ bao lâu một lần?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "dad",
+     "noun"
+    ],
+    [
+     "visit",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How often",
+     "vi": "bao lâu một lần",
+     "role": "question"
+    },
+    {
+     "en": "does your dad visit",
+     "vi": "bố bạn có đến gặp",
+     "role": "verb"
+    },
+    {
+     "en": "the doctor",
+     "vi": "bác sĩ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "often",
+     "vi": "thường xuyên",
+     "pos": "adverb"
+    },
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi How often dùng does với your dad và động từ nguyên mẫu visit."
+  },
+  {
+   "en": "The shop doesn't open on Sundays.",
+   "vi": "Cửa hàng không mở cửa vào các ngày Chủ nhật.",
+   "accepted": [
+    "The shop does not open on Sundays."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "open",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sundays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The shop",
+     "vi": "cửa hàng",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't open",
+     "vi": "không mở cửa",
+     "role": "verb"
+    },
+    {
+     "en": "on Sundays",
+     "vi": "vào các ngày Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "open",
+     "vi": "mở cửa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Với chủ ngữ số ít the shop, dùng doesn't và động từ nguyên mẫu open."
+  },
+  {
+   "en": "When do your friends finish work?",
+   "vi": "Bạn bè của bạn kết thúc công việc khi nào?",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "adverb"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "friends",
+     "noun"
+    ],
+    [
+     "finish",
+     "verb"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When",
+     "vi": "khi nào",
+     "role": "question"
+    },
+    {
+     "en": "do your friends finish",
+     "vi": "bạn bè của bạn có kết thúc",
+     "role": "verb"
+    },
+    {
+     "en": "work",
+     "vi": "công việc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "friends",
+     "vi": "bạn bè",
+     "pos": "noun"
+    },
+    {
+     "en": "finish",
+     "vi": "kết thúc",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi When với chủ ngữ số nhiều dùng do và động từ nguyên mẫu finish."
+  },
+  {
+   "en": "Why does Minh carry two bags?",
+   "vi": "Tại sao Minh mang theo hai chiếc túi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "carry",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "bags",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "does Minh carry",
+     "vi": "Minh có mang theo",
+     "role": "verb"
+    },
+    {
+     "en": "two bags",
+     "vi": "hai chiếc túi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "carry",
+     "vi": "mang, xách",
+     "pos": "verb"
+    },
+    {
+     "en": "bags",
+     "vi": "những chiếc túi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Why dùng does với Minh và động từ nguyên mẫu carry."
+  },
+  {
+   "en": "I don't feel well today.",
+   "vi": "Hôm nay tôi cảm thấy không khỏe.",
+   "accepted": [
+    "I do not feel well today."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "well",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I don't feel",
+     "vi": "tôi không cảm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "well",
+     "vi": "khỏe",
+     "role": "complement"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "feel",
+     "vi": "cảm thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "well",
+     "vi": "khỏe",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Với I, dùng don't trước động từ nguyên mẫu feel để tạo câu phủ định."
+  },
+  {
+   "en": "Does this app save your photos?",
+   "vi": "Ứng dụng này có lưu ảnh của bạn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "save",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "photos",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does this app save",
+     "vi": "ứng dụng này có lưu",
+     "role": "question"
+    },
+    {
+     "en": "your photos",
+     "vi": "ảnh của bạn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "app",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    },
+    {
+     "en": "save",
+     "vi": "lưu",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi với chủ ngữ số ít this app dùng Does và động từ nguyên mẫu save."
+  },
+  {
+   "en": "Our teacher doesn't give homework on Fridays.",
+   "vi": "Giáo viên của chúng tôi không giao bài tập về nhà vào các ngày thứ Sáu.",
+   "accepted": [
+    "Our teacher does not give homework on Fridays."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "give",
+     "verb"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Fridays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't give",
+     "vi": "không giao",
+     "role": "verb"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "role": "object"
+    },
+    {
+     "en": "on Fridays",
+     "vi": "vào các ngày thứ Sáu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teacher",
+     "vi": "giáo viên",
+     "pos": "noun"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với chủ ngữ số ít our teacher, dùng doesn't và động từ nguyên mẫu give."
+  },
+  {
+   "en": "Which bus do we take to the airport?",
+   "vi": "Chúng ta đi xe buýt nào đến sân bay?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Which",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Which bus",
+     "vi": "xe buýt nào",
+     "role": "question"
+    },
+    {
+     "en": "do we take",
+     "vi": "chúng ta có đi",
+     "role": "verb"
+    },
+    {
+     "en": "to the airport",
+     "vi": "đến sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    },
+    {
+     "en": "take",
+     "vi": "đi, bắt (xe)",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi Which bus dùng do với we và động từ nguyên mẫu take."
+  }
+ ]
+}

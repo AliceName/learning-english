@@ -1,0 +1,1310 @@
+{
+ "point": "a1-prepositions-time",
+ "lesson": "in-on-at",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "My sister gets up at six.",
+   "vi": "Chị gái tôi thức dậy lúc sáu giờ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "gets",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "six",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "gets up",
+     "vi": "thức dậy",
+     "role": "verb"
+    },
+    {
+     "en": "at six",
+     "vi": "lúc sáu giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sister",
+     "vi": "chị/em gái",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng at trước giờ cụ thể, như at six (lúc sáu giờ)."
+  },
+  {
+   "en": "The library closes at five o'clock.",
+   "vi": "Thư viện đóng cửa lúc năm giờ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "closes",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "five",
+     "numeral"
+    ],
+    [
+     "o'clock",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The library",
+     "vi": "thư viện",
+     "role": "subject"
+    },
+    {
+     "en": "closes",
+     "vi": "đóng cửa",
+     "role": "verb"
+    },
+    {
+     "en": "at five o'clock",
+     "vi": "lúc năm giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng at trước giờ cụ thể, kể cả giờ có o'clock."
+  },
+  {
+   "en": "We often watch films at night.",
+   "vi": "Chúng tôi thường xem phim vào ban đêm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "watch",
+     "verb"
+    ],
+    [
+     "films",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We often",
+     "vi": "chúng tôi thường",
+     "role": "subject"
+    },
+    {
+     "en": "watch films",
+     "vi": "xem phim",
+     "role": "verb"
+    },
+    {
+     "en": "at night",
+     "vi": "vào ban đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "often",
+     "vi": "thường xuyên",
+     "pos": "adverb"
+    },
+    {
+     "en": "film",
+     "vi": "bộ phim",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng at trong cụm cố định at night (vào ban đêm)."
+  },
+  {
+   "en": "My parents usually rest at the weekend.",
+   "vi": "Bố mẹ tôi thường nghỉ ngơi vào cuối tuần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "rest",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "usually rest",
+     "vi": "thường nghỉ ngơi",
+     "role": "verb"
+    },
+    {
+     "en": "at the weekend",
+     "vi": "vào cuối tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "rest",
+     "vi": "nghỉ ngơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Trong tiếng Anh-Anh, dùng at the weekend để nói vào cuối tuần."
+  },
+  {
+   "en": "Does your train arrive at noon?",
+   "vi": "Tàu của bạn có đến vào đúng buổi trưa không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "arrive",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "noon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does your train",
+     "vi": "tàu của bạn có",
+     "role": "question"
+    },
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "role": "verb"
+    },
+    {
+     "en": "at noon",
+     "vi": "vào buổi trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    },
+    {
+     "en": "noon",
+     "vi": "buổi trưa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng at trước noon trong cụm at noon (vào buổi trưa)."
+  },
+  {
+   "en": "Our English class starts on Monday.",
+   "vi": "Lớp tiếng Anh của chúng tôi bắt đầu vào thứ Hai.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "class",
+     "noun"
+    ],
+    [
+     "starts",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Monday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our English class",
+     "vi": "lớp tiếng Anh của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "starts",
+     "vi": "bắt đầu",
+     "role": "verb"
+    },
+    {
+     "en": "on Monday",
+     "vi": "vào thứ Hai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "class",
+     "vi": "lớp học",
+     "pos": "noun"
+    },
+    {
+     "en": "start",
+     "vi": "bắt đầu",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng on trước tên các ngày trong tuần, như on Monday."
+  },
+  {
+   "en": "Lan visits her grandmother on Sunday.",
+   "vi": "Lan đến thăm bà vào Chủ nhật.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "visits",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "visits her grandmother",
+     "vi": "đến thăm bà",
+     "role": "verb"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "visit",
+     "vi": "đến thăm",
+     "pos": "verb"
+    },
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on trước tên ngày trong tuần, như on Sunday."
+  },
+  {
+   "en": "The school trip is on 5 May.",
+   "vi": "Chuyến đi của trường diễn ra vào ngày 5 tháng 5.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "5",
+     "numeral"
+    ],
+    [
+     "May",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The school trip",
+     "vi": "chuyến đi của trường",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "diễn ra",
+     "role": "verb"
+    },
+    {
+     "en": "on 5 May",
+     "vi": "vào ngày 5 tháng 5",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on trước ngày tháng cụ thể, như on 5 May."
+  },
+  {
+   "en": "Anna has a dentist appointment on Thursday.",
+   "vi": "Anna có lịch hẹn với nha sĩ vào thứ Năm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "dentist",
+     "noun"
+    ],
+    [
+     "appointment",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Thursday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "has a dentist appointment",
+     "vi": "có lịch hẹn với nha sĩ",
+     "role": "verb"
+    },
+    {
+     "en": "on Thursday",
+     "vi": "vào thứ Năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dentist",
+     "vi": "nha sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "appointment",
+     "vi": "cuộc hẹn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on trước tên thứ trong tuần, như on Thursday."
+  },
+  {
+   "en": "Are you free on Saturday morning?",
+   "vi": "Bạn có rảnh vào sáng thứ Bảy không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Saturday",
+     "noun"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you free",
+     "vi": "bạn có rảnh không",
+     "role": "question"
+    },
+    {
+     "en": "on Saturday morning",
+     "vi": "vào sáng thứ Bảy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "free",
+     "vi": "rảnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng on trước thứ kết hợp với buổi trong ngày, như on Saturday morning."
+  },
+  {
+   "en": "My birthday party is on 12 August.",
+   "vi": "Tiệc sinh nhật của tôi diễn ra vào ngày 12 tháng 8.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "birthday",
+     "noun"
+    ],
+    [
+     "party",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "12",
+     "numeral"
+    ],
+    [
+     "August",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My birthday party",
+     "vi": "tiệc sinh nhật của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "diễn ra",
+     "role": "verb"
+    },
+    {
+     "en": "on 12 August",
+     "vi": "vào ngày 12 tháng 8",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "birthday",
+     "vi": "sinh nhật",
+     "pos": "noun"
+    },
+    {
+     "en": "party",
+     "vi": "bữa tiệc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on trước một ngày cụ thể trong tháng, như on 12 August."
+  },
+  {
+   "en": "We usually swim in July.",
+   "vi": "Chúng tôi thường đi bơi vào tháng Bảy.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "swim",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "July",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We usually",
+     "vi": "chúng tôi thường",
+     "role": "subject"
+    },
+    {
+     "en": "swim",
+     "vi": "đi bơi",
+     "role": "verb"
+    },
+    {
+     "en": "in July",
+     "vi": "vào tháng Bảy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "usually",
+     "vi": "thường xuyên",
+     "pos": "adverb"
+    },
+    {
+     "en": "swim",
+     "vi": "bơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng in trước tên tháng, như in July."
+  },
+  {
+   "en": "My brother was born in 2015.",
+   "vi": "Em trai tôi được sinh ra vào năm 2015.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "born",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2015",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "em trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was born",
+     "vi": "được sinh ra",
+     "role": "verb"
+    },
+    {
+     "en": "in 2015",
+     "vi": "vào năm 2015",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "born",
+     "vi": "được sinh ra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng in trước năm, như in 2015."
+  },
+  {
+   "en": "The flowers grow well in spring.",
+   "vi": "Những bông hoa phát triển tốt vào mùa xuân.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "flowers",
+     "noun"
+    ],
+    [
+     "grow",
+     "verb"
+    ],
+    [
+     "well",
+     "adverb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "spring",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The flowers",
+     "vi": "những bông hoa",
+     "role": "subject"
+    },
+    {
+     "en": "grow well",
+     "vi": "phát triển tốt",
+     "role": "verb"
+    },
+    {
+     "en": "in spring",
+     "vi": "vào mùa xuân",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "flower",
+     "vi": "bông hoa",
+     "pos": "noun"
+    },
+    {
+     "en": "grow",
+     "vi": "phát triển",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng in trước tên mùa, như in spring."
+  },
+  {
+   "en": "Dad makes coffee in the morning.",
+   "vi": "Bố pha cà phê vào buổi sáng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "makes",
+     "verb"
+    ],
+    [
+     "coffee",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad",
+     "vi": "bố",
+     "role": "subject"
+    },
+    {
+     "en": "makes coffee",
+     "vi": "pha cà phê",
+     "role": "verb"
+    },
+    {
+     "en": "in the morning",
+     "vi": "vào buổi sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "make",
+     "vi": "pha, làm",
+     "pos": "verb"
+    },
+    {
+     "en": "coffee",
+     "vi": "cà phê",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng in trong cụm in the morning (vào buổi sáng)."
+  },
+  {
+   "en": "The children play outside in the afternoon.",
+   "vi": "Bọn trẻ chơi bên ngoài vào buổi chiều.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "play outside",
+     "vi": "chơi bên ngoài",
+     "role": "verb"
+    },
+    {
+     "en": "in the afternoon",
+     "vi": "vào buổi chiều",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "children",
+     "vi": "trẻ em",
+     "pos": "noun"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng in trong cụm in the afternoon (vào buổi chiều)."
+  },
+  {
+   "en": "Our family travels to the beach in summer.",
+   "vi": "Gia đình chúng tôi đi du lịch đến bãi biển vào mùa hè.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "travels",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "summer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our family",
+     "vi": "gia đình chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "travels to the beach",
+     "vi": "đi du lịch đến bãi biển",
+     "role": "verb"
+    },
+    {
+     "en": "in summer",
+     "vi": "vào mùa hè",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "travel",
+     "vi": "đi du lịch",
+     "pos": "verb"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng in trước tên mùa, như in summer."
+  },
+  {
+   "en": "I don't feel tired in the evening.",
+   "vi": "Tôi không cảm thấy mệt vào buổi tối.",
+   "accepted": [
+    "I do not feel tired in the evening."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "tired",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "evening",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't feel tired",
+     "vi": "không cảm thấy mệt",
+     "role": "verb"
+    },
+    {
+     "en": "in the evening",
+     "vi": "vào buổi tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "feel",
+     "vi": "cảm thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "tired",
+     "vi": "mệt mỏi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng in trong cụm in the evening (vào buổi tối)."
+  },
+  {
+   "en": "Does your family live in this town in winter?",
+   "vi": "Gia đình bạn có sống ở thị trấn này vào mùa đông không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "town",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "winter",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does your family",
+     "vi": "gia đình bạn có",
+     "role": "question"
+    },
+    {
+     "en": "live in this town",
+     "vi": "sống ở thị trấn này",
+     "role": "verb"
+    },
+    {
+     "en": "in winter",
+     "vi": "vào mùa đông",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "town",
+     "vi": "thị trấn",
+     "pos": "noun"
+    },
+    {
+     "en": "winter",
+     "vi": "mùa đông",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng in trước tên mùa, như in winter."
+  },
+  {
+   "en": "The new office opened in September.",
+   "vi": "Văn phòng mới đã mở cửa vào tháng Chín.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "opened",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "September",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The new office",
+     "vi": "văn phòng mới",
+     "role": "subject"
+    },
+    {
+     "en": "opened",
+     "vi": "đã mở cửa",
+     "role": "verb"
+    },
+    {
+     "en": "in September",
+     "vi": "vào tháng Chín",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    },
+    {
+     "en": "open",
+     "vi": "mở cửa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng in trước tên tháng, như in September."
+  },
+  {
+   "en": "My cousin studies in Australia in 2020.",
+   "vi": "Anh họ tôi học tập ở Úc vào năm 2020.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "cousin",
+     "noun"
+    ],
+    [
+     "studies",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Australia",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2020",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My cousin",
+     "vi": "anh họ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "studies in Australia",
+     "vi": "học tập ở Úc",
+     "role": "verb"
+    },
+    {
+     "en": "in 2020",
+     "vi": "vào năm 2020",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cousin",
+     "vi": "anh/chị/em họ",
+     "pos": "noun"
+    },
+    {
+     "en": "study",
+     "vi": "học tập",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng in trước năm, như in 2020."
+  }
+ ]
+}

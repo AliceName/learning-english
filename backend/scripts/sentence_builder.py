@@ -144,11 +144,12 @@ Write exactly {count} NEW, ORIGINAL sentences. Requirements:
 6. "tokens": every word of "en" in order, punctuation removed (keep apostrophes inside words: "didn't", "I've"),
    each with one part of speech from: {", ".join(POS)}. Tag by the word's job in THIS sentence ("to" before a verb is
    particle; "have" in "have lived" is auxiliary, in "have lunch" is verb).
-7. "chunks": 2 to 4 meaningful groups of consecutive words taken EXACTLY from "en" (same spelling and capitalisation,
-   2 to 6 words each, no overlap), each with a short Vietnamese meaning and one role from: {", ".join(ROLES)}.
+7. "chunks": 2 to 5 meaningful groups of consecutive words taken EXACTLY from "en" (same spelling and capitalisation,
+   1 to 10 words each, no word in two chunks; a one-word chunk is fine for a short subject such as "I" or "Lan"), each with a short Vietnamese meaning and one role from: {", ".join(ROLES)}.
    At least one chunk must contain the target grammar (e.g. the verb phrase).
 8. "words": 1 or 2 key vocabulary words of the sentence (3 only when really needed; each becomes an extra practice
-   item), in base form (e.g. "live" for "lived"), with Vietnamese meaning and part of speech. Choose words a {level}
+   item), in base form (e.g. "live" for "lived"; a compound noun or phrasal verb of up to 3 words such as
+   "washing machine" or "turn off" is fine), with Vietnamese meaning and part of speech. Choose words a {level}
    learner may not know yet, never easy words such as I, the, have, go.
 9. "note": one short Vietnamese sentence (max 140 characters) that correctly explains the grammar rule used in THIS
    sentence (not a general remark).
@@ -243,16 +244,17 @@ def validate_lesson(data, points, origin):
             if bad:
                 err(where, f'unknown parts of speech {bad}')
         chunks = item.get('chunks')
-        if not isinstance(chunks, list) or not 2 <= len(chunks) <= 4:
-            err(where, 'chunks must hold 2-4 items')
+        if not isinstance(chunks, list) or not 2 <= len(chunks) <= 5:
+            err(where, 'chunks must hold 2-5 items')
         else:
             used = []
             for chunk in chunks:
                 text = chunk.get('en') if isinstance(chunk, dict) else None
                 part = words(text or '')
                 start = next((i for i in range(len(target) - len(part) + 1) if part and target[i:i + len(part)] == part), None)
-                if not isinstance(text, str) or not 2 <= len(part) <= 6 or start is None:
-                    err(where, f'chunk {text!r} must be 2-6 consecutive words of en'); continue
+                # One-word chunks ("I", "Lan") are fine for the breakdown; the API does not turn them into practice items.
+                if not isinstance(text, str) or not 1 <= len(part) <= 10 or start is None:
+                    err(where, f'chunk {text!r} must be 1-10 consecutive words of en'); continue
                 span = set(range(start, start + len(part)))
                 if any(span & other for other in used):
                     err(where, f'chunk {text!r} overlaps another chunk')
@@ -267,8 +269,8 @@ def validate_lesson(data, points, origin):
         else:
             for word in vocab:
                 text = word.get('en') if isinstance(word, dict) else None
-                if not isinstance(text, str) or not re.fullmatch(r"[A-Za-z][A-Za-z'\-]{0,29}", text):
-                    err(where, f'word {text!r} must be a single English word'); continue
+                if not isinstance(text, str) or len(text) > 30 or not (re.fullmatch(r"[A-Za-z][A-Za-z'\-]*( [A-Za-z][A-Za-z'\-]*){0,2}", text)):
+                    err(where, f'word {text!r} must be an English word or a phrase of up to 3 words'); continue
                 if not isinstance(word.get('vi'), str) or not word['vi'].strip() or len(word['vi']) > 80:
                     err(where, f'word {text!r} needs a short vi meaning')
                 if word.get('pos') not in POS:

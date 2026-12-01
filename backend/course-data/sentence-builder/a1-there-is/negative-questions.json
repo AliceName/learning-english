@@ -1,0 +1,1357 @@
+{
+ "point": "a1-there-is",
+ "lesson": "negative-questions",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "There isn't any bread in the kitchen.",
+   "vi": "Không có chút bánh mì nào trong bếp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any bread",
+     "vi": "chút bánh mì nào",
+     "role": "object"
+    },
+    {
+     "en": "in the kitchen",
+     "vi": "trong bếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bread",
+     "vi": "bánh mì",
+     "pos": "noun"
+    },
+    {
+     "en": "kitchen",
+     "vi": "nhà bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "There isn't + any + danh từ không đếm được dùng để diễn tả sự không tồn tại."
+  },
+  {
+   "en": "There aren't any clean cups on the table.",
+   "vi": "Không có chiếc cốc sạch nào trên bàn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "auxiliary"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "cups",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any clean cups",
+     "vi": "bất kỳ chiếc cốc sạch nào",
+     "role": "object"
+    },
+    {
+     "en": "on the table",
+     "vi": "trên bàn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "clean",
+     "vi": "sạch",
+     "pos": "adjective"
+    },
+    {
+     "en": "cup",
+     "vi": "cốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "There aren't + any + danh từ số nhiều diễn tả rằng không có thứ gì đó."
+  },
+  {
+   "en": "There isn't a pharmacy near our hotel.",
+   "vi": "Không có hiệu thuốc nào gần khách sạn của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "pharmacy",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "a pharmacy",
+     "vi": "một hiệu thuốc nào",
+     "role": "object"
+    },
+    {
+     "en": "near our hotel",
+     "vi": "gần khách sạn của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pharmacy",
+     "vi": "hiệu thuốc",
+     "pos": "noun"
+    },
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng There isn't trước danh từ số ít để phủ định sự tồn tại."
+  },
+  {
+   "en": "There aren't any students in the library today.",
+   "vi": "Hôm nay không có học sinh nào trong thư viện.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "auxiliary"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any students",
+     "vi": "bất kỳ học sinh nào",
+     "role": "object"
+    },
+    {
+     "en": "in the library",
+     "vi": "trong thư viện",
+     "role": "adverbial"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "There aren't any đi với danh từ đếm được số nhiều trong câu phủ định."
+  },
+  {
+   "en": "There isn't enough water for everyone.",
+   "vi": "Không có đủ nước cho tất cả mọi người.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "everyone",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "enough water",
+     "vi": "đủ nước",
+     "role": "object"
+    },
+    {
+     "en": "for everyone",
+     "vi": "cho tất cả mọi người",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enough",
+     "vi": "đủ",
+     "pos": "determiner"
+    },
+    {
+     "en": "everyone",
+     "vi": "mọi người",
+     "pos": "pronoun"
+    }
+   ],
+   "note": "There isn't dùng với danh từ không đếm được; enough đứng trước danh từ."
+  },
+  {
+   "en": "There aren't any trains after midnight.",
+   "vi": "Không có chuyến tàu nào sau nửa đêm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "auxiliary"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "trains",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "midnight",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any trains",
+     "vi": "bất kỳ chuyến tàu nào",
+     "role": "object"
+    },
+    {
+     "en": "after midnight",
+     "vi": "sau nửa đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    },
+    {
+     "en": "midnight",
+     "vi": "nửa đêm",
+     "pos": "noun"
+    }
+   ],
+   "note": "There aren't any diễn tả sự không tồn tại của nhiều vật hoặc người."
+  },
+  {
+   "en": "Is there a bathroom on this floor?",
+   "vi": "Có nhà vệ sinh nào ở tầng này không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bathroom",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "floor",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "a bathroom",
+     "vi": "một nhà vệ sinh",
+     "role": "subject"
+    },
+    {
+     "en": "on this floor",
+     "vi": "ở tầng này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bathroom",
+     "vi": "nhà vệ sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "floor",
+     "vi": "tầng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is there đứng trước danh từ số ít để tạo câu hỏi về sự tồn tại."
+  },
+  {
+   "en": "Are there any eggs in the fridge?",
+   "vi": "Có quả trứng nào trong tủ lạnh không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "eggs",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are there",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "any eggs",
+     "vi": "bất kỳ quả trứng nào",
+     "role": "subject"
+    },
+    {
+     "en": "in the fridge",
+     "vi": "trong tủ lạnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "egg",
+     "vi": "trứng",
+     "pos": "noun"
+    },
+    {
+     "en": "fridge",
+     "vi": "tủ lạnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are there any dùng để hỏi về sự tồn tại của danh từ đếm được số nhiều."
+  },
+  {
+   "en": "Is there a doctor in the building?",
+   "vi": "Có bác sĩ nào trong tòa nhà này không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "building",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "a doctor",
+     "vi": "một bác sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "in the building",
+     "vi": "trong tòa nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "building",
+     "vi": "tòa nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Cấu trúc Is there + danh từ số ít dùng để đặt câu hỏi có hay không."
+  },
+  {
+   "en": "Are there any free seats near the window?",
+   "vi": "Có chỗ ngồi trống nào gần cửa sổ không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "seats",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "window",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are there",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "any free seats",
+     "vi": "bất kỳ chỗ ngồi trống nào",
+     "role": "subject"
+    },
+    {
+     "en": "near the window",
+     "vi": "gần cửa sổ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "seat",
+     "vi": "chỗ ngồi",
+     "pos": "noun"
+    },
+    {
+     "en": "window",
+     "vi": "cửa sổ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are there any đứng đầu câu hỏi khi danh từ theo sau ở dạng số nhiều."
+  },
+  {
+   "en": "Is there any milk left for breakfast?",
+   "vi": "Còn chút sữa nào cho bữa sáng không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "left",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "any milk left",
+     "vi": "còn chút sữa nào",
+     "role": "subject"
+    },
+    {
+     "en": "for breakfast",
+     "vi": "cho bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "milk",
+     "vi": "sữa",
+     "pos": "noun"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is there any dùng để hỏi về danh từ không đếm được."
+  },
+  {
+   "en": "Are there any buses to the airport?",
+   "vi": "Có chuyến xe buýt nào đi đến sân bay không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "buses",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are there",
+     "vi": "có ... không",
+     "role": "question"
+    },
+    {
+     "en": "any buses",
+     "vi": "bất kỳ chuyến xe buýt nào",
+     "role": "subject"
+    },
+    {
+     "en": "to the airport",
+     "vi": "đến sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    },
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are there any dùng với danh từ số nhiều để hỏi xem có thứ gì hay không."
+  },
+  {
+   "en": "Yes, there is a small shop downstairs.",
+   "vi": "Có, có một cửa hàng nhỏ ở tầng dưới.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Yes",
+     "interjection"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "downstairs",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Yes",
+     "vi": "có",
+     "role": "connector"
+    },
+    {
+     "en": "there is",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "a small shop",
+     "vi": "một cửa hàng nhỏ",
+     "role": "subject"
+    },
+    {
+     "en": "downstairs",
+     "vi": "ở tầng dưới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "downstairs",
+     "vi": "ở tầng dưới",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Trả lời khẳng định ngắn cho Is there bằng Yes, there is."
+  },
+  {
+   "en": "No, there isn't any coffee in the office.",
+   "vi": "Không, không có chút cà phê nào trong văn phòng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "No",
+     "interjection"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "coffee",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "No",
+     "vi": "không",
+     "role": "connector"
+    },
+    {
+     "en": "there isn't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any coffee",
+     "vi": "chút cà phê nào",
+     "role": "object"
+    },
+    {
+     "en": "in the office",
+     "vi": "trong văn phòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "coffee",
+     "vi": "cà phê",
+     "pos": "noun"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trả lời phủ định ngắn cho Is there bằng No, there isn't."
+  },
+  {
+   "en": "Yes, there are some clean towels in the bathroom.",
+   "vi": "Có, có vài chiếc khăn sạch trong phòng tắm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Yes",
+     "interjection"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "towels",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bathroom",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Yes",
+     "vi": "có",
+     "role": "connector"
+    },
+    {
+     "en": "there are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "some clean towels",
+     "vi": "một vài chiếc khăn sạch",
+     "role": "subject"
+    },
+    {
+     "en": "in the bathroom",
+     "vi": "trong phòng tắm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "towel",
+     "vi": "khăn tắm",
+     "pos": "noun"
+    },
+    {
+     "en": "bathroom",
+     "vi": "phòng tắm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trả lời khẳng định ngắn cho Are there bằng Yes, there are."
+  },
+  {
+   "en": "No, there aren't any tickets left.",
+   "vi": "Không, không còn vé nào cả.",
+   "accepted": [],
+   "tokens": [
+    [
+     "No",
+     "interjection"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "auxiliary"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "tickets",
+     "noun"
+    ],
+    [
+     "left",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "No",
+     "vi": "không",
+     "role": "connector"
+    },
+    {
+     "en": "there aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "any tickets",
+     "vi": "bất kỳ vé nào",
+     "role": "object"
+    },
+    {
+     "en": "left",
+     "vi": "còn lại",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "ticket",
+     "vi": "vé",
+     "pos": "noun"
+    },
+    {
+     "en": "left",
+     "vi": "còn lại",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Trả lời phủ định ngắn cho Are there bằng No, there aren't."
+  },
+  {
+   "en": "How many windows are there in your bedroom?",
+   "vi": "Có bao nhiêu cửa sổ trong phòng ngủ của bạn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "windows",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "bedroom",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many windows",
+     "vi": "bao nhiêu cửa sổ",
+     "role": "question"
+    },
+    {
+     "en": "are there",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "in your bedroom",
+     "vi": "trong phòng ngủ của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "window",
+     "vi": "cửa sổ",
+     "pos": "noun"
+    },
+    {
+     "en": "bedroom",
+     "vi": "phòng ngủ",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many + danh từ số nhiều + are there dùng để hỏi số lượng."
+  },
+  {
+   "en": "How many people are there at the meeting?",
+   "vi": "Có bao nhiêu người trong cuộc họp?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many people",
+     "vi": "bao nhiêu người",
+     "role": "question"
+    },
+    {
+     "en": "are there",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "at the meeting",
+     "vi": "trong cuộc họp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "people",
+     "vi": "mọi người",
+     "pos": "noun"
+    },
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many people are there hỏi số lượng người ở một địa điểm hoặc sự kiện."
+  },
+  {
+   "en": "How many days are there in February?",
+   "vi": "Có bao nhiêu ngày trong tháng Hai?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "days",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "February",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many days",
+     "vi": "bao nhiêu ngày",
+     "role": "question"
+    },
+    {
+     "en": "are there",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "in February",
+     "vi": "trong tháng Hai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "day",
+     "vi": "ngày",
+     "pos": "noun"
+    },
+    {
+     "en": "February",
+     "vi": "tháng Hai",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many + danh từ đếm được số nhiều + are there dùng để hỏi số lượng."
+  },
+  {
+   "en": "How many computers are there in your classroom?",
+   "vi": "Có bao nhiêu máy tính trong lớp học của bạn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "computers",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "classroom",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many computers",
+     "vi": "bao nhiêu máy tính",
+     "role": "question"
+    },
+    {
+     "en": "are there",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "in your classroom",
+     "vi": "trong lớp học của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    },
+    {
+     "en": "classroom",
+     "vi": "lớp học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi How many ... are there dùng để hỏi số lượng đồ vật ở một nơi."
+  }
+ ]
+}

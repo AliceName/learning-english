@@ -36,6 +36,14 @@ class ValidateLesson(unittest.TestCase):
         for point in self.points.values():
             self.assertTrue(point['lessons'][-1].get('review'), point['point'])
 
+    def test_a_one_word_chunk_is_allowed(self):
+        data = self.lesson()
+        data['sentences'][0]['chunks'].insert(0, dict(en='I', vi='tôi', role='subject'))
+        data['sentences'][0]['words'].append(dict(en='this city', vi='thành phố này', pos='noun'))
+        self.assertEqual([], sb.validate_lesson(data, self.points, 'x'))
+        data['sentences'][0]['words'].append(dict(en='live in this city', vi='x', pos='verb'))
+        self.assertTrue(sb.validate_lesson(data, self.points, 'x'))
+
     def test_rejections(self):
         cases = {
             'unknown point': lambda d: d.update(point='z9-nothing'),

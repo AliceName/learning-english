@@ -47,7 +47,7 @@ public sealed class SentenceBuilderTests : IDisposable
               "words":[{"en":"live","vi":"sống","pos":"verb"},{"en":"year","vi":"năm","pos":"noun"}],"note":"for + khoảng thời gian"},
              {"en":"She has worked here since May.","vi":"Cô ấy làm ở đây từ tháng Năm.","accepted":["She's worked here since May."],
               "tokens":[["She","pronoun"],["has","auxiliary"],["worked","verb"],["here","adverb"],["since","preposition"],["May","noun"]],
-              "chunks":[{"en":"She has worked","vi":"cô ấy đã làm","role":"verb"},{"en":"since May","vi":"từ tháng Năm","role":"adverbial"}],
+              "chunks":[{"en":"She","vi":"cô ấy","role":"subject"},{"en":"has worked","vi":"đã làm","role":"verb"},{"en":"since May","vi":"từ tháng Năm","role":"adverbial"}],
               "words":[{"en":"work","vi":"làm việc","pos":"verb"},{"en":"year","vi":"năm","pos":"noun"}],"note":"since + mốc"}]
             """;
         File.WriteAllText(Path.Combine(folder, "for-since.json"), $$"""{"point":"b1-present-perfect","lesson":"for-since","status":"approved","reviewedBy":"QA","sentences":{{sentences}}}""");
@@ -74,6 +74,8 @@ public sealed class SentenceBuilderTests : IDisposable
     public void Difficulties_build_words_then_chunks_then_the_sentence_without_repeating_words()
     {
         var lesson = Library().Point("b1-present-perfect")!.Lessons[0];
+        // The second sentence's one-word chunk "She" stays in the breakdown but is not a practice item.
+        Assert.Equal(3, lesson.Sentences[1].Chunks.Length);
         Assert.Equal("word word chunk chunk sentence word chunk chunk sentence",
             string.Join(' ', SentenceBuilderLibrary.Items(lesson, "basic").Select(item => item.Tier)));
         Assert.Equal("word word sentence word sentence", string.Join(' ', SentenceBuilderLibrary.Items(lesson, "intermediate").Select(item => item.Tier)));

@@ -1,0 +1,1317 @@
+{
+ "point": "a1-articles",
+ "lesson": "a-an",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I found a key under my chair.",
+   "vi": "Tôi tìm thấy một chiếc chìa khóa dưới ghế của mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "key",
+     "noun"
+    ],
+    [
+     "under",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "chair",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I found a key",
+     "vi": "Tôi tìm thấy một chiếc chìa khóa",
+     "role": "verb"
+    },
+    {
+     "en": "under my chair",
+     "vi": "dưới ghế của tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "find",
+     "vi": "tìm thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "key",
+     "vi": "chìa khóa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước danh từ đếm được số ít key khi nhắc đến lần đầu."
+  },
+  {
+   "en": "She is an artist from a small town.",
+   "vi": "Cô ấy là một nghệ sĩ đến từ một thị trấn nhỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "artist",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "town",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She is an artist",
+     "vi": "Cô ấy là một nghệ sĩ",
+     "role": "complement"
+    },
+    {
+     "en": "from a small town",
+     "vi": "đến từ một thị trấn nhỏ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "artist",
+     "vi": "nghệ sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "town",
+     "vi": "thị trấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước artist vì từ này bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "We need an umbrella for this trip.",
+   "vi": "Chúng tôi cần một chiếc ô cho chuyến đi này.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "umbrella",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We need an umbrella",
+     "vi": "Chúng tôi cần một chiếc ô",
+     "role": "verb"
+    },
+    {
+     "en": "for this trip",
+     "vi": "cho chuyến đi này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "need",
+     "vi": "cần",
+     "pos": "verb"
+    },
+    {
+     "en": "umbrella",
+     "vi": "chiếc ô",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước umbrella vì từ này bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "He bought a small camera yesterday.",
+   "vi": "Hôm qua anh ấy đã mua một chiếc máy ảnh nhỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "camera",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He bought a small camera",
+     "vi": "Anh ấy đã mua một chiếc máy ảnh nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "buy",
+     "vi": "mua",
+     "pos": "verb"
+    },
+    {
+     "en": "camera",
+     "vi": "máy ảnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước danh từ đếm được số ít camera khi nhắc đến lần đầu."
+  },
+  {
+   "en": "Is there a bank near your school?",
+   "vi": "Có một ngân hàng nào gần trường của bạn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "adverb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bank",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there a bank",
+     "vi": "Có một ngân hàng nào",
+     "role": "question"
+    },
+    {
+     "en": "near your school",
+     "vi": "gần trường của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bank",
+     "vi": "ngân hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "near",
+     "vi": "gần",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Dùng a trước danh từ đếm được số ít bank khi hỏi về một địa điểm chưa xác định."
+  },
+  {
+   "en": "My brother works as a nurse.",
+   "vi": "Anh trai tôi làm nghề y tá.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "works",
+     "verb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "Anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "works as a nurse",
+     "vi": "làm nghề y tá",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước danh từ nghề nghiệp số ít nurse."
+  },
+  {
+   "en": "It takes an hour to reach the airport.",
+   "vi": "Mất một tiếng để đến sân bay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "It",
+     "pronoun"
+    ],
+    [
+     "takes",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "hour",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "reach",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It takes an hour",
+     "vi": "Mất một tiếng",
+     "role": "verb"
+    },
+    {
+     "en": "to reach the airport",
+     "vi": "để đến sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hour",
+     "vi": "tiếng, giờ",
+     "pos": "noun"
+    },
+    {
+     "en": "reach",
+     "vi": "đến nơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng an trước hour vì h không được phát âm, từ này bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "She studies at a university in the city.",
+   "vi": "Cô ấy học tại một trường đại học trong thành phố.",
+   "accepted": [],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "studies",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "university",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "city",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She studies",
+     "vi": "Cô ấy học",
+     "role": "verb"
+    },
+    {
+     "en": "at a university",
+     "vi": "tại một trường đại học",
+     "role": "adverbial"
+    },
+    {
+     "en": "in the city",
+     "vi": "trong thành phố",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "study",
+     "vi": "học",
+     "pos": "verb"
+    },
+    {
+     "en": "university",
+     "vi": "trường đại học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước university vì từ này bắt đầu bằng âm /juː/, là âm phụ âm."
+  },
+  {
+   "en": "Dad drives a bus to work every morning.",
+   "vi": "Bố lái một chiếc xe buýt đi làm mỗi sáng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "drives",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad drives a bus",
+     "vi": "Bố lái một chiếc xe buýt",
+     "role": "verb"
+    },
+    {
+     "en": "to work",
+     "vi": "đi làm",
+     "role": "adverbial"
+    },
+    {
+     "en": "every morning",
+     "vi": "mỗi sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    },
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước danh từ đếm được số ít bus khi nói đến một chiếc xe buýt."
+  },
+  {
+   "en": "I don't have an answer to that question.",
+   "vi": "Tôi không có câu trả lời cho câu hỏi đó.",
+   "accepted": [
+    "I do not have an answer to that question."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "answer",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "question",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I don't have",
+     "vi": "Tôi không có",
+     "role": "verb"
+    },
+    {
+     "en": "an answer",
+     "vi": "một câu trả lời",
+     "role": "object"
+    },
+    {
+     "en": "to that question",
+     "vi": "cho câu hỏi đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "answer",
+     "vi": "câu trả lời",
+     "pos": "noun"
+    },
+    {
+     "en": "question",
+     "vi": "câu hỏi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước answer vì từ này bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "Can you lend me a pencil for class?",
+   "vi": "Bạn có thể cho tôi mượn một cây bút chì để học không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "lend",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "pencil",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can you lend me",
+     "vi": "Bạn có thể cho tôi mượn",
+     "role": "question"
+    },
+    {
+     "en": "a pencil",
+     "vi": "một cây bút chì",
+     "role": "object"
+    },
+    {
+     "en": "for class",
+     "vi": "để học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lend",
+     "vi": "cho mượn",
+     "pos": "verb"
+    },
+    {
+     "en": "pencil",
+     "vi": "bút chì",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước danh từ đếm được số ít pencil khi nói về một vật chưa xác định."
+  },
+  {
+   "en": "They saw an owl in the garden last night.",
+   "vi": "Tối qua họ nhìn thấy một con cú trong vườn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "saw",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "owl",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They saw an owl",
+     "vi": "Họ nhìn thấy một con cú",
+     "role": "verb"
+    },
+    {
+     "en": "in the garden",
+     "vi": "trong vườn",
+     "role": "adverbial"
+    },
+    {
+     "en": "last night",
+     "vi": "tối qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "owl",
+     "vi": "con cú",
+     "pos": "noun"
+    },
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước owl vì từ này bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "We stayed in a hotel near the beach.",
+   "vi": "Chúng tôi đã ở trong một khách sạn gần bãi biển.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "stayed",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We stayed",
+     "vi": "Chúng tôi đã ở",
+     "role": "verb"
+    },
+    {
+     "en": "in a hotel",
+     "vi": "trong một khách sạn",
+     "role": "adverbial"
+    },
+    {
+     "en": "near the beach",
+     "vi": "gần bãi biển",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stay",
+     "vi": "ở lại",
+     "pos": "verb"
+    },
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước hotel khi nhắc đến một khách sạn chưa xác định."
+  },
+  {
+   "en": "He wants a new phone for his birthday.",
+   "vi": "Anh ấy muốn một chiếc điện thoại mới vào ngày sinh nhật.",
+   "accepted": [],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "wants",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "birthday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He wants",
+     "vi": "Anh ấy muốn",
+     "role": "verb"
+    },
+    {
+     "en": "a new phone",
+     "vi": "một chiếc điện thoại mới",
+     "role": "object"
+    },
+    {
+     "en": "for his birthday",
+     "vi": "vào ngày sinh nhật của anh ấy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    },
+    {
+     "en": "birthday",
+     "vi": "sinh nhật",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước phone vì đây là danh từ đếm được số ít bắt đầu bằng âm phụ âm."
+  },
+  {
+   "en": "Is that an old map of this area?",
+   "vi": "Đó có phải là một tấm bản đồ cũ của khu vực này không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "map",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "area",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is that an old map",
+     "vi": "Đó có phải là một tấm bản đồ cũ",
+     "role": "question"
+    },
+    {
+     "en": "of this area",
+     "vi": "của khu vực này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "map",
+     "vi": "bản đồ",
+     "pos": "noun"
+    },
+    {
+     "en": "area",
+     "vi": "khu vực",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước old vì âm đầu của old là âm nguyên âm."
+  },
+  {
+   "en": "I heard a strange noise outside my room.",
+   "vi": "Tôi đã nghe thấy một tiếng động lạ bên ngoài phòng mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "heard",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "strange",
+     "adjective"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "outside",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I heard a strange noise",
+     "vi": "Tôi đã nghe thấy một tiếng động lạ",
+     "role": "verb"
+    },
+    {
+     "en": "outside my room",
+     "vi": "bên ngoài phòng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "strange",
+     "vi": "lạ",
+     "pos": "adjective"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng ồn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước noise vì đây là danh từ đếm được số ít bắt đầu bằng âm phụ âm."
+  },
+  {
+   "en": "My mother made an apple pie this afternoon.",
+   "vi": "Chiều nay mẹ tôi đã làm một chiếc bánh táo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "mother",
+     "noun"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "apple",
+     "noun"
+    ],
+    [
+     "pie",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My mother made",
+     "vi": "Mẹ tôi đã làm",
+     "role": "verb"
+    },
+    {
+     "en": "an apple pie",
+     "vi": "một chiếc bánh táo",
+     "role": "object"
+    },
+    {
+     "en": "this afternoon",
+     "vi": "chiều nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mother",
+     "vi": "mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "pie",
+     "vi": "bánh nướng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước apple vì từ này bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "Tom has a cold and needs some rest.",
+   "vi": "Tom bị cảm lạnh và cần nghỉ ngơi một chút.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cold",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "rest",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom has a cold",
+     "vi": "Tom bị cảm lạnh",
+     "role": "verb"
+    },
+    {
+     "en": "and needs",
+     "vi": "và cần",
+     "role": "connector"
+    },
+    {
+     "en": "some rest",
+     "vi": "một chút nghỉ ngơi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "cold",
+     "vi": "cảm lạnh",
+     "pos": "noun"
+    },
+    {
+     "en": "rest",
+     "vi": "sự nghỉ ngơi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước cold khi cold là danh từ chỉ một căn bệnh."
+  },
+  {
+   "en": "Does your school have a library for students?",
+   "vi": "Trường của bạn có một thư viện dành cho học sinh không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "students",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does your school have",
+     "vi": "Trường của bạn có",
+     "role": "question"
+    },
+    {
+     "en": "a library",
+     "vi": "một thư viện",
+     "role": "object"
+    },
+    {
+     "en": "for students",
+     "vi": "dành cho học sinh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    },
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước library vì đây là danh từ đếm được số ít bắt đầu bằng âm phụ âm."
+  },
+  {
+   "en": "He needs an ID card for work.",
+   "vi": "Anh ấy cần một thẻ căn cước để đi làm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "ID",
+     "noun"
+    ],
+    [
+     "card",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He needs",
+     "vi": "Anh ấy cần",
+     "role": "verb"
+    },
+    {
+     "en": "an ID card",
+     "vi": "một thẻ căn cước",
+     "role": "object"
+    },
+    {
+     "en": "for work",
+     "vi": "để đi làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ID",
+     "vi": "căn cước, giấy tờ tùy thân",
+     "pos": "noun"
+    },
+    {
+     "en": "card",
+     "vi": "thẻ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước ID vì tên chữ I được phát âm bắt đầu bằng âm nguyên âm /aɪ/."
+  }
+ ]
+}

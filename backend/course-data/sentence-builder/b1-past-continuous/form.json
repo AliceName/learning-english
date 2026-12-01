@@ -1,0 +1,1708 @@
+{
+ "point": "b1-past-continuous",
+ "lesson": "form",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "At seven yesterday, I was preparing breakfast for my family.",
+   "vi": "Lúc bảy giờ hôm qua, tôi đang chuẩn bị bữa sáng cho gia đình mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "At",
+     "preposition"
+    ],
+    [
+     "seven",
+     "numeral"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I was preparing",
+     "vi": "tôi đang chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "At seven yesterday",
+     "vi": "lúc bảy giờ hôm qua",
+     "role": "adverbial"
+    },
+    {
+     "en": "breakfast for my family",
+     "vi": "bữa sáng cho gia đình tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "prepare",
+     "vi": "chuẩn bị",
+     "pos": "verb"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quá khứ tiếp diễn was preparing diễn tả hành động đang diễn ra vào lúc bảy giờ hôm qua."
+  },
+  {
+   "en": "My parents were watching a documentary in the living room last night.",
+   "vi": "Tối qua, bố mẹ tôi đang xem một bộ phim tài liệu trong phòng khách.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "watching",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "documentary",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "living",
+     "adjective"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "were watching",
+     "vi": "đang xem",
+     "role": "verb"
+    },
+    {
+     "en": "a documentary",
+     "vi": "một bộ phim tài liệu",
+     "role": "object"
+    },
+    {
+     "en": "in the living room",
+     "vi": "trong phòng khách",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "documentary",
+     "vi": "phim tài liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "living room",
+     "vi": "phòng khách",
+     "pos": "noun"
+    }
+   ],
+   "note": "Were watching là quá khứ tiếp diễn dùng với chủ ngữ số nhiều để diễn tả hành động đang xảy ra tối qua."
+  },
+  {
+   "en": "Lan wasn't sleeping at midnight because she was studying for an exam.",
+   "vi": "Lúc nửa đêm, Lan không ngủ vì cô ấy đang học bài cho một kỳ thi.",
+   "accepted": [
+    "Lan was not sleeping at midnight because she was studying for an exam."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "wasn't",
+     "auxiliary"
+    ],
+    [
+     "sleeping",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "midnight",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "studying",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "exam",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan wasn't sleeping",
+     "vi": "Lan đã không ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "at midnight",
+     "vi": "vào lúc nửa đêm",
+     "role": "adverbial"
+    },
+    {
+     "en": "she was studying",
+     "vi": "cô ấy đang học",
+     "role": "verb"
+    },
+    {
+     "en": "for an exam",
+     "vi": "cho một kỳ thi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "midnight",
+     "vi": "nửa đêm",
+     "pos": "noun"
+    },
+    {
+     "en": "exam",
+     "vi": "kỳ thi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wasn't sleeping là dạng phủ định của quá khứ tiếp diễn, diễn tả việc Lan không ngủ lúc nửa đêm."
+  },
+  {
+   "en": "Were you waiting for the bus at this time yesterday?",
+   "vi": "Vào giờ này hôm qua, bạn có đang đợi xe buýt không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Were",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were you waiting",
+     "vi": "bạn có đang đợi không",
+     "role": "question"
+    },
+    {
+     "en": "for the bus",
+     "vi": "xe buýt",
+     "role": "object"
+    },
+    {
+     "en": "at this time yesterday",
+     "vi": "vào giờ này hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wait",
+     "vi": "đợi",
+     "pos": "verb"
+    },
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi quá khứ tiếp diễn đặt were trước you để hỏi về hành động đang diễn ra trong quá khứ."
+  },
+  {
+   "en": "The children were drawing pictures while their teacher was checking homework.",
+   "vi": "Bọn trẻ đang vẽ tranh trong khi giáo viên của chúng đang kiểm tra bài tập về nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "drawing",
+     "verb"
+    ],
+    [
+     "pictures",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "checking",
+     "verb"
+    ],
+    [
+     "homework",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "were drawing pictures",
+     "vi": "đang vẽ tranh",
+     "role": "verb"
+    },
+    {
+     "en": "their teacher",
+     "vi": "giáo viên của chúng",
+     "role": "subject"
+    },
+    {
+     "en": "was checking homework",
+     "vi": "đang kiểm tra bài tập",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "draw",
+     "vi": "vẽ",
+     "pos": "verb"
+    },
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Were drawing và was checking diễn tả hai hành động đang diễn ra song song trong quá khứ."
+  },
+  {
+   "en": "I wasn't using my laptop during the meeting yesterday afternoon.",
+   "vi": "Chiều hôm qua, tôi đã không sử dụng máy tính xách tay trong cuộc họp.",
+   "accepted": [
+    "I was not using my laptop during the meeting yesterday afternoon."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wasn't",
+     "auxiliary"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I wasn't using",
+     "vi": "tôi đã không sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "my laptop",
+     "vi": "máy tính xách tay của tôi",
+     "role": "object"
+    },
+    {
+     "en": "during the meeting",
+     "vi": "trong cuộc họp",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday afternoon",
+     "vi": "chiều hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    },
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wasn't using là dạng phủ định của quá khứ tiếp diễn, chỉ hành động không diễn ra trong cuộc họp."
+  },
+  {
+   "en": "What were the students discussing at lunchtime?",
+   "vi": "Các học sinh đang thảo luận về điều gì vào giờ ăn trưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "discussing",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "lunchtime",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What were the students",
+     "vi": "các học sinh đang làm gì",
+     "role": "question"
+    },
+    {
+     "en": "at lunchtime",
+     "vi": "vào giờ ăn trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "discuss",
+     "vi": "thảo luận",
+     "pos": "verb"
+    },
+    {
+     "en": "lunchtime",
+     "vi": "giờ ăn trưa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi với what dùng were trước chủ ngữ số nhiều để hỏi về hành động đang diễn ra."
+  },
+  {
+   "en": "At nine last night, Minh was repairing his bicycle in the garage.",
+   "vi": "Lúc chín giờ tối qua, Minh đang sửa xe đạp trong nhà để xe.",
+   "accepted": [],
+   "tokens": [
+    [
+     "At",
+     "preposition"
+    ],
+    [
+     "nine",
+     "numeral"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "repairing",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garage",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "At nine last night",
+     "vi": "lúc chín giờ tối qua",
+     "role": "adverbial"
+    },
+    {
+     "en": "Minh was repairing",
+     "vi": "Minh đang sửa",
+     "role": "verb"
+    },
+    {
+     "en": "his bicycle",
+     "vi": "xe đạp của cậu ấy",
+     "role": "object"
+    },
+    {
+     "en": "in the garage",
+     "vi": "trong nhà để xe",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "garage",
+     "vi": "nhà để xe",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was repairing diễn tả hành động sửa xe đang diễn ra tại một thời điểm cụ thể trong quá khứ."
+  },
+  {
+   "en": "We weren't travelling by train at that moment.",
+   "vi": "Vào thời điểm đó, chúng tôi đã không di chuyển bằng tàu hỏa.",
+   "accepted": [
+    "We were not travelling by train at that moment.",
+    "We weren't traveling by train at that moment.",
+    "We were not traveling by train at that moment."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "weren't",
+     "auxiliary"
+    ],
+    [
+     "travelling",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "moment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We weren't travelling",
+     "vi": "chúng tôi đã không di chuyển",
+     "role": "verb"
+    },
+    {
+     "en": "by train",
+     "vi": "bằng tàu hỏa",
+     "role": "adverbial"
+    },
+    {
+     "en": "at that moment",
+     "vi": "vào thời điểm đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "travel",
+     "vi": "di chuyển, du lịch",
+     "pos": "verb"
+    },
+    {
+     "en": "moment",
+     "vi": "thời điểm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Weren't travelling là dạng phủ định của quá khứ tiếp diễn với chủ ngữ we."
+  },
+  {
+   "en": "Was Anna feeling better after her appointment yesterday?",
+   "vi": "Hôm qua, sau buổi hẹn khám, Anna có đang cảm thấy khỏe hơn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Was",
+     "auxiliary"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "feeling",
+     "verb"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "appointment",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Was Anna feeling",
+     "vi": "Anna có đang cảm thấy",
+     "role": "question"
+    },
+    {
+     "en": "after her appointment",
+     "vi": "sau buổi hẹn của cô ấy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "feel",
+     "vi": "cảm thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "appointment",
+     "vi": "cuộc hẹn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was feeling là quá khứ tiếp diễn dùng để hỏi về tình trạng sức khỏe tại một thời điểm trong quá khứ."
+  },
+  {
+   "en": "My sister was talking to her friend on the phone at ten.",
+   "vi": "Lúc mười giờ, chị gái tôi đang nói chuyện điện thoại với bạn của cô ấy.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "talking",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "friend",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "ten",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was talking",
+     "vi": "đang nói chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "to her friend",
+     "vi": "với bạn của cô ấy",
+     "role": "adverbial"
+    },
+    {
+     "en": "on the phone",
+     "vi": "qua điện thoại",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sister",
+     "vi": "chị hoặc em gái",
+     "pos": "noun"
+    },
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was talking diễn tả hành động đang diễn ra tại thời điểm mười giờ trong quá khứ."
+  },
+  {
+   "en": "The workers weren't wearing safety helmets during the inspection.",
+   "vi": "Các công nhân đã không đội mũ bảo hộ trong lúc cuộc kiểm tra diễn ra.",
+   "accepted": [
+    "The workers were not wearing safety helmets during the inspection."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "workers",
+     "noun"
+    ],
+    [
+     "weren't",
+     "auxiliary"
+    ],
+    [
+     "wearing",
+     "verb"
+    ],
+    [
+     "safety",
+     "adjective"
+    ],
+    [
+     "helmets",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "inspection",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The workers",
+     "vi": "các công nhân",
+     "role": "subject"
+    },
+    {
+     "en": "weren't wearing",
+     "vi": "đã không đội",
+     "role": "verb"
+    },
+    {
+     "en": "safety helmets",
+     "vi": "mũ bảo hộ",
+     "role": "object"
+    },
+    {
+     "en": "during the inspection",
+     "vi": "trong lúc kiểm tra",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "helmet",
+     "vi": "mũ bảo hiểm, mũ bảo hộ",
+     "pos": "noun"
+    },
+    {
+     "en": "inspection",
+     "vi": "cuộc kiểm tra",
+     "pos": "noun"
+    }
+   ],
+   "note": "Weren't wearing diễn tả việc các công nhân không đội mũ bảo hộ trong một khoảng thời gian quá khứ."
+  },
+  {
+   "en": "Who was sitting beside you on the plane?",
+   "vi": "Ai đang ngồi bên cạnh bạn trên máy bay lúc đó?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "sitting",
+     "verb"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "plane",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who was sitting",
+     "vi": "ai đang ngồi",
+     "role": "question"
+    },
+    {
+     "en": "beside you",
+     "vi": "bên cạnh bạn",
+     "role": "adverbial"
+    },
+    {
+     "en": "on the plane",
+     "vi": "trên máy bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "beside",
+     "vi": "bên cạnh",
+     "pos": "preposition"
+    },
+    {
+     "en": "plane",
+     "vi": "máy bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was sitting là quá khứ tiếp diễn dùng với who để hỏi về người đang thực hiện hành động trong quá khứ."
+  },
+  {
+   "en": "At this time last week, our team was preparing a presentation for the manager.",
+   "vi": "Vào giờ này tuần trước, nhóm chúng tôi đang chuẩn bị một bài thuyết trình cho người quản lý.",
+   "accepted": [],
+   "tokens": [
+    [
+     "At",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "week",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "presentation",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "At this time last week",
+     "vi": "vào giờ này tuần trước",
+     "role": "adverbial"
+    },
+    {
+     "en": "our team",
+     "vi": "nhóm chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was preparing",
+     "vi": "đang chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "a presentation",
+     "vi": "một bài thuyết trình",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "presentation",
+     "vi": "bài thuyết trình",
+     "pos": "noun"
+    },
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was preparing diễn tả hành động đang diễn ra tại thời điểm được xác định là tuần trước."
+  },
+  {
+   "en": "The neighbours were having a noisy party while we were trying to sleep.",
+   "vi": "Hàng xóm đang tổ chức một bữa tiệc ồn ào trong khi chúng tôi đang cố ngủ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "having",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "noisy",
+     "adjective"
+    ],
+    [
+     "party",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "trying",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "sleep",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The neighbours",
+     "vi": "những người hàng xóm",
+     "role": "subject"
+    },
+    {
+     "en": "were having a noisy party",
+     "vi": "đang tổ chức một bữa tiệc ồn ào",
+     "role": "verb"
+    },
+    {
+     "en": "we were trying",
+     "vi": "chúng tôi đang cố gắng",
+     "role": "verb"
+    },
+    {
+     "en": "to sleep",
+     "vi": "ngủ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "noisy",
+     "vi": "ồn ào",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Were having và were trying diễn tả hai hành động đang diễn ra đồng thời trong quá khứ."
+  },
+  {
+   "en": "Why were you carrying so many bags yesterday morning?",
+   "vi": "Tại sao sáng hôm qua bạn lại đang mang nhiều túi đến vậy?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "carrying",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why were you carrying",
+     "vi": "tại sao bạn đang mang",
+     "role": "question"
+    },
+    {
+     "en": "so many bags",
+     "vi": "quá nhiều túi",
+     "role": "object"
+    },
+    {
+     "en": "yesterday morning",
+     "vi": "sáng hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "carry",
+     "vi": "mang, xách",
+     "pos": "verb"
+    },
+    {
+     "en": "bag",
+     "vi": "túi, túi xách",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Why + were + you + V-ing hỏi lý do của hành động đang diễn ra trong quá khứ."
+  },
+  {
+   "en": "Tom wasn't paying attention because he was reading a message.",
+   "vi": "Tom đã không chú ý vì lúc đó cậu ấy đang đọc một tin nhắn.",
+   "accepted": [
+    "Tom was not paying attention because he was reading a message."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "wasn't",
+     "auxiliary"
+    ],
+    [
+     "paying",
+     "verb"
+    ],
+    [
+     "attention",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "reading",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "message",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom wasn't paying attention",
+     "vi": "Tom đã không chú ý",
+     "role": "verb"
+    },
+    {
+     "en": "because",
+     "vi": "bởi vì",
+     "role": "connector"
+    },
+    {
+     "en": "he was reading",
+     "vi": "cậu ấy đang đọc",
+     "role": "verb"
+    },
+    {
+     "en": "a message",
+     "vi": "một tin nhắn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "attention",
+     "vi": "sự chú ý",
+     "pos": "noun"
+    },
+    {
+     "en": "message",
+     "vi": "tin nhắn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wasn't paying và was reading diễn tả hai trạng thái, hành động đang diễn ra trong quá khứ."
+  },
+  {
+   "en": "Were your grandparents living in the countryside in 2015?",
+   "vi": "Vào năm 2015, ông bà của bạn có đang sống ở vùng nông thôn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Were",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "living",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "countryside",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2015",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were your grandparents living",
+     "vi": "ông bà của bạn có đang sống",
+     "role": "question"
+    },
+    {
+     "en": "in the countryside",
+     "vi": "ở vùng nông thôn",
+     "role": "adverbial"
+    },
+    {
+     "en": "in 2015",
+     "vi": "vào năm 2015",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    },
+    {
+     "en": "countryside",
+     "vi": "vùng nông thôn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Were living là quá khứ tiếp diễn dùng để hỏi về tình trạng sinh sống trong một giai đoạn quá khứ."
+  },
+  {
+   "en": "At lunchtime, the chef was preparing fresh vegetables in the kitchen.",
+   "vi": "Vào giờ ăn trưa, đầu bếp đang chuẩn bị rau tươi trong nhà bếp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "At",
+     "preposition"
+    ],
+    [
+     "lunchtime",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "chef",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "At lunchtime",
+     "vi": "vào giờ ăn trưa",
+     "role": "adverbial"
+    },
+    {
+     "en": "the chef",
+     "vi": "người đầu bếp",
+     "role": "subject"
+    },
+    {
+     "en": "was preparing",
+     "vi": "đang chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "fresh vegetables",
+     "vi": "rau tươi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "chef",
+     "vi": "đầu bếp",
+     "pos": "noun"
+    },
+    {
+     "en": "vegetable",
+     "vi": "rau củ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was preparing diễn tả công việc chuẩn bị rau đang diễn ra vào thời điểm ăn trưa trong quá khứ."
+  },
+  {
+   "en": "They weren't discussing the project during yesterday's lunch break.",
+   "vi": "Trong giờ nghỉ trưa hôm qua, họ đã không thảo luận về dự án.",
+   "accepted": [
+    "They were not discussing the project during yesterday's lunch break."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "weren't",
+     "auxiliary"
+    ],
+    [
+     "discussing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "project",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "yesterday's",
+     "adjective"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "break",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They weren't discussing",
+     "vi": "họ đã không thảo luận",
+     "role": "verb"
+    },
+    {
+     "en": "the project",
+     "vi": "dự án",
+     "role": "object"
+    },
+    {
+     "en": "during yesterday's lunch break",
+     "vi": "trong giờ nghỉ trưa hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "discuss",
+     "vi": "thảo luận",
+     "pos": "verb"
+    },
+    {
+     "en": "project",
+     "vi": "dự án",
+     "pos": "noun"
+    }
+   ],
+   "note": "Weren't discussing là dạng phủ định của quá khứ tiếp diễn với chủ ngữ they."
+  },
+  {
+   "en": "What was your brother doing in the garden at six yesterday evening?",
+   "vi": "Lúc sáu giờ tối hôm qua, anh trai bạn đang làm gì trong vườn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "doing",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "six",
+     "numeral"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "evening",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What was your brother doing",
+     "vi": "anh trai bạn đang làm gì",
+     "role": "question"
+    },
+    {
+     "en": "in the garden",
+     "vi": "trong vườn",
+     "role": "adverbial"
+    },
+    {
+     "en": "at six yesterday evening",
+     "vi": "lúc sáu giờ tối hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh hoặc em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    }
+   ],
+   "note": "What was ... doing là cấu trúc hỏi về hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ."
+  }
+ ]
+}

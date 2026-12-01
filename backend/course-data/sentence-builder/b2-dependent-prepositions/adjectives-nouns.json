@@ -1,0 +1,1814 @@
+{
+ "point": "b2-dependent-prepositions",
+ "lesson": "adjectives-nouns",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "My sister is keen on learning foreign languages.",
+   "vi": "Chị gái tôi rất thích học các ngoại ngữ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "keen",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "learning",
+     "noun"
+    ],
+    [
+     "foreign",
+     "adjective"
+    ],
+    [
+     "languages",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is keen on",
+     "vi": "rất thích",
+     "role": "complement"
+    },
+    {
+     "en": "learning foreign languages",
+     "vi": "học các ngoại ngữ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "keen",
+     "vi": "say mê",
+     "pos": "adjective"
+    },
+    {
+     "en": "foreign",
+     "vi": "nước ngoài",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Tính từ keen đi với giới từ on để diễn tả sự yêu thích hoặc say mê điều gì."
+  },
+  {
+   "en": "The manager is responsible for organising the weekly team meetings.",
+   "vi": "Người quản lý chịu trách nhiệm tổ chức các cuộc họp nhóm hằng tuần.",
+   "accepted": [
+    "organizing"
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "responsible",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "organising",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weekly",
+     "adjective"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "meetings",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The manager",
+     "vi": "người quản lý",
+     "role": "subject"
+    },
+    {
+     "en": "is responsible for",
+     "vi": "chịu trách nhiệm về",
+     "role": "complement"
+    },
+    {
+     "en": "organising the weekly team meetings",
+     "vi": "tổ chức các cuộc họp nhóm hằng tuần",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "organise",
+     "vi": "tổ chức",
+     "pos": "verb"
+    }
+   ],
+   "note": "Tính từ responsible luôn đi với for khi nói ai chịu trách nhiệm về việc gì."
+  },
+  {
+   "en": "Are you aware of the changes to the school timetable?",
+   "vi": "Bạn có biết về những thay đổi đối với thời khóa biểu của trường không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "aware",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "changes",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "timetable",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you aware of",
+     "vi": "bạn có biết về",
+     "role": "question"
+    },
+    {
+     "en": "the changes",
+     "vi": "những thay đổi",
+     "role": "subject"
+    },
+    {
+     "en": "to the school timetable",
+     "vi": "đối với thời khóa biểu của trường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "aware",
+     "vi": "nhận thức được",
+     "pos": "adjective"
+    },
+    {
+     "en": "timetable",
+     "vi": "thời khóa biểu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ aware đi với giới từ of để diễn tả việc nhận thức hoặc biết về điều gì."
+  },
+  {
+   "en": "This new laptop is similar to the model I bought last year.",
+   "vi": "Chiếc máy tính xách tay mới này tương tự mẫu mà tôi đã mua năm ngoái.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "similar",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "model",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This new laptop",
+     "vi": "chiếc máy tính xách tay mới này",
+     "role": "subject"
+    },
+    {
+     "en": "is similar to",
+     "vi": "tương tự với",
+     "role": "complement"
+    },
+    {
+     "en": "the model",
+     "vi": "mẫu đó",
+     "role": "object"
+    },
+    {
+     "en": "I bought last year",
+     "vi": "mà tôi đã mua năm ngoái",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    },
+    {
+     "en": "model",
+     "vi": "mẫu sản phẩm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ similar đi với giới từ to để so sánh hai người hoặc hai sự vật có điểm giống nhau."
+  },
+  {
+   "en": "Few students are capable of solving this problem without help.",
+   "vi": "Rất ít học sinh có khả năng giải quyết vấn đề này mà không cần giúp đỡ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Few",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "capable",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "solving",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "problem",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "help",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Few students",
+     "vi": "rất ít học sinh",
+     "role": "subject"
+    },
+    {
+     "en": "are capable of",
+     "vi": "có khả năng",
+     "role": "complement"
+    },
+    {
+     "en": "solving this problem",
+     "vi": "giải quyết vấn đề này",
+     "role": "object"
+    },
+    {
+     "en": "without help",
+     "vi": "mà không cần giúp đỡ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "capable",
+     "vi": "có khả năng",
+     "pos": "adjective"
+    },
+    {
+     "en": "solve",
+     "vi": "giải quyết",
+     "pos": "verb"
+    }
+   ],
+   "note": "Tính từ capable đi với of, theo sau là danh từ hoặc động từ thêm -ing."
+  },
+  {
+   "en": "The main reason for her absence was a sudden family emergency.",
+   "vi": "Lý do chính khiến cô ấy vắng mặt là một tình huống khẩn cấp bất ngờ trong gia đình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "main",
+     "adjective"
+    ],
+    [
+     "reason",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "absence",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "sudden",
+     "adjective"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "emergency",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The main reason",
+     "vi": "lý do chính",
+     "role": "subject"
+    },
+    {
+     "en": "for her absence",
+     "vi": "cho việc cô ấy vắng mặt",
+     "role": "adverbial"
+    },
+    {
+     "en": "was",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "a sudden family emergency",
+     "vi": "một tình huống khẩn cấp bất ngờ trong gia đình",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "absence",
+     "vi": "sự vắng mặt",
+     "pos": "noun"
+    },
+    {
+     "en": "emergency",
+     "vi": "tình huống khẩn cấp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ reason đi với giới từ for để giới thiệu nguyên nhân của một sự việc."
+  },
+  {
+   "en": "There has been a noticeable increase in online shopping recently.",
+   "vi": "Gần đây đã có một sự gia tăng đáng kể trong hoạt động mua sắm trực tuyến.",
+   "accepted": [
+    "There's been a noticeable increase in online shopping recently."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "noticeable",
+     "adjective"
+    ],
+    [
+     "increase",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "shopping",
+     "noun"
+    ],
+    [
+     "recently",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There has been",
+     "vi": "đã có",
+     "role": "verb"
+    },
+    {
+     "en": "a noticeable increase",
+     "vi": "một sự gia tăng đáng kể",
+     "role": "subject"
+    },
+    {
+     "en": "in online shopping",
+     "vi": "trong hoạt động mua sắm trực tuyến",
+     "role": "adverbial"
+    },
+    {
+     "en": "recently",
+     "vi": "gần đây",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "noticeable",
+     "vi": "đáng chú ý",
+     "pos": "adjective"
+    },
+    {
+     "en": "increase",
+     "vi": "sự gia tăng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ increase đi với in để chỉ lĩnh vực hoặc đối tượng có sự gia tăng."
+  },
+  {
+   "en": "We still haven't found a practical solution to the heating problem.",
+   "vi": "Chúng tôi vẫn chưa tìm được giải pháp thiết thực cho vấn đề sưởi ấm.",
+   "accepted": [
+    "We still have not found a practical solution to the heating problem."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "practical",
+     "adjective"
+    ],
+    [
+     "solution",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "heating",
+     "noun"
+    ],
+    [
+     "problem",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We still haven't found",
+     "vi": "chúng tôi vẫn chưa tìm được",
+     "role": "verb"
+    },
+    {
+     "en": "a practical solution",
+     "vi": "một giải pháp thiết thực",
+     "role": "object"
+    },
+    {
+     "en": "to the heating problem",
+     "vi": "cho vấn đề sưởi ấm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "practical",
+     "vi": "thiết thực",
+     "pos": "adjective"
+    },
+    {
+     "en": "solution",
+     "vi": "giải pháp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ solution luôn đi với giới từ to khi nói về giải pháp cho một vấn đề."
+  },
+  {
+   "en": "One advantage of working remotely is having more time for family.",
+   "vi": "Một lợi thế của việc làm việc từ xa là có thêm thời gian dành cho gia đình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "One",
+     "numeral"
+    ],
+    [
+     "advantage",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "working",
+     "noun"
+    ],
+    [
+     "remotely",
+     "adverb"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "having",
+     "noun"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "One advantage",
+     "vi": "một lợi thế",
+     "role": "subject"
+    },
+    {
+     "en": "of working remotely",
+     "vi": "của việc làm việc từ xa",
+     "role": "adverbial"
+    },
+    {
+     "en": "is having",
+     "vi": "là có",
+     "role": "verb"
+    },
+    {
+     "en": "more time for family",
+     "vi": "thêm thời gian cho gia đình",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "advantage",
+     "vi": "lợi thế",
+     "pos": "noun"
+    },
+    {
+     "en": "remotely",
+     "vi": "từ xa",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Danh từ advantage đi với of để giới thiệu lợi thế của một hoạt động hoặc sự vật."
+  },
+  {
+   "en": "Local restaurants have noticed growing demand for vegetarian meals.",
+   "vi": "Các nhà hàng địa phương đã nhận thấy nhu cầu ngày càng tăng đối với những bữa ăn chay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Local",
+     "adjective"
+    ],
+    [
+     "restaurants",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "growing",
+     "adjective"
+    ],
+    [
+     "demand",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "vegetarian",
+     "adjective"
+    ],
+    [
+     "meals",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Local restaurants",
+     "vi": "các nhà hàng địa phương",
+     "role": "subject"
+    },
+    {
+     "en": "have noticed",
+     "vi": "đã nhận thấy",
+     "role": "verb"
+    },
+    {
+     "en": "growing demand",
+     "vi": "nhu cầu ngày càng tăng",
+     "role": "object"
+    },
+    {
+     "en": "for vegetarian meals",
+     "vi": "đối với các bữa ăn chay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "demand",
+     "vi": "nhu cầu",
+     "pos": "noun"
+    },
+    {
+     "en": "vegetarian",
+     "vi": "thuộc về ăn chay",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Danh từ demand đi với for để chỉ nhu cầu đối với một sản phẩm hoặc dịch vụ."
+  },
+  {
+   "en": "Is your younger brother interested in studying abroad after graduation?",
+   "vi": "Em trai bạn có quan tâm đến việc đi du học sau khi tốt nghiệp không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "younger",
+     "adjective"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "interested",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "studying",
+     "noun"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "graduation",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "your younger brother",
+     "vi": "em trai bạn",
+     "role": "subject"
+    },
+    {
+     "en": "interested in",
+     "vi": "quan tâm đến",
+     "role": "complement"
+    },
+    {
+     "en": "studying abroad",
+     "vi": "việc học ở nước ngoài",
+     "role": "object"
+    },
+    {
+     "en": "after graduation",
+     "vi": "sau khi tốt nghiệp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "interested",
+     "vi": "quan tâm",
+     "pos": "adjective"
+    },
+    {
+     "en": "graduation",
+     "vi": "sự tốt nghiệp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ interested đi với in, theo sau là danh từ hoặc động từ thêm -ing."
+  },
+  {
+   "en": "Our teacher wasn't aware of the internet outage during the online examination.",
+   "vi": "Giáo viên của chúng tôi đã không biết về sự cố mất kết nối internet trong suốt bài thi trực tuyến.",
+   "accepted": [
+    "Our teacher was not aware of the internet outage during the online examination."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "wasn't",
+     "auxiliary"
+    ],
+    [
+     "aware",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "outage",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "examination",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wasn't aware of",
+     "vi": "đã không biết về",
+     "role": "complement"
+    },
+    {
+     "en": "the internet outage",
+     "vi": "sự cố mất kết nối internet",
+     "role": "object"
+    },
+    {
+     "en": "during the online examination",
+     "vi": "trong suốt bài thi trực tuyến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "outage",
+     "vi": "sự gián đoạn dịch vụ",
+     "pos": "noun"
+    },
+    {
+     "en": "examination",
+     "vi": "bài kiểm tra",
+     "pos": "noun"
+    }
+   ],
+   "note": "Aware đi với of; wasn't aware of diễn tả việc ai đó đã không nhận thức được điều gì."
+  },
+  {
+   "en": "The two travel insurance plans are similar to each other in several important ways.",
+   "vi": "Hai gói bảo hiểm du lịch này giống nhau ở một số điểm quan trọng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "travel",
+     "noun"
+    ],
+    [
+     "insurance",
+     "noun"
+    ],
+    [
+     "plans",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "similar",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "each",
+     "determiner"
+    ],
+    [
+     "other",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "ways",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The two travel insurance plans",
+     "vi": "hai gói bảo hiểm du lịch",
+     "role": "subject"
+    },
+    {
+     "en": "are similar to each other",
+     "vi": "giống nhau",
+     "role": "complement"
+    },
+    {
+     "en": "in several important ways",
+     "vi": "ở một số điểm quan trọng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "insurance",
+     "vi": "bảo hiểm",
+     "pos": "noun"
+    },
+    {
+     "en": "similar",
+     "vi": "tương tự",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Similar to được dùng để diễn tả sự tương đồng giữa hai hoặc nhiều đối tượng."
+  },
+  {
+   "en": "The company is looking for someone capable of handling customer complaints calmly.",
+   "vi": "Công ty đang tìm một người có khả năng xử lý khiếu nại của khách hàng một cách bình tĩnh.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "looking",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "capable",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "handling",
+     "noun"
+    ],
+    [
+     "customer",
+     "noun"
+    ],
+    [
+     "complaints",
+     "noun"
+    ],
+    [
+     "calmly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The company",
+     "vi": "công ty",
+     "role": "subject"
+    },
+    {
+     "en": "is looking for",
+     "vi": "đang tìm kiếm",
+     "role": "verb"
+    },
+    {
+     "en": "someone capable of",
+     "vi": "một người có khả năng",
+     "role": "object"
+    },
+    {
+     "en": "handling customer complaints calmly",
+     "vi": "xử lý khiếu nại của khách hàng một cách bình tĩnh",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "capable",
+     "vi": "có khả năng",
+     "pos": "adjective"
+    },
+    {
+     "en": "complaint",
+     "vi": "lời khiếu nại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Capable of được dùng trước danh từ hoặc V-ing để chỉ năng lực thực hiện một việc."
+  },
+  {
+   "en": "What was the reason for cancelling the outdoor concert at the last minute?",
+   "vi": "Lý do khiến buổi hòa nhạc ngoài trời bị hủy vào phút chót là gì?",
+   "accepted": [
+    "What was the reason for canceling the outdoor concert at the last minute?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "reason",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "cancelling",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "outdoor",
+     "adjective"
+    ],
+    [
+     "concert",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "minute",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What was",
+     "vi": "là gì",
+     "role": "question"
+    },
+    {
+     "en": "the reason",
+     "vi": "lý do",
+     "role": "subject"
+    },
+    {
+     "en": "for cancelling the outdoor concert",
+     "vi": "khiến buổi hòa nhạc ngoài trời bị hủy",
+     "role": "complement"
+    },
+    {
+     "en": "at the last minute",
+     "vi": "vào phút chót",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cancel",
+     "vi": "hủy bỏ",
+     "pos": "verb"
+    },
+    {
+     "en": "outdoor",
+     "vi": "ngoài trời",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Reason for giới thiệu nguyên nhân; khi theo sau là một hành động, động từ dùng dạng V-ing."
+  },
+  {
+   "en": "There was a sharp increase in electricity bills during the winter months.",
+   "vi": "Đã có một sự tăng mạnh trong hóa đơn tiền điện vào những tháng mùa đông.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "sharp",
+     "adjective"
+    ],
+    [
+     "increase",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "electricity",
+     "noun"
+    ],
+    [
+     "bills",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "winter",
+     "noun"
+    ],
+    [
+     "months",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There was",
+     "vi": "đã có",
+     "role": "verb"
+    },
+    {
+     "en": "a sharp increase",
+     "vi": "một sự tăng mạnh",
+     "role": "subject"
+    },
+    {
+     "en": "in electricity bills",
+     "vi": "trong hóa đơn tiền điện",
+     "role": "adverbial"
+    },
+    {
+     "en": "during the winter months",
+     "vi": "vào những tháng mùa đông",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sharp",
+     "vi": "mạnh, đột ngột",
+     "pos": "adjective"
+    },
+    {
+     "en": "electricity",
+     "vi": "điện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Increase in chỉ sự gia tăng về số lượng, mức độ hoặc giá trị của một đối tượng."
+  },
+  {
+   "en": "A reliable internet connection is one major advantage of working from home.",
+   "vi": "Kết nối internet ổn định là một lợi thế lớn của việc làm việc tại nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "reliable",
+     "adjective"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "connection",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "one",
+     "numeral"
+    ],
+    [
+     "major",
+     "adjective"
+    ],
+    [
+     "advantage",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "working",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "home",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A reliable internet connection",
+     "vi": "một kết nối internet ổn định",
+     "role": "subject"
+    },
+    {
+     "en": "is one major advantage",
+     "vi": "là một lợi thế lớn",
+     "role": "verb"
+    },
+    {
+     "en": "of working from home",
+     "vi": "của việc làm việc tại nhà",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "reliable",
+     "vi": "đáng tin cậy, ổn định",
+     "pos": "adjective"
+    },
+    {
+     "en": "connection",
+     "vi": "kết nối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Advantage of giới thiệu lợi thế của một sự vật hoặc hoạt động; sau of có thể dùng V-ing."
+  },
+  {
+   "en": "Many hospitals are struggling to meet the growing demand for mental health services.",
+   "vi": "Nhiều bệnh viện đang chật vật để đáp ứng nhu cầu ngày càng tăng đối với các dịch vụ sức khỏe tinh thần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Many",
+     "determiner"
+    ],
+    [
+     "hospitals",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "struggling",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "meet",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "growing",
+     "adjective"
+    ],
+    [
+     "demand",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "mental",
+     "adjective"
+    ],
+    [
+     "health",
+     "noun"
+    ],
+    [
+     "services",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Many hospitals",
+     "vi": "nhiều bệnh viện",
+     "role": "subject"
+    },
+    {
+     "en": "are struggling to meet",
+     "vi": "đang chật vật để đáp ứng",
+     "role": "verb"
+    },
+    {
+     "en": "the growing demand",
+     "vi": "nhu cầu ngày càng tăng",
+     "role": "object"
+    },
+    {
+     "en": "for mental health services",
+     "vi": "đối với các dịch vụ sức khỏe tinh thần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "struggle",
+     "vi": "chật vật, gặp khó khăn",
+     "pos": "verb"
+    },
+    {
+     "en": "demand",
+     "vi": "nhu cầu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Demand for chỉ nhu cầu đối với một loại sản phẩm hoặc dịch vụ cụ thể."
+  },
+  {
+   "en": "Anna has always been interested in how technology changes the way children learn.",
+   "vi": "Anna từ trước đến nay luôn quan tâm đến cách công nghệ thay đổi phương pháp học tập của trẻ em.",
+   "accepted": [
+    "Anna's always been interested in how technology changes the way children learn."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "pronoun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "always",
+     "adverb"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "interested",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "technology",
+     "noun"
+    ],
+    [
+     "changes",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "way",
+     "noun"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "learn",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna has always been",
+     "vi": "Anna từ trước đến nay luôn",
+     "role": "subject"
+    },
+    {
+     "en": "interested in",
+     "vi": "quan tâm đến",
+     "role": "complement"
+    },
+    {
+     "en": "how technology changes",
+     "vi": "cách công nghệ thay đổi",
+     "role": "object"
+    },
+    {
+     "en": "the way children learn",
+     "vi": "cách trẻ em học tập",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "technology",
+     "vi": "công nghệ",
+     "pos": "noun"
+    },
+    {
+     "en": "change",
+     "vi": "thay đổi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Interested in diễn tả sự quan tâm; hiện tại hoàn thành với always nhấn mạnh trạng thái kéo dài đến nay."
+  },
+  {
+   "en": "Despite her experience, Lan isn't keen on taking another management position.",
+   "vi": "Mặc dù có kinh nghiệm, Lan không hứng thú với việc đảm nhận thêm một vị trí quản lý khác.",
+   "accepted": [
+    "Despite her experience, Lan is not keen on taking another management position."
+   ],
+   "tokens": [
+    [
+     "Despite",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "experience",
+     "noun"
+    ],
+    [
+     "Lan",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "keen",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "taking",
+     "noun"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "management",
+     "noun"
+    ],
+    [
+     "position",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Despite her experience",
+     "vi": "mặc dù có kinh nghiệm",
+     "role": "adverbial"
+    },
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "isn't keen on",
+     "vi": "không hứng thú với",
+     "role": "complement"
+    },
+    {
+     "en": "taking another management position",
+     "vi": "việc đảm nhận thêm một vị trí quản lý khác",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "experience",
+     "vi": "kinh nghiệm",
+     "pos": "noun"
+    },
+    {
+     "en": "management",
+     "vi": "quản lý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Keen on diễn tả sự yêu thích hoặc hứng thú; dạng phủ định là not keen on."
+  },
+  {
+   "en": "The best solution to traffic congestion may involve improving public transport.",
+   "vi": "Giải pháp tốt nhất cho tình trạng ùn tắc giao thông có thể bao gồm việc cải thiện giao thông công cộng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "best",
+     "adjective"
+    ],
+    [
+     "solution",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "traffic",
+     "noun"
+    ],
+    [
+     "congestion",
+     "noun"
+    ],
+    [
+     "may",
+     "modal"
+    ],
+    [
+     "involve",
+     "verb"
+    ],
+    [
+     "improving",
+     "noun"
+    ],
+    [
+     "public",
+     "adjective"
+    ],
+    [
+     "transport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The best solution",
+     "vi": "giải pháp tốt nhất",
+     "role": "subject"
+    },
+    {
+     "en": "to traffic congestion",
+     "vi": "cho tình trạng ùn tắc giao thông",
+     "role": "adverbial"
+    },
+    {
+     "en": "may involve",
+     "vi": "có thể bao gồm",
+     "role": "verb"
+    },
+    {
+     "en": "improving public transport",
+     "vi": "việc cải thiện giao thông công cộng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "congestion",
+     "vi": "sự ùn tắc",
+     "pos": "noun"
+    },
+    {
+     "en": "involve",
+     "vi": "bao gồm, liên quan đến",
+     "pos": "verb"
+    }
+   ],
+   "note": "Solution to dùng giới từ to để giới thiệu vấn đề mà một giải pháp hướng đến giải quyết."
+  }
+ ]
+}

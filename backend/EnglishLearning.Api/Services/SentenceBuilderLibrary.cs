@@ -47,7 +47,7 @@ public sealed class SentenceBuilderLibrary(IConfiguration configuration, IWebHos
     public static string Hex(byte[] hash) => Convert.ToHexStringLower(hash);
 
     /// <summary>
-    /// basic: for each sentence its new key words, then its chunks, then the sentence · intermediate: new words, then the
+    /// basic: for each sentence its new key words, then its chunks of two or more words, then the sentence · intermediate: new words, then the
     /// sentence · advanced: sentences only. A word already practised earlier in the lesson is not repeated.
     /// </summary>
     public static IReadOnlyList<SbItem> Items(SbLesson lesson, string difficulty)
@@ -60,8 +60,8 @@ public sealed class SentenceBuilderLibrary(IConfiguration configuration, IWebHos
             if (difficulty != "advanced")
                 foreach (var word in sentence.Words.Where(word => seenWords.Add(word.En)))
                     items.Add(Make(lesson, difficulty, items.Count, s, "word", word.Vi, word.En, [word.En], sentence, word, null));
-            if (difficulty == "basic")
-                foreach (var chunk in sentence.Chunks)
+            if (difficulty == "basic") // a one-word chunk ("I") is shown in the breakdown but is not worth its own item
+                foreach (var chunk in sentence.Chunks.Where(chunk => Words(chunk.En).Length > 1))
                     items.Add(Make(lesson, difficulty, items.Count, s, "chunk", chunk.Vi, chunk.En, [chunk.En], sentence, null, chunk));
             items.Add(Make(lesson, difficulty, items.Count, s, "sentence", sentence.Vi, sentence.En, [sentence.En, .. sentence.Accepted], sentence, null, null));
         }

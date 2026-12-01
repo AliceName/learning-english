@@ -1,0 +1,1275 @@
+{
+ "point": "a1-plural-nouns",
+ "lesson": "regular",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I bought three books at the shop yesterday.",
+   "vi": "Hôm qua tôi đã mua ba quyển sách ở cửa hàng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I bought",
+     "vi": "tôi đã mua",
+     "role": "verb"
+    },
+    {
+     "en": "three books",
+     "vi": "ba quyển sách",
+     "role": "object"
+    },
+    {
+     "en": "at the shop",
+     "vi": "ở cửa hàng",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "buy",
+     "vi": "mua",
+     "pos": "verb"
+    },
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ book thêm -s thành books khi chỉ số lượng ba quyển."
+  },
+  {
+   "en": "These boxes are too heavy for me.",
+   "vi": "Những chiếc hộp này quá nặng đối với tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "boxes",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These boxes",
+     "vi": "những chiếc hộp này",
+     "role": "subject"
+    },
+    {
+     "en": "are too heavy",
+     "vi": "quá nặng",
+     "role": "complement"
+    },
+    {
+     "en": "for me",
+     "vi": "đối với tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "box",
+     "vi": "hộp",
+     "pos": "noun"
+    },
+    {
+     "en": "heavy",
+     "vi": "nặng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Danh từ box kết thúc bằng x nên thêm -es thành boxes."
+  },
+  {
+   "en": "Those cities have beautiful parks.",
+   "vi": "Những thành phố đó có các công viên đẹp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "cities",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "beautiful",
+     "adjective"
+    ],
+    [
+     "parks",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those cities",
+     "vi": "những thành phố đó",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "beautiful parks",
+     "vi": "những công viên đẹp",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "city",
+     "vi": "thành phố",
+     "pos": "noun"
+    },
+    {
+     "en": "beautiful",
+     "vi": "đẹp",
+     "pos": "adjective"
+    }
+   ],
+   "note": "City kết thúc bằng phụ âm + y nên đổi y thành ies: cities."
+  },
+  {
+   "en": "We need four knives for dinner tonight.",
+   "vi": "Tối nay chúng tôi cần bốn con dao cho bữa tối.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "four",
+     "numeral"
+    ],
+    [
+     "knives",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We need",
+     "vi": "chúng tôi cần",
+     "role": "verb"
+    },
+    {
+     "en": "four knives",
+     "vi": "bốn con dao",
+     "role": "object"
+    },
+    {
+     "en": "for dinner",
+     "vi": "cho bữa tối",
+     "role": "adverbial"
+    },
+    {
+     "en": "tonight",
+     "vi": "tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "knife",
+     "vi": "con dao",
+     "pos": "noun"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Knife kết thúc bằng -fe nên đổi thành -ves ở dạng số nhiều: knives."
+  },
+  {
+   "en": "How many watches do you own?",
+   "vi": "Bạn sở hữu bao nhiêu chiếc đồng hồ?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "watches",
+     "noun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "own",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many watches",
+     "vi": "bao nhiêu chiếc đồng hồ",
+     "role": "question"
+    },
+    {
+     "en": "do you own",
+     "vi": "bạn sở hữu",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "watch",
+     "vi": "đồng hồ đeo tay",
+     "pos": "noun"
+    },
+    {
+     "en": "own",
+     "vi": "sở hữu",
+     "pos": "verb"
+    }
+   ],
+   "note": "Watch kết thúc bằng ch nên thêm -es thành watches."
+  },
+  {
+   "en": "The babies play with colorful toys.",
+   "vi": "Những em bé chơi với các món đồ chơi đầy màu sắc.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "babies",
+     "noun"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "colorful",
+     "adjective"
+    ],
+    [
+     "toys",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The babies",
+     "vi": "những em bé",
+     "role": "subject"
+    },
+    {
+     "en": "play",
+     "vi": "chơi",
+     "role": "verb"
+    },
+    {
+     "en": "with colorful toys",
+     "vi": "với những món đồ chơi đầy màu sắc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "baby",
+     "vi": "em bé",
+     "pos": "noun"
+    },
+    {
+     "en": "colorful",
+     "vi": "đầy màu sắc",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Baby kết thúc bằng phụ âm + y nên đổi y thành ies: babies."
+  },
+  {
+   "en": "Those buses stop near our school.",
+   "vi": "Những chiếc xe buýt đó dừng gần trường chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "buses",
+     "noun"
+    ],
+    [
+     "stop",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those buses",
+     "vi": "những chiếc xe buýt đó",
+     "role": "subject"
+    },
+    {
+     "en": "stop",
+     "vi": "dừng lại",
+     "role": "verb"
+    },
+    {
+     "en": "near our school",
+     "vi": "gần trường chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    },
+    {
+     "en": "near",
+     "vi": "gần",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Bus kết thúc bằng s nên thêm -es thành buses."
+  },
+  {
+   "en": "My friends carry two heavy bags.",
+   "vi": "Những người bạn của tôi mang hai chiếc túi nặng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "friends",
+     "noun"
+    ],
+    [
+     "carry",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "bags",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My friends",
+     "vi": "những người bạn của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "carry",
+     "vi": "mang",
+     "role": "verb"
+    },
+    {
+     "en": "two heavy bags",
+     "vi": "hai chiếc túi nặng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "friend",
+     "vi": "người bạn",
+     "pos": "noun"
+    },
+    {
+     "en": "carry",
+     "vi": "mang",
+     "pos": "verb"
+    }
+   ],
+   "note": "Friend thêm -s thành friends; danh từ đứng sau two phải ở dạng số nhiều."
+  },
+  {
+   "en": "Are these sandwiches for the children?",
+   "vi": "Những chiếc bánh mì kẹp này dành cho các em nhỏ phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "sandwiches",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are these sandwiches",
+     "vi": "những chiếc bánh mì kẹp này có phải",
+     "role": "question"
+    },
+    {
+     "en": "for the children",
+     "vi": "dành cho các em nhỏ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sandwich",
+     "vi": "bánh mì kẹp",
+     "pos": "noun"
+    },
+    {
+     "en": "sandwiches",
+     "vi": "những chiếc bánh mì kẹp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sandwich kết thúc bằng ch nên thêm -es thành sandwiches."
+  },
+  {
+   "en": "Several families live in those houses.",
+   "vi": "Một vài gia đình sống trong những ngôi nhà đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "families",
+     "noun"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "houses",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several families",
+     "vi": "một vài gia đình",
+     "role": "subject"
+    },
+    {
+     "en": "live",
+     "vi": "sống",
+     "role": "verb"
+    },
+    {
+     "en": "in those houses",
+     "vi": "trong những ngôi nhà đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "family",
+     "vi": "gia đình",
+     "pos": "noun"
+    },
+    {
+     "en": "house",
+     "vi": "ngôi nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Family kết thúc bằng phụ âm + y nên đổi y thành ies: families."
+  },
+  {
+   "en": "Please put five potatoes in the basket.",
+   "vi": "Làm ơn đặt năm củ khoai tây vào giỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Please",
+     "adverb"
+    ],
+    [
+     "put",
+     "verb"
+    ],
+    [
+     "five",
+     "numeral"
+    ],
+    [
+     "potatoes",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "basket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Please put",
+     "vi": "làm ơn đặt",
+     "role": "verb"
+    },
+    {
+     "en": "five potatoes",
+     "vi": "năm củ khoai tây",
+     "role": "object"
+    },
+    {
+     "en": "in the basket",
+     "vi": "vào trong giỏ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "potato",
+     "vi": "củ khoai tây",
+     "pos": "noun"
+    },
+    {
+     "en": "basket",
+     "vi": "cái giỏ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Potato thuộc nhóm danh từ thường thêm -es để tạo số nhiều: potatoes."
+  },
+  {
+   "en": "Those leaves cover the garden path.",
+   "vi": "Những chiếc lá đó phủ kín lối đi trong vườn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "leaves",
+     "noun"
+    ],
+    [
+     "cover",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "path",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those leaves",
+     "vi": "những chiếc lá đó",
+     "role": "subject"
+    },
+    {
+     "en": "cover",
+     "vi": "phủ kín",
+     "role": "verb"
+    },
+    {
+     "en": "the garden path",
+     "vi": "lối đi trong vườn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "leaf",
+     "vi": "chiếc lá",
+     "pos": "noun"
+    },
+    {
+     "en": "path",
+     "vi": "lối đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Leaf kết thúc bằng -f nên đổi thành -ves ở dạng số nhiều: leaves."
+  },
+  {
+   "en": "There are six classes at our school.",
+   "vi": "Có sáu lớp học ở trường chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "six",
+     "numeral"
+    ],
+    [
+     "classes",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "six classes",
+     "vi": "sáu lớp học",
+     "role": "subject"
+    },
+    {
+     "en": "at our school",
+     "vi": "ở trường chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "class",
+     "vi": "lớp học",
+     "pos": "noun"
+    },
+    {
+     "en": "school",
+     "vi": "trường học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Class kết thúc bằng ss nên thêm -es thành classes."
+  },
+  {
+   "en": "Do these keys open all the doors?",
+   "vi": "Những chiếc chìa khóa này có mở được tất cả các cánh cửa không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "open",
+     "verb"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doors",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do these keys",
+     "vi": "những chiếc chìa khóa này có",
+     "role": "question"
+    },
+    {
+     "en": "open",
+     "vi": "mở",
+     "role": "verb"
+    },
+    {
+     "en": "all the doors",
+     "vi": "tất cả các cánh cửa",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "key",
+     "vi": "chìa khóa",
+     "pos": "noun"
+    },
+    {
+     "en": "door",
+     "vi": "cánh cửa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Key và door thêm -s thành keys và doors khi chỉ nhiều đồ vật."
+  },
+  {
+   "en": "Our nurses help many sick patients.",
+   "vi": "Các y tá của chúng tôi giúp đỡ nhiều bệnh nhân bị ốm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "nurses",
+     "noun"
+    ],
+    [
+     "help",
+     "verb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "sick",
+     "adjective"
+    ],
+    [
+     "patients",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our nurses",
+     "vi": "các y tá của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "help",
+     "vi": "giúp đỡ",
+     "role": "verb"
+    },
+    {
+     "en": "many sick patients",
+     "vi": "nhiều bệnh nhân bị ốm",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "patient",
+     "vi": "bệnh nhân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Nurse và patient thêm -s thành nurses và patients; many đi với danh từ số nhiều."
+  },
+  {
+   "en": "I cannot find my clean socks anywhere.",
+   "vi": "Tôi không thể tìm thấy những đôi tất sạch của mình ở đâu cả.",
+   "accepted": [
+    "I can't find my clean socks anywhere."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "cannot",
+     "modal"
+    ],
+    [
+     "find",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "socks",
+     "noun"
+    ],
+    [
+     "anywhere",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I cannot find",
+     "vi": "tôi không thể tìm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "my clean socks",
+     "vi": "những đôi tất sạch của tôi",
+     "role": "object"
+    },
+    {
+     "en": "anywhere",
+     "vi": "ở bất cứ đâu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "find",
+     "vi": "tìm thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "sock",
+     "vi": "chiếc tất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sock thêm -s thành socks để chỉ nhiều chiếc tất."
+  },
+  {
+   "en": "Two families share this small apartment.",
+   "vi": "Hai gia đình cùng sống trong căn hộ nhỏ này.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Two",
+     "numeral"
+    ],
+    [
+     "families",
+     "noun"
+    ],
+    [
+     "share",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "apartment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Two families",
+     "vi": "hai gia đình",
+     "role": "subject"
+    },
+    {
+     "en": "share",
+     "vi": "cùng sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "this small apartment",
+     "vi": "căn hộ nhỏ này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "family",
+     "vi": "gia đình",
+     "pos": "noun"
+    },
+    {
+     "en": "apartment",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Family đổi y thành ies khi tạo số nhiều; sau two phải dùng families."
+  },
+  {
+   "en": "These dishes need more hot water.",
+   "vi": "Những chiếc đĩa này cần thêm nước nóng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "dishes",
+     "noun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "more",
+     "adjective"
+    ],
+    [
+     "hot",
+     "adjective"
+    ],
+    [
+     "water",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These dishes",
+     "vi": "những chiếc đĩa này",
+     "role": "subject"
+    },
+    {
+     "en": "need",
+     "vi": "cần",
+     "role": "verb"
+    },
+    {
+     "en": "more hot water",
+     "vi": "thêm nước nóng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "dish",
+     "vi": "chiếc đĩa",
+     "pos": "noun"
+    },
+    {
+     "en": "water",
+     "vi": "nước",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dish kết thúc bằng sh nên thêm -es thành dishes."
+  },
+  {
+   "en": "Many tourists take photos of those beaches.",
+   "vi": "Nhiều khách du lịch chụp ảnh những bãi biển đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Many",
+     "determiner"
+    ],
+    [
+     "tourists",
+     "noun"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "photos",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "beaches",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Many tourists",
+     "vi": "nhiều khách du lịch",
+     "role": "subject"
+    },
+    {
+     "en": "take photos",
+     "vi": "chụp ảnh",
+     "role": "verb"
+    },
+    {
+     "en": "of those beaches",
+     "vi": "về những bãi biển đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tourist",
+     "vi": "khách du lịch",
+     "pos": "noun"
+    },
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Beach kết thúc bằng ch nên thêm -es thành beaches; tourist thêm -s."
+  },
+  {
+   "en": "Anna bought three loaves of bread for breakfast.",
+   "vi": "Anna đã mua ba ổ bánh mì cho bữa sáng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "loaves",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna bought",
+     "vi": "Anna đã mua",
+     "role": "verb"
+    },
+    {
+     "en": "three loaves",
+     "vi": "ba ổ bánh mì",
+     "role": "object"
+    },
+    {
+     "en": "of bread",
+     "vi": "bánh mì",
+     "role": "adverbial"
+    },
+    {
+     "en": "for breakfast",
+     "vi": "cho bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "loaf",
+     "vi": "ổ bánh mì",
+     "pos": "noun"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Loaf kết thúc bằng -f nên đổi thành -ves ở dạng số nhiều: loaves."
+  }
+ ]
+}

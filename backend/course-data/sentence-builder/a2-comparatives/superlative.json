@@ -1,0 +1,1440 @@
+{
+ "point": "a2-comparatives",
+ "lesson": "superlative",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "Mai is the tallest girl in her family.",
+   "vi": "Mai là cô gái cao nhất trong gia đình mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Mai",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tallest",
+     "adjective"
+    ],
+    [
+     "girl",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Mai",
+     "vi": "Mai",
+     "role": "subject"
+    },
+    {
+     "en": "is the tallest girl",
+     "vi": "là cô gái cao nhất",
+     "role": "complement"
+    },
+    {
+     "en": "in her family",
+     "vi": "trong gia đình mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tall",
+     "vi": "cao",
+     "pos": "adjective"
+    },
+    {
+     "en": "family",
+     "vi": "gia đình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ ngắn tall thêm -est thành tallest và dùng the để diễn tả cao nhất."
+  },
+  {
+   "en": "This is the most comfortable chair in the office.",
+   "vi": "Đây là chiếc ghế thoải mái nhất trong văn phòng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "most",
+     "adverb"
+    ],
+    [
+     "comfortable",
+     "adjective"
+    ],
+    [
+     "chair",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This",
+     "vi": "đây",
+     "role": "subject"
+    },
+    {
+     "en": "is the most comfortable chair",
+     "vi": "là chiếc ghế thoải mái nhất",
+     "role": "complement"
+    },
+    {
+     "en": "in the office",
+     "vi": "trong văn phòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "comfortable",
+     "vi": "thoải mái",
+     "pos": "adjective"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ dài comfortable dùng the most đứng trước để tạo so sánh nhất."
+  },
+  {
+   "en": "Sunday is the busiest day at our shop.",
+   "vi": "Chủ nhật là ngày bận rộn nhất ở cửa hàng chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "busiest",
+     "adjective"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Sunday",
+     "vi": "Chủ nhật",
+     "role": "subject"
+    },
+    {
+     "en": "is the busiest day",
+     "vi": "là ngày bận rộn nhất",
+     "role": "complement"
+    },
+    {
+     "en": "at our shop",
+     "vi": "ở cửa hàng chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "busy",
+     "vi": "bận rộn",
+     "pos": "adjective"
+    },
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ tận cùng bằng y đổi y thành i rồi thêm -est: busy thành the busiest."
+  },
+  {
+   "en": "Which student has the best handwriting in your class?",
+   "vi": "Học sinh nào có chữ viết tay đẹp nhất trong lớp bạn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Which",
+     "determiner"
+    ],
+    [
+     "student",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "best",
+     "adjective"
+    ],
+    [
+     "handwriting",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Which student",
+     "vi": "học sinh nào",
+     "role": "question"
+    },
+    {
+     "en": "has the best handwriting",
+     "vi": "có chữ viết tay đẹp nhất",
+     "role": "verb"
+    },
+    {
+     "en": "in your class",
+     "vi": "trong lớp bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "handwriting",
+     "vi": "chữ viết tay",
+     "pos": "noun"
+    },
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Good là tính từ bất quy tắc, có dạng so sánh nhất là the best."
+  },
+  {
+   "en": "That was the worst meal we had on holiday.",
+   "vi": "Đó là bữa ăn tệ nhất mà chúng tôi đã có trong kỳ nghỉ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "That",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "worst",
+     "adjective"
+    ],
+    [
+     "meal",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That",
+     "vi": "đó",
+     "role": "subject"
+    },
+    {
+     "en": "was the worst meal",
+     "vi": "là bữa ăn tệ nhất",
+     "role": "complement"
+    },
+    {
+     "en": "we had on holiday",
+     "vi": "mà chúng tôi đã có trong kỳ nghỉ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "meal",
+     "vi": "bữa ăn",
+     "pos": "noun"
+    },
+    {
+     "en": "holiday",
+     "vi": "kỳ nghỉ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bad có dạng so sánh nhất bất quy tắc là the worst."
+  },
+  {
+   "en": "My little brother is the youngest person in our house.",
+   "vi": "Em trai nhỏ của tôi là người trẻ tuổi nhất trong nhà chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "little",
+     "adjective"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "youngest",
+     "adjective"
+    ],
+    [
+     "person",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My little brother",
+     "vi": "em trai nhỏ của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is the youngest person",
+     "vi": "là người trẻ tuổi nhất",
+     "role": "complement"
+    },
+    {
+     "en": "in our house",
+     "vi": "trong nhà chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh hoặc em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "young",
+     "vi": "trẻ tuổi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Tính từ ngắn young thêm -est thành youngest và cần có the."
+  },
+  {
+   "en": "This is the most useful app on my phone.",
+   "vi": "Đây là ứng dụng hữu ích nhất trên điện thoại của tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "most",
+     "adverb"
+    ],
+    [
+     "useful",
+     "adjective"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This",
+     "vi": "đây",
+     "role": "subject"
+    },
+    {
+     "en": "is the most useful app",
+     "vi": "là ứng dụng hữu ích nhất",
+     "role": "complement"
+    },
+    {
+     "en": "on my phone",
+     "vi": "trên điện thoại của tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "useful",
+     "vi": "hữu ích",
+     "pos": "adjective"
+    },
+    {
+     "en": "app",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ dài useful dùng the most để diễn tả mức độ hữu ích cao nhất."
+  },
+  {
+   "en": "Who is the fastest runner on your team?",
+   "vi": "Ai là người chạy nhanh nhất trong đội của bạn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fastest",
+     "adjective"
+    ],
+    [
+     "runner",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who",
+     "vi": "ai",
+     "role": "question"
+    },
+    {
+     "en": "is the fastest runner",
+     "vi": "là người chạy nhanh nhất",
+     "role": "complement"
+    },
+    {
+     "en": "on your team",
+     "vi": "trong đội của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fast",
+     "vi": "nhanh",
+     "pos": "adjective"
+    },
+    {
+     "en": "runner",
+     "vi": "người chạy bộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ ngắn fast thêm -est thành fastest để diễn tả nhanh nhất."
+  },
+  {
+   "en": "Our new washing machine is the most expensive item here.",
+   "vi": "Máy giặt mới của chúng tôi là món đồ đắt nhất ở đây.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "washing",
+     "noun"
+    ],
+    [
+     "machine",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "most",
+     "adverb"
+    ],
+    [
+     "expensive",
+     "adjective"
+    ],
+    [
+     "item",
+     "noun"
+    ],
+    [
+     "here",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our new washing machine",
+     "vi": "máy giặt mới của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is the most expensive item",
+     "vi": "là món đồ đắt nhất",
+     "role": "complement"
+    },
+    {
+     "en": "here",
+     "vi": "ở đây",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "washing machine",
+     "vi": "máy giặt",
+     "pos": "noun"
+    },
+    {
+     "en": "expensive",
+     "vi": "đắt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Tính từ dài expensive dùng the most thay vì thêm đuôi -est."
+  },
+  {
+   "en": "Anna chose the smallest bag for the trip.",
+   "vi": "Anna đã chọn chiếc túi nhỏ nhất cho chuyến đi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "chose",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "smallest",
+     "adjective"
+    ],
+    [
+     "bag",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "chose the smallest bag",
+     "vi": "đã chọn chiếc túi nhỏ nhất",
+     "role": "verb"
+    },
+    {
+     "en": "for the trip",
+     "vi": "cho chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "choose",
+     "vi": "chọn",
+     "pos": "verb"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ ngắn small gấp đôi phụ âm cuối rồi thêm -est thành the smallest."
+  },
+  {
+   "en": "This is the most interesting book in the library.",
+   "vi": "Đây là cuốn sách thú vị nhất trong thư viện.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "most",
+     "adverb"
+    ],
+    [
+     "interesting",
+     "adjective"
+    ],
+    [
+     "book",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This",
+     "vi": "đây",
+     "role": "subject"
+    },
+    {
+     "en": "is the most interesting book",
+     "vi": "là cuốn sách thú vị nhất",
+     "role": "complement"
+    },
+    {
+     "en": "in the library",
+     "vi": "trong thư viện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "interesting",
+     "vi": "thú vị",
+     "pos": "adjective"
+    },
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Interesting là tính từ dài nên dùng the most trước tính từ để tạo so sánh nhất."
+  },
+  {
+   "en": "Is this the safest road to the station?",
+   "vi": "Đây có phải là con đường an toàn nhất đến nhà ga không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "this",
+     "pronoun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "safest",
+     "adjective"
+    ],
+    [
+     "road",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is this",
+     "vi": "đây có phải là",
+     "role": "question"
+    },
+    {
+     "en": "the safest road",
+     "vi": "con đường an toàn nhất",
+     "role": "complement"
+    },
+    {
+     "en": "to the station",
+     "vi": "đến nhà ga",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "safe",
+     "vi": "an toàn",
+     "pos": "adjective"
+    },
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ ngắn safe thêm -est thành safest và dùng the trong cấu trúc so sánh nhất."
+  },
+  {
+   "en": "Tom made the biggest cake for his mother's birthday.",
+   "vi": "Tom đã làm chiếc bánh lớn nhất cho sinh nhật mẹ mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "biggest",
+     "adjective"
+    ],
+    [
+     "cake",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "mother's",
+     "noun"
+    ],
+    [
+     "birthday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "made the biggest cake",
+     "vi": "đã làm chiếc bánh lớn nhất",
+     "role": "verb"
+    },
+    {
+     "en": "for his mother's birthday",
+     "vi": "cho sinh nhật mẹ mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "big",
+     "vi": "to, lớn",
+     "pos": "adjective"
+    },
+    {
+     "en": "birthday",
+     "vi": "sinh nhật",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ ngắn big gấp đôi phụ âm cuối rồi thêm -est thành the biggest."
+  },
+  {
+   "en": "Her grandmother tells the funniest stories at dinner.",
+   "vi": "Bà của cô ấy kể những câu chuyện hài hước nhất trong bữa tối.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ],
+    [
+     "tells",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "funniest",
+     "adjective"
+    ],
+    [
+     "stories",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her grandmother",
+     "vi": "bà của cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "tells the funniest stories",
+     "vi": "kể những câu chuyện hài hước nhất",
+     "role": "verb"
+    },
+    {
+     "en": "at dinner",
+     "vi": "trong bữa tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pos": "noun"
+    },
+    {
+     "en": "funny",
+     "vi": "hài hước",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Tính từ funny đổi y thành i rồi thêm -est để thành the funniest."
+  },
+  {
+   "en": "We visited the oldest temple in the village.",
+   "vi": "Chúng tôi đã thăm ngôi đền cổ nhất trong làng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "oldest",
+     "adjective"
+    ],
+    [
+     "temple",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "village",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "visited the oldest temple",
+     "vi": "đã thăm ngôi đền cổ nhất",
+     "role": "verb"
+    },
+    {
+     "en": "in the village",
+     "vi": "trong làng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "temple",
+     "vi": "ngôi đền",
+     "pos": "noun"
+    },
+    {
+     "en": "village",
+     "vi": "ngôi làng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ ngắn old thêm -est thành oldest và dùng the để chỉ ngôi đền cổ nhất."
+  },
+  {
+   "en": "This is the worst headache I have ever had.",
+   "vi": "Đây là cơn đau đầu tệ nhất mà tôi từng bị từ trước đến nay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "worst",
+     "adjective"
+    ],
+    [
+     "headache",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "ever",
+     "adverb"
+    ],
+    [
+     "had",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This",
+     "vi": "đây",
+     "role": "subject"
+    },
+    {
+     "en": "is the worst headache",
+     "vi": "là cơn đau đầu tệ nhất",
+     "role": "complement"
+    },
+    {
+     "en": "I have ever had",
+     "vi": "mà tôi từng bị từ trước đến nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "headache",
+     "vi": "đau đầu",
+     "pos": "noun"
+    },
+    {
+     "en": "ever",
+     "vi": "từng, từ trước đến nay",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Worst là dạng so sánh nhất bất quy tắc của bad; ever nhấn mạnh trải nghiệm từ trước đến nay."
+  },
+  {
+   "en": "Which month is the hottest in this country?",
+   "vi": "Tháng nào nóng nhất ở đất nước này?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Which",
+     "determiner"
+    ],
+    [
+     "month",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hottest",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "country",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Which month",
+     "vi": "tháng nào",
+     "role": "question"
+    },
+    {
+     "en": "is the hottest",
+     "vi": "là nóng nhất",
+     "role": "complement"
+    },
+    {
+     "en": "in this country",
+     "vi": "ở đất nước này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "month",
+     "vi": "tháng",
+     "pos": "noun"
+    },
+    {
+     "en": "country",
+     "vi": "đất nước",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tính từ hot gấp đôi phụ âm cuối rồi thêm -est thành the hottest."
+  },
+  {
+   "en": "My father drives the most carefully in our family.",
+   "vi": "Bố tôi lái xe cẩn thận nhất trong gia đình chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "drives",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "most",
+     "adverb"
+    ],
+    [
+     "carefully",
+     "adverb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My father",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "drives the most carefully",
+     "vi": "lái xe cẩn thận nhất",
+     "role": "verb"
+    },
+    {
+     "en": "in our family",
+     "vi": "trong gia đình chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "carefully",
+     "vi": "một cách cẩn thận",
+     "pos": "adverb"
+    },
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    }
+   ],
+   "note": "Trạng từ carefully dùng the most để diễn tả hành động được thực hiện cẩn thận nhất."
+  },
+  {
+   "en": "That was the best holiday of my life.",
+   "vi": "Đó là kỳ nghỉ tuyệt vời nhất trong cuộc đời tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "That",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "best",
+     "adjective"
+    ],
+    [
+     "holiday",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "life",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That",
+     "vi": "đó",
+     "role": "subject"
+    },
+    {
+     "en": "was the best holiday",
+     "vi": "là kỳ nghỉ tuyệt vời nhất",
+     "role": "complement"
+    },
+    {
+     "en": "of my life",
+     "vi": "trong cuộc đời tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "holiday",
+     "vi": "kỳ nghỉ",
+     "pos": "noun"
+    },
+    {
+     "en": "life",
+     "vi": "cuộc đời",
+     "pos": "noun"
+    }
+   ],
+   "note": "Best là dạng so sánh nhất bất quy tắc của good, thường đi với of để chỉ phạm vi."
+  },
+  {
+   "en": "No other room in this hotel is the quietest.",
+   "vi": "Không có căn phòng nào khác trong khách sạn này yên tĩnh nhất.",
+   "accepted": [],
+   "tokens": [
+    [
+     "No",
+     "determiner"
+    ],
+    [
+     "other",
+     "adjective"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "quietest",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "No other room",
+     "vi": "không có căn phòng nào khác",
+     "role": "subject"
+    },
+    {
+     "en": "in this hotel",
+     "vi": "trong khách sạn này",
+     "role": "adverbial"
+    },
+    {
+     "en": "is the quietest",
+     "vi": "là yên tĩnh nhất",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh",
+     "pos": "adjective"
+    },
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quiet thêm -est thành quietest; the đứng trước tính từ ở dạng so sánh nhất."
+  }
+ ]
+}

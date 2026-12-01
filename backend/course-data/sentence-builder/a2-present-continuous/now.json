@@ -1,0 +1,1335 @@
+{
+ "point": "a2-present-continuous",
+ "lesson": "now",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I am making breakfast right now.",
+   "vi": "Tôi đang chuẩn bị bữa sáng ngay lúc này.",
+   "accepted": [
+    "I'm making breakfast right now."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ],
+    [
+     "right",
+     "adverb"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "am making breakfast",
+     "vi": "đang chuẩn bị bữa sáng",
+     "role": "verb"
+    },
+    {
+     "en": "right now",
+     "vi": "ngay lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "make",
+     "vi": "chuẩn bị, làm",
+     "pos": "verb"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Am + making diễn tả hành động chuẩn bị bữa sáng đang xảy ra ngay lúc nói."
+  },
+  {
+   "en": "She isn't running in the park now.",
+   "vi": "Cô ấy không đang chạy trong công viên lúc này.",
+   "accepted": [
+    "She is not running in the park now."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "running",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "park",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She isn't running",
+     "vi": "cô ấy không đang chạy",
+     "role": "verb"
+    },
+    {
+     "en": "in the park",
+     "vi": "trong công viên",
+     "role": "adverbial"
+    },
+    {
+     "en": "now",
+     "vi": "lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "run",
+     "vi": "chạy",
+     "pos": "verb"
+    },
+    {
+     "en": "park",
+     "vi": "công viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Isn't + V-ing tạo câu phủ định, diễn tả hành động không diễn ra lúc này."
+  },
+  {
+   "en": "Are they waiting outside the shop?",
+   "vi": "Họ có đang đợi bên ngoài cửa hàng không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "outside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are they waiting",
+     "vi": "họ có đang đợi không",
+     "role": "question"
+    },
+    {
+     "en": "outside the shop",
+     "vi": "bên ngoài cửa hàng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wait",
+     "vi": "đợi",
+     "pos": "verb"
+    },
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đưa Are lên trước chủ ngữ để hỏi về hành động đang diễn ra."
+  },
+  {
+   "en": "The baby is lying on the sofa.",
+   "vi": "Em bé đang nằm trên ghế sofa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "baby",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "lying",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sofa",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The baby",
+     "vi": "em bé",
+     "role": "subject"
+    },
+    {
+     "en": "is lying",
+     "vi": "đang nằm",
+     "role": "verb"
+    },
+    {
+     "en": "on the sofa",
+     "vi": "trên ghế sofa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "baby",
+     "vi": "em bé",
+     "pos": "noun"
+    },
+    {
+     "en": "lie",
+     "vi": "nằm",
+     "pos": "verb"
+    }
+   ],
+   "note": "Is + lying diễn tả tư thế đang nằm; lie đổi thành lying khi thêm -ing."
+  },
+  {
+   "en": "We aren't using the computer at the moment.",
+   "vi": "Chúng tôi không đang sử dụng máy tính vào lúc này.",
+   "accepted": [
+    "We are not using the computer at the moment."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "auxiliary"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "moment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We aren't using",
+     "vi": "chúng tôi không đang sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "the computer",
+     "vi": "máy tính",
+     "role": "object"
+    },
+    {
+     "en": "at the moment",
+     "vi": "vào lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "use",
+     "vi": "sử dụng",
+     "pos": "verb"
+    },
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    }
+   ],
+   "note": "Aren't + V-ing diễn tả hành động không xảy ra vào thời điểm hiện tại."
+  },
+  {
+   "en": "Is your brother fixing his bicycle now?",
+   "vi": "Anh trai hoặc em trai của bạn có đang sửa xe đạp lúc này không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "fixing",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is your brother fixing",
+     "vi": "có đang sửa không",
+     "role": "question"
+    },
+    {
+     "en": "his bicycle",
+     "vi": "xe đạp của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "now",
+     "vi": "lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fix",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is đứng trước chủ ngữ để tạo câu hỏi về hành động đang sửa xe lúc này."
+  },
+  {
+   "en": "Dad is washing the car outside.",
+   "vi": "Bố đang rửa xe ô tô ở bên ngoài.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "washing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "outside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad",
+     "vi": "bố",
+     "role": "subject"
+    },
+    {
+     "en": "is washing",
+     "vi": "đang rửa",
+     "role": "verb"
+    },
+    {
+     "en": "the car",
+     "vi": "chiếc ô tô",
+     "role": "object"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wash",
+     "vi": "rửa",
+     "pos": "verb"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Is + washing diễn tả hành động bố đang thực hiện ở thời điểm hiện tại."
+  },
+  {
+   "en": "The students are not copying the answers.",
+   "vi": "Các học sinh không đang chép những đáp án.",
+   "accepted": [
+    "The students aren't copying the answers."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "copying",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answers",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The students",
+     "vi": "các học sinh",
+     "role": "subject"
+    },
+    {
+     "en": "are not copying",
+     "vi": "không đang chép",
+     "role": "verb"
+    },
+    {
+     "en": "the answers",
+     "vi": "những đáp án",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "copy",
+     "vi": "chép",
+     "pos": "verb"
+    }
+   ],
+   "note": "Are not + V-ing tạo câu phủ định cho hành động không diễn ra lúc nói."
+  },
+  {
+   "en": "Why are you smiling at your phone?",
+   "vi": "Tại sao bạn đang mỉm cười nhìn điện thoại của mình?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "smiling",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "are you smiling",
+     "vi": "bạn đang mỉm cười",
+     "role": "verb"
+    },
+    {
+     "en": "at your phone",
+     "vi": "nhìn điện thoại của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "smile",
+     "vi": "mỉm cười",
+     "pos": "verb"
+    },
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are + smiling diễn tả hành động đang xảy ra; Why dùng để hỏi lý do."
+  },
+  {
+   "en": "My phone is charging in the kitchen.",
+   "vi": "Điện thoại của tôi đang được sạc trong bếp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "charging",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My phone",
+     "vi": "điện thoại của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is charging",
+     "vi": "đang được sạc",
+     "role": "verb"
+    },
+    {
+     "en": "in the kitchen",
+     "vi": "trong bếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "charge",
+     "vi": "sạc điện",
+     "pos": "verb"
+    },
+    {
+     "en": "kitchen",
+     "vi": "nhà bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is + charging diễn tả việc điện thoại đang được sạc ở hiện tại."
+  },
+  {
+   "en": "I am not wearing my school uniform today.",
+   "vi": "Hôm nay tôi không đang mặc đồng phục học sinh.",
+   "accepted": [
+    "I'm not wearing my school uniform today."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "wearing",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "uniform",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I am not wearing",
+     "vi": "tôi không đang mặc",
+     "role": "verb"
+    },
+    {
+     "en": "my school uniform",
+     "vi": "đồng phục học sinh của tôi",
+     "role": "object"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wear",
+     "vi": "mặc, đeo",
+     "pos": "verb"
+    },
+    {
+     "en": "uniform",
+     "vi": "đồng phục",
+     "pos": "noun"
+    }
+   ],
+   "note": "Am not + wearing tạo câu phủ định về việc không mặc đồng phục hôm nay."
+  },
+  {
+   "en": "What is Anna cooking for dinner?",
+   "vi": "Anna đang nấu món gì cho bữa tối?",
+   "accepted": [],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "cooking",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What",
+     "vi": "món gì",
+     "role": "question"
+    },
+    {
+     "en": "is Anna cooking",
+     "vi": "Anna đang nấu",
+     "role": "verb"
+    },
+    {
+     "en": "for dinner",
+     "vi": "cho bữa tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cook",
+     "vi": "nấu ăn",
+     "pos": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is + chủ ngữ + cooking tạo câu hỏi về hành động nấu ăn đang diễn ra."
+  },
+  {
+   "en": "The dog is digging under the garden fence.",
+   "vi": "Con chó đang đào đất bên dưới hàng rào vườn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "digging",
+     "verb"
+    ],
+    [
+     "under",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "fence",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dog",
+     "vi": "con chó",
+     "role": "subject"
+    },
+    {
+     "en": "is digging",
+     "vi": "đang đào đất",
+     "role": "verb"
+    },
+    {
+     "en": "under the garden fence",
+     "vi": "bên dưới hàng rào vườn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dig",
+     "vi": "đào",
+     "pos": "verb"
+    },
+    {
+     "en": "fence",
+     "vi": "hàng rào",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is + digging diễn tả hành động đang xảy ra; dig nhân đôi g trước khi thêm -ing."
+  },
+  {
+   "en": "Are you still working on your report?",
+   "vi": "Bạn vẫn đang làm báo cáo của mình phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you still working",
+     "vi": "bạn vẫn đang làm",
+     "role": "question"
+    },
+    {
+     "en": "on your report",
+     "vi": "báo cáo của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "work",
+     "vi": "làm việc",
+     "pos": "verb"
+    },
+    {
+     "en": "report",
+     "vi": "báo cáo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are + working tạo câu hỏi về công việc vẫn đang diễn ra ở hiện tại."
+  },
+  {
+   "en": "Our neighbours are moving into a new flat.",
+   "vi": "Những người hàng xóm của chúng tôi đang chuyển vào một căn hộ mới.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "moving",
+     "verb"
+    ],
+    [
+     "into",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "flat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbours",
+     "vi": "những người hàng xóm của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are moving",
+     "vi": "đang chuyển nhà",
+     "role": "verb"
+    },
+    {
+     "en": "into a new flat",
+     "vi": "vào một căn hộ mới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "flat",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are + moving diễn tả việc chuyển nhà đang diễn ra trong thời điểm hiện tại."
+  },
+  {
+   "en": "Minh isn't sleeping because the room is noisy.",
+   "vi": "Minh không đang ngủ vì căn phòng đang ồn ào.",
+   "accepted": [
+    "Minh is not sleeping because the room is noisy."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "sleeping",
+     "verb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "noisy",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh isn't sleeping",
+     "vi": "Minh không đang ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "because",
+     "vi": "bởi vì",
+     "role": "connector"
+    },
+    {
+     "en": "the room is noisy",
+     "vi": "căn phòng đang ồn ào",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sleep",
+     "vi": "ngủ",
+     "pos": "verb"
+    },
+    {
+     "en": "noisy",
+     "vi": "ồn ào",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Isn't + sleeping diễn tả hành động không xảy ra ngay lúc nói."
+  },
+  {
+   "en": "Who is knocking on the front door?",
+   "vi": "Ai đang gõ cửa trước vậy?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "knocking",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "front",
+     "adjective"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who",
+     "vi": "ai",
+     "role": "question"
+    },
+    {
+     "en": "is knocking",
+     "vi": "đang gõ",
+     "role": "verb"
+    },
+    {
+     "en": "on the front door",
+     "vi": "vào cửa trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "knock",
+     "vi": "gõ",
+     "pos": "verb"
+    },
+    {
+     "en": "front door",
+     "vi": "cửa trước",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is + knocking diễn tả hành động gõ cửa đang xảy ra; Who hỏi về người thực hiện."
+  },
+  {
+   "en": "I am sending the photos to my manager now.",
+   "vi": "Tôi đang gửi những bức ảnh cho quản lý của mình ngay bây giờ.",
+   "accepted": [
+    "I'm sending the photos to my manager now."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "sending",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "photos",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I am sending",
+     "vi": "tôi đang gửi",
+     "role": "verb"
+    },
+    {
+     "en": "the photos",
+     "vi": "những bức ảnh",
+     "role": "object"
+    },
+    {
+     "en": "to my manager",
+     "vi": "cho quản lý của tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "now",
+     "vi": "ngay bây giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "send",
+     "vi": "gửi",
+     "pos": "verb"
+    },
+    {
+     "en": "manager",
+     "vi": "quản lý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Am + sending diễn tả hành động gửi ảnh đang diễn ra ngay bây giờ."
+  },
+  {
+   "en": "The nurse is checking the patient's temperature.",
+   "vi": "Y tá đang kiểm tra nhiệt độ của bệnh nhân.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "checking",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "patient's",
+     "noun"
+    ],
+    [
+     "temperature",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse",
+     "vi": "y tá",
+     "role": "subject"
+    },
+    {
+     "en": "is checking",
+     "vi": "đang kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the patient's temperature",
+     "vi": "nhiệt độ của bệnh nhân",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "temperature",
+     "vi": "nhiệt độ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is + checking diễn tả hành động kiểm tra đang được thực hiện lúc nói."
+  },
+  {
+   "en": "Why isn't the bus coming to our stop?",
+   "vi": "Tại sao xe buýt không đang đến trạm của chúng ta?",
+   "accepted": [
+    "Why is the bus not coming to our stop?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "isn't",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "coming",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "stop",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "isn't the bus coming",
+     "vi": "xe buýt không đang đến",
+     "role": "verb"
+    },
+    {
+     "en": "to our stop",
+     "vi": "đến trạm của chúng ta",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    },
+    {
+     "en": "stop",
+     "vi": "trạm dừng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Isn't + coming tạo câu hỏi phủ định về việc xe buýt không đến vào lúc này."
+  }
+ ]
+}
