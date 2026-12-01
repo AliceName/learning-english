@@ -73,6 +73,9 @@ public sealed record WritingPracticeItem(int PracticeRootId, int LatestSubmissio
     string? Topic, string CefrLevel, DateTime CreatedAt);
 public sealed record WritingPractices(WritingPracticeItem[] Items, int? NextBeforeId);
 public sealed record WritingPracticeDeleted(int PracticeRootId, int DeletedSubmissions);
+/// <summary>Counts of the learner's own saved Writing activity; no score is derived from them.</summary>
+public sealed record WritingPracticeSummary(int Rounds, int Submissions, int RevisedRounds, int Tasks, DateTime? LastSubmittedAt);
+public sealed record WritingRoundCounts(int Rounds, int Submissions, int RevisedRounds, DateTime? LastSubmittedAt);
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed class WritingPreflightRequest

@@ -4,6 +4,7 @@ import { recordLearningInteraction, notifyLearningActivity } from "@/lib/learnin
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import Icon from "@/components/site-icon";
 import { InfoTip } from "./info-tip";
 import { isCefrLevel, isWritingResult, sameWritingCoverage, writingFeedbackEligible, taskWordGuidance, type WritingResult, type WritingTask } from "@/lib/writing";
@@ -22,6 +23,8 @@ import WritingComparison, { DiffText, visibleEdit, WritingSummary } from "./writ
 import WritingHistoryPanel from "./writing-history";
 import WritingFlashcards from "./writing-flashcards";
 import WritingUpgrades from "./writing-upgrades";
+import WritingTaskVocabulary from "./writing-task-vocabulary";
+import { emptyVocabularyReason } from "@/lib/writing-vocabulary";
 import WritingTaskLibrary, { taskLevels } from "./writing-task-library";
 import styles from "./writing.module.css";
 
@@ -67,6 +70,10 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const [phase, setPhase] = useState<"checking" | "analyzing">("checking");
   const [elapsed, setElapsed] = useState(0);
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
+  // While printing, every suggestion and answer is shown so the PDF is a complete record of this version.
+  const [printing, setPrinting] = useState(false);
+  // "Nên làm tiếp" can narrow the suggestion list to the error kinds behind one step.
+  const [stepFocus, setStepFocus] = useState<{ key: string; title: string; categories: string[] } | null>(null);
   const [shownAnswers, setShownAnswers] = useState<string[]>([]);
   const [selfFixNotice, setSelfFixNotice] = useState("");
   const inFlight = useRef(false);
@@ -91,8 +98,11 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const generalWarnings = (result?.warnings ?? []).filter(warning => standingWarning.test(warning) && !warning.startsWith("CEFR"));
   const specificWarnings = (result?.warnings ?? []).filter(warning => !standingWarning.test(warning));
   // Show a few undecided suggestions at a time (Write & Improve-style), in text order.
-  const practice = useMemo(() => progressiveReview(practiceOrder(review.visible), revealLimit((result?.task ?? task)?.level), showAllSuggestions),
-    [review.visible, result?.task, task, showAllSuggestions]);
+  const focused = useMemo(() => stepFocus && !printing
+    ? review.visible.filter(item => item.explanations.some(explanation => stepFocus.categories.includes(explanation.category))) : review.visible,
+  [review.visible, stepFocus, printing]);
+  const practice = useMemo(() => progressiveReview(practiceOrder(focused), revealLimit((result?.task ?? task)?.level),
+    showAllSuggestions || printing || stepFocus !== null), [focused, result?.task, task, showAllSuggestions, printing, stepFocus]);
   const shownIds = useMemo(() => new Set(practice.shown.map(item => item.id)), [practice]);
   // Sentence shading uses every suggestion (also those not revealed yet), like Write & Improve.
   const allEntries = useMemo(() => writingReviewView(reviewItems, decisions, "all", "all").visible, [reviewItems, decisions]);
@@ -381,7 +391,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       else saveDraft();
       setResult(data); setBaseId(data.submissionId);
       setContinued(false);
-      setDecisions([]); setTypeFilter("all"); setStatusFilter("all"); setPartialConsent(null); setPreviousDraft(false);
+      setDecisions([]); setTypeFilter("all"); setStatusFilter("all"); setStepFocus(null); setPartialConsent(null); setPreviousDraft(false);
       setShownAnswers([]); setShowAllSuggestions(false); setSentenceFocus(null);
       setFeedbackNotice("");
       const savedUrl = new URL(window.location.href);
@@ -535,6 +545,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         {result && <div className={styles.headingActions}>
           {hasAnnotations && <button type="button" className={styles.secondaryButton} aria-pressed={showAnnotations} onClick={() => setShowAnnotations(value => !value)}><Icon name="eye" /> Chú thích</button>}
           {!continued && <button type="button" className={styles.submit} disabled={pending || feedbackPending || !draftReady} onClick={continueVersion}><Icon name="writing" /> Sửa bài này</button>}
+          <button type="button" className={styles.secondaryButton} title="Mở hộp in của trình duyệt; chọn “Lưu dưới dạng PDF”."
+            onClick={() => { flushSync(() => setPrinting(true)); try { window.print(); } finally { setPrinting(false); } }}><Icon name="file" /> Xuất PDF</button>
           <button type="button" className={styles.secondaryButton} disabled={pending || feedbackPending || !draftReady} aria-expanded={restart} aria-controls="writing-restart" onClick={() => { setNotice(""); setRestart(value => !value); }}><Icon name="replay" /> Luyện lại từ đầu</button>
         </div>}
       </div>
@@ -558,8 +570,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       </div>}
     </header>
     {!authenticated && <div className={styles.notice}>{unavailable ? "Chưa kết nối được tài khoản. Bạn có thể soạn bài; hãy sao chép bài trước khi rời trang vì chưa xác định được nơi lưu nháp." : <>Bạn có thể soạn và giữ nháp trong phiên này. <Link href={writingAuthHref("login", returnTarget)} onClick={persistBeforeNavigation}>Đăng nhập và tiếp tục bài viết</Link> để chấm và lưu vào tài khoản.</>}</div>}
-    {authenticated && capabilities?.status === "unavailable" && <div className={styles.notice} role="status">AI hiện chưa kết nối được. Bản nháp vẫn được giữ. <button type="button" onClick={() => { setCapabilityRetry(n => n + 1); preflight.retry(); }}>Kiểm tra lại dịch vụ</button></div>}
-    {capabilities?.busy && <p className={styles.hint} role="status">AI đang xử lý một yêu cầu khác. Bạn vẫn có thể soạn và kiểm tra giới hạn.</p>}
+    {authenticated && capabilities?.status === "unavailable" && <div className={styles.notice} role="status" data-print-hide>AI hiện chưa kết nối được. Bản nháp vẫn được giữ. <button type="button" onClick={() => { setCapabilityRetry(n => n + 1); preflight.retry(); }}>Kiểm tra lại dịch vụ</button></div>}
+    {capabilities?.busy && <p className={styles.hint} role="status" data-print-hide>AI đang xử lý một yêu cầu khác. Bạn vẫn có thể soạn và kiểm tra giới hạn.</p>}
     {pending && <div className={styles.pending} role="status"><strong>{phase === "checking" ? "Đang kiểm tra giới hạn" : "Đang phân tích bài viết"} · {elapsed} giây</strong><p>Máy chủ sẽ xác nhận khi lưu bài thành công.</p></div>}
     {result ? <>
       <WritingSummary result={result} />
@@ -568,6 +580,10 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         <ol>{steps.map(step => <li key={step.key}>
           <h3>{step.title}{step.count ? <span className={styles.pill}>{step.count} {step.key === "points" ? "ý" : "chỗ"}</span> : null}</h3>
           <p>{step.detail}</p>
+          {step.categories && step.count ? <button type="button" className={styles.stepLink} aria-pressed={stepFocus?.key === step.key}
+            onClick={() => { setStepFocus(focus => focus?.key === step.key ? null : { key: step.key, title: step.title, categories: step.categories! });
+              requestAnimationFrame(() => document.getElementById("writing-suggestions-heading")?.scrollIntoView({ block: "start" })); }}>
+            {stepFocus?.key === step.key ? "Bỏ lọc, xem mọi gợi ý" : `Xem ${step.count} chỗ trong bài`}</button> : null}
         </li>)}</ol>
       </section>}
       {comparison && comparison.submissionId === result.parentSubmissionId && <VersionProgressCard previous={comparison} current={result} />}
@@ -636,6 +652,9 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             {generalWarnings.length > 0 && <InfoTip kind="warn" label="Lưu ý về kết quả AI">
               {generalWarnings.map(warning => <span key={warning}>{warning}</span>)}</InfoTip>}</h2>
             {result.provenance?.provider === "gemini" && <span className={styles.pill}>Gợi ý sửa: Gemini</span>}</div>
+          {stepFocus && !printing && <div className={styles.revealNotice} role="status">
+            <p>Đang xem {practice.shown.length} gợi ý thuộc bước “{stepFocus.title}”.</p>
+            <button type="button" onClick={() => setStepFocus(null)}>Xem mọi gợi ý</button></div>}
           {specificWarnings.length > 0 && <div className={styles.limits}>{specificWarnings.map(warning => <p key={warning}>{warning}</p>)}</div>}
           {result.errors.length === 0 && <p className={styles.hint}>{result.correctedText === null ? "Chưa có phân tích ngữ pháp cho bài này." : "Không có gợi ý được trả về. Hãy tự kiểm tra lại bài gốc."}</p>}
           {result.correctedText !== null && result.correctedText !== result.originalText && review.pending === 0 &&
@@ -665,7 +684,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             const suggestion = result.errors[item.suggestionIndex];
             const edit = item.edit;
             const uncertain = !hideAnswerFirst(item.type);
-            const answerShown = item.status !== "pending" || uncertain || shownAnswers.includes(item.id);
+            const answerShown = printing || item.status !== "pending" || uncertain || shownAnswers.includes(item.id);
             const editable = item.status === "pending" && draftEdit(edit) !== null;
             return <article className={styles.change} key={item.id} data-review-id={item.id}>
             <div className={styles.toolbar}>
@@ -733,11 +752,24 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         {task ? <SelfCheck requirements={task.requirements} /> : <>
           <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="sparkles" /></span><h2>Sau khi nộp</h2></div>
           <p className={styles.hint}>Bạn sẽ nhận ước lượng CEFR và các gợi ý sửa lỗi để tự sửa rồi nộp lại.</p></>}
+        <WritingTaskVocabulary compact authenticated={authenticated} text={task ? `${task.topic} ${task.prompt}` : topic} genre={task?.genre} />
       </aside>
     </div>}
     {!!result?.upgrades?.length && <WritingUpgrades upgrades={result.upgrades} />}
-    {authenticated && result && <WritingFlashcards key={result.submissionId} submissionId={result.submissionId}
-      versionNumber={result.versionNumber} targetCefr={result.targetCefr} />}
+    {result && <section className={`${styles.feedback} ${styles.taskVocabulary}`} aria-labelledby="writing-words-heading" data-print-hide>
+      <div className={styles.toolbar}>
+        <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="cards" /></span>
+          <h2 id="writing-words-heading">Từ vựng<InfoTip label="Hai phần này khác nhau thế nào?">
+            <span>“Từ bài của bạn”: từ AI sửa và cụm thông dụng bạn đã dùng, có câu của bạn làm ngữ cảnh.</span>
+            <span>“Gợi ý cho chủ đề này”: cụm LEWA soạn sẵn theo chủ đề đề bài, dùng được cho lần viết sau.</span></InfoTip></h2></div>
+        {authenticated && <Link href="/flashcards" prefetch={false}>Mở Flashcards</Link>}
+      </div>
+      {authenticated && <WritingFlashcards key={result.submissionId} submissionId={result.submissionId}
+        versionNumber={result.versionNumber} targetCefr={result.targetCefr} emptyReason={emptyVocabularyReason(result.errors)}
+        flaggedSentences={result.errors.map(error => error.original)} />}
+      <WritingTaskVocabulary compact embedded authenticated={authenticated}
+        text={result.task ? `${result.task.topic} ${result.task.prompt}` : result.topic ?? ""} genre={result.task?.genre} />
+    </section>}
     <WritingHistoryPanel authenticated={authenticated} submissionId={result?.submissionId ?? null} practiceRootId={result?.practiceRootId ?? result?.submissionId}
       taskId={displayedTask?.id ?? null} taskTitle={displayedTask?.title ?? null}
       onCompare={compareSubmission} onNavigate={persistBeforeNavigation} />

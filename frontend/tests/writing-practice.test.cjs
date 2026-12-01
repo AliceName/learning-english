@@ -217,3 +217,65 @@ test('card meanings are prefilled from the first Vietnamese definitions, with th
   assert.equal(dictionaryLookupWord('listen to'), 'listen');
   assert.equal(dictionaryLookupWord('beautiful'), 'beautiful');
 });
+
+const vocab = load('writing-vocabulary');
+test('task vocabulary picks the main theme, a second theme only with two hits, and the task-type phrases', () => {
+  const zoo = vocab.vocabularyFor('about zoos Some people believe zoos are good places for people to learn about animals.', 'Write paragraphs to answer the question');
+  assert.equal(zoo.themes[0].key, 'nature');
+  assert.equal(zoo.genre.key, 'opinion');
+  const party = vocab.vocabularyFor('A party Your teacher says you cannot go to the party. Write an email.', 'An email');
+  assert.deepEqual([...party.themes].map(t => t.key), ['celebrations']);
+  assert.equal(party.genre.key, 'message');
+  assert.deepEqual([...vocab.vocabularyFor('', '').themes], []);
+  assert.equal(vocab.sameCardFront('  Keep   FIT ', 'keep fit'), true);
+  for (const group of [...vocab.vocabularyThemes, ...vocab.vocabularyGenres]) {
+    assert.ok(group.items.length >= 6, group.key);
+    for (const entry of group.items) assert.ok(entry.term && entry.meaning && /[.?!]$|^Best wishes/.test(entry.example.trim().split('\n').pop()), entry.term);
+    assert.equal(new Set(group.items.map(entry => entry.term)).size, group.items.length);
+  }
+});
+
+test('next steps carry the error kinds so the page can open just those suggestions', () => {
+  const { nextSteps } = load('writing-practice');
+  const steps = nextSteps({ errors: [{ explanations: [{ category: 'VERB:SVA' }] }, { explanations: [{ category: 'VERB:SVA' }] }],
+    correctedText: 'x', originalText: 'x' });
+  assert.equal(steps[0].key, 'sva'); assert.equal(steps[0].count, 2); assert.deepEqual([...steps[0].categories], ['VERB:SVA']);
+});
+
+test('saving by topic reuses a deck with the same name and proposes new decks for the rest', () => {
+  const groups = vocab.vocabularyFor('A party Your friend invited you to a birthday party with food.', 'An email');
+  const [party, food] = [groups.themes[0], groups.genre];
+  const decks = [{ deckId: 7, title: 'từ vựng: ' + party.label.toUpperCase(), canEdit: true, isAdminDeck: false },
+    { deckId: 9, title: vocab.themeDeckTitle(food.label), canEdit: true, isAdminDeck: true }];
+  const plans = vocab.planThemeDecks([party.items[0].term, food.items[1].term, party.items[2].term, 'unknown'], [party, food], decks);
+  assert.deepEqual(JSON.parse(JSON.stringify(plans.map(p => [p.title, p.deckId, p.terms.length]))),
+    [[vocab.themeDeckTitle(party.label), 7, 2], [vocab.themeDeckTitle(food.label), null, 1]]);
+});
+
+test('empty vocabulary reason says whether the essay had no fixes, only grammar fixes, or unclear word fixes', () => {
+  assert.match(vocab.emptyVocabularyReason([]), /không có chỗ sửa/);
+  assert.match(vocab.emptyVocabularyReason([{ explanations: [{ category: 'VERB:SVA' }, { category: 'PUNCT' }] }]), /ngữ pháp hoặc dấu câu/);
+  assert.match(vocab.emptyVocabularyReason([{ explanations: [{ category: 'NOUN' }] }, { explanations: null }]), /chưa tách được/);
+});
+
+test('the proposed essay deck is reused only when the learner owns it', () => {
+  const decks = [{ deckId: 3, title: 'TỪ VỰNG TỪ BÀI VIẾT', canEdit: false, isAdminDeck: false },
+    { deckId: 4, title: ' từ vựng  từ bài viết ', canEdit: true, isAdminDeck: true },
+    { deckId: 5, title: 'Từ vựng từ bài viết', canEdit: true, isAdminDeck: false }];
+  assert.equal(vocab.ownDeckNamed(decks, vocab.WRITING_DECK_TITLE).deckId, 5);
+  assert.equal(vocab.ownDeckNamed(decks.slice(0, 2), vocab.WRITING_DECK_TITLE), undefined);
+});
+
+test('card meanings never use the first word of a phrase, and examples with errors are dropped', () => {
+  assert.equal(vocab.cardMeaning('take notes'), 'ghi chép');
+  assert.equal(vocab.cardMeaning('Make progress'), 'tiến bộ');
+  assert.equal(vocab.cardMeaning('beautiful'), 'dictionary');
+  assert.equal(vocab.cardMeaning('celebrate'), 'tổ chức mừng điều gì');
+  assert.equal(vocab.cardMeaning('listen to'), 'dictionary');
+  assert.equal(vocab.cardMeaning('keep in touch with'), 'giữ liên lạc với');
+  assert.equal(vocab.cardMeaning('look after the garden'), null);
+  assert.equal(vocab.cardMeaning('throw a party'), 'tổ chức một bữa tiệc');
+  const sentence = 'I will learn ten new word every week and take notes in a small notebook.';
+  assert.equal(vocab.cleanExample(sentence, ['I will learn ten new word every week and take notes in a small notebook.']), '');
+  assert.equal(vocab.cleanExample(sentence, ['She go home.']), sentence);
+});

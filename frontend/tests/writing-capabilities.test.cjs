@@ -106,3 +106,12 @@ test("history BFF rejects cursor/query injection and validates upstream rows", a
   assert.equal(res.status, 200); assert.equal(res.headers.get("cache-control"), "no-store");
   assert.equal(value.calls[0][1].headers.Authorization, "Bearer session");
 });
+
+test("practice summary accepts consistent totals and rejects scores or impossible counts", () => {
+  const ok = { rounds: 3, submissions: 5, revisedRounds: 2, tasks: 1, lastSubmittedAt: "2026-11-24T08:00:00" };
+  assert.equal(types.isWritingSummary(ok), true);
+  assert.equal(types.isWritingSummary({ rounds: 0, submissions: 0, revisedRounds: 0, tasks: 0, lastSubmittedAt: null }), true);
+  for (const bad of [{ ...ok, submissions: 2 }, { ...ok, revisedRounds: 4 }, { ...ok, tasks: 4 }, { ...ok, lastSubmittedAt: null },
+    { ...ok, rounds: 1.5 }, { ...ok, lastSubmittedAt: "not a date" }, { rounds: 0, submissions: 0, revisedRounds: 0, tasks: 0, lastSubmittedAt: "2026-11-24" }, null])
+    assert.equal(types.isWritingSummary(bad), false);
+});

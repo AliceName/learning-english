@@ -119,7 +119,7 @@
 .studioSummary h3 { font-size: 13px; font-weight: 800; }
 .studioSummary strong { display: block; margin-block: 3px; color: var(--primary); font-size: 23px; line-height: 1.35; }
 .studioSummary p { color: var(--muted); font-size: 12px; }
-.targetSelect { width: min(100%, 180px); min-height: 42px; padding: 6px 10px; border: 1px solid #bec8e1; border-radius: 8px; background: white; }
+.targetSelect { width: min(100%, 240px); min-height: 42px; padding: 6px 10px; border: 1px solid #bec8e1; border-radius: 8px; background: white; }
 .writingCards { margin-block: 24px; }
 .writingCards > .toolbar { justify-content: space-between; }
 .writingCardGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -315,3 +315,31 @@
 .tipBubble > span { display: block; }
 .tipBubble > span + span { margin-top: 6px; }
 .shadeLegend { align-items: center; }
+/* History totals: practice done, not a score. */
+.practiceTotals { margin: 12px 0 4px; }
+.practiceTotals dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.practiceTotals dl > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.practiceTotals dt { color: var(--muted); font-size: 13px; }
+.practiceTotals dd { margin: 2px 0 0; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.practiceTotals small { color: var(--muted); font-size: 12px; }
+@media (max-width: 640px) { .practiceTotals dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* "Xuất PDF": print the result, suggestions and next steps only. Shell chrome is hidden in member-navbar.module.css. */
+@media print {
+  .page { max-width: none; padding: 0; }
+  .page :is(button, select, progress), .backLink, .headingActions, .typeChips, .filters, .revealNotice, .reviewChoices,
+  .editActions, .history, .taskLibrary, .sentencePanel, .page form { display: none !important; }
+  .change, .nextSteps li, .explanation { break-inside: avoid; }
+  .reviewGrid { display: block; }
+  .page details:not([open]) > :not(summary) { display: none; }
+}
+.page .nextSteps button.stepLink { margin-top: 8px; min-height: 32px; padding: 4px 12px; font-size: 13px; }
+/* Topic vocabulary panel. */
+.taskVocabulary { margin-top: 16px; }
+.taskVocabulary details { margin: 10px 0; }
+.vocabularyList { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.vocabularyList li { border-top: 1px solid var(--line); padding: 8px 0 0; }
+.vocabularyList .hint { margin: 2px 0 0; font-size: 13px; }
+.vocabularyList .checkbox { display: inline-flex; gap: 6px; align-items: center; }
+.vocabularyPart { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.vocabularyPart:first-of-type { border-top: 0; margin-top: 8px; padding-top: 0; }
+.vocabularyPart h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }

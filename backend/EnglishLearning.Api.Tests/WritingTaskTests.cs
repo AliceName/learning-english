@@ -151,7 +151,12 @@ public sealed partial class RegistrationSqlServerTests
         Assert.Null(legacy.Task);
         var legacyRevision=await Submit(new { parentSubmissionId=legacy.SubmissionId, originalText="Custom revision.",corrections=false });
         Assert.Equal(legacy.Topic,legacyRevision.Topic); Assert.Equal(legacy.SubmissionId,legacyRevision.PracticeRootId);
+        var summary=(await c.GetFromJsonAsync<WritingPracticeSummary>("/api/v1/writing/summary"))!;
+        Assert.Equal((3,5,2,1),(summary.Rounds,summary.Submissions,summary.RevisedRounds,summary.Tasks));
+        Assert.NotNull(summary.LastSubmittedAt);
         c.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",other.AccessToken);
+        var empty=(await c.GetFromJsonAsync<WritingPracticeSummary>("/api/v1/writing/summary"))!;
+        Assert.Equal((0,0,0,0),(empty.Rounds,empty.Submissions,empty.RevisedRounds,empty.Tasks)); Assert.Null(empty.LastSubmittedAt);
         var calls=handler.Calls;
         Assert.Equal(HttpStatusCode.NotFound,(await c.PostAsJsonAsync("/api/v1/writing/submissions",new { parentSubmissionId=first.SubmissionId,originalText="Wrong owner",corrections=false })).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound,(await c.GetAsync($"/api/v1/writing/submissions?practiceRootId={first.SubmissionId}")).StatusCode);
