@@ -5,6 +5,7 @@ each grammar point of the LEWA grammar library). Sentences are written with Chat
 checked here, then reviewed by a person before learners see them.
 
   prompt  [point [lesson]]  Write one ChatGPT prompt per lesson to data/sentence-builder-prompts/ (outside git).
+                            Lessons already saved are skipped unless named (point and lesson).
                             With --copy and a single lesson, also put it on the Windows clipboard.
   add     FILE...           Read ChatGPT replies (JSON, optionally inside ``` fences), validate them and save each to
                             backend/course-data/sentence-builder/<point>/<lesson>.json with status "draft".
@@ -93,6 +94,11 @@ def build_prompt(point, lesson, plan):
     level = grammar['level']
     others = [f"- {item['title']}: {item['summary']}" for item in point['lessons'] if item['key'] != lesson['key']]
     count = plan.get('sentencesPerLesson', 20)
+    # Sentences already saved for this grammar point, so a new lesson (above all a review lesson) does not repeat them.
+    written = [sentence['en'] for item in point['lessons'] if item['key'] != lesson['key'] and lesson_path(point['point'], item['key']).exists()
+               for sentence in json.loads(lesson_path(point['point'], item['key']).read_text(encoding='utf-8'))['sentences']]
+    avoid = ('\nSentences already used in other lessons of this grammar point (do NOT repeat them or write near copies):\n'
+             + '\n'.join(f'- {text}' for text in written) + '\n') if written else ''
     return f'''You are writing practice content for LEWA, an English-learning web app for Vietnamese learners.
 The learner sees the Vietnamese meaning, hears the English, and types the English sentence word by word.
 After a correct answer the app shows each word's part of speech and each chunk's grammatical role.
@@ -104,7 +110,7 @@ WHAT EVERY SENTENCE MUST PRACTISE: {lesson['focus']}
 
 Other lessons of this grammar point (do NOT focus on them here):
 {chr(10).join(others) or '- (none)'}
-
+{avoid}
 LEWA's own explanation of the grammar point, for reference (Vietnamese):
 """
 {grammar['rules']}
@@ -118,23 +124,34 @@ Write exactly {count} NEW, ORIGINAL sentences. Requirements:
 1. Each sentence clearly uses the target grammar of THIS lesson. Vary subjects, verbs, topics (daily life, school,
    work, family, travel, health, technology) and sentence types allowed by the lesson (affirmative, negative,
    question). No two sentences may share the same structure with only one word changed.
-2. Vocabulary and length suit CEFR {level}: at most {MAX_WORDS.get(level, 20)} words, natural everyday English (British or
-   American spelling, but consistent inside a sentence). Write small numbers as words (five, twenty); years and clock
+2. Vocabulary and length suit CEFR {level}: at most {MAX_WORDS.get(level, 20)} words, natural everyday English that a
+   native speaker would really say (correct but awkward sentences are not acceptable). British or American spelling,
+   but consistent inside a sentence. Write small numbers as words (five, twenty); years and clock
    times may use digits (2015, 7:30 is not allowed - write seven thirty). No names of real brands or real
    people. No proper nouns except simple first names (Lan, Minh, Tom, Anna) and well-known cities/countries.
 3. "en" ends with ".", "?" or "!". Use straight apostrophes ('). Do not copy sentences from textbooks or websites.
-4. "vi": a natural Vietnamese translation (with diacritics) that a learner can translate back from.
-5. "accepted": other English versions that are equally correct for the same Vietnamese meaning AND still practise the
-   same grammar, mainly contractions (I have -> I've, do not -> don't) and optional words. Use [] if there are none.
-   Never put a different tense or a grammatically wrong form here.
+4. "vi": a natural Vietnamese translation (with diacritics) that a learner can translate back from. It must point to
+   ONE English answer: keep the clues of the target grammar (for example "đã... rồi", "chưa bao giờ", "từ... đến nay"
+   for the present perfect) so the learner cannot reasonably choose another tense or form.
+5. "accepted": the app marks an answer right only if it matches "en" or one of these word for word, and "I've" is
+   ONE word, different from "I have". So list (at most 6) the other versions a learner may type that are equally
+   correct for the same Vietnamese meaning AND practise the same grammar:
+   - the contraction, or the full form when "en" uses the contraction (I have / I've, does not / doesn't);
+   - the other spelling (travelled / traveled, colour / color) and common synonyms that fit "vi" (holiday /
+     vacation, film / movie, Mum / Mom);
+   - when the lesson says both forms are correct (for example like/love/hate + -ing or to + verb), the other form.
+   Use [] if there are none. Never put a different tense, a form the lesson teaches as wrong, or a wrong form here.
 6. "tokens": every word of "en" in order, punctuation removed (keep apostrophes inside words: "didn't", "I've"),
-   each with one part of speech from: {", ".join(POS)}.
+   each with one part of speech from: {", ".join(POS)}. Tag by the word's job in THIS sentence ("to" before a verb is
+   particle; "have" in "have lived" is auxiliary, in "have lunch" is verb).
 7. "chunks": 2 to 4 meaningful groups of consecutive words taken EXACTLY from "en" (same spelling and capitalisation,
    2 to 6 words each, no overlap), each with a short Vietnamese meaning and one role from: {", ".join(ROLES)}.
    At least one chunk must contain the target grammar (e.g. the verb phrase).
-8. "words": 1 to 3 key vocabulary words of the sentence (base form allowed, e.g. "live" for "lived"), with Vietnamese
-   meaning and part of speech. Prefer words a {level} learner may not know yet.
-9. "note": one short Vietnamese sentence (max 140 characters) explaining the grammar used in this sentence.
+8. "words": 1 or 2 key vocabulary words of the sentence (3 only when really needed; each becomes an extra practice
+   item), in base form (e.g. "live" for "lived"), with Vietnamese meaning and part of speech. Choose words a {level}
+   learner may not know yet, never easy words such as I, the, have, go.
+9. "note": one short Vietnamese sentence (max 140 characters) that correctly explains the grammar rule used in THIS
+   sentence (not a general remark).
 
 Return ONLY valid JSON (no comments, no markdown, no explanations) in exactly this shape:
 {SCHEMA.replace('<POINT>', point['point']).replace('<LESSON>', lesson['key'])}
@@ -152,6 +169,8 @@ def prompt(args):
         for lesson in point['lessons']:
             if args.lesson and lesson['key'] != args.lesson:
                 continue
+            if not args.lesson and lesson_path(point['point'], lesson['key']).exists():
+                continue  # already written; name the lesson to write its prompt again
             text = build_prompt(point, lesson, plan)
             target = PROMPTS / f"{point['point']}--{lesson['key']}.md"
             target.write_text(text, encoding='utf-8')
