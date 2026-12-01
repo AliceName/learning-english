@@ -19,6 +19,7 @@ const links: { label: string; icon: SiteIconName; href?: string }[] = [
   { label: "Tổng quan", icon: "dashboard", href: "/dashboard" },
   { label: "Khóa học", icon: "book", href: "/courses" },
   { label: "Luyện nói", icon: "mic", href: "/speaking" },
+  { label: "Phát âm theo âm", icon: "wave", href: "/speaking/sounds" },
   { label: "Luyện phiên dịch", icon: "translate", href: "/translation-practice" },
   { label: "Chép chính tả", icon: "headphones", href: "/dictation" },
   { label: "Luyện viết", icon: "writing", href: "/writing" },
