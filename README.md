@@ -97,6 +97,7 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/007_add_dictation.sql
 ```
 
 | Script | Mục đích |
@@ -107,8 +108,9 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `004_add_translation_practice.sql` | Tạo kho câu, kho đáp án và lịch sử phát đề cho Luyện phiên dịch |
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
 | `006_add_learning_activity.sql` | Tạo bảng lưu loại hoạt động theo ngày và tài khoản cho chuỗi ngày học |
+| `007_add_dictation.sql` | Tạo `DictationAttempts` (tiến độ Chép chính tả theo tài khoản) và `DictationAudio` (giọng đọc tạo sẵn cho từng câu) |
 
-Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 006.
+Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007.
 
 Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Không dùng `dotnet ef database update` hoặc `EnsureCreated` thay cho các script này. Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
 

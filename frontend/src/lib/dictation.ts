@@ -1,7 +1,10 @@
 /** Dictation: sentences from the CEFR-SP practice file, checked word by word against what the learner typed. */
 export const DICTATION_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 export type DictationLevel = (typeof DICTATION_LEVELS)[number];
-export type DictationSentence = { id: string; text: string };
+export const DICTATION_VOICES = ["us", "gb"] as const;
+export type DictationVoice = (typeof DICTATION_VOICES)[number];
+/** `id` is the hex SHA-256 of `text`; `voices` lists the voices with stored audio (empty: use the browser voice). */
+export type DictationSentence = { id: string; text: string; voices: DictationVoice[] };
 export type DictationSet = { level: string; available: number; sentences: DictationSentence[]; source: string };
 export type DictationMode = "hint" | "free" | "listen";
 
@@ -13,8 +16,9 @@ export function isDictationSet(value: unknown): value is DictationSet {
   const set = value as Record<string, unknown>;
   return typeof set.level === "string" && Number.isInteger(set.available) && typeof set.source === "string"
     && Array.isArray(set.sentences) && set.sentences.length <= 20 && set.sentences.every(item => item && typeof item === "object"
-      && typeof (item as DictationSentence).id === "string" && typeof (item as DictationSentence).text === "string"
-      && (item as DictationSentence).text.length <= 300);
+      && /^[a-f0-9]{64}$/u.test(String((item as DictationSentence).id)) && typeof (item as DictationSentence).text === "string"
+      && (item as DictationSentence).text.length <= 300 && Array.isArray((item as DictationSentence).voices)
+      && (item as DictationSentence).voices.every(voice => (DICTATION_VOICES as readonly string[]).includes(voice)));
 }
 
 /** Words as written, without surrounding punctuation; inner apostrophes and hyphens stay ("didn't", "good-bye"). */
@@ -62,17 +66,16 @@ export function dictationHint(sentence: string): string {
   return sentence.split(/\s+/u).map(word => word.replace(/[\p{L}\p{N}'’-]+/gu, "___")).join(" ");
 }
 
-export type DictationProgress = Partial<Record<DictationLevel, { sentences: number; perfect: number }>>;
-export const dictationProgressKey = (account: string) => `lewa:dictation-progress:${account}`;
+/** Per-level progress kept on the server: distinct sentences practised, distinct sentences typed perfectly, checks. */
+export type DictationLevelProgress = { level: DictationLevel; available: number; practised: number; perfect: number; attempts: number };
 
-export function readDictationProgress(account: string): DictationProgress {
-  try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(dictationProgressKey(account)) ?? "{}");
-    return value && typeof value === "object" ? value as DictationProgress : {};
-  } catch { return {}; }
+export function isDictationProgress(value: unknown): value is DictationLevelProgress[] {
+  return Array.isArray(value) && value.length <= DICTATION_LEVELS.length && value.every(item => item && typeof item === "object"
+    && (DICTATION_LEVELS as readonly string[]).includes((item as DictationLevelProgress).level)
+    && ["available", "practised", "perfect", "attempts"].every(key => {
+      const number = (item as Record<string, unknown>)[key];
+      return Number.isInteger(number) && (number as number) >= 0;
+    }));
 }
 
-export function addDictationProgress(progress: DictationProgress, level: DictationLevel, perfect: boolean): DictationProgress {
-  const current = progress[level] ?? { sentences: 0, perfect: 0 };
-  return { ...progress, [level]: { sentences: current.sentences + 1, perfect: current.perfect + (perfect ? 1 : 0) } };
-}
+export const isDictationSentenceId = (value: string) => /^[a-f0-9]{64}$/u.test(value);

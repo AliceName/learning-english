@@ -11,7 +11,7 @@ const mod = { exports: {} };
 vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { module: mod, exports: mod.exports, Uint16Array }, { filename });
-const { checkDictation, dictationWords, dictationHint, addDictationProgress, isDictationSet } = mod.exports;
+const { checkDictation, dictationWords, dictationHint, isDictationProgress, isDictationSet } = mod.exports;
 
 test("words drop surrounding punctuation but keep apostrophes and hyphens", () => {
   assert.deepEqual(Array.from(dictationWords("Roy didn’t say good-bye, did he?")), ["Roy", "didn't", "say", "good-bye", "did", "he"]);
@@ -38,11 +38,24 @@ test("an empty answer marks every word missing", () => {
   assert.equal(result.correct, 0);
 });
 
-test("hint keeps punctuation and blanks each word; progress counts sentences and perfect ones", () => {
+test("hint keeps punctuation and blanks each word", () => {
   assert.equal(dictationHint("I didn't go, sorry."), "___ ___ ___, ___.");
-  const once = addDictationProgress({}, "A2", true);
-  const twice = addDictationProgress(once, "A2", false);
-  assert.deepEqual({ ...twice.A2 }, { sentences: 2, perfect: 1 });
-  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id: "A2-1", text: "Hi." }] }), true);
-  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id: 1, text: "Hi." }] }), false);
+});
+
+test("sentence sets need hash ids and known voices; server progress needs whole non-negative counts", () => {
+  const id = "a".repeat(64);
+  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id, text: "Hi.", voices: ["us", "gb"] }] }), true);
+  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id, text: "Hi.", voices: [] }] }), true);
+  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id: "A2-1", text: "Hi.", voices: [] }] }), false);
+  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id, text: "Hi.", voices: ["au"] }] }), false);
+  assert.equal(isDictationSet({ level: "A2", available: 3, source: "x", sentences: [{ id, text: "Hi." }] }), false);
+  assert.equal(isDictationProgress([{ level: "A1", available: 100, practised: 3, perfect: 1, attempts: 4 }]), true);
+  assert.equal(isDictationProgress([{ level: "Z9", available: 100, practised: 3, perfect: 1, attempts: 4 }]), false);
+  assert.equal(isDictationProgress([{ level: "A1", available: 100, practised: -1, perfect: 1, attempts: 4 }]), false);
+});
+
+test("the word count matches the server's DictationLibrary.WordCount", () => {
+  // Same rule both sides: whitespace-separated words without outer punctuation; the server rejects other totals.
+  assert.equal(dictationWords("Roy didn't like his girlfriend's meals.").length, 6);
+  assert.equal(dictationWords("Say good-bye — now!").length, 3);
 });
