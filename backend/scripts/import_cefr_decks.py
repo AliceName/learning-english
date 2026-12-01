@@ -2,7 +2,8 @@
 
 Source: cefrj-vocabulary-profile-1.5.csv from https://github.com/openlanguageprofiles/olp-en-cefrj
 ("The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies").
-Keep the CSV outside git, e.g. data/cefr-j/.
+Keep the CSV outside git, e.g. data/cefr-j/. The AI-translated Vietnamese glosses are committed in
+backend/course-data/cefr-j-meanings-vi.json so every machine imports the same decks.
 
   translate  Ask Gemini for a short Vietnamese gloss of each headword + part of speech. Only the public
              word list is sent. Results are saved to --meanings after every batch, so a rerun resumes.
@@ -193,7 +194,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=('translate', 'apply'))
     parser.add_argument('--csv', type=Path, default=REPO / 'data/cefr-j/cefrj-vocabulary-profile-1.5.csv')
-    parser.add_argument('--meanings', type=Path, default=REPO / 'data/cefr-j/meanings-vi.json')
+    parser.add_argument('--meanings', type=Path, default=REPO / 'backend/course-data/cefr-j-meanings-vi.json')
     parser.add_argument('--model', help='Gemini model (default: CourseGenerationAi:Model).')
     parser.add_argument('--pause', type=float, default=4.0, help='Seconds between Gemini calls.')
     parser.add_argument('--base-url', default='http://localhost:5000')
