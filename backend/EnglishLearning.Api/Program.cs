@@ -153,6 +153,7 @@ builder.Services.AddScoped<AiCourseService>();
 builder.Services.AddHostedService<AiCourseWorker>();
 builder.Services.AddSingleton<WritingTaskLibrary>();
 builder.Services.AddSingleton<DictationLibrary>();
+builder.Services.AddSingleton<SentenceBuilderLibrary>();
 builder.Services.AddHttpClient<WritingAiClient>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["WritingAi:BaseUrl"] ?? "http://127.0.0.1:8000/");

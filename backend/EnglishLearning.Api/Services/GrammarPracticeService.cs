@@ -24,7 +24,9 @@ public sealed class GrammarPracticeService(EnglishLearningDbContext db)
     public async Task<GrammarPracticeResponse> GetAsync(int userId, int courseId, int lessonId, CancellationToken ct)
     {
         var (course, lesson, content) = await RequireLessonAsync(userId, courseId, lessonId, ct);
-        var latest = await db.ExerciseResults.AsNoTracking().Where(item => item.UserId == userId && item.LessonId == lessonId)
+        // Sentence-builder results count for mastery but are not quiz results; keep them out of "latest result".
+        var latest = await db.ExerciseResults.AsNoTracking().Where(item => item.UserId == userId && item.LessonId == lessonId
+                && (item.WrongAnswersJson == null || !item.WrongAnswersJson.Contains("\"source\":\"sentence-builder\"")))
             .OrderByDescending(item => item.SubmittedAt).ThenByDescending(item => item.ResultId).FirstOrDefaultAsync(ct);
         var lessons = await db.Lessons.AsNoTracking().Where(item => item.CourseId == courseId && item.IsActive && item.SkillType == "grammar")
             .OrderBy(item => item.OrderIndex).ThenBy(item => item.LessonId)

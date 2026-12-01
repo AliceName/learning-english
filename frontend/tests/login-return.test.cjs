@@ -16,13 +16,13 @@ const { loginDestination } = mod.exports;
 test("learner pages that send people to login are returned to after signing in", () => {
   for (const next of ["/dashboard", "/bookmarks", "/dictation", "/grammar", "/grammar?focus=sva", "/speaking/sounds",
     "/speaking/sounds/th-voiceless", "/courses/115", "/courses/115/lessons/105/grammar", "/courses/7/lessons/9/listening",
-    "/courses/7/lessons/9/reading", "/flashcards"])
+    "/courses/7/lessons/9/reading", "/flashcards", "/grammar/go-cau", "/grammar/go-cau/b1-present-perfect/for-since"])
     assert.equal(loginDestination(next, "learner"), next, next);
 });
 
 test("anything else falls back to the role's home page", () => {
   for (const next of ["", null, "https://evil.example/", "//evil.example", "/\\evil", "/grammar?focus=../x", "/grammar?focus=sva&x=1",
-    "/courses/0", "/courses/99999999999", "/courses/1/lessons/2/unknown", "/speaking/sounds/A B", "/account/../admin", "/admin"])
+    "/courses/0", "/courses/99999999999", "/courses/1/lessons/2/unknown", "/speaking/sounds/A B", "/account/../admin", "/admin", "/grammar/go-cau/x", "/grammar/go-cau/A/B"])
     assert.equal(loginDestination(next, "learner"), "/account", String(next));
   assert.equal(loginDestination("/courses/2147483648", "learner"), "/account");
 });

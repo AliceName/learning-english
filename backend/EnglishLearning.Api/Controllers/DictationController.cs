@@ -26,7 +26,7 @@ public sealed record DictationAdminSentence(string Id, string Level, string Text
 [Route("api/v1")]
 [Tags("Dictation")]
 public sealed partial class DictationController(DictationLibrary library, EnglishLearningDbContext db, IMediaStorage storage,
-    TimeProvider time, ILogger<DictationController> logger) : ControllerBase
+    TimeProvider time, ILogger<DictationController> logger, SentenceBuilderLibrary? builder = null) : ControllerBase
 {
     public static readonly string[] Voices = ["us", "gb"];
 
@@ -91,9 +91,9 @@ public sealed partial class DictationController(DictationLibrary library, Englis
     [Authorize, HttpGet("dictation/audio/{sentenceId}")]
     public Task<IActionResult> Audio(string sentenceId, [FromQuery] string voice, CancellationToken ct) => WithUser(async _ =>
     {
-        var entry = library.Find(sentenceId);
-        if (entry is null || !Voices.Contains(voice)) return NotFound();
-        var url = await db.DictationAudio.AsNoTracking().Where(item => item.SentenceHash == entry.Hash && item.Voice == voice)
+        var hash = AudioHash(sentenceId);
+        if (hash is null || !Voices.Contains(voice)) return NotFound();
+        var url = await db.DictationAudio.AsNoTracking().Where(item => item.SentenceHash == hash && item.Voice == voice)
             .Select(item => item.AudioUrl).SingleOrDefaultAsync(ct);
         if (url is null) return NotFound();
         var read = await storage.OpenAsync(url["/api/media/".Length..], Request.Headers.Range.ToString(), ct);
@@ -113,7 +113,11 @@ public sealed partial class DictationController(DictationLibrary library, Englis
     [Authorize(Roles = UserRoles.Admin), HttpGet("admin/dictation/sentences")]
     public Task<IActionResult> AdminSentences(CancellationToken ct) => WithUser(async _ =>
     {
-        var entries = library.All().ToArray();
+        var entries = library.All().Select(item => (item.Id, item.Level, item.Text)).ToList();
+        var known = entries.Select(item => item.Id).ToHashSet(StringComparer.Ordinal);
+        // Words, chunks and sentences of the sentence builder share this audio store (same id: SHA-256 of the text).
+        entries.AddRange((builder?.AudioTexts ?? new Dictionary<string, (string, string)>())
+            .Where(pair => known.Add(pair.Key)).Select(pair => (pair.Key, pair.Value.Level, pair.Value.Text)));
         var voices = await VoicesAsync(ct);
         return Ok(entries.Select(item => new DictationAdminSentence(item.Id, item.Level, item.Text, voices.GetValueOrDefault(item.Id) ?? [])));
     }, ct, admin: true);
@@ -122,13 +126,13 @@ public sealed partial class DictationController(DictationLibrary library, Englis
     [Authorize(Roles = UserRoles.Admin), HttpPut("admin/dictation/audio/{sentenceId}/{voice}")]
     public Task<IActionResult> SetAudio(string sentenceId, string voice, DictationAudioRequest request, CancellationToken ct) => WithUser(async _ =>
     {
-        var entry = library.Find(sentenceId);
-        if (entry is null) return Problem(statusCode: 404, title: "Không tìm thấy câu chép chính tả.");
+        var hash = AudioHash(sentenceId);
+        if (hash is null) return Problem(statusCode: 404, title: "Không tìm thấy câu chép chính tả.");
         if (!Voices.Contains(voice)) return Problem(statusCode: 400, title: "Giọng phải là us hoặc gb.");
         if (request.AudioUrl is not { } url || !MediaAudioUrl().IsMatch(url) || !await storage.ExistsAsync(url, "audio/", ct))
             return Problem(statusCode: 400, title: "Audio phải là tệp đã tải lên kho media.");
-        var row = await db.DictationAudio.SingleOrDefaultAsync(item => item.SentenceHash == entry.Hash && item.Voice == voice, ct);
-        if (row is null) db.DictationAudio.Add(new DictationAudio { SentenceHash = entry.Hash, Voice = voice, AudioUrl = url, CreatedAtUtc = time.GetUtcNow().UtcDateTime });
+        var row = await db.DictationAudio.SingleOrDefaultAsync(item => item.SentenceHash == hash && item.Voice == voice, ct);
+        if (row is null) db.DictationAudio.Add(new DictationAudio { SentenceHash = hash, Voice = voice, AudioUrl = url, CreatedAtUtc = time.GetUtcNow().UtcDateTime });
         else { row.AudioUrl = url; row.CreatedAtUtc = time.GetUtcNow().UtcDateTime; }
         await db.SaveChangesAsync(ct);
         return NoContent();
@@ -139,7 +143,9 @@ public sealed partial class DictationController(DictationLibrary library, Englis
         // Grouped in memory: binary keys group by value everywhere, and one learner's attempts stay small.
         var attempts = await db.DictationAttempts.AsNoTracking().Where(item => item.UserId == userId)
             .Select(item => new { item.CefrLevel, item.SentenceHash, Perfect = item.CorrectWords == item.TotalWords }).ToListAsync(ct);
-        var rows = attempts.GroupBy(item => (item.CefrLevel, Id: Convert.ToHexStringLower(item.SentenceHash)))
+        // Only dictation sentences: sentence-builder items share the attempts table.
+        var rows = attempts.Select(item => (item.CefrLevel, Id: Convert.ToHexStringLower(item.SentenceHash), item.Perfect))
+            .Where(item => library.Find(item.Id) is not null).GroupBy(item => (item.CefrLevel, item.Id))
             .Select(group => new { group.Key.CefrLevel, Attempts = group.Count(), Perfect = group.Any(item => item.Perfect) }).ToList();
         return [.. DictationLibrary.Levels.Select(level =>
         {
@@ -155,6 +161,10 @@ public sealed partial class DictationController(DictationLibrary library, Englis
         return rows.GroupBy(row => Convert.ToHexStringLower(row.SentenceHash))
             .ToDictionary(group => group.Key, group => group.Select(row => row.Voice).Order(StringComparer.Ordinal).ToArray());
     }
+
+    /// <summary>Dictation sentence or sentence-builder text with this audio id.</summary>
+    private byte[]? AudioHash(string id) => library.Find(id)?.Hash
+        ?? (builder?.AudioTexts.TryGetValue(id, out var text) == true ? DictationLibrary.Hash(text.Text) : null);
 
     private int? UserId() => int.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Sub), out var id) && id > 0 ? id : null;
 

@@ -27,8 +27,11 @@ export default function GrammarLibraryView({ library, focus }: { library: Gramma
       {courseId !== null && points.length > 0 && <ul className={styles.counts} aria-label="Tiến độ của bạn">
         {order.map(key => <li key={key} data-mastery={key}><strong>{counts[key]}</strong> {masteryLabels[key]}</li>)}
       </ul>}
-      {next && courseId !== null && <Link className={styles.primary} href={grammarHref(courseId, next.lessonId)}>
-        {next.mastery === "familiar" ? "Học tiếp" : "Bắt đầu"}: {next.title}</Link>}
+      <div className={styles.headingActions}>
+        {next && courseId !== null && <Link className={styles.primary} href={grammarHref(courseId, next.lessonId)}>
+          {next.mastery === "familiar" ? "Học tiếp" : "Bắt đầu"}: {next.title}</Link>}
+        <Link className={styles.secondary} href={focus ? `/grammar/go-cau?focus=${focus}` : "/grammar/go-cau"}>Gõ câu theo ngữ pháp</Link>
+      </div>
     </header>
 
     {courseId === null || points.length === 0 ? <section className={styles.panel} role="status">

@@ -87,3 +87,19 @@ Câu chép chính tả lấy từ `backend/speaking-ai/cefr-practice/courses.jso
    Với môi trường deploy: `--base-url https://<api>`, kèm biến môi trường `LEWA_ADMIN_EMAIL` / `LEWA_ADMIN_PASSWORD`.
 
 Giọng `us` = `af_heart`, `gb` = `bf_emma`. Câu chưa có audio thì trình duyệt tự đọc bằng `speechSynthesis`.
+
+## Gõ câu theo ngữ pháp (`sentence-builder/`)
+
+- `plan.json`: 24 điểm ngữ pháp của thư viện được chia thành 75 bài nhỏ, có bài ôn tập. Mỗi bài có tiêu đề, tóm tắt hiển thị cho học viên, và trọng tâm dùng để viết prompt.
+- `<point>/<lesson>.json`: câu của từng bài, gồm câu tiếng Anh, nghĩa, đáp án chấp nhận, từ loại, cụm và vai trò, từ khóa, ghi chú. Nội dung do ChatGPT viết theo prompt, script kiểm tra, sau đó **người duyệt** bằng lệnh `approve`.
+- **Chỉ bài `approved` hiện cho học viên.** Riêng môi trường Development hiện cả bản nháp; cấu hình qua `SentenceBuilder:IncludeDrafts`.
+
+Quy trình cho một bài:
+
+1. `python backend/scripts/sentence_builder.py prompt b1-present-perfect for-since --copy`: in prompt vào `data/sentence-builder-prompts/` và chép vào clipboard.
+2. Dán prompt vào ChatGPT, lưu câu trả lời thành tệp, ví dụ `data/replies/for-since.txt`.
+3. `python backend/scripts/sentence_builder.py add data/replies/for-since.txt`: kiểm tra rồi lưu thành bản nháp. Script báo lỗi theo từng câu, ví dụ cụm không nằm trong câu, sai từ loại, hoặc nghĩa tiếng Việt thiếu dấu.
+4. Đọc lại từng câu. Khi đã đạt: `python backend/scripts/sentence_builder.py approve b1-present-perfect for-since --by "<tên người duyệt>"`.
+5. Tạo audio cho từ, cụm và câu mới bằng chính quy trình giọng đọc Chép chính tả (`import_dictation_audio.py generate`, rồi `upload --apply`).
+
+Lệnh `status` liệt kê bài nào còn thiếu, bài nào là nháp, bài nào đã duyệt. Tiến độ học viên lưu chung bảng `DictationAttempts`. Hoàn thành một bài ở độ khó Nâng cao thì ghi thêm một `ExerciseResult` vào bài tương ứng của Thư viện ngữ pháp, để tính mức thành thạo.
