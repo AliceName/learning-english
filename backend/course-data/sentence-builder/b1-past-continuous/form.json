@@ -1,8 +1,8 @@
 {
  "point": "b1-past-continuous",
  "lesson": "form",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "At seven yesterday, I was preparing breakfast for my family.",
@@ -173,9 +173,11 @@
   },
   {
    "en": "Lan wasn't sleeping at midnight because she was studying for an exam.",
-   "vi": "Lúc nửa đêm, Lan không ngủ vì cô ấy đang học bài cho một kỳ thi.",
+   "vi": "Đúng lúc nửa đêm, Lan không ngủ vì đang ôn thi.",
    "accepted": [
-    "Lan was not sleeping at midnight because she was studying for an exam."
+    "Lan was not sleeping at midnight because she was studying for an exam.",
+    "Lan wasn't sleeping at midnight because she was studying for a test.",
+    "Lan was not sleeping at midnight because she was studying for a test."
    ],
    "tokens": [
     [
@@ -342,7 +344,7 @@
   },
   {
    "en": "The children were drawing pictures while their teacher was checking homework.",
-   "vi": "Bọn trẻ đang vẽ tranh trong khi giáo viên của chúng đang kiểm tra bài tập về nhà.",
+   "vi": "Lúc đó bọn trẻ đang vẽ tranh trong khi giáo viên đang kiểm tra bài tập về nhà.",
    "accepted": [],
    "tokens": [
     [
@@ -428,7 +430,7 @@
   },
   {
    "en": "I wasn't using my laptop during the meeting yesterday afternoon.",
-   "vi": "Chiều hôm qua, tôi đã không sử dụng máy tính xách tay trong cuộc họp.",
+   "vi": "Lúc đang họp chiều hôm qua, tôi không dùng máy tính xách tay.",
    "accepted": [
     "I was not using my laptop during the meeting yesterday afternoon."
    ],
@@ -512,7 +514,7 @@
   },
   {
    "en": "What were the students discussing at lunchtime?",
-   "vi": "Các học sinh đang thảo luận về điều gì vào giờ ăn trưa?",
+   "vi": "Lúc ăn trưa hôm đó, các học sinh đang bàn chuyện gì?",
    "accepted": [],
    "tokens": [
     [
@@ -662,7 +664,7 @@
   },
   {
    "en": "We weren't travelling by train at that moment.",
-   "vi": "Vào thời điểm đó, chúng tôi đã không di chuyển bằng tàu hỏa.",
+   "vi": "Đúng vào lúc đó, chúng tôi không di chuyển bằng tàu hỏa.",
    "accepted": [
     "We were not travelling by train at that moment.",
     "We weren't traveling by train at that moment.",
@@ -734,9 +736,11 @@
    "note": "Weren't travelling là dạng phủ định của quá khứ tiếp diễn với chủ ngữ we."
   },
   {
-   "en": "Was Anna feeling better after her appointment yesterday?",
-   "vi": "Hôm qua, sau buổi hẹn khám, Anna có đang cảm thấy khỏe hơn không?",
-   "accepted": [],
+   "en": "Was Anna still shaking when she left the clinic?",
+   "vi": "Lúc rời phòng khám hôm đó, Anna vẫn đang run phải không?",
+   "accepted": [
+    "Was Anna still trembling when she left the clinic?"
+   ],
    "tokens": [
     [
      "Was",
@@ -747,59 +751,63 @@
      "noun"
     ],
     [
-     "feeling",
+     "still",
+     "adverb"
+    ],
+    [
+     "shaking",
      "verb"
     ],
     [
-     "better",
-     "adjective"
+     "when",
+     "conjunction"
     ],
     [
-     "after",
-     "preposition"
+     "she",
+     "pronoun"
     ],
     [
-     "her",
+     "left",
+     "verb"
+    ],
+    [
+     "the",
      "determiner"
     ],
     [
-     "appointment",
+     "clinic",
      "noun"
-    ],
-    [
-     "yesterday",
-     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Was Anna feeling",
-     "vi": "Anna có đang cảm thấy",
+     "en": "Was Anna still shaking",
+     "vi": "Anna vẫn đang run phải không",
      "role": "question"
     },
     {
-     "en": "after her appointment",
-     "vi": "sau buổi hẹn của cô ấy",
+     "en": "when she left the clinic",
+     "vi": "lúc cô ấy rời phòng khám",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "feel",
-     "vi": "cảm thấy",
+     "en": "shake",
+     "vi": "run",
      "pos": "verb"
     },
     {
-     "en": "appointment",
-     "vi": "cuộc hẹn",
+     "en": "clinic",
+     "vi": "phòng khám",
      "pos": "noun"
     }
    ],
-   "note": "Was feeling là quá khứ tiếp diễn dùng để hỏi về tình trạng sức khỏe tại một thời điểm trong quá khứ."
+   "note": "Câu hỏi đưa was lên trước chủ ngữ; still shaking là hành động đang tiếp diễn lúc Anna rời phòng khám."
   },
   {
    "en": "My sister was talking to her friend on the phone at ten.",
-   "vi": "Lúc mười giờ, chị gái tôi đang nói chuyện điện thoại với bạn của cô ấy.",
+   "vi": "Lúc mười giờ hôm đó, chị tôi đang nói chuyện điện thoại với bạn.",
    "accepted": [],
    "tokens": [
     [
@@ -889,9 +897,11 @@
   },
   {
    "en": "The workers weren't wearing safety helmets during the inspection.",
-   "vi": "Các công nhân đã không đội mũ bảo hộ trong lúc cuộc kiểm tra diễn ra.",
+   "vi": "Đúng lúc kiểm tra, các công nhân không đội mũ bảo hộ.",
    "accepted": [
-    "The workers were not wearing safety helmets during the inspection."
+    "The workers were not wearing safety helmets during the inspection.",
+    "The workers were not wearing hard hats during the inspection.",
+    "The workers weren't wearing hard hats during the inspection."
    ],
    "tokens": [
     [
@@ -970,7 +980,9 @@
   {
    "en": "Who was sitting beside you on the plane?",
    "vi": "Ai đang ngồi bên cạnh bạn trên máy bay lúc đó?",
-   "accepted": [],
+   "accepted": [
+    "Who was sitting next to you on the plane?"
+   ],
    "tokens": [
     [
      "Who",
@@ -1136,8 +1148,10 @@
   },
   {
    "en": "The neighbours were having a noisy party while we were trying to sleep.",
-   "vi": "Hàng xóm đang tổ chức một bữa tiệc ồn ào trong khi chúng tôi đang cố ngủ.",
-   "accepted": [],
+   "vi": "Lúc đó hàng xóm đang mở tiệc ồn ào trong khi chúng tôi đang cố ngủ.",
+   "accepted": [
+    "The neighbors were having a noisy party while we were trying to sleep."
+   ],
    "tokens": [
     [
      "The",
@@ -1230,7 +1244,7 @@
   },
   {
    "en": "Why were you carrying so many bags yesterday morning?",
-   "vi": "Tại sao sáng hôm qua bạn lại đang mang nhiều túi đến vậy?",
+   "vi": "Sáng hôm qua lúc đó sao bạn lại xách nhiều túi thế?",
    "accepted": [],
    "tokens": [
     [
@@ -1303,7 +1317,7 @@
   },
   {
    "en": "Tom wasn't paying attention because he was reading a message.",
-   "vi": "Tom đã không chú ý vì lúc đó cậu ấy đang đọc một tin nhắn.",
+   "vi": "Lúc đó Tom mải đọc tin nhắn nên không để ý.",
    "accepted": [
     "Tom was not paying attention because he was reading a message."
    ],
@@ -1460,7 +1474,7 @@
   },
   {
    "en": "At lunchtime, the chef was preparing fresh vegetables in the kitchen.",
-   "vi": "Vào giờ ăn trưa, đầu bếp đang chuẩn bị rau tươi trong nhà bếp.",
+   "vi": "Lúc ăn trưa hôm đó, đầu bếp đang chuẩn bị rau tươi trong bếp.",
    "accepted": [],
    "tokens": [
     [
@@ -1546,7 +1560,7 @@
   },
   {
    "en": "They weren't discussing the project during yesterday's lunch break.",
-   "vi": "Trong giờ nghỉ trưa hôm qua, họ đã không thảo luận về dự án.",
+   "vi": "Trong giờ nghỉ trưa hôm qua, lúc đó họ không bàn về dự án.",
    "accepted": [
     "They were not discussing the project during yesterday's lunch break."
    ],

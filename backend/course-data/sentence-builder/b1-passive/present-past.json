@@ -1,8 +1,8 @@
 {
  "point": "b1-passive",
  "lesson": "present-past",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Fresh bread is delivered to our house every morning.",
@@ -84,7 +84,7 @@
   },
   {
    "en": "The old school library was closed for repairs last month.",
-   "vi": "Thư viện cũ của trường đã bị đóng cửa để sửa chữa vào tháng trước.",
+   "vi": "Thư viện cũ của trường đã được đóng cửa để sửa chữa vào tháng trước.",
    "accepted": [],
    "tokens": [
     [
@@ -309,7 +309,9 @@
   {
    "en": "Lunch is not served in this office on weekends.",
    "vi": "Bữa trưa không được phục vụ tại văn phòng này vào cuối tuần.",
-   "accepted": [],
+   "accepted": [
+    "Lunch isn't served in this office on weekends."
+   ],
    "tokens": [
     [
      "Lunch",
@@ -455,7 +457,7 @@
   },
   {
    "en": "How often are the classroom windows cleaned?",
-   "vi": "Các cửa sổ lớp học được lau chùi thường xuyên như thế nào?",
+   "vi": "Cửa sổ lớp học được lau bao lâu một lần?",
    "accepted": [],
    "tokens": [
     [
@@ -515,7 +517,7 @@
   },
   {
    "en": "The final exam results were announced by the principal on Friday.",
-   "vi": "Kết quả kỳ thi cuối kỳ đã được hiệu trưởng công bố vào thứ Sáu.",
+   "vi": "Kết quả thi cuối kỳ đã được hiệu trưởng công bố vào thứ Sáu.",
    "accepted": [],
    "tokens": [
     [
@@ -602,7 +604,9 @@
   {
    "en": "This medicine is kept in a cool, dry place.",
    "vi": "Thuốc này được bảo quản ở nơi mát mẻ và khô ráo.",
-   "accepted": [],
+   "accepted": [
+    "This medicine is stored in a cool, dry place."
+   ],
    "tokens": [
     [
      "This",
@@ -660,14 +664,9 @@
    ],
    "words": [
     {
-     "en": "medicine",
-     "vi": "thuốc",
-     "pos": "noun"
-    },
-    {
-     "en": "keep",
-     "vi": "bảo quản",
-     "pos": "verb"
+     "en": "dry",
+     "vi": "khô ráo",
+     "pos": "adjective"
     }
    ],
    "note": "Hiện tại đơn bị động dùng is + V3 để diễn tả cách bảo quản thường xuyên."
@@ -825,7 +824,9 @@
   {
    "en": "The family photographs were taken during our trip to the mountains.",
    "vi": "Những bức ảnh gia đình đã được chụp trong chuyến đi đến vùng núi của chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "The family photos were taken during our trip to the mountains."
+   ],
    "tokens": [
     [
      "The",
@@ -980,7 +981,11 @@
   {
    "en": "Our flight was delayed because of thick fog.",
    "vi": "Chuyến bay của chúng tôi đã bị hoãn vì sương mù dày đặc.",
-   "accepted": [],
+   "accepted": [
+    "Our flight was delayed due to thick fog.",
+    "Our flight was delayed because of dense fog.",
+    "Our flight was delayed due to dense fog."
+   ],
    "tokens": [
     [
      "Our",
@@ -1113,7 +1118,11 @@
   {
    "en": "The broken road was finally fixed by local workers.",
    "vi": "Con đường bị hỏng cuối cùng đã được các công nhân địa phương sửa chữa.",
-   "accepted": [],
+   "accepted": [
+    "The damaged road was finally repaired by local workers.",
+    "The damaged road was finally fixed by local workers.",
+    "The broken road was finally repaired by local workers."
+   ],
    "tokens": [
     [
      "The",
@@ -1254,8 +1263,10 @@
   },
   {
    "en": "Why was the meeting cancelled at such short notice?",
-   "vi": "Tại sao cuộc họp đã bị hủy với thông báo gấp như vậy?",
-   "accepted": [],
+   "vi": "Tại sao cuộc họp lại bị hủy gấp đến vậy?",
+   "accepted": [
+    "Why was the meeting canceled at such short notice?"
+   ],
    "tokens": [
     [
      "Why",
@@ -1410,7 +1421,9 @@
   {
    "en": "The school sports day was organized by several parents in May.",
    "vi": "Ngày hội thể thao của trường đã được một số phụ huynh tổ chức vào tháng Năm.",
-   "accepted": [],
+   "accepted": [
+    "The school sports day was organised by several parents in May."
+   ],
    "tokens": [
     [
      "The",
@@ -1495,8 +1508,10 @@
   },
   {
    "en": "Coffee is not allowed inside the hospital waiting room.",
-   "vi": "Cà phê không được phép mang vào bên trong phòng chờ của bệnh viện.",
-   "accepted": [],
+   "vi": "Trong phòng chờ của bệnh viện, cà phê là thứ không được phép mang vào.",
+   "accepted": [
+    "Coffee isn't allowed inside the hospital waiting room."
+   ],
    "tokens": [
     [
      "Coffee",

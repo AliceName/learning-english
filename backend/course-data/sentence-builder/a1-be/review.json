@@ -1,12 +1,12 @@
 {
  "point": "a1-be",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I am the last person in line.",
-   "vi": "Tôi là người cuối cùng trong hàng người đang xếp.",
+   "vi": "Tôi là người cuối cùng trong hàng.",
    "accepted": [
     "I'm the last person in line.",
     "I am the last person in the queue.",
@@ -305,7 +305,7 @@
   },
   {
    "en": "This seat is not free.",
-   "vi": "Chỗ ngồi này không còn trống.",
+   "vi": "Chỗ ngồi này không trống.",
    "accepted": [
     "This seat isn't free.",
     "This seat's not free.",
@@ -629,7 +629,9 @@
    "vi": "Người phụ nữ trong bức ảnh này là dì của tôi.",
    "accepted": [
     "The woman in this picture is my aunt.",
-    "The woman in this photograph is my aunt."
+    "The woman in this photograph is my aunt.",
+    "The woman in this photo's my aunt.",
+    "The woman in this picture's my aunt."
    ],
    "tokens": [
     [
@@ -690,7 +692,7 @@
     },
     {
      "en": "aunt",
-     "vi": "cô hoặc dì",
+     "vi": "cô, dì hoặc bác gái",
      "pos": "noun"
     }
    ],
@@ -795,18 +797,13 @@
    "chunks": [
     {
      "en": "It",
-     "vi": "chủ ngữ chỉ tình huống",
+     "vi": "chủ ngữ giả khi nhận xét về nơi chốn",
      "role": "subject"
     },
     {
-     "en": "is not",
-     "vi": "không",
+     "en": "is not safe",
+     "vi": "không an toàn",
      "role": "verb"
-    },
-    {
-     "en": "safe",
-     "vi": "an toàn",
-     "role": "complement"
     },
     {
      "en": "here",
@@ -839,7 +836,10 @@
    "accepted": [
     "What colour is your bike?",
     "What color is your bicycle?",
-    "What colour is your bicycle?"
+    "What colour is your bicycle?",
+    "What color's your bike?",
+    "What colour's your bike?",
+    "What color's your bicycle?"
    ],
    "tokens": [
     [
@@ -896,7 +896,7 @@
   },
   {
    "en": "Your hands are wet.",
-   "vi": "Hai bàn tay của bạn đang ướt.",
+   "vi": "Hai tay bạn đều ướt.",
    "accepted": [
     "Both your hands are wet.",
     "Both of your hands are wet."
@@ -1007,10 +1007,13 @@
   },
   {
    "en": "You are not alone.",
-   "vi": "Bạn không đơn độc.",
+   "vi": "Bạn không ở một mình.",
    "accepted": [
     "You're not alone.",
-    "You aren't alone."
+    "You aren't alone.",
+    "You are not on your own.",
+    "You're not on your own.",
+    "You aren't on your own."
    ],
    "tokens": [
     [
@@ -1235,9 +1238,9 @@
    ],
    "words": [
     {
-     "en": "apple",
-     "vi": "quả táo",
-     "pos": "noun"
+     "en": "how much",
+     "vi": "bao nhiêu tiền",
+     "pos": "adverb"
     }
    ],
    "note": "Hỏi giá bằng How much + to be + chủ ngữ; these apples ở số nhiều nên dùng are."

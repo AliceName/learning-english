@@ -1,8 +1,8 @@
 {
  "point": "a2-past-simple",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Last Saturday, I missed the bus and walked home.",
@@ -63,11 +63,6 @@
      "en": "missed the bus",
      "vi": "đã lỡ chuyến xe buýt",
      "role": "verb"
-    },
-    {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
     },
     {
      "en": "walked home",
@@ -146,22 +141,17 @@
     {
      "en": "was empty",
      "vi": "lúc đó vắng người",
-     "role": "verb"
+     "role": "complement"
     },
     {
-     "en": "so",
-     "vi": "nên",
+     "en": "so we swam",
+     "vi": "nên chúng tôi đã bơi",
      "role": "connector"
     },
     {
-     "en": "we",
-     "vi": "chúng tôi",
-     "role": "subject"
-    },
-    {
-     "en": "swam for an hour",
-     "vi": "đã bơi trong một tiếng",
-     "role": "verb"
+     "en": "for an hour",
+     "vi": "trong một tiếng",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -234,19 +224,9 @@
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng tôi",
-     "role": "subject"
-    },
-    {
-     "en": "didn't play",
-     "vi": "đã không chơi",
+     "en": "We didn't play tennis",
+     "vi": "chúng tôi đã không chơi quần vợt",
      "role": "verb"
-    },
-    {
-     "en": "tennis",
-     "vi": "quần vợt",
-     "role": "object"
     },
     {
      "en": "on Sunday",
@@ -255,7 +235,7 @@
     },
     {
      "en": "because the courts were wet",
-     "vi": "vì các sân đấu bị ướt",
+     "vi": "vì các sân quần vợt bị ướt",
      "role": "adverbial"
     }
    ],
@@ -351,9 +331,7 @@
   {
    "en": "Were your feet sore after you climbed the hill on Sunday?",
    "vi": "Bàn chân của bạn có bị đau nhức sau khi bạn leo đồi vào Chủ nhật vừa rồi không?",
-   "accepted": [
-    "Were your feet aching after you climbed the hill on Sunday?"
-   ],
+   "accepted": [],
    "tokens": [
     [
      "Were",
@@ -439,7 +417,8 @@
     "On Sunday, Lan baked biscuits and gave some to her neighbours.",
     "On Sunday, Lan baked biscuits and gave some to her neighbors.",
     "Lan baked cookies and gave some to her neighbours on Sunday.",
-    "Lan baked cookies and gave some to her neighbors on Sunday."
+    "Lan baked cookies and gave some to her neighbors on Sunday.",
+    "Lan baked biscuits and gave some to her neighbors on Sunday."
    ],
    "tokens": [
     [
@@ -502,11 +481,6 @@
      "en": "baked cookies",
      "vi": "đã nướng bánh quy",
      "role": "verb"
-    },
-    {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
     },
     {
      "en": "gave some to her neighbours",
@@ -584,14 +558,14 @@
    ],
    "chunks": [
     {
-     "en": "My phone fell",
-     "vi": "điện thoại của tôi đã rơi",
-     "role": "verb"
+     "en": "My phone",
+     "vi": "điện thoại của tôi",
+     "role": "subject"
     },
     {
-     "en": "on the floor",
-     "vi": "xuống sàn",
-     "role": "adverbial"
+     "en": "fell on the floor",
+     "vi": "đã rơi xuống sàn",
+     "role": "verb"
     },
     {
      "en": "but",
@@ -599,13 +573,8 @@
      "role": "connector"
     },
     {
-     "en": "the screen",
-     "vi": "màn hình",
-     "role": "subject"
-    },
-    {
-     "en": "didn't break",
-     "vi": "đã không bị vỡ",
+     "en": "the screen didn't break",
+     "vi": "màn hình không bị vỡ",
      "role": "verb"
     }
    ],
@@ -625,7 +594,7 @@
   },
   {
    "en": "Dad was tired, but he still cooked dinner on Saturday.",
-   "vi": "Bố đã rất mệt, nhưng bố vẫn nấu bữa tối vào thứ Bảy vừa rồi.",
+   "vi": "Bố mệt nhưng vẫn nấu bữa tối vào thứ Bảy vừa rồi.",
    "accepted": [
     "My dad was tired, but he still cooked dinner on Saturday.",
     "Father was tired, but he still cooked dinner on Saturday.",
@@ -685,11 +654,6 @@
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "he still cooked dinner",
      "vi": "bố vẫn nấu bữa tối",
      "role": "verb"
@@ -716,7 +680,7 @@
   },
   {
    "en": "Where did you stay when you were in Da Lat last weekend?",
-   "vi": "Bạn đã ở đâu khi bạn ở Đà Lạt vào cuối tuần trước?",
+   "vi": "Cuối tuần trước, lúc ở Đà Lạt bạn đã ở chỗ nào?",
    "accepted": [
     "Where did you stay when you were in Dalat last weekend?",
     "Where did you stay last weekend when you were in Da Lat?"
@@ -956,11 +920,6 @@
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "nobody complained",
      "vi": "không ai phàn nàn",
      "role": "verb"
@@ -1039,17 +998,12 @@
     {
      "en": "wasn't hungry",
      "vi": "lúc đó không đói",
-     "role": "verb"
+     "role": "complement"
     },
     {
-     "en": "so",
-     "vi": "nên",
+     "en": "so I saved the soup",
+     "vi": "nên tôi đã để dành món súp",
      "role": "connector"
-    },
-    {
-     "en": "I saved the soup",
-     "vi": "tôi đã để dành món súp",
-     "role": "verb"
     },
     {
      "en": "for later",
@@ -1151,7 +1105,7 @@
   },
   {
    "en": "We were late for the film and missed the beginning.",
-   "vi": "Chúng tôi đã đến muộn buổi chiếu phim và bỏ lỡ phần đầu.",
+   "vi": "Chúng tôi đến muộn giờ chiếu phim và bỏ lỡ phần đầu.",
    "accepted": [
     "We were late for the movie and missed the beginning.",
     "We were late for the film and missed the start.",
@@ -1211,11 +1165,6 @@
      "role": "verb"
     },
     {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
-    },
-    {
      "en": "missed",
      "vi": "đã bỏ lỡ",
      "role": "verb"
@@ -1242,7 +1191,7 @@
   },
   {
    "en": "On Sunday, the nurse checked my throat and gave me advice.",
-   "vi": "Chủ nhật vừa rồi, y tá đã kiểm tra cổ họng và cho tôi lời khuyên.",
+   "vi": "Chủ nhật vừa rồi, y tá đã kiểm tra cổ họng của tôi và cho tôi lời khuyên.",
    "accepted": [
     "On Sunday, the nurse checked my throat and gave me some advice.",
     "The nurse checked my throat and gave me advice on Sunday.",
@@ -1309,11 +1258,6 @@
      "en": "checked my throat",
      "vi": "đã kiểm tra cổ họng của tôi",
      "role": "verb"
-    },
-    {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
     },
     {
      "en": "gave me advice",
@@ -1482,11 +1426,6 @@
      "en": "tidied his room",
      "vi": "đã dọn dẹp phòng của mình",
      "role": "verb"
-    },
-    {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
     },
     {
      "en": "found an old photo",
@@ -1747,11 +1686,6 @@
      "en": "on Sunday",
      "vi": "vào Chủ nhật",
      "role": "adverbial"
-    },
-    {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
     },
     {
      "en": "we shared a pizza",

@@ -1,14 +1,18 @@
 {
  "point": "a2-present-continuous",
  "lesson": "now",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I am making breakfast right now.",
    "vi": "Tôi đang chuẩn bị bữa sáng ngay lúc này.",
    "accepted": [
-    "I'm making breakfast right now."
+    "I'm making breakfast right now.",
+    "I am making breakfast now.",
+    "I'm making breakfast now.",
+    "I am preparing breakfast right now.",
+    "I'm preparing breakfast right now."
    ],
    "tokens": [
     [
@@ -64,9 +68,10 @@
   },
   {
    "en": "She isn't running in the park now.",
-   "vi": "Cô ấy không đang chạy trong công viên lúc này.",
+   "vi": "Lúc này cô ấy không chạy trong công viên.",
    "accepted": [
-    "She is not running in the park now."
+    "She is not running in the park now.",
+    "She's not running in the park now."
    ],
    "tokens": [
     [
@@ -101,7 +106,7 @@
    "chunks": [
     {
      "en": "She isn't running",
-     "vi": "cô ấy không đang chạy",
+     "vi": "cô ấy không chạy",
      "role": "verb"
     },
     {
@@ -132,7 +137,9 @@
   {
    "en": "Are they waiting outside the shop?",
    "vi": "Họ có đang đợi bên ngoài cửa hàng không?",
-   "accepted": [],
+   "accepted": [
+    "Are they waiting outside the store?"
+   ],
    "tokens": [
     [
      "Are",
@@ -188,7 +195,11 @@
   {
    "en": "The baby is lying on the sofa.",
    "vi": "Em bé đang nằm trên ghế sofa.",
-   "accepted": [],
+   "accepted": [
+    "The baby's lying on the sofa.",
+    "The baby is lying on the couch.",
+    "The baby's lying on the couch."
+   ],
    "tokens": [
     [
      "The",
@@ -252,9 +263,13 @@
   },
   {
    "en": "We aren't using the computer at the moment.",
-   "vi": "Chúng tôi không đang sử dụng máy tính vào lúc này.",
+   "vi": "Lúc này chúng tôi không dùng máy tính.",
    "accepted": [
-    "We are not using the computer at the moment."
+    "We are not using the computer at the moment.",
+    "We're not using the computer at the moment.",
+    "We aren't using the computer right now.",
+    "We are not using the computer right now.",
+    "We're not using the computer right now."
    ],
    "tokens": [
     [
@@ -298,7 +313,7 @@
     },
     {
      "en": "the computer",
-     "vi": "máy tính",
+     "vi": "không dùng",
      "role": "object"
     },
     {
@@ -323,8 +338,12 @@
   },
   {
    "en": "Is your brother fixing his bicycle now?",
-   "vi": "Anh trai hoặc em trai của bạn có đang sửa xe đạp lúc này không?",
-   "accepted": [],
+   "vi": "Anh trai bạn đang sửa xe đạp của mình phải không?",
+   "accepted": [
+    "Is your brother fixing his bike now?",
+    "Is your brother repairing his bicycle now?",
+    "Is your brother repairing his bike now?"
+   ],
    "tokens": [
     [
      "Is",
@@ -358,7 +377,7 @@
    "chunks": [
     {
      "en": "Is your brother fixing",
-     "vi": "có đang sửa không",
+     "vi": "anh trai bạn có đang sửa không",
      "role": "question"
     },
     {
@@ -389,7 +408,11 @@
   {
    "en": "Dad is washing the car outside.",
    "vi": "Bố đang rửa xe ô tô ở bên ngoài.",
-   "accepted": [],
+   "accepted": [
+    "Dad's washing the car outside.",
+    "My dad is washing the car outside.",
+    "My dad's washing the car outside."
+   ],
    "tokens": [
     [
      "Dad",
@@ -454,9 +477,11 @@
   },
   {
    "en": "The students are not copying the answers.",
-   "vi": "Các học sinh không đang chép những đáp án.",
+   "vi": "Lúc này các học sinh không chép đáp án.",
    "accepted": [
-    "The students aren't copying the answers."
+    "The students aren't copying the answers.",
+    "The students are not copying the answers right now.",
+    "The students aren't copying the answers right now."
    ],
    "tokens": [
     [
@@ -496,7 +521,7 @@
     },
     {
      "en": "are not copying",
-     "vi": "không đang chép",
+     "vi": "không chép",
      "role": "verb"
     },
     {
@@ -521,7 +546,7 @@
   },
   {
    "en": "Why are you smiling at your phone?",
-   "vi": "Tại sao bạn đang mỉm cười nhìn điện thoại của mình?",
+   "vi": "Sao bạn lại mỉm cười khi nhìn điện thoại của mình vậy?",
    "accepted": [],
    "tokens": [
     [
@@ -585,9 +610,11 @@
    "note": "Are + smiling diễn tả hành động đang xảy ra; Why dùng để hỏi lý do."
   },
   {
-   "en": "My phone is charging in the kitchen.",
-   "vi": "Điện thoại của tôi đang được sạc trong bếp.",
-   "accepted": [],
+   "en": "My phone is ringing in the kitchen.",
+   "vi": "Điện thoại của tôi đang reo trong bếp.",
+   "accepted": [
+    "My phone's ringing in the kitchen."
+   ],
    "tokens": [
     [
      "My",
@@ -602,7 +629,7 @@
      "auxiliary"
     ],
     [
-     "charging",
+     "ringing",
      "verb"
     ],
     [
@@ -625,8 +652,8 @@
      "role": "subject"
     },
     {
-     "en": "is charging",
-     "vi": "đang được sạc",
+     "en": "is ringing",
+     "vi": "đang reo",
      "role": "verb"
     },
     {
@@ -637,8 +664,8 @@
    ],
    "words": [
     {
-     "en": "charge",
-     "vi": "sạc điện",
+     "en": "ring",
+     "vi": "reo",
      "pos": "verb"
     },
     {
@@ -647,13 +674,17 @@
      "pos": "noun"
     }
    ],
-   "note": "Is + charging diễn tả việc điện thoại đang được sạc ở hiện tại."
+   "note": "Is ringing diễn tả tiếng chuông điện thoại đang reo lúc nói."
   },
   {
-   "en": "I am not wearing my school uniform today.",
-   "vi": "Hôm nay tôi không đang mặc đồng phục học sinh.",
+   "en": "I am not wearing my school uniform right now.",
+   "vi": "Lúc này tôi không mặc đồng phục học sinh.",
    "accepted": [
-    "I'm not wearing my school uniform today."
+    "I'm not wearing my school uniform right now.",
+    "I am not wearing my school uniform at the moment.",
+    "I'm not wearing my school uniform at the moment.",
+    "I am not wearing my school uniform now.",
+    "I'm not wearing my school uniform now."
    ],
    "tokens": [
     [
@@ -685,14 +716,18 @@
      "noun"
     ],
     [
-     "today",
+     "right",
+     "adverb"
+    ],
+    [
+     "now",
      "adverb"
     ]
    ],
    "chunks": [
     {
      "en": "I am not wearing",
-     "vi": "tôi không đang mặc",
+     "vi": "tôi không mặc",
      "role": "verb"
     },
     {
@@ -701,8 +736,8 @@
      "role": "object"
     },
     {
-     "en": "today",
-     "vi": "hôm nay",
+     "en": "right now",
+     "vi": "ngay lúc này",
      "role": "adverbial"
     }
    ],
@@ -718,7 +753,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Am not + wearing tạo câu phủ định về việc không mặc đồng phục hôm nay."
+   "note": "Am not wearing diễn tả việc tôi không mặc đồng phục vào lúc này."
   },
   {
    "en": "What is Anna cooking for dinner?",
@@ -783,8 +818,10 @@
   },
   {
    "en": "The dog is digging under the garden fence.",
-   "vi": "Con chó đang đào đất bên dưới hàng rào vườn.",
-   "accepted": [],
+   "vi": "Con chó đang đào đất bên dưới hàng rào quanh vườn.",
+   "accepted": [
+    "The dog's digging under the garden fence."
+   ],
    "tokens": [
     [
      "The",
@@ -832,7 +869,7 @@
     },
     {
      "en": "under the garden fence",
-     "vi": "bên dưới hàng rào vườn",
+     "vi": "bên dưới hàng rào quanh vườn",
      "role": "adverbial"
     }
    ],
@@ -913,7 +950,11 @@
   {
    "en": "Our neighbours are moving into a new flat.",
    "vi": "Những người hàng xóm của chúng tôi đang chuyển vào một căn hộ mới.",
-   "accepted": [],
+   "accepted": [
+    "Our neighbors are moving into a new flat.",
+    "Our neighbours are moving into a new apartment.",
+    "Our neighbors are moving into a new apartment."
+   ],
    "tokens": [
     [
      "Our",
@@ -981,9 +1022,13 @@
   },
   {
    "en": "Minh isn't sleeping because the room is noisy.",
-   "vi": "Minh không đang ngủ vì căn phòng đang ồn ào.",
+   "vi": "Minh không ngủ vì trong phòng ồn quá.",
    "accepted": [
-    "Minh is not sleeping because the room is noisy."
+    "Minh is not sleeping because the room is noisy.",
+    "Minh's not sleeping because the room is noisy.",
+    "Minh isn't sleeping because the room's noisy.",
+    "Minh is not sleeping because the room's noisy.",
+    "Minh's not sleeping because the room's noisy."
    ],
    "tokens": [
     [
@@ -1012,7 +1057,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "noisy",
@@ -1022,7 +1067,7 @@
    "chunks": [
     {
      "en": "Minh isn't sleeping",
-     "vi": "Minh không đang ngủ",
+     "vi": "Minh không ngủ",
      "role": "verb"
     },
     {
@@ -1032,7 +1077,7 @@
     },
     {
      "en": "the room is noisy",
-     "vi": "căn phòng đang ồn ào",
+     "vi": "căn phòng ồn ào",
      "role": "complement"
     }
    ],
@@ -1053,7 +1098,11 @@
   {
    "en": "Who is knocking on the front door?",
    "vi": "Ai đang gõ cửa trước vậy?",
-   "accepted": [],
+   "accepted": [
+    "Who is knocking at the front door?",
+    "Who's knocking at the front door?",
+    "Who's knocking on the front door?"
+   ],
    "tokens": [
     [
      "Who",
@@ -1119,7 +1168,9 @@
    "en": "I am sending the photos to my manager now.",
    "vi": "Tôi đang gửi những bức ảnh cho quản lý của mình ngay bây giờ.",
    "accepted": [
-    "I'm sending the photos to my manager now."
+    "I'm sending the photos to my manager now.",
+    "I am sending the pictures to my manager now.",
+    "I'm sending the pictures to my manager now."
    ],
    "tokens": [
     [
@@ -1197,8 +1248,12 @@
   },
   {
    "en": "The nurse is checking the patient's temperature.",
-   "vi": "Y tá đang kiểm tra nhiệt độ của bệnh nhân.",
-   "accepted": [],
+   "vi": "Y tá đang đo thân nhiệt của bệnh nhân.",
+   "accepted": [
+    "The nurse's checking the patient's temperature.",
+    "The nurse is taking the patient's temperature.",
+    "The nurse's taking the patient's temperature."
+   ],
    "tokens": [
     [
      "The",
@@ -1237,12 +1292,12 @@
     },
     {
      "en": "is checking",
-     "vi": "đang kiểm tra",
+     "vi": "đang đo",
      "role": "verb"
     },
     {
      "en": "the patient's temperature",
-     "vi": "nhiệt độ của bệnh nhân",
+     "vi": "thân nhiệt của bệnh nhân",
      "role": "object"
     }
    ],
@@ -1261,10 +1316,14 @@
    "note": "Is + checking diễn tả hành động kiểm tra đang được thực hiện lúc nói."
   },
   {
-   "en": "Why isn't the bus coming to our stop?",
-   "vi": "Tại sao xe buýt không đang đến trạm của chúng ta?",
+   "en": "Why isn't that bus stopping here?",
+   "vi": "Sao chiếc xe buýt kia không dừng ở đây lúc này vậy?",
    "accepted": [
-    "Why is the bus not coming to our stop?"
+    "Why is that bus not stopping here?",
+    "Why isn't that bus stopping here right now?",
+    "Why is that bus not stopping here right now?",
+    "Why's that bus not stopping here?",
+    "Why's that bus not stopping here right now?"
    ],
    "tokens": [
     [
@@ -1276,7 +1335,7 @@
      "auxiliary"
     ],
     [
-     "the",
+     "that",
      "determiner"
     ],
     [
@@ -1284,20 +1343,12 @@
      "noun"
     ],
     [
-     "coming",
+     "stopping",
      "verb"
     ],
     [
-     "to",
-     "preposition"
-    ],
-    [
-     "our",
-     "determiner"
-    ],
-    [
-     "stop",
-     "noun"
+     "here",
+     "adverb"
     ]
    ],
    "chunks": [
@@ -1307,29 +1358,24 @@
      "role": "question"
     },
     {
-     "en": "isn't the bus coming",
-     "vi": "xe buýt không đang đến",
-     "role": "verb"
+     "en": "isn't that bus stopping",
+     "vi": "chiếc xe buýt kia không dừng",
+     "role": "question"
     },
     {
-     "en": "to our stop",
-     "vi": "đến trạm của chúng ta",
+     "en": "here",
+     "vi": "ở đây",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "bus",
-     "vi": "xe buýt",
-     "pos": "noun"
-    },
-    {
      "en": "stop",
-     "vi": "trạm dừng",
-     "pos": "noun"
+     "vi": "dừng lại",
+     "pos": "verb"
     }
    ],
-   "note": "Isn't + coming tạo câu hỏi phủ định về việc xe buýt không đến vào lúc này."
+   "note": "Isn't + stopping tạo câu hỏi phủ định về việc xe buýt không dừng ở đây."
   }
  ]
 }

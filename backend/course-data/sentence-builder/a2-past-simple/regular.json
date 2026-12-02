@@ -1,13 +1,15 @@
 {
  "point": "a2-past-simple",
  "lesson": "regular",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I worked late at the office yesterday.",
-   "vi": "Hôm qua tôi đã làm việc muộn ở văn phòng.",
-   "accepted": [],
+   "vi": "Hôm qua tôi đã làm việc đến muộn ở văn phòng.",
+   "accepted": [
+    "I worked late in the office yesterday."
+   ],
    "tokens": [
     [
      "I",
@@ -46,7 +48,7 @@
     },
     {
      "en": "late at the office",
-     "vi": "muộn ở văn phòng",
+     "vi": "đến muộn ở văn phòng",
      "role": "adverbial"
     },
     {
@@ -126,8 +128,8 @@
    ],
    "words": [
     {
-     "en": "grandparents",
-     "vi": "ông bà",
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
      "pos": "noun"
     },
     {
@@ -136,12 +138,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Động từ live bỏ e rồi thêm -ed thành lived."
+   "note": "Live kết thúc bằng e nên chỉ thêm -d để thành lived."
   },
   {
    "en": "The shop stopped selling fresh bread last week.",
-   "vi": "Cửa hàng đã ngừng bán bánh mì tươi vào tuần trước.",
-   "accepted": [],
+   "vi": "Cửa hàng đã ngừng bán bánh mì mới làm vào tuần trước.",
+   "accepted": [
+    "The store stopped selling fresh bread last week."
+   ],
    "tokens": [
     [
      "The",
@@ -184,7 +188,7 @@
     },
     {
      "en": "stopped selling fresh bread",
-     "vi": "đã ngừng bán bánh mì tươi",
+     "vi": "đã ngừng bán bánh mì mới làm",
      "role": "verb"
     },
     {
@@ -209,7 +213,7 @@
   },
   {
    "en": "Mai studied English for her final exam yesterday.",
-   "vi": "Hôm qua Mai đã học tiếng Anh để chuẩn bị cho kỳ thi cuối kỳ.",
+   "vi": "Hôm qua Mai đã học tiếng Anh để chuẩn bị cho kỳ thi cuối kỳ của mình.",
    "accepted": [],
    "tokens": [
     [
@@ -284,7 +288,9 @@
   {
    "en": "We cleaned the kitchen together two days ago.",
    "vi": "Chúng tôi đã cùng nhau dọn dẹp nhà bếp cách đây hai ngày.",
-   "accepted": [],
+   "accepted": [
+    "Two days ago, we cleaned the kitchen together."
+   ],
    "tokens": [
     [
      "We",
@@ -423,7 +429,7 @@
     },
     {
      "en": "upstairs",
-     "vi": "tầng trên",
+     "vi": "lên tầng trên",
      "pos": "adverb"
     }
    ],
@@ -431,7 +437,7 @@
   },
   {
    "en": "Tom visited his cousins in Hanoi last month.",
-   "vi": "Tom đã đến thăm các anh chị em họ ở Hà Nội vào tháng trước.",
+   "vi": "Tháng trước Tom đã đến thăm các anh chị em họ của mình ở Hà Nội.",
    "accepted": [],
    "tokens": [
     [
@@ -475,7 +481,7 @@
     },
     {
      "en": "visited his cousins",
-     "vi": "đã đến thăm các anh chị em họ",
+     "vi": "đã đến thăm các anh chị em họ của mình",
      "role": "verb"
     },
     {
@@ -714,8 +720,12 @@
   },
   {
    "en": "Dad repaired the broken garden gate last weekend.",
-   "vi": "Bố đã sửa chiếc cổng vườn bị hỏng vào cuối tuần trước.",
-   "accepted": [],
+   "vi": "Bố đã sửa cái cổng bị hỏng của khu vườn vào cuối tuần trước.",
+   "accepted": [
+    "Dad fixed the broken garden gate last weekend.",
+    "My dad repaired the broken garden gate last weekend.",
+    "My dad fixed the broken garden gate last weekend."
+   ],
    "tokens": [
     [
      "Dad",
@@ -758,7 +768,7 @@
     },
     {
      "en": "repaired the broken garden gate",
-     "vi": "đã sửa chiếc cổng vườn bị hỏng",
+     "vi": "đã sửa cái cổng bị hỏng của khu vườn",
      "role": "verb"
     },
     {
@@ -783,7 +793,7 @@
   },
   {
    "en": "The nurse checked my temperature two hours ago.",
-   "vi": "Y tá đã kiểm tra nhiệt độ của tôi cách đây hai tiếng.",
+   "vi": "Y tá đã đo thân nhiệt của tôi cách đây hai tiếng.",
    "accepted": [],
    "tokens": [
     [
@@ -827,7 +837,7 @@
     },
     {
      "en": "checked my temperature",
-     "vi": "đã kiểm tra nhiệt độ của tôi",
+     "vi": "đã đo thân nhiệt của tôi",
      "role": "verb"
     },
     {
@@ -934,8 +944,10 @@
   },
   {
    "en": "My brother borrowed my bicycle for the afternoon yesterday.",
-   "vi": "Hôm qua em trai tôi đã mượn xe đạp của tôi trong buổi chiều.",
-   "accepted": [],
+   "vi": "Hôm qua em trai tôi đã mượn xe đạp của tôi để dùng trong buổi chiều.",
+   "accepted": [
+    "My brother borrowed my bike for the afternoon yesterday."
+   ],
    "tokens": [
     [
      "My",
@@ -987,7 +999,7 @@
     },
     {
      "en": "for the afternoon",
-     "vi": "trong buổi chiều",
+     "vi": "để dùng trong buổi chiều",
      "role": "adverbial"
     },
     {
@@ -1012,8 +1024,12 @@
   },
   {
    "en": "The family moved into a larger apartment last April.",
-   "vi": "Gia đình đã chuyển vào một căn hộ rộng hơn vào tháng Tư năm ngoái.",
-   "accepted": [],
+   "vi": "Gia đình đó đã chuyển vào một căn hộ rộng hơn vào tháng Tư vừa qua.",
+   "accepted": [
+    "The family moved into a larger flat last April.",
+    "The family moved into a bigger apartment last April.",
+    "The family moved into a bigger flat last April."
+   ],
    "tokens": [
     [
      "The",
@@ -1055,7 +1071,7 @@
    "chunks": [
     {
      "en": "The family",
-     "vi": "Gia đình",
+     "vi": "gia đình đó",
      "role": "subject"
     },
     {
@@ -1065,7 +1081,7 @@
     },
     {
      "en": "last April",
-     "vi": "tháng Tư năm ngoái",
+     "vi": "tháng Tư vừa qua",
      "role": "adverbial"
     }
    ],
@@ -1081,11 +1097,11 @@
      "pos": "noun"
     }
    ],
-   "note": "Động từ move bỏ e rồi thêm -ed thành moved."
+   "note": "Move kết thúc bằng e nên chỉ thêm -d để thành moved."
   },
   {
    "en": "Minh worried about his driving test all last week.",
-   "vi": "Minh đã lo lắng về bài thi lái xe suốt tuần trước.",
+   "vi": "Minh đã lo về kỳ thi lái xe của mình suốt tuần trước.",
    "accepted": [],
    "tokens": [
     [
@@ -1133,7 +1149,7 @@
     },
     {
      "en": "worried about his driving test",
-     "vi": "đã lo lắng về bài thi lái xe",
+     "vi": "đã lo về kỳ thi lái xe của mình",
      "role": "verb"
     },
     {
@@ -1149,17 +1165,21 @@
      "pos": "verb"
     },
     {
-     "en": "driving",
-     "vi": "việc lái xe",
+     "en": "driving test",
+     "vi": "kỳ thi lái xe",
      "pos": "noun"
     }
    ],
    "note": "Động từ worry đổi y thành i rồi thêm -ed thành worried."
   },
   {
-   "en": "I downloaded the travel photos on my laptop last night.",
-   "vi": "Tối qua tôi đã tải ảnh du lịch xuống máy tính xách tay.",
-   "accepted": [],
+   "en": "I downloaded the travel photos onto my laptop last night.",
+   "vi": "Tối qua tôi đã tải những bức ảnh du lịch xuống máy tính xách tay của mình.",
+   "accepted": [
+    "I downloaded the travel pictures onto my laptop last night.",
+    "I downloaded the travel photos to my laptop last night.",
+    "I downloaded the travel photos on my laptop last night."
+   ],
    "tokens": [
     [
      "I",
@@ -1182,7 +1202,7 @@
      "noun"
     ],
     [
-     "on",
+     "onto",
      "preposition"
     ],
     [
@@ -1210,12 +1230,12 @@
     },
     {
      "en": "downloaded the travel photos",
-     "vi": "đã tải ảnh du lịch xuống",
+     "vi": "đã tải những bức ảnh du lịch",
      "role": "verb"
     },
     {
-     "en": "on my laptop",
-     "vi": "trên máy tính xách tay của tôi",
+     "en": "onto my laptop",
+     "vi": "xuống máy tính xách tay của tôi",
      "role": "adverbial"
     },
     {
@@ -1316,8 +1336,10 @@
   },
   {
    "en": "Our neighbours celebrated their wedding anniversary in 2015.",
-   "vi": "Những người hàng xóm của chúng tôi đã kỷ niệm ngày cưới vào năm 2015.",
-   "accepted": [],
+   "vi": "Những người hàng xóm của chúng tôi đã kỷ niệm ngày cưới của họ vào năm 2015.",
+   "accepted": [
+    "Our neighbors celebrated their wedding anniversary in 2015."
+   ],
    "tokens": [
     [
      "Our",
@@ -1360,7 +1382,7 @@
     },
     {
      "en": "celebrated their wedding anniversary",
-     "vi": "đã kỷ niệm ngày cưới",
+     "vi": "đã kỷ niệm ngày cưới của họ",
      "role": "verb"
     },
     {
@@ -1376,17 +1398,20 @@
      "pos": "noun"
     },
     {
-     "en": "anniversary",
-     "vi": "ngày kỷ niệm",
+     "en": "wedding anniversary",
+     "vi": "ngày kỷ niệm cưới",
      "pos": "noun"
     }
    ],
-   "note": "Động từ celebrate bỏ e rồi thêm -ed thành celebrated."
+   "note": "Celebrate kết thúc bằng e nên chỉ thêm -d để thành celebrated."
   },
   {
    "en": "She received a useful message from her manager yesterday.",
-   "vi": "Hôm qua cô ấy đã nhận được một tin nhắn hữu ích từ người quản lý.",
-   "accepted": [],
+   "vi": "Hôm qua cô ấy đã nhận được một tin nhắn hữu ích từ quản lý của mình.",
+   "accepted": [
+    "She received a useful text from her manager yesterday.",
+    "She received a useful text message from her manager yesterday."
+   ],
    "tokens": [
     [
      "She",
@@ -1459,7 +1484,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Động từ receive thêm -ed thành received để diễn tả việc đã xảy ra hôm qua."
+   "note": "Receive kết thúc bằng e nên chỉ thêm -d để thành received."
   },
   {
    "en": "The bus arrived twenty minutes late yesterday afternoon.",
@@ -1526,14 +1551,9 @@
      "en": "arrive",
      "vi": "đến nơi",
      "pos": "verb"
-    },
-    {
-     "en": "minute",
-     "vi": "phút",
-     "pos": "noun"
     }
    ],
-   "note": "Động từ arrive bỏ e rồi thêm -ed thành arrived."
+   "note": "Arrive kết thúc bằng e nên chỉ thêm -d để thành arrived."
   }
  ]
 }

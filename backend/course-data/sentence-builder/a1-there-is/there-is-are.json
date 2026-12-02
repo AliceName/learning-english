@@ -1,13 +1,15 @@
 {
  "point": "a1-there-is",
  "lesson": "there-is-are",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "There is a small park behind our school.",
    "vi": "Có một công viên nhỏ phía sau trường học của chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "There's a small park behind our school."
+   ],
    "tokens": [
     [
      "There",
@@ -136,7 +138,9 @@
    "en": "There's some fresh bread on the counter.",
    "vi": "Có một ít bánh mì tươi trên quầy bếp.",
    "accepted": [
-    "There is some fresh bread on the counter."
+    "There is some fresh bread on the counter.",
+    "There's some fresh bread on the kitchen counter.",
+    "There is some fresh bread on the kitchen counter."
    ],
    "tokens": [
     [
@@ -197,7 +201,9 @@
   {
    "en": "There are many flowers near the bus stop.",
    "vi": "Có nhiều bông hoa gần trạm xe buýt.",
-   "accepted": [],
+   "accepted": [
+    "There are a lot of flowers near the bus stop."
+   ],
    "tokens": [
     [
      "There",
@@ -251,8 +257,8 @@
      "pos": "noun"
     },
     {
-     "en": "stop",
-     "vi": "trạm dừng",
+     "en": "bus stop",
+     "vi": "trạm dừng xe buýt",
      "pos": "noun"
     }
    ],
@@ -262,7 +268,9 @@
    "en": "There's a clean towel beside the bathroom sink.",
    "vi": "Có một chiếc khăn sạch bên cạnh bồn rửa trong phòng tắm.",
    "accepted": [
-    "There is a clean towel beside the bathroom sink."
+    "There is a clean towel beside the bathroom sink.",
+    "There's a clean towel next to the bathroom sink.",
+    "There is a clean towel next to the bathroom sink."
    ],
    "tokens": [
     [
@@ -327,7 +335,9 @@
   {
    "en": "There are two empty seats near the window.",
    "vi": "Có hai chỗ ngồi trống gần cửa sổ.",
-   "accepted": [],
+   "accepted": [
+    "There are two free seats near the window."
+   ],
    "tokens": [
     [
      "There",
@@ -391,7 +401,9 @@
   {
    "en": "There is a new computer in the office.",
    "vi": "Có một chiếc máy tính mới trong văn phòng.",
-   "accepted": [],
+   "accepted": [
+    "There's a new computer in the office."
+   ],
    "tokens": [
     [
      "There",
@@ -573,7 +585,11 @@
   {
    "en": "There are several shops along this street.",
    "vi": "Có một vài cửa hàng dọc theo con phố này.",
-   "accepted": [],
+   "accepted": [
+    "There are a few shops along this street.",
+    "There are several stores along this street.",
+    "There are a few stores along this street."
+   ],
    "tokens": [
     [
      "There",
@@ -633,7 +649,14 @@
   {
    "en": "There is a pharmacy across from the hospital.",
    "vi": "Có một hiệu thuốc đối diện bệnh viện.",
-   "accepted": [],
+   "accepted": [
+    "There's a pharmacy across from the hospital.",
+    "There is a pharmacy opposite the hospital.",
+    "There's a pharmacy opposite the hospital.",
+    "There is a drugstore across from the hospital.",
+    "There's a drugstore across from the hospital.",
+    "There is a drugstore opposite the hospital."
+   ],
    "tokens": [
     [
      "There",
@@ -819,7 +842,9 @@
   {
    "en": "There are two buses outside the train station.",
    "vi": "Có hai chiếc xe buýt ở bên ngoài nhà ga.",
-   "accepted": [],
+   "accepted": [
+    "There are two buses outside the railway station."
+   ],
    "tokens": [
     [
      "There",
@@ -883,7 +908,9 @@
   {
    "en": "There is a quiet cafe near the beach.",
    "vi": "Có một quán cà phê yên tĩnh gần bãi biển.",
-   "accepted": [],
+   "accepted": [
+    "There's a quiet cafe near the beach."
+   ],
    "tokens": [
     [
      "There",
@@ -937,8 +964,8 @@
      "pos": "adjective"
     },
     {
-     "en": "beach",
-     "vi": "bãi biển",
+     "en": "cafe",
+     "vi": "quán cà phê",
      "pos": "noun"
     }
    ],
@@ -947,7 +974,13 @@
   {
    "en": "There are some clean cups beside the sink.",
    "vi": "Có vài chiếc cốc sạch bên cạnh bồn rửa.",
-   "accepted": [],
+   "accepted": [
+    "There are some clean cups next to the sink.",
+    "There are a few clean cups beside the sink.",
+    "There are a few clean cups next to the sink.",
+    "There are some clean cups by the sink.",
+    "There are a few clean cups by the sink."
+   ],
    "tokens": [
     [
      "There",
@@ -1012,7 +1045,12 @@
    "en": "There's a little milk in the fridge.",
    "vi": "Có một ít sữa trong tủ lạnh.",
    "accepted": [
-    "There is a little milk in the fridge."
+    "There is a little milk in the fridge.",
+    "There's a little milk in the refrigerator.",
+    "There is a little milk in the refrigerator.",
+    "There's some milk in the fridge.",
+    "There is some milk in the fridge.",
+    "There's some milk in the refrigerator."
    ],
    "tokens": [
     [
@@ -1072,7 +1110,7 @@
   },
   {
    "en": "There are eight desks in our classroom.",
-   "vi": "Có tám chiếc bàn học trong lớp học của chúng tôi.",
+   "vi": "Có tám chiếc bàn học trong phòng học của chúng tôi.",
    "accepted": [],
    "tokens": [
     [
@@ -1112,7 +1150,7 @@
     },
     {
      "en": "in our classroom",
-     "vi": "trong lớp học của chúng tôi",
+     "vi": "trong phòng học của chúng tôi",
      "role": "adverbial"
     }
    ],
@@ -1133,7 +1171,9 @@
   {
    "en": "There is a small garden in front of my house.",
    "vi": "Có một khu vườn nhỏ ở phía trước nhà tôi.",
-   "accepted": [],
+   "accepted": [
+    "There's a small garden in front of my house."
+   ],
    "tokens": [
     [
      "There",
@@ -1205,7 +1245,9 @@
   {
    "en": "There are many clouds above the mountains.",
    "vi": "Có nhiều đám mây phía trên những ngọn núi.",
-   "accepted": [],
+   "accepted": [
+    "There are a lot of clouds above the mountains."
+   ],
    "tokens": [
     [
      "There",

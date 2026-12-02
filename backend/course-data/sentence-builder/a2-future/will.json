@@ -1,14 +1,16 @@
 {
  "point": "a2-future",
  "lesson": "will",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The phone is ringing. I'll answer it.",
    "vi": "Điện thoại đang reo. Tôi sẽ nghe máy ngay.",
    "accepted": [
-    "The phone is ringing. I will answer it."
+    "The phone is ringing. I will answer it.",
+    "The phone's ringing. I'll answer it.",
+    "The phone's ringing. I will answer it."
    ],
    "tokens": [
     [
@@ -44,7 +46,7 @@
     {
      "en": "The phone is ringing",
      "vi": "Điện thoại đang reo",
-     "role": "subject"
+     "role": "verb"
     },
     {
      "en": "I'll answer it",
@@ -60,7 +62,7 @@
     },
     {
      "en": "answer",
-     "vi": "trả lời; nghe máy",
+     "vi": "trả lời, nghe máy",
      "pos": "verb"
     }
    ],
@@ -68,9 +70,11 @@
   },
   {
    "en": "You're carrying too many bags; I'll take one.",
-   "vi": "Bạn đang mang quá nhiều túi; tôi sẽ cầm giúp một chiếc.",
+   "vi": "Bạn đang xách nhiều túi quá. Tôi sẽ xách giúp một chiếc.",
    "accepted": [
-    "You're carrying too many bags; I will take one."
+    "You're carrying too many bags; I will take one.",
+    "You are carrying too many bags; I'll take one.",
+    "You are carrying too many bags; I will take one."
    ],
    "tokens": [
     [
@@ -87,7 +91,7 @@
     ],
     [
      "many",
-     "adjective"
+     "determiner"
     ],
     [
      "bags",
@@ -109,7 +113,7 @@
    "chunks": [
     {
      "en": "You're carrying",
-     "vi": "Bạn đang mang",
+     "vi": "bạn đang xách",
      "role": "verb"
     },
     {
@@ -119,7 +123,7 @@
     },
     {
      "en": "I'll take one",
-     "vi": "Tôi sẽ cầm một chiếc",
+     "vi": "tôi sẽ xách giúp một chiếc",
      "role": "verb"
     }
    ],
@@ -170,7 +174,7 @@
     ],
     [
      "surprise",
-     "adjective"
+     "noun"
     ],
     [
      "party",
@@ -196,13 +200,8 @@
    ],
    "words": [
     {
-     "en": "surprise",
-     "vi": "sự bất ngờ; bất ngờ",
-     "pos": "adjective"
-    },
-    {
-     "en": "party",
-     "vi": "bữa tiệc",
+     "en": "surprise party",
+     "vi": "tiệc bất ngờ",
      "pos": "noun"
     }
    ],
@@ -210,7 +209,7 @@
   },
   {
    "en": "I'll remind you about the meeting tomorrow.",
-   "vi": "Tôi sẽ nhắc bạn về cuộc họp vào ngày mai.",
+   "vi": "Tôi sẽ nhắc bạn về cuộc họp ngày mai.",
    "accepted": [
     "I will remind you about the meeting tomorrow."
    ],
@@ -257,7 +256,7 @@
     },
     {
      "en": "tomorrow",
-     "vi": "vào ngày mai",
+     "vi": "ngày mai",
      "role": "adverbial"
     }
    ],
@@ -279,7 +278,9 @@
    "en": "Don't worry, we'll wait here until you return.",
    "vi": "Đừng lo, chúng tôi sẽ đợi ở đây cho đến khi bạn quay lại.",
    "accepted": [
-    "Don't worry, we will wait here until you return."
+    "Don't worry, we will wait here until you return.",
+    "Do not worry, we'll wait here until you return.",
+    "Do not worry, we will wait here until you return."
    ],
    "tokens": [
     [
@@ -348,8 +349,10 @@
   },
   {
    "en": "Will you help me move this table?",
-   "vi": "Bạn sẽ giúp tôi chuyển chiếc bàn này chứ?",
-   "accepted": [],
+   "vi": "Bạn giúp tôi chuyển cái bàn này nhé?",
+   "accepted": [
+    "Will you help me to move this table?"
+   ],
    "tokens": [
     [
      "Will",
@@ -404,7 +407,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Will + chủ ngữ + động từ nguyên mẫu được dùng để hỏi lời đề nghị giúp đỡ."
+   "note": "Will you + động từ nguyên mẫu dùng để nhờ người nghe giúp một việc."
   },
   {
    "en": "I'll show you how to use this app.",
@@ -449,17 +452,12 @@
    "chunks": [
     {
      "en": "I'll show you",
-     "vi": "Tôi sẽ chỉ cho bạn",
+     "vi": "tôi sẽ chỉ cho bạn",
      "role": "verb"
     },
     {
-     "en": "how to use",
-     "vi": "cách sử dụng",
-     "role": "object"
-    },
-    {
-     "en": "this app",
-     "vi": "ứng dụng này",
+     "en": "how to use this app",
+     "vi": "cách sử dụng ứng dụng này",
      "role": "object"
     }
    ],
@@ -480,7 +478,9 @@
   {
    "en": "My brother will probably arrive late tonight.",
    "vi": "Anh trai tôi có lẽ sẽ đến muộn vào tối nay.",
-   "accepted": [],
+   "accepted": [
+    "My brother will probably get here late tonight."
+   ],
    "tokens": [
     [
      "My",
@@ -545,7 +545,11 @@
   {
    "en": "I think our team will win the match.",
    "vi": "Tôi nghĩ đội của chúng ta sẽ thắng trận đấu.",
-   "accepted": [],
+   "accepted": [
+    "I think that our team will win the match.",
+    "I think our team will win the game.",
+    "I think that our team will win the game."
+   ],
    "tokens": [
     [
      "I",
@@ -614,7 +618,11 @@
   {
    "en": "I don't think the shop will open today.",
    "vi": "Tôi không nghĩ cửa hàng sẽ mở cửa hôm nay.",
-   "accepted": [],
+   "accepted": [
+    "I don't think the store will open today.",
+    "I do not think the store will open today.",
+    "I do not think the shop will open today."
+   ],
    "tokens": [
     [
      "I",
@@ -683,7 +691,11 @@
   {
    "en": "It will be colder tomorrow, I think.",
    "vi": "Tôi nghĩ ngày mai trời sẽ lạnh hơn.",
-   "accepted": [],
+   "accepted": [
+    "I think it will be colder tomorrow.",
+    "I think it'll be colder tomorrow.",
+    "It'll be colder tomorrow, I think."
+   ],
    "tokens": [
     [
      "It",
@@ -733,14 +745,9 @@
    ],
    "words": [
     {
-     "en": "colder",
-     "vi": "lạnh hơn",
+     "en": "cold",
+     "vi": "lạnh",
      "pos": "adjective"
-    },
-    {
-     "en": "tomorrow",
-     "vi": "ngày mai",
-     "pos": "adverb"
     }
    ],
    "note": "Will be + tính từ diễn tả dự đoán về thời tiết theo ý kiến."
@@ -748,7 +755,11 @@
   {
    "en": "Perhaps the bus will come in a few minutes.",
    "vi": "Có lẽ xe buýt sẽ đến trong vài phút nữa.",
-   "accepted": [],
+   "accepted": [
+    "Maybe the bus will come in a few minutes.",
+    "Perhaps the bus will arrive in a few minutes.",
+    "Maybe the bus will arrive in a few minutes."
+   ],
    "tokens": [
     [
      "Perhaps",
@@ -780,7 +791,7 @@
     ],
     [
      "few",
-     "adjective"
+     "determiner"
     ],
     [
      "minutes",
@@ -788,6 +799,11 @@
     ]
    ],
    "chunks": [
+    {
+     "en": "Perhaps",
+     "vi": "có lẽ",
+     "role": "adverbial"
+    },
     {
      "en": "the bus",
      "vi": "xe buýt",
@@ -821,7 +837,9 @@
   {
    "en": "Do you think she will enjoy the trip?",
    "vi": "Bạn có nghĩ cô ấy sẽ thích chuyến đi không?",
-   "accepted": [],
+   "accepted": [
+    "Do you think she'll enjoy the trip?"
+   ],
    "tokens": [
     [
      "Do",
@@ -890,7 +908,9 @@
   {
    "en": "I think this soup will taste better with salt.",
    "vi": "Tôi nghĩ món súp này sẽ ngon hơn khi thêm muối.",
-   "accepted": [],
+   "accepted": [
+    "I think the soup will taste better with salt."
+   ],
    "tokens": [
     [
      "I",
@@ -1041,9 +1061,11 @@
   },
   {
    "en": "I'll call the doctor now; your cough sounds bad.",
-   "vi": "Tôi sẽ gọi bác sĩ ngay bây giờ; bạn ho nghe có vẻ nặng.",
+   "vi": "Tôi sẽ gọi bác sĩ ngay. Nghe bạn ho có vẻ nặng đấy.",
    "accepted": [
-    "I will call the doctor now; your cough sounds bad."
+    "I will call the doctor now; your cough sounds bad.",
+    "I'll call the doctor right now; your cough sounds bad.",
+    "I will call the doctor right now; your cough sounds bad."
    ],
    "tokens": [
     [
@@ -1086,7 +1108,7 @@
    "chunks": [
     {
      "en": "I'll call the doctor",
-     "vi": "Tôi sẽ gọi bác sĩ",
+     "vi": "tôi sẽ gọi bác sĩ",
      "role": "verb"
     },
     {
@@ -1187,69 +1209,74 @@
    "note": "Won't + động từ nguyên mẫu kết hợp với I promise để nhấn mạnh lời hứa."
   },
   {
-   "en": "Will you need a lift after work?",
-   "vi": "Sau giờ làm bạn có cần đi nhờ xe không?",
-   "accepted": [],
+   "en": "Who do you think will solve the puzzle first?",
+   "vi": "Bạn nghĩ ai sẽ giải câu đố trước tiên?",
+   "accepted": [
+    "Who do you think will be the first to solve the puzzle?"
+   ],
    "tokens": [
     [
-     "Will",
-     "modal"
+     "Who",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
     ],
     [
      "you",
      "pronoun"
     ],
     [
-     "need",
+     "think",
      "verb"
     ],
     [
-     "a",
+     "will",
+     "modal"
+    ],
+    [
+     "solve",
+     "verb"
+    ],
+    [
+     "the",
      "determiner"
     ],
     [
-     "lift",
+     "puzzle",
      "noun"
     ],
     [
-     "after",
-     "preposition"
-    ],
-    [
-     "work",
-     "noun"
+     "first",
+     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Will you need",
-     "vi": "Bạn có cần không",
+     "en": "Who do you think",
+     "vi": "bạn nghĩ ai",
      "role": "question"
     },
     {
-     "en": "a lift",
-     "vi": "một chuyến đi nhờ xe",
-     "role": "object"
-    },
-    {
-     "en": "after work",
-     "vi": "sau giờ làm",
-     "role": "adverbial"
+     "en": "will solve the puzzle first",
+     "vi": "sẽ giải câu đố trước tiên",
+     "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "lift",
-     "vi": "chuyến đi nhờ xe",
-     "pos": "noun"
+     "en": "solve",
+     "vi": "giải, tìm ra lời giải",
+     "pos": "verb"
     },
     {
-     "en": "work",
-     "vi": "công việc; giờ làm",
+     "en": "puzzle",
+     "vi": "câu đố",
      "pos": "noun"
     }
    ],
-   "note": "Will you need...? được dùng để hỏi và đề nghị giúp đỡ ai đó trong tương lai."
+   "note": "Will solve dùng để hỏi về dự đoán của người nghe."
   },
   {
    "en": "I will probably choose the blue shirt.",
@@ -1316,7 +1343,10 @@
   {
    "en": "I think Dad will be proud of you.",
    "vi": "Tôi nghĩ bố sẽ tự hào về bạn.",
-   "accepted": [],
+   "accepted": [
+    "I think that Dad will be proud of you.",
+    "I think my dad will be proud of you."
+   ],
    "tokens": [
     [
      "I",

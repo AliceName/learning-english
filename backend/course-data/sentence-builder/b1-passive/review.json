@@ -1,8 +1,8 @@
 {
  "point": "b1-passive",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Drinking water is tested regularly for harmful chemicals.",
@@ -82,7 +82,7 @@
   },
   {
    "en": "Two fishermen were rescued by the coast guard last night.",
-   "vi": "Hai ngư dân đã được lực lượng bảo vệ bờ biển cứu hộ tối qua.",
+   "vi": "Hai ngư dân đã được lực lượng tuần duyên cứu tối qua.",
    "accepted": [],
    "tokens": [
     [
@@ -461,7 +461,9 @@
    "accepted": [
     "The cocoa beans are dried in the sun before being packed.",
     "Cocoa beans are dried in the sun before they are packed.",
-    "Cocoa beans are dried in the sun before being packed."
+    "Cocoa beans are dried in the sun before being packed.",
+    "The cocoa beans are dried in the sun before they're packed.",
+    "Cocoa beans are dried in the sun before they're packed."
    ],
    "tokens": [
     [
@@ -530,13 +532,8 @@
      "role": "adverbial"
     },
     {
-     "en": "before",
-     "vi": "trước khi",
-     "role": "connector"
-    },
-    {
-     "en": "they are packed",
-     "vi": "chúng được đóng gói",
+     "en": "before they are packed",
+     "vi": "trước khi chúng được đóng gói",
      "role": "adverbial"
     }
    ],
@@ -557,9 +554,7 @@
   {
    "en": "Why were the emergency exits blocked during the concert?",
    "vi": "Tại sao các lối thoát hiểm lại bị chặn trong buổi hòa nhạc vừa qua?",
-   "accepted": [
-    "Why were the emergency exits blocked during the music concert?"
-   ],
+   "accepted": [],
    "tokens": [
     [
      "Why",
@@ -780,7 +775,9 @@
    "accepted": [
     "Old batteries should be collected separately from household rubbish.",
     "Old batteries should be collected separately from household garbage.",
-    "Used batteries should be collected separately from household waste."
+    "Used batteries should be collected separately from household waste.",
+    "Used batteries should be collected separately from household rubbish.",
+    "Used batteries should be collected separately from household garbage."
    ],
    "tokens": [
     [
@@ -1179,7 +1176,7 @@
   },
   {
    "en": "Products with damaged packaging are not displayed on the shelves.",
-   "vi": "Theo quy trình, các sản phẩm có bao bì bị hỏng không được trưng bày trên kệ.",
+   "vi": "Những sản phẩm có bao bì bị hỏng thì không được trưng bày trên kệ.",
    "accepted": [
     "Products with damaged packaging aren't displayed on the shelves.",
     "Products with damaged packaging are not displayed on shelves.",
@@ -1499,14 +1496,9 @@
      "role": "verb"
     },
     {
-     "en": "because",
-     "vi": "vì",
-     "role": "connector"
-    },
-    {
-     "en": "an important section",
-     "vi": "một mục quan trọng",
-     "role": "subject"
+     "en": "because an important section",
+     "vi": "vì một mục quan trọng",
+     "role": "adverbial"
     },
     {
      "en": "had been left blank",
@@ -1599,14 +1591,9 @@
      "role": "connector"
     },
     {
-     "en": "can now be used",
-     "vi": "bây giờ có thể được sử dụng",
+     "en": "can now be used safely",
+     "vi": "bây giờ có thể được sử dụng an toàn",
      "role": "verb"
-    },
-    {
-     "en": "safely",
-     "vi": "một cách an toàn",
-     "role": "adverbial"
     }
    ],
    "words": [

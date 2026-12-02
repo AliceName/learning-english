@@ -1,14 +1,16 @@
 {
  "point": "a1-present-simple",
  "lesson": "do-does",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I don't drink tea at breakfast.",
    "vi": "Tôi không uống trà vào bữa sáng.",
    "accepted": [
-    "I do not drink tea at breakfast."
+    "I do not drink tea at breakfast.",
+    "I do not drink tea with breakfast.",
+    "I don't drink tea with breakfast."
    ],
    "tokens": [
     [
@@ -71,7 +73,9 @@
    "en": "She doesn't take the bus to work.",
    "vi": "Cô ấy không đi xe buýt đến chỗ làm.",
    "accepted": [
-    "She does not take the bus to work."
+    "She does not take the bus to work.",
+    "She doesn't go to work by bus.",
+    "She does not go to work by bus."
    ],
    "tokens": [
     [
@@ -199,8 +203,10 @@
   },
   {
    "en": "Does your brother cook dinner?",
-   "vi": "Anh trai hoặc em trai của bạn có nấu bữa tối không?",
-   "accepted": [],
+   "vi": "Anh hoặc em trai bạn có nấu bữa tối không?",
+   "accepted": [
+    "Does your brother make dinner?"
+   ],
    "tokens": [
     [
      "Does",
@@ -251,8 +257,11 @@
   },
   {
    "en": "What time does the train leave?",
-   "vi": "Chuyến tàu rời đi lúc mấy giờ?",
-   "accepted": [],
+   "vi": "Tàu khởi hành lúc mấy giờ?",
+   "accepted": [
+    "When does the train leave?",
+    "What time does the train depart?"
+   ],
    "tokens": [
     [
      "What",
@@ -287,8 +296,8 @@
     },
     {
      "en": "does the train leave",
-     "vi": "chuyến tàu có rời đi",
-     "role": "verb"
+     "vi": "chuyến tàu khởi hành",
+     "role": "question"
     }
    ],
    "words": [
@@ -365,9 +374,11 @@
   },
   {
    "en": "He doesn't check his email at night.",
-   "vi": "Anh ấy không kiểm tra email vào buổi tối.",
+   "vi": "Anh ấy không kiểm tra email vào ban đêm.",
    "accepted": [
-    "He does not check his email at night."
+    "He does not check his email at night.",
+    "He doesn't check his emails at night.",
+    "He does not check his emails at night."
    ],
    "tokens": [
     [
@@ -495,7 +506,12 @@
    "en": "My parents don't watch TV during dinner.",
    "vi": "Bố mẹ tôi không xem ti vi trong bữa tối.",
    "accepted": [
-    "My parents do not watch TV during dinner."
+    "My parents do not watch TV during dinner.",
+    "My parents don't watch TV at dinner.",
+    "My parents do not watch TV at dinner.",
+    "My mom and dad don't watch TV during dinner.",
+    "My mom and dad do not watch TV during dinner.",
+    "My mom and dad don't watch TV at dinner."
    ],
    "tokens": [
     [
@@ -546,8 +562,8 @@
    ],
    "words": [
     {
-     "en": "parents",
-     "vi": "bố mẹ",
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
      "pos": "noun"
     },
     {
@@ -560,7 +576,7 @@
   },
   {
    "en": "Where does Anna buy fresh bread?",
-   "vi": "Anna mua bánh mì tươi ở đâu?",
+   "vi": "Anna mua bánh mì mới làm ở đâu?",
    "accepted": [],
    "tokens": [
     [
@@ -596,12 +612,12 @@
     },
     {
      "en": "does Anna buy",
-     "vi": "Anna có mua",
-     "role": "verb"
+     "vi": "Anna mua",
+     "role": "question"
     },
     {
      "en": "fresh bread",
-     "vi": "bánh mì tươi",
+     "vi": "bánh mì mới làm",
      "role": "object"
     }
    ],
@@ -757,8 +773,12 @@
   },
   {
    "en": "How often does your dad visit the doctor?",
-   "vi": "Bố bạn thường đến gặp bác sĩ bao lâu một lần?",
-   "accepted": [],
+   "vi": "Bố bạn đi khám bác sĩ bao lâu một lần?",
+   "accepted": [
+    "How often does your father visit the doctor?",
+    "How often does your dad see the doctor?",
+    "How often does your father see the doctor?"
+   ],
    "tokens": [
     [
      "How",
@@ -825,10 +845,12 @@
    "note": "Câu hỏi How often dùng does với your dad và động từ nguyên mẫu visit."
   },
   {
-   "en": "The shop doesn't open on Sundays.",
-   "vi": "Cửa hàng không mở cửa vào các ngày Chủ nhật.",
+   "en": "The bakery doesn't open on Mondays.",
+   "vi": "Tiệm bánh không mở cửa vào các ngày thứ Hai.",
    "accepted": [
-    "The shop does not open on Sundays."
+    "The bakery does not open on Mondays.",
+    "The bakery doesn't open every Monday.",
+    "The bakery does not open every Monday."
    ],
    "tokens": [
     [
@@ -836,7 +858,7 @@
      "determiner"
     ],
     [
-     "shop",
+     "bakery",
      "noun"
     ],
     [
@@ -852,14 +874,14 @@
      "preposition"
     ],
     [
-     "Sundays",
+     "Mondays",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "The shop",
-     "vi": "cửa hàng",
+     "en": "The bakery",
+     "vi": "tiệm bánh",
      "role": "subject"
     },
     {
@@ -868,15 +890,15 @@
      "role": "verb"
     },
     {
-     "en": "on Sundays",
-     "vi": "vào các ngày Chủ nhật",
+     "en": "on Mondays",
+     "vi": "vào các ngày thứ Hai",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "shop",
-     "vi": "cửa hàng",
+     "en": "bakery",
+     "vi": "tiệm bánh",
      "pos": "noun"
     },
     {
@@ -885,12 +907,15 @@
      "pos": "verb"
     }
    ],
-   "note": "Với chủ ngữ số ít the shop, dùng doesn't và động từ nguyên mẫu open."
+   "note": "Với chủ ngữ số ít the bakery, dùng doesn't và động từ nguyên mẫu open."
   },
   {
    "en": "When do your friends finish work?",
-   "vi": "Bạn bè của bạn kết thúc công việc khi nào?",
-   "accepted": [],
+   "vi": "Bạn bè của bạn tan làm khi nào?",
+   "accepted": [
+    "What time do your friends finish work?",
+    "When do your friends get off work?"
+   ],
    "tokens": [
     [
      "When",
@@ -925,8 +950,8 @@
     },
     {
      "en": "do your friends finish",
-     "vi": "bạn bè của bạn có kết thúc",
-     "role": "verb"
+     "vi": "bạn bè của bạn làm xong",
+     "role": "question"
     },
     {
      "en": "work",
@@ -936,8 +961,8 @@
    ],
    "words": [
     {
-     "en": "friends",
-     "vi": "bạn bè",
+     "en": "friend",
+     "vi": "người bạn",
      "pos": "noun"
     },
     {
@@ -986,8 +1011,8 @@
     },
     {
      "en": "does Minh carry",
-     "vi": "Minh có mang theo",
-     "role": "verb"
+     "vi": "Minh mang theo",
+     "role": "question"
     },
     {
      "en": "two bags",
@@ -1002,8 +1027,8 @@
      "pos": "verb"
     },
     {
-     "en": "bags",
-     "vi": "những chiếc túi",
+     "en": "bag",
+     "vi": "chiếc túi",
      "pos": "noun"
     }
    ],
@@ -1013,7 +1038,9 @@
    "en": "I don't feel well today.",
    "vi": "Hôm nay tôi cảm thấy không khỏe.",
    "accepted": [
-    "I do not feel well today."
+    "I do not feel well today.",
+    "Today I don't feel well.",
+    "Today I do not feel well."
    ],
    "tokens": [
     [
@@ -1071,7 +1098,9 @@
   {
    "en": "Does this app save your photos?",
    "vi": "Ứng dụng này có lưu ảnh của bạn không?",
-   "accepted": [],
+   "accepted": [
+    "Does this app save your pictures?"
+   ],
    "tokens": [
     [
      "Does",
@@ -1126,9 +1155,11 @@
   },
   {
    "en": "Our teacher doesn't give homework on Fridays.",
-   "vi": "Giáo viên của chúng tôi không giao bài tập về nhà vào các ngày thứ Sáu.",
+   "vi": "Giáo viên của chúng tôi không giao bài tập về nhà vào thứ Sáu hằng tuần.",
    "accepted": [
-    "Our teacher does not give homework on Fridays."
+    "Our teacher does not give homework on Fridays.",
+    "Our teacher doesn't give homework every Friday.",
+    "Our teacher does not give homework every Friday."
    ],
    "tokens": [
     [
@@ -1242,8 +1273,8 @@
     },
     {
      "en": "do we take",
-     "vi": "chúng ta có đi",
-     "role": "verb"
+     "vi": "chúng ta bắt",
+     "role": "question"
     },
     {
      "en": "to the airport",

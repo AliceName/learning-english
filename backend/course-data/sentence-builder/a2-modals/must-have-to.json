@@ -1,17 +1,28 @@
 {
  "point": "a2-modals",
  "lesson": "must-have-to",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
-   "en": "You must wear a seat belt in the car.",
-   "vi": "Bạn phải thắt dây an toàn khi ngồi trong ô tô.",
-   "accepted": [],
+   "en": "All passengers must wear a seat belt. It's the law.",
+   "vi": "Mọi hành khách đều phải thắt dây an toàn. Luật quy định như vậy.",
+   "accepted": [
+    "All passengers must wear a seatbelt. It's the law.",
+    "All passengers must wear a seat belt. It is the law.",
+    "All passengers must wear a seatbelt. It is the law.",
+    "All passengers have to wear a seat belt. It's the law.",
+    "All passengers have to wear a seatbelt. It's the law.",
+    "All passengers have to wear a seat belt. It is the law."
+   ],
    "tokens": [
     [
-     "You",
-     "pronoun"
+     "All",
+     "determiner"
+    ],
+    [
+     "passengers",
+     "noun"
     ],
     [
      "must",
@@ -31,56 +42,51 @@
     ],
     [
      "belt",
-     "noun"
+     "verb"
     ],
     [
-     "in",
-     "preposition"
+     "It's",
+     "verb"
     ],
     [
      "the",
      "determiner"
     ],
     [
-     "car",
+     "law",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "You",
-     "vi": "bạn",
+     "en": "All passengers",
+     "vi": "mọi hành khách",
      "role": "subject"
     },
     {
-     "en": "must wear",
-     "vi": "phải thắt",
+     "en": "must wear a seat belt",
+     "vi": "phải thắt dây an toàn",
      "role": "verb"
     },
     {
-     "en": "a seat belt",
-     "vi": "dây an toàn",
-     "role": "object"
-    },
-    {
-     "en": "in the car",
-     "vi": "trong ô tô",
-     "role": "adverbial"
+     "en": "It's the law",
+     "vi": "luật quy định như vậy",
+     "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "wear",
-     "vi": "mặc, đeo",
-     "pos": "verb"
+     "en": "seat belt",
+     "vi": "dây an toàn",
+     "pos": "noun"
     },
     {
-     "en": "belt",
-     "vi": "dây thắt, dây an toàn",
+     "en": "passenger",
+     "vi": "hành khách",
      "pos": "noun"
     }
    ],
-   "note": "Must diễn tả sự bắt buộc hoặc điều người nói cho là cần thiết."
+   "note": "Must đứng trước wear để nêu nghĩa vụ bắt buộc theo luật."
   },
   {
    "en": "Students have to bring their own notebooks to class.",
@@ -163,7 +169,9 @@
   {
    "en": "You mustn't feed the animals at this zoo.",
    "vi": "Bạn không được cho động vật ăn ở sở thú này.",
-   "accepted": [],
+   "accepted": [
+    "You must not feed the animals at this zoo."
+   ],
    "tokens": [
     [
      "You",
@@ -205,14 +213,9 @@
      "role": "subject"
     },
     {
-     "en": "mustn't feed",
-     "vi": "không được cho ăn",
+     "en": "mustn't feed the animals",
+     "vi": "không được cho các con vật ăn",
      "role": "verb"
-    },
-    {
-     "en": "the animals",
-     "vi": "các con vật",
-     "role": "object"
     },
     {
      "en": "at this zoo",
@@ -235,10 +238,12 @@
    "note": "Mustn't diễn tả điều bị cấm, không phải điều không cần làm."
   },
   {
-   "en": "We don't have to cook dinner tonight because Dad is home.",
-   "vi": "Tối nay chúng tôi không cần nấu bữa tối vì bố đang ở nhà.",
+   "en": "We don't have to cook dinner tonight because Dad is cooking.",
+   "vi": "Tối nay chúng tôi không cần nấu bữa tối vì bố sẽ nấu.",
    "accepted": [
-    "We do not have to cook dinner tonight because Dad is home."
+    "We do not have to cook dinner tonight because Dad is cooking.",
+    "We don't have to cook dinner tonight because Dad's cooking.",
+    "We do not have to cook dinner tonight because Dad's cooking."
    ],
    "tokens": [
     [
@@ -282,8 +287,8 @@
      "verb"
     ],
     [
-     "home",
-     "adverb"
+     "cooking",
+     "verb"
     ]
    ],
    "chunks": [
@@ -303,8 +308,8 @@
      "role": "object"
     },
     {
-     "en": "because Dad is home",
-     "vi": "vì bố đang ở nhà",
+     "en": "because Dad is cooking",
+     "vi": "vì bố sẽ nấu",
      "role": "adverbial"
     }
    ],
@@ -323,8 +328,8 @@
    "note": "Don't have to diễn tả việc không cần thiết phải làm."
   },
   {
-   "en": "I had to take a taxi because the last bus had left.",
-   "vi": "Tôi đã phải đi taxi vì chuyến xe buýt cuối cùng đã rời bến.",
+   "en": "I had to take a taxi because I missed the last bus.",
+   "vi": "Tôi đã phải đi taxi vì lỡ chuyến xe buýt cuối cùng.",
    "accepted": [],
    "tokens": [
     [
@@ -356,6 +361,14 @@
      "conjunction"
     ],
     [
+     "I",
+     "pronoun"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
      "the",
      "determiner"
     ],
@@ -366,14 +379,6 @@
     [
      "bus",
      "noun"
-    ],
-    [
-     "had",
-     "auxiliary"
-    ],
-    [
-     "left",
-     "verb"
     ]
    ],
    "chunks": [
@@ -393,21 +398,16 @@
      "role": "object"
     },
     {
-     "en": "because the last bus had left",
-     "vi": "vì chuyến xe buýt cuối cùng đã rời bến",
+     "en": "because I missed the last bus",
+     "vi": "vì tôi lỡ chuyến xe buýt cuối cùng",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "taxi",
-     "vi": "xe taxi",
-     "pos": "noun"
-    },
-    {
-     "en": "last",
-     "vi": "cuối cùng",
-     "pos": "adjective"
+     "en": "miss",
+     "vi": "lỡ chuyến",
+     "pos": "verb"
     }
    ],
    "note": "Had to là dạng quá khứ của have to, diễn tả nghĩa vụ đã xảy ra."
@@ -550,11 +550,6 @@
      "en": "sister",
      "vi": "chị hoặc em gái",
      "pos": "noun"
-    },
-    {
-     "en": "Saturday",
-     "vi": "thứ Bảy",
-     "pos": "noun"
     }
    ],
    "note": "Câu hỏi với have to dùng Does trước chủ ngữ số ít và have giữ nguyên."
@@ -562,7 +557,9 @@
   {
    "en": "Visitors mustn't touch the paintings in the gallery.",
    "vi": "Khách tham quan không được chạm vào những bức tranh trong phòng trưng bày.",
-   "accepted": [],
+   "accepted": [
+    "Visitors must not touch the paintings in the gallery."
+   ],
    "tokens": [
     [
      "Visitors",
@@ -634,10 +631,10 @@
    "note": "Mustn't + động từ nguyên mẫu diễn tả một hành động bị cấm."
   },
   {
-   "en": "You don't have to bring an umbrella because the sky is clear.",
-   "vi": "Bạn không cần mang ô vì bầu trời đang quang đãng.",
+   "en": "You don't have to bring a towel because the hotel has towels.",
+   "vi": "Bạn không cần mang khăn tắm vì khách sạn có sẵn khăn.",
    "accepted": [
-    "You do not have to bring an umbrella because the sky is clear."
+    "You do not have to bring a towel because the hotel has towels."
    ],
    "tokens": [
     [
@@ -661,11 +658,11 @@
      "verb"
     ],
     [
-     "an",
+     "a",
      "determiner"
     ],
     [
-     "umbrella",
+     "towel",
      "noun"
     ],
     [
@@ -677,16 +674,16 @@
      "determiner"
     ],
     [
-     "sky",
+     "hotel",
      "noun"
     ],
     [
-     "is",
+     "has",
      "verb"
     ],
     [
-     "clear",
-     "adjective"
+     "towels",
+     "noun"
     ]
    ],
    "chunks": [
@@ -701,26 +698,26 @@
      "role": "verb"
     },
     {
-     "en": "an umbrella",
-     "vi": "một chiếc ô",
+     "en": "a towel",
+     "vi": "một chiếc khăn tắm",
      "role": "object"
     },
     {
-     "en": "because the sky is clear",
-     "vi": "vì bầu trời quang đãng",
+     "en": "because the hotel has towels",
+     "vi": "vì khách sạn có sẵn khăn",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "umbrella",
-     "vi": "cái ô, dù",
+     "en": "towel",
+     "vi": "khăn tắm",
      "pos": "noun"
     },
     {
-     "en": "clear",
-     "vi": "quang đãng, trong",
-     "pos": "adjective"
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
     }
    ],
    "note": "Don't have to có nghĩa là không cần thiết, không có nghĩa là bị cấm."
@@ -830,7 +827,7 @@
     ],
     [
      "before",
-     "preposition"
+     "conjunction"
     ],
     [
      "the",
@@ -879,7 +876,9 @@
   {
    "en": "Do we have to book a table before we visit the restaurant?",
    "vi": "Chúng ta có phải đặt bàn trước khi đến nhà hàng không?",
-   "accepted": [],
+   "accepted": [
+    "Do we have to reserve a table before we visit the restaurant?"
+   ],
    "tokens": [
     [
      "Do",
@@ -911,7 +910,7 @@
     ],
     [
      "before",
-     "preposition"
+     "conjunction"
     ],
     [
      "we",
@@ -967,9 +966,11 @@
    "note": "Câu hỏi với have to dùng Do trước chủ ngữ I, you, we hoặc they."
   },
   {
-   "en": "Children mustn't play near the busy road.",
-   "vi": "Trẻ em không được chơi gần con đường đông xe cộ.",
-   "accepted": [],
+   "en": "Children mustn't run beside the pool.",
+   "vi": "Trẻ em không được chạy cạnh hồ bơi.",
+   "accepted": [
+    "Children must not run beside the pool."
+   ],
    "tokens": [
     [
      "Children",
@@ -980,11 +981,11 @@
      "modal"
     ],
     [
-     "play",
+     "run",
      "verb"
     ],
     [
-     "near",
+     "beside",
      "preposition"
     ],
     [
@@ -992,11 +993,7 @@
      "determiner"
     ],
     [
-     "busy",
-     "adjective"
-    ],
-    [
-     "road",
+     "pool",
      "noun"
     ]
    ],
@@ -1007,26 +1004,21 @@
      "role": "subject"
     },
     {
-     "en": "mustn't play",
-     "vi": "không được chơi",
+     "en": "mustn't run",
+     "vi": "không được chạy",
      "role": "verb"
     },
     {
-     "en": "near the busy road",
-     "vi": "gần con đường đông xe",
+     "en": "beside the pool",
+     "vi": "cạnh hồ bơi",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "child",
-     "vi": "trẻ em",
+     "en": "pool",
+     "vi": "hồ bơi",
      "pos": "noun"
-    },
-    {
-     "en": "busy",
-     "vi": "đông đúc, bận rộn",
-     "pos": "adjective"
     }
    ],
    "note": "Mustn't dùng để nói một hành động không được phép thực hiện."
@@ -1035,7 +1027,9 @@
    "en": "My parents don't have to drive me to school anymore.",
    "vi": "Bố mẹ tôi không cần lái xe đưa tôi đến trường nữa.",
    "accepted": [
-    "My parents do not have to drive me to school anymore."
+    "My parents do not have to drive me to school anymore.",
+    "My parents don't have to drive me to school any more.",
+    "My parents do not have to drive me to school any more."
    ],
    "tokens": [
     [
@@ -1086,14 +1080,14 @@
      "role": "subject"
     },
     {
-     "en": "don't have to drive",
-     "vi": "không cần lái xe đưa",
+     "en": "don't have to drive me",
+     "vi": "không cần lái xe đưa tôi",
      "role": "verb"
     },
     {
-     "en": "me to school",
-     "vi": "tôi đến trường",
-     "role": "object"
+     "en": "to school",
+     "vi": "đến trường",
+     "role": "adverbial"
     },
     {
      "en": "anymore",
@@ -1104,12 +1098,12 @@
    "words": [
     {
      "en": "parent",
-     "vi": "cha hoặc mẹ",
+     "vi": "bố hoặc mẹ",
      "pos": "noun"
     },
     {
      "en": "anymore",
-     "vi": "nữa, kể từ bây giờ",
+     "vi": "nữa",
      "pos": "adverb"
     }
    ],
@@ -1117,7 +1111,7 @@
   },
   {
    "en": "Anna had to stay in bed for three days last week.",
-   "vi": "Anna đã phải nằm trên giường suốt ba ngày vào tuần trước.",
+   "vi": "Tuần trước, Anna đã phải nằm nghỉ trên giường suốt ba ngày.",
    "accepted": [],
    "tokens": [
     [
@@ -1172,31 +1166,26 @@
      "role": "subject"
     },
     {
-     "en": "had to stay",
-     "vi": "đã phải ở",
+     "en": "had to stay in bed",
+     "vi": "đã phải nằm nghỉ trên giường",
      "role": "verb"
     },
     {
-     "en": "in bed",
-     "vi": "trên giường",
+     "en": "for three days",
+     "vi": "suốt ba ngày",
      "role": "adverbial"
     },
     {
-     "en": "for three days last week",
-     "vi": "suốt ba ngày vào tuần trước",
+     "en": "last week",
+     "vi": "tuần trước",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "stay",
-     "vi": "ở lại",
+     "en": "stay in bed",
+     "vi": "nằm nghỉ trên giường",
      "pos": "verb"
-    },
-    {
-     "en": "bed",
-     "vi": "giường",
-     "pos": "noun"
     }
    ],
    "note": "Had to là dạng quá khứ của have to, dùng cho nghĩa vụ đã xảy ra."
@@ -1204,7 +1193,9 @@
   {
    "en": "You must turn off your phone during the exam.",
    "vi": "Bạn phải tắt điện thoại trong suốt kỳ thi.",
-   "accepted": [],
+   "accepted": [
+    "You must turn your phone off during the exam."
+   ],
    "tokens": [
     [
      "You",
@@ -1358,11 +1349,6 @@
      "en": "uniform",
      "vi": "đồng phục",
      "pos": "noun"
-    },
-    {
-     "en": "new",
-     "vi": "mới",
-     "pos": "adjective"
     }
    ],
    "note": "Với chủ ngữ số ít ở hiện tại, dùng doesn't have to để diễn tả không cần thiết."
@@ -1370,7 +1356,9 @@
   {
    "en": "Did you have to wait long for the doctor yesterday?",
    "vi": "Hôm qua bạn đã phải đợi bác sĩ lâu không?",
-   "accepted": [],
+   "accepted": [
+    "Did you have to wait a long time for the doctor yesterday?"
+   ],
    "tokens": [
     [
      "Did",
@@ -1415,18 +1403,18 @@
    ],
    "chunks": [
     {
-     "en": "Did you",
-     "vi": "bạn có ... không",
+     "en": "Did you have to wait",
+     "vi": "bạn có phải đợi không",
      "role": "question"
     },
     {
-     "en": "have to wait",
-     "vi": "đã phải đợi",
-     "role": "verb"
+     "en": "long",
+     "vi": "lâu",
+     "role": "adverbial"
     },
     {
-     "en": "long for the doctor",
-     "vi": "lâu để gặp bác sĩ",
+     "en": "for the doctor",
+     "vi": "để gặp bác sĩ",
      "role": "adverbial"
     },
     {
@@ -1450,9 +1438,11 @@
    "note": "Câu hỏi quá khứ với have to dùng Did + chủ ngữ + have to."
   },
   {
-   "en": "You mustn't share your password with anyone.",
-   "vi": "Bạn tuyệt đối không được chia sẻ mật khẩu với bất kỳ ai.",
-   "accepted": [],
+   "en": "You mustn't bring food into the computer room.",
+   "vi": "Bạn tuyệt đối không được mang đồ ăn vào phòng máy tính.",
+   "accepted": [
+    "You must not bring food into the computer room."
+   ],
    "tokens": [
     [
      "You",
@@ -1463,24 +1453,28 @@
      "modal"
     ],
     [
-     "share",
+     "bring",
      "verb"
     ],
     [
-     "your",
-     "determiner"
-    ],
-    [
-     "password",
+     "food",
      "noun"
     ],
     [
-     "with",
+     "into",
      "preposition"
     ],
     [
-     "anyone",
-     "pronoun"
+     "the",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "room",
+     "noun"
     ]
    ],
    "chunks": [
@@ -1490,30 +1484,25 @@
      "role": "subject"
     },
     {
-     "en": "mustn't share",
-     "vi": "không được chia sẻ",
+     "en": "mustn't bring",
+     "vi": "tuyệt đối không được mang",
      "role": "verb"
     },
     {
-     "en": "your password",
-     "vi": "mật khẩu của bạn",
+     "en": "food",
+     "vi": "đồ ăn",
      "role": "object"
     },
     {
-     "en": "with anyone",
-     "vi": "với bất kỳ ai",
+     "en": "into the computer room",
+     "vi": "vào phòng máy tính",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "share",
-     "vi": "chia sẻ",
-     "pos": "verb"
-    },
-    {
-     "en": "password",
-     "vi": "mật khẩu",
+     "en": "computer room",
+     "vi": "phòng máy tính",
      "pos": "noun"
     }
    ],
@@ -1558,7 +1547,7 @@
     ],
     [
      "morning",
-     "adjective"
+     "noun"
     ],
     [
      "train",

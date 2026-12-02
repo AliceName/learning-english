@@ -1,8 +1,8 @@
 {
  "point": "a1-present-simple",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "My uncle always reads the news online.",
@@ -77,7 +77,9 @@
   {
    "en": "Lan usually makes her bed before breakfast.",
    "vi": "Lan thường dọn giường của mình trước bữa sáng.",
-   "accepted": [],
+   "accepted": [
+    "Lan usually makes her bed before she has breakfast."
+   ],
    "tokens": [
     [
      "Lan",
@@ -147,7 +149,9 @@
   {
    "en": "We often borrow books from the library.",
    "vi": "Chúng tôi thường xuyên mượn sách từ thư viện.",
-   "accepted": [],
+   "accepted": [
+    "We borrow books from the library often."
+   ],
    "tokens": [
     [
      "We",
@@ -443,7 +447,9 @@
   {
    "en": "Our dog often catches the ball.",
    "vi": "Chú chó của chúng tôi thường xuyên bắt được quả bóng.",
-   "accepted": [],
+   "accepted": [
+    "Our dog catches the ball often."
+   ],
    "tokens": [
     [
      "Our",
@@ -966,14 +972,9 @@
    ],
    "chunks": [
     {
-     "en": "Does",
-     "vi": "có ... không",
+     "en": "Does your aunt",
+     "vi": "cô của bạn có",
      "role": "question"
-    },
-    {
-     "en": "your aunt",
-     "vi": "cô của bạn",
-     "role": "subject"
     },
     {
      "en": "often work",
@@ -1042,14 +1043,9 @@
    ],
    "chunks": [
     {
-     "en": "Do",
-     "vi": "có ... không",
+     "en": "Do you",
+     "vi": "bạn có",
      "role": "question"
-    },
-    {
-     "en": "you",
-     "vi": "bạn",
-     "role": "subject"
     },
     {
      "en": "usually set",
@@ -1229,8 +1225,9 @@
   },
   {
    "en": "Does your phone sometimes get hot?",
-   "vi": "Điện thoại của bạn có đôi khi bị nóng lên không?",
+   "vi": "Điện thoại của bạn đôi khi có nóng lên không?",
    "accepted": [
+    "Does your mobile phone get hot sometimes?",
     "Does your phone get hot sometimes?",
     "Does your mobile phone sometimes get hot?",
     "Does your cell phone sometimes get hot?",
@@ -1301,7 +1298,7 @@
   },
   {
    "en": "Where do your cousins usually stay on holiday?",
-   "vi": "Các anh chị em họ của bạn thường ở đâu khi đi nghỉ?",
+   "vi": "Anh chị em họ của bạn thường ở đâu khi đi nghỉ?",
    "accepted": [
     "Where do your cousins usually stay on vacation?",
     "Where do your cousins usually stay during their holiday?",
@@ -1425,14 +1422,9 @@
      "en": "feed",
      "vi": "cho ăn",
      "pos": "verb"
-    },
-    {
-     "en": "usually",
-     "vi": "thường",
-     "pos": "adverb"
     }
    ],
-   "note": "Who hỏi về chủ ngữ nên không cần do/does; feed thêm -s và usually đứng trước feeds."
+   "note": "Who làm chủ ngữ nên câu hỏi trực tiếp dùng feeds và đặt usually trước động từ."
   }
  ]
 }

@@ -1,13 +1,15 @@
 {
  "point": "a1-prepositions-time",
  "lesson": "no-preposition",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I water the plants every morning at six.",
    "vi": "Tôi tưới cây mỗi buổi sáng lúc sáu giờ.",
-   "accepted": [],
+   "accepted": [
+    "I water the plants every morning at six o'clock."
+   ],
    "tokens": [
     [
      "I",
@@ -76,7 +78,9 @@
   {
    "en": "Lan has piano lessons every Friday at four.",
    "vi": "Lan có lớp học đàn piano vào mỗi thứ Sáu lúc bốn giờ.",
-   "accepted": [],
+   "accepted": [
+    "Lan has piano lessons every Friday at four o'clock."
+   ],
    "tokens": [
     [
      "Lan",
@@ -148,15 +152,19 @@
    "note": "Không dùng giới từ trước every Friday, nhưng dùng at trước giờ cụ thể."
   },
   {
-   "en": "I'll visit my uncle next week on Saturday.",
-   "vi": "Tôi sẽ đến thăm chú vào thứ Bảy tuần tới.",
+   "en": "I'll visit my uncle on Saturday next week.",
+   "vi": "Tôi sẽ đến thăm chú tôi vào thứ Bảy tuần sau.",
    "accepted": [
-    "I will visit my uncle next week on Saturday."
+    "I will visit my uncle on Saturday next week.",
+    "Next week, I'll visit my uncle on Saturday.",
+    "Next week, I will visit my uncle on Saturday.",
+    "I'll visit my uncle next Saturday.",
+    "I will visit my uncle next Saturday."
    ],
    "tokens": [
     [
      "I'll",
-     "auxiliary"
+     "modal"
     ],
     [
      "visit",
@@ -171,62 +179,59 @@
      "noun"
     ],
     [
-     "next",
-     "adjective"
-    ],
-    [
-     "week",
-     "noun"
-    ],
-    [
      "on",
      "preposition"
     ],
     [
      "Saturday",
      "noun"
+    ],
+    [
+     "next",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "I'll visit",
-     "vi": "Tôi sẽ đến thăm",
+     "en": "I'll visit my uncle",
+     "vi": "tôi sẽ đến thăm chú tôi",
      "role": "verb"
-    },
-    {
-     "en": "my uncle",
-     "vi": "chú của tôi",
-     "role": "object"
-    },
-    {
-     "en": "next week",
-     "vi": "tuần tới",
-     "role": "adverbial"
     },
     {
      "en": "on Saturday",
      "vi": "vào thứ Bảy",
+     "role": "adverbial"
+    },
+    {
+     "en": "next week",
+     "vi": "tuần sau",
      "role": "adverbial"
     }
    ],
    "words": [
     {
      "en": "visit",
-     "vi": "thăm",
+     "vi": "đến thăm",
      "pos": "verb"
     },
     {
      "en": "uncle",
-     "vi": "chú, bác, cậu",
+     "vi": "chú, bác, cậu hoặc dượng",
      "pos": "noun"
     }
    ],
-   "note": "Không dùng giới từ trước next week, nhưng dùng on trước thứ cụ thể."
+   "note": "Next week không có giới từ đứng trước, còn cụm chỉ thứ dùng on Saturday."
   },
   {
    "en": "Did you call your sister last night at nine?",
-   "vi": "Bạn đã gọi cho chị gái hoặc em gái tối qua lúc chín giờ phải không?",
-   "accepted": [],
+   "vi": "Tối qua lúc chín giờ, bạn có gọi cho chị hoặc em gái mình không?",
+   "accepted": [
+    "Did you call your sister last night at nine o'clock?"
+   ],
    "tokens": [
     [
      "Did",
@@ -304,7 +309,9 @@
   {
    "en": "This morning, Dad made breakfast at seven.",
    "vi": "Sáng nay, bố đã làm bữa sáng lúc bảy giờ.",
-   "accepted": [],
+   "accepted": [
+    "This morning, Dad made breakfast at seven o'clock."
+   ],
    "tokens": [
     [
      "This",
@@ -374,7 +381,9 @@
   {
    "en": "Today, our English class starts at eight.",
    "vi": "Hôm nay, lớp tiếng Anh của chúng tôi bắt đầu lúc tám giờ.",
-   "accepted": [],
+   "accepted": [
+    "Today, our English class starts at eight o'clock."
+   ],
    "tokens": [
     [
      "Today",
@@ -443,8 +452,10 @@
   },
   {
    "en": "Tomorrow, the bus leaves at noon.",
-   "vi": "Ngày mai, xe buýt khởi hành lúc buổi trưa.",
-   "accepted": [],
+   "vi": "Ngày mai, xe buýt khởi hành lúc giữa trưa.",
+   "accepted": [
+    "Tomorrow, the bus leaves at midday."
+   ],
    "tokens": [
     [
      "Tomorrow",
@@ -489,7 +500,7 @@
     },
     {
      "en": "at noon",
-     "vi": "vào buổi trưa",
+     "vi": "lúc giữa trưa",
      "role": "adverbial"
     }
    ],
@@ -509,8 +520,10 @@
   },
   {
    "en": "Yesterday, Minh finished work at six.",
-   "vi": "Hôm qua, Minh đã kết thúc công việc lúc sáu giờ.",
-   "accepted": [],
+   "vi": "Hôm qua, Minh tan làm lúc sáu giờ.",
+   "accepted": [
+    "Yesterday, Minh finished work at six o'clock."
+   ],
    "tokens": [
     [
      "Yesterday",
@@ -545,7 +558,7 @@
     },
     {
      "en": "Minh finished",
-     "vi": "Minh đã kết thúc",
+     "vi": "Minh đã tan làm",
      "role": "verb"
     },
     {
@@ -647,7 +660,9 @@
    "en": "She doesn't take the train every day in winter.",
    "vi": "Cô ấy không đi tàu hỏa mỗi ngày vào mùa đông.",
    "accepted": [
-    "She does not take the train every day in winter."
+    "She does not take the train every day in winter.",
+    "She doesn't take the train every day in the winter.",
+    "She does not take the train every day in the winter."
    ],
    "tokens": [
     [
@@ -725,8 +740,10 @@
   },
   {
    "en": "Does your team meet every Tuesday at noon?",
-   "vi": "Đội của bạn có họp vào mỗi thứ Ba lúc buổi trưa không?",
-   "accepted": [],
+   "vi": "Đội của bạn có họp vào giữa trưa mỗi thứ Ba không?",
+   "accepted": [
+    "Does your team meet every Tuesday at midday?"
+   ],
    "tokens": [
     [
      "Does",
@@ -774,7 +791,7 @@
     },
     {
      "en": "at noon",
-     "vi": "vào buổi trưa",
+     "vi": "lúc giữa trưa",
      "role": "adverbial"
     }
    ],
@@ -795,7 +812,9 @@
   {
    "en": "We clean our kitchen every Saturday at ten.",
    "vi": "Chúng tôi dọn bếp mỗi thứ Bảy lúc mười giờ.",
-   "accepted": [],
+   "accepted": [
+    "We clean our kitchen every Saturday at ten o'clock."
+   ],
    "tokens": [
     [
      "We",
@@ -869,7 +888,11 @@
   {
    "en": "We watched a film last Sunday at eight.",
    "vi": "Chúng tôi đã xem một bộ phim vào Chủ nhật tuần trước lúc tám giờ.",
-   "accepted": [],
+   "accepted": [
+    "We watched a film last Sunday at eight o'clock.",
+    "We watched a movie last Sunday at eight.",
+    "We watched a movie last Sunday at eight o'clock."
+   ],
    "tokens": [
     [
      "We",
@@ -889,7 +912,7 @@
     ],
     [
      "last",
-     "adjective"
+     "determiner"
     ],
     [
      "Sunday",
@@ -943,11 +966,13 @@
   {
    "en": "Next year, Anna plans to study in Canada.",
    "vi": "Năm tới, Anna dự định học tập ở Canada.",
-   "accepted": [],
+   "accepted": [
+    "Next year, Anna is planning to study in Canada."
+   ],
    "tokens": [
     [
      "Next",
-     "adjective"
+     "determiner"
     ],
     [
      "year",
@@ -1012,7 +1037,9 @@
   {
    "en": "This afternoon, I have a doctor's appointment at three.",
    "vi": "Chiều nay, tôi có lịch hẹn với bác sĩ lúc ba giờ.",
-   "accepted": [],
+   "accepted": [
+    "This afternoon, I have a doctor's appointment at three o'clock."
+   ],
    "tokens": [
     [
      "This",
@@ -1162,14 +1189,14 @@
    "note": "Không dùng giới từ trước every summer; in the sea chỉ nơi chốn."
   },
   {
-   "en": "Tomorrow, Tom will send the photos in the morning.",
-   "vi": "Ngày mai, Tom sẽ gửi những bức ảnh vào buổi sáng.",
-   "accepted": [],
+   "en": "Tom will send the photos tomorrow morning.",
+   "vi": "Tom sẽ gửi những bức ảnh vào sáng mai.",
+   "accepted": [
+    "Tomorrow morning, Tom will send the photos.",
+    "Tom will send the pictures tomorrow morning.",
+    "Tomorrow morning, Tom will send the pictures."
+   ],
    "tokens": [
-    [
-     "Tomorrow",
-     "adverb"
-    ],
     [
      "Tom",
      "noun"
@@ -1191,12 +1218,8 @@
      "noun"
     ],
     [
-     "in",
-     "preposition"
-    ],
-    [
-     "the",
-     "determiner"
+     "tomorrow",
+     "adverb"
     ],
     [
      "morning",
@@ -1205,13 +1228,13 @@
    ],
    "chunks": [
     {
-     "en": "Tomorrow",
-     "vi": "Ngày mai",
-     "role": "adverbial"
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
     },
     {
-     "en": "Tom will send",
-     "vi": "Tom sẽ gửi",
+     "en": "will send",
+     "vi": "sẽ gửi",
      "role": "verb"
     },
     {
@@ -1220,8 +1243,8 @@
      "role": "object"
     },
     {
-     "en": "in the morning",
-     "vi": "vào buổi sáng",
+     "en": "tomorrow morning",
+     "vi": "sáng mai",
      "role": "adverbial"
     }
    ],
@@ -1237,12 +1260,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Tomorrow không cần giới từ đứng trước, nhưng dùng in trước buổi sáng."
+   "note": "Tomorrow morning là một cụm chỉ thời gian đứng trực tiếp trong câu, không thêm giới từ."
   },
   {
    "en": "Yesterday, my mother bought fresh food in the market.",
    "vi": "Hôm qua, mẹ tôi đã mua thực phẩm tươi ở chợ.",
-   "accepted": [],
+   "accepted": [
+    "Yesterday, my mother bought fresh food at the market."
+   ],
    "tokens": [
     [
      "Yesterday",
@@ -1383,74 +1408,72 @@
    "note": "Không dùng giới từ trước every morning; before work là một cụm giới từ riêng."
   },
   {
-   "en": "Last month, our office opened on Monday.",
-   "vi": "Tháng trước, văn phòng chúng tôi đã mở cửa vào thứ Hai.",
-   "accepted": [],
+   "en": "Last month, we had dance classes on Mondays.",
+   "vi": "Tháng trước, chúng tôi học nhảy vào các ngày thứ Hai.",
+   "accepted": [
+    "We had dance classes on Mondays last month.",
+    "Last month, we took dance classes on Mondays.",
+    "We took dance classes on Mondays last month."
+   ],
    "tokens": [
     [
      "Last",
-     "adjective"
+     "determiner"
     ],
     [
      "month",
      "noun"
     ],
     [
-     "our",
-     "determiner"
+     "we",
+     "pronoun"
     ],
     [
-     "office",
+     "had",
+     "verb"
+    ],
+    [
+     "dance",
      "noun"
     ],
     [
-     "opened",
-     "verb"
+     "classes",
+     "noun"
     ],
     [
      "on",
      "preposition"
     ],
     [
-     "Monday",
+     "Mondays",
      "noun"
     ]
    ],
    "chunks": [
     {
      "en": "Last month",
-     "vi": "Tháng trước",
+     "vi": "tháng trước",
      "role": "adverbial"
     },
     {
-     "en": "our office",
-     "vi": "văn phòng chúng tôi",
-     "role": "subject"
-    },
-    {
-     "en": "opened",
-     "vi": "đã mở cửa",
+     "en": "we had dance classes",
+     "vi": "chúng tôi học nhảy",
      "role": "verb"
     },
     {
-     "en": "on Monday",
-     "vi": "vào thứ Hai",
+     "en": "on Mondays",
+     "vi": "vào các ngày thứ Hai",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "office",
-     "vi": "văn phòng",
+     "en": "dance class",
+     "vi": "lớp học nhảy",
      "pos": "noun"
-    },
-    {
-     "en": "open",
-     "vi": "mở cửa",
-     "pos": "verb"
     }
    ],
-   "note": "Không dùng giới từ trước last month, nhưng dùng on trước thứ cụ thể."
+   "note": "Last month không cần giới từ, còn on Mondays chỉ một lịch lặp lại vào các ngày thứ Hai."
   },
   {
    "en": "This week, our teacher is giving a test on Friday.",
@@ -1511,7 +1534,7 @@
     },
     {
      "en": "is giving a test",
-     "vi": "đang tổ chức một bài kiểm tra",
+     "vi": "sẽ tổ chức một bài kiểm tra",
      "role": "verb"
     },
     {

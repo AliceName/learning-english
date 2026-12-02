@@ -1,13 +1,15 @@
 {
  "point": "a2-past-simple",
  "lesson": "did",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I didn't finish my homework before dinner.",
    "vi": "Tôi đã không hoàn thành bài tập về nhà trước bữa tối.",
-   "accepted": [],
+   "accepted": [
+    "I did not finish my homework before dinner."
+   ],
    "tokens": [
     [
      "I",
@@ -76,8 +78,14 @@
   },
   {
    "en": "Did Lan call her mother after work?",
-   "vi": "Lan đã gọi cho mẹ sau giờ làm phải không?",
-   "accepted": [],
+   "vi": "Lan có gọi cho mẹ sau giờ làm không?",
+   "accepted": [
+    "Did Lan phone her mother after work?",
+    "Did Lan phone her mum after work?",
+    "Did Lan phone her mom after work?",
+    "Did Lan call her mom after work?",
+    "Did Lan call her mum after work?"
+   ],
    "tokens": [
     [
      "Did",
@@ -110,14 +118,9 @@
    ],
    "chunks": [
     {
-     "en": "Did Lan call",
-     "vi": "Lan đã gọi phải không",
+     "en": "Did Lan call her mother",
+     "vi": "Lan có gọi cho mẹ mình không",
      "role": "question"
-    },
-    {
-     "en": "her mother",
-     "vi": "mẹ của cô ấy",
-     "role": "object"
     },
     {
      "en": "after work",
@@ -130,18 +133,13 @@
      "en": "call",
      "vi": "gọi điện",
      "pos": "verb"
-    },
-    {
-     "en": "mother",
-     "vi": "mẹ",
-     "pos": "noun"
     }
    ],
    "note": "Câu hỏi quá khứ dùng Did đứng trước chủ ngữ, sau đó là động từ nguyên mẫu call."
   },
   {
    "en": "Where did you put my blue jacket?",
-   "vi": "Bạn đã để chiếc áo khoác màu xanh của tôi ở đâu?",
+   "vi": "Bạn đã để chiếc áo khoác xanh dương của tôi ở đâu?",
    "accepted": [],
    "tokens": [
     [
@@ -181,7 +179,7 @@
     },
     {
      "en": "my blue jacket",
-     "vi": "chiếc áo khoác màu xanh của tôi",
+     "vi": "chiếc áo khoác xanh dương của tôi",
      "role": "object"
     }
    ],
@@ -202,7 +200,9 @@
   {
    "en": "We didn't take the bus to school yesterday.",
    "vi": "Hôm qua chúng tôi đã không đi xe buýt đến trường.",
-   "accepted": [],
+   "accepted": [
+    "We did not take the bus to school yesterday."
+   ],
    "tokens": [
     [
      "We",
@@ -275,8 +275,12 @@
   },
   {
    "en": "Did your sister enjoy the school trip?",
-   "vi": "Chị gái hoặc em gái của bạn đã thích chuyến đi của trường phải không?",
-   "accepted": [],
+   "vi": "Chị gái bạn có thích chuyến đi của trường không?",
+   "accepted": [
+    "Did your sister like the school trip?",
+    "Did your older sister enjoy the school trip?",
+    "Did your older sister like the school trip?"
+   ],
    "tokens": [
     [
      "Did",
@@ -310,7 +314,7 @@
    "chunks": [
     {
      "en": "Did your sister enjoy",
-     "vi": "Chị hoặc em gái bạn đã thích phải không",
+     "vi": "chị gái bạn có thích không",
      "role": "question"
     },
     {
@@ -336,7 +340,9 @@
   {
    "en": "Tom didn't bring his laptop to the meeting.",
    "vi": "Tom đã không mang máy tính xách tay đến cuộc họp.",
-   "accepted": [],
+   "accepted": [
+    "Tom did not bring his laptop to the meeting."
+   ],
    "tokens": [
     [
      "Tom",
@@ -409,7 +415,7 @@
   },
   {
    "en": "Why did Anna leave the office early?",
-   "vi": "Tại sao Anna đã rời văn phòng sớm?",
+   "vi": "Sao Anna lại rời văn phòng sớm vậy?",
    "accepted": [],
    "tokens": [
     [
@@ -475,7 +481,9 @@
   {
    "en": "My parents didn't buy any food at the market.",
    "vi": "Bố mẹ tôi đã không mua chút thức ăn nào ở chợ.",
-   "accepted": [],
+   "accepted": [
+    "My parents did not buy any food at the market."
+   ],
    "tokens": [
     [
      "My",
@@ -538,8 +546,8 @@
    ],
    "words": [
     {
-     "en": "parents",
-     "vi": "bố mẹ",
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
      "pos": "noun"
     },
     {
@@ -617,7 +625,9 @@
   {
    "en": "He didn't sleep well because of the noise.",
    "vi": "Anh ấy đã không ngủ ngon vì tiếng ồn.",
-   "accepted": [],
+   "accepted": [
+    "He did not sleep well because of the noise."
+   ],
    "tokens": [
     [
      "He",
@@ -690,7 +700,7 @@
   },
   {
    "en": "Did you remember to lock the front door?",
-   "vi": "Bạn đã nhớ khóa cửa trước phải không?",
+   "vi": "Bạn có nhớ khóa cửa trước lại không?",
    "accepted": [],
    "tokens": [
     [
@@ -729,17 +739,12 @@
    "chunks": [
     {
      "en": "Did you remember",
-     "vi": "Bạn đã nhớ phải không",
+     "vi": "bạn có nhớ không",
      "role": "question"
     },
     {
-     "en": "to lock",
-     "vi": "khóa",
-     "role": "object"
-    },
-    {
-     "en": "the front door",
-     "vi": "cửa trước",
+     "en": "to lock the front door",
+     "vi": "khóa cửa trước lại",
      "role": "object"
     }
    ],
@@ -760,7 +765,11 @@
   {
    "en": "The children didn't feed the chickens this morning.",
    "vi": "Sáng nay bọn trẻ đã không cho đàn gà ăn.",
-   "accepted": [],
+   "accepted": [
+    "The kids didn't feed the chickens this morning.",
+    "The children did not feed the chickens this morning.",
+    "The kids did not feed the chickens this morning."
+   ],
    "tokens": [
     [
      "The",
@@ -819,7 +828,7 @@
    ],
    "words": [
     {
-     "en": "children",
+     "en": "child",
      "vi": "trẻ em",
      "pos": "noun"
     },
@@ -834,7 +843,9 @@
   {
    "en": "How did Minh fix the broken computer?",
    "vi": "Minh đã sửa chiếc máy tính bị hỏng bằng cách nào?",
-   "accepted": [],
+   "accepted": [
+    "How did Minh repair the broken computer?"
+   ],
    "tokens": [
     [
      "How",
@@ -894,7 +905,11 @@
   {
    "en": "I didn't feel hungry after the long journey.",
    "vi": "Tôi đã không cảm thấy đói sau chuyến đi dài.",
-   "accepted": [],
+   "accepted": [
+    "I didn't feel hungry after the long trip.",
+    "I did not feel hungry after the long trip.",
+    "I did not feel hungry after the long journey."
+   ],
    "tokens": [
     [
      "I",
@@ -967,8 +982,10 @@
   },
   {
    "en": "Did the doctor give you any medicine?",
-   "vi": "Bác sĩ đã cho bạn loại thuốc nào phải không?",
-   "accepted": [],
+   "vi": "Bác sĩ có cho bạn chút thuốc nào không?",
+   "accepted": [
+    "Did the doctor give you any medication?"
+   ],
    "tokens": [
     [
      "Did",
@@ -1002,7 +1019,7 @@
    "chunks": [
     {
      "en": "Did the doctor give",
-     "vi": "Bác sĩ đã đưa cho phải không",
+     "vi": "bác sĩ có cho không",
      "role": "question"
     },
     {
@@ -1012,7 +1029,7 @@
     },
     {
      "en": "any medicine",
-     "vi": "loại thuốc nào",
+     "vi": "chút thuốc nào",
      "role": "object"
     }
    ],
@@ -1033,7 +1050,9 @@
   {
    "en": "Sarah didn't send the email to her manager.",
    "vi": "Sarah đã không gửi email cho người quản lý của cô ấy.",
-   "accepted": [],
+   "accepted": [
+    "Sarah did not send the email to her manager."
+   ],
    "tokens": [
     [
      "Sarah",
@@ -1107,7 +1126,10 @@
   {
    "en": "Who did you meet at the train station?",
    "vi": "Bạn đã gặp ai ở nhà ga?",
-   "accepted": [],
+   "accepted": [
+    "Whom did you meet at the train station?",
+    "Who did you meet at the railway station?"
+   ],
    "tokens": [
     [
      "Who",
@@ -1171,7 +1193,9 @@
   {
    "en": "Our teacher didn't explain the difficult question clearly.",
    "vi": "Giáo viên của chúng tôi đã không giải thích câu hỏi khó một cách rõ ràng.",
-   "accepted": [],
+   "accepted": [
+    "Our teacher did not explain the difficult question clearly."
+   ],
    "tokens": [
     [
      "Our",
@@ -1244,8 +1268,10 @@
   },
   {
    "en": "Which train did they catch to the airport?",
-   "vi": "Họ đã bắt chuyến tàu nào để đến sân bay?",
-   "accepted": [],
+   "vi": "Họ đã đi chuyến tàu nào đến sân bay?",
+   "accepted": [
+    "Which train did they take to the airport?"
+   ],
    "tokens": [
     [
      "Which",
@@ -1288,7 +1314,7 @@
     },
     {
      "en": "did they catch",
-     "vi": "họ đã bắt",
+     "vi": "họ đã bắt chuyến",
      "role": "verb"
     },
     {
@@ -1314,7 +1340,11 @@
   {
    "en": "We didn't spend much money on our holiday.",
    "vi": "Chúng tôi đã không tiêu nhiều tiền trong kỳ nghỉ của mình.",
-   "accepted": [],
+   "accepted": [
+    "We didn't spend much money on our vacation.",
+    "We did not spend much money on our vacation.",
+    "We did not spend much money on our holiday."
+   ],
    "tokens": [
     [
      "We",
@@ -1387,8 +1417,12 @@
   },
   {
    "en": "Did your brother write a message about the problem?",
-   "vi": "Anh trai hoặc em trai của bạn đã viết tin nhắn về vấn đề đó phải không?",
-   "accepted": [],
+   "vi": "Anh trai bạn có viết tin nhắn về vấn đề đó không?",
+   "accepted": [
+    "Did your brother write a text about the problem?",
+    "Did your older brother write a message about the problem?",
+    "Did your older brother write a text about the problem?"
+   ],
    "tokens": [
     [
      "Did",
@@ -1430,7 +1464,7 @@
    "chunks": [
     {
      "en": "Did your brother write",
-     "vi": "Anh hoặc em trai bạn đã viết phải không",
+     "vi": "anh trai bạn có viết không",
      "role": "question"
     },
     {

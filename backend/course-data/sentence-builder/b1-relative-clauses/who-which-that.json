@@ -1,13 +1,15 @@
 {
  "point": "b1-relative-clauses",
  "lesson": "who-which-that",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The nurse who works nights lives near my school.",
    "vi": "Y tá làm ca đêm sống gần trường học của tôi.",
-   "accepted": [],
+   "accepted": [
+    "The nurse that works nights lives near my school."
+   ],
    "tokens": [
     [
      "The",
@@ -73,9 +75,13 @@
    "note": "Who thay cho danh từ chỉ người và làm chủ ngữ trong mệnh đề quan hệ."
   },
   {
-   "en": "I thanked the neighbour who carried my bags upstairs.",
-   "vi": "Tôi cảm ơn người hàng xóm đã mang hành lý của tôi lên tầng trên.",
-   "accepted": [],
+   "en": "I thanked the guest who carried my bags upstairs.",
+   "vi": "Tôi cảm ơn vị khách đã xách túi giúp tôi lên tầng trên.",
+   "accepted": [
+    "I thanked the guest that carried my bags upstairs.",
+    "I thanked the guest who carried my bags up the stairs.",
+    "I thanked the guest that carried my bags up the stairs."
+   ],
    "tokens": [
     [
      "I",
@@ -90,7 +96,7 @@
      "determiner"
     ],
     [
-     "neighbour",
+     "guest",
      "noun"
     ],
     [
@@ -116,34 +122,41 @@
    ],
    "chunks": [
     {
-     "en": "I thanked",
-     "vi": "tôi đã cảm ơn",
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "thanked the guest",
+     "vi": "cảm ơn vị khách",
      "role": "verb"
     },
     {
-     "en": "the neighbour who carried my bags",
-     "vi": "người hàng xóm đã mang hành lý của tôi",
-     "role": "object"
+     "en": "who carried my bags upstairs",
+     "vi": "đã xách túi giúp tôi lên tầng trên",
+     "role": "complement"
     }
    ],
    "words": [
     {
-     "en": "neighbour",
-     "vi": "hàng xóm",
-     "pos": "noun"
+     "en": "carry",
+     "vi": "xách, mang",
+     "pos": "verb"
     },
     {
      "en": "upstairs",
-     "vi": "ở tầng trên",
+     "vi": "lên tầng trên",
      "pos": "adverb"
     }
    ],
-   "note": "Who thay cho người hàng xóm và làm chủ ngữ của mệnh đề quan hệ."
+   "note": "Who làm chủ ngữ trong mệnh đề quan hệ xác định; có thể dùng that và cần giữ đại từ quan hệ."
   },
   {
    "en": "The student who sits beside me speaks three languages.",
    "vi": "Học sinh ngồi bên cạnh tôi nói được ba ngôn ngữ.",
-   "accepted": [],
+   "accepted": [
+    "The student that sits beside me speaks three languages."
+   ],
    "tokens": [
     [
      "The",
@@ -216,7 +229,9 @@
   {
    "en": "Our manager praised the team that finished the project early.",
    "vi": "Quản lý của chúng tôi khen ngợi đội đã hoàn thành dự án sớm.",
-   "accepted": [],
+   "accepted": [
+    "Our manager praised the team which finished the project early."
+   ],
    "tokens": [
     [
      "Our",
@@ -293,7 +308,9 @@
   {
    "en": "The app which tracks my spending sends weekly reports.",
    "vi": "Ứng dụng theo dõi chi tiêu của tôi gửi báo cáo hằng tuần.",
-   "accepted": [],
+   "accepted": [
+    "The app that tracks my spending sends weekly reports."
+   ],
    "tokens": [
     [
      "The",
@@ -366,7 +383,9 @@
   {
    "en": "We need a charger that works with this tablet.",
    "vi": "Chúng tôi cần một bộ sạc hoạt động được với máy tính bảng này.",
-   "accepted": [],
+   "accepted": [
+    "We need a charger which works with this tablet."
+   ],
    "tokens": [
     [
      "We",
@@ -439,7 +458,9 @@
   {
    "en": "The dog which follows my brother everywhere is very friendly.",
    "vi": "Con chó luôn đi theo anh trai tôi khắp nơi rất thân thiện.",
-   "accepted": [],
+   "accepted": [
+    "The dog that follows my brother everywhere is very friendly."
+   ],
    "tokens": [
     [
      "The",
@@ -515,8 +536,12 @@
   },
   {
    "en": "The woman who I met at reception was very helpful.",
-   "vi": "Người phụ nữ mà tôi đã gặp ở quầy lễ tân rất nhiệt tình giúp đỡ.",
-   "accepted": [],
+   "vi": "Người phụ nữ mà tôi gặp ở quầy lễ tân đã giúp đỡ tôi rất nhiệt tình.",
+   "accepted": [
+    "The woman whom I met at reception was very helpful.",
+    "The woman that I met at reception was very helpful.",
+    "The woman I met at reception was very helpful."
+   ],
    "tokens": [
     [
      "The",
@@ -568,7 +593,7 @@
     {
      "en": "who I met",
      "vi": "người mà tôi đã gặp",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "at reception",
@@ -598,7 +623,11 @@
   {
    "en": "Have you called the doctor I recommended?",
    "vi": "Bạn đã gọi cho bác sĩ mà tôi giới thiệu chưa?",
-   "accepted": [],
+   "accepted": [
+    "Have you called the doctor who I recommended?",
+    "Have you called the doctor whom I recommended?",
+    "Have you called the doctor that I recommended?"
+   ],
    "tokens": [
     [
      "Have",
@@ -658,7 +687,13 @@
   {
    "en": "The film which we watched on Friday made everyone laugh.",
    "vi": "Bộ phim mà chúng tôi đã xem vào thứ Sáu khiến mọi người bật cười.",
-   "accepted": [],
+   "accepted": [
+    "The film that we watched on Friday made everyone laugh.",
+    "The film we watched on Friday made everyone laugh.",
+    "The movie which we watched on Friday made everyone laugh.",
+    "The movie that we watched on Friday made everyone laugh.",
+    "The movie we watched on Friday made everyone laugh."
+   ],
    "tokens": [
     [
      "The",
@@ -710,7 +745,7 @@
     {
      "en": "which we watched",
      "vi": "bộ phim mà chúng tôi đã xem",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "on Friday",
@@ -739,8 +774,11 @@
   },
   {
    "en": "Minh repaired the bicycle that his cousin gave him.",
-   "vi": "Minh đã sửa chiếc xe đạp mà anh họ tặng cậu ấy.",
-   "accepted": [],
+   "vi": "Minh đã sửa chiếc xe đạp mà người anh em họ tặng cậu ấy.",
+   "accepted": [
+    "Minh repaired the bicycle which his cousin gave him.",
+    "Minh repaired the bicycle his cousin gave him."
+   ],
    "tokens": [
     [
      "Minh",
@@ -793,7 +831,7 @@
     {
      "en": "that his cousin gave him",
      "vi": "mà anh họ đã tặng cậu ấy",
-     "role": "connector"
+     "role": "complement"
     }
    ],
    "words": [
@@ -813,7 +851,10 @@
   {
    "en": "This is the jacket I bought during our trip.",
    "vi": "Đây là chiếc áo khoác mà tôi đã mua trong chuyến đi của chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "This is the jacket that I bought during our trip.",
+    "This is the jacket which I bought during our trip."
+   ],
    "tokens": [
     [
      "This",
@@ -886,7 +927,10 @@
   {
    "en": "The recipe that Anna shared with me uses fresh herbs.",
    "vi": "Công thức nấu ăn mà Anna chia sẻ với tôi sử dụng các loại rau thơm tươi.",
-   "accepted": [],
+   "accepted": [
+    "The recipe which Anna shared with me uses fresh herbs.",
+    "The recipe Anna shared with me uses fresh herbs."
+   ],
    "tokens": [
     [
      "The",
@@ -938,7 +982,7 @@
     {
      "en": "that Anna shared with me",
      "vi": "mà Anna đã chia sẻ với tôi",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "uses fresh herbs",
@@ -963,7 +1007,13 @@
   {
    "en": "I can't find the email which you sent yesterday.",
    "vi": "Tôi không thể tìm thấy email mà bạn đã gửi hôm qua.",
-   "accepted": [],
+   "accepted": [
+    "I can't find the email that you sent yesterday.",
+    "I can't find the email you sent yesterday.",
+    "I cannot find the email which you sent yesterday.",
+    "I cannot find the email that you sent yesterday.",
+    "I cannot find the email you sent yesterday."
+   ],
    "tokens": [
     [
      "I",
@@ -971,7 +1021,7 @@
     ],
     [
      "can't",
-     "auxiliary"
+     "modal"
     ],
     [
      "find",
@@ -1016,7 +1066,7 @@
     {
      "en": "which you sent",
      "vi": "mà bạn đã gửi",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "yesterday",
@@ -1029,11 +1079,6 @@
      "en": "email",
      "vi": "thư điện tử",
      "pos": "noun"
-    },
-    {
-     "en": "find",
-     "vi": "tìm thấy",
-     "pos": "verb"
     }
    ],
    "note": "Which làm tân ngữ của sent nên có thể được lược bỏ trong mệnh đề quan hệ xác định."
@@ -1041,7 +1086,10 @@
   {
    "en": "The hotel that we chose was close to the beach.",
    "vi": "Khách sạn mà chúng tôi đã chọn nằm gần bãi biển.",
-   "accepted": [],
+   "accepted": [
+    "The hotel which we chose was close to the beach.",
+    "The hotel we chose was close to the beach."
+   ],
    "tokens": [
     [
      "The",
@@ -1093,7 +1141,7 @@
     {
      "en": "that we chose",
      "vi": "mà chúng tôi đã chọn",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "was close",
@@ -1123,7 +1171,11 @@
   {
    "en": "The coach who our school hired teaches swimming.",
    "vi": "Huấn luyện viên mà trường chúng tôi đã thuê dạy bơi.",
-   "accepted": [],
+   "accepted": [
+    "The coach whom our school hired teaches swimming.",
+    "The coach that our school hired teaches swimming.",
+    "The coach our school hired teaches swimming."
+   ],
    "tokens": [
     [
      "The",
@@ -1167,7 +1219,7 @@
     {
      "en": "who our school hired",
      "vi": "người mà trường chúng tôi đã thuê",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "teaches swimming",
@@ -1191,8 +1243,10 @@
   },
   {
    "en": "Did you meet the engineer who designed this bridge?",
-   "vi": "Bạn đã gặp kỹ sư thiết kế cây cầu này chưa?",
-   "accepted": [],
+   "vi": "Bạn có gặp kỹ sư đã thiết kế cây cầu này không?",
+   "accepted": [
+    "Did you meet the engineer that designed this bridge?"
+   ],
    "tokens": [
     [
      "Did",
@@ -1260,12 +1314,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Who thay cho người và làm chủ ngữ của designed trong mệnh đề quan hệ."
+   "note": "Who làm chủ ngữ của designed trong mệnh đề xác định chỉ người; có thể dùng that nhưng không được lược bỏ."
   },
   {
    "en": "The laptop which stopped working belongs to my sister.",
    "vi": "Chiếc máy tính xách tay đã ngừng hoạt động thuộc về chị gái tôi.",
-   "accepted": [],
+   "accepted": [
+    "The laptop that stopped working belongs to my sister."
+   ],
    "tokens": [
     [
      "The",
@@ -1338,7 +1394,13 @@
   {
    "en": "The photos that Tom took at the wedding look beautiful.",
    "vi": "Những bức ảnh mà Tom chụp tại đám cưới trông rất đẹp.",
-   "accepted": [],
+   "accepted": [
+    "The photos which Tom took at the wedding look beautiful.",
+    "The photos Tom took at the wedding look beautiful.",
+    "The photographs that Tom took at the wedding look beautiful.",
+    "The photographs which Tom took at the wedding look beautiful.",
+    "The photographs Tom took at the wedding look beautiful."
+   ],
    "tokens": [
     [
      "The",
@@ -1390,7 +1452,7 @@
     {
      "en": "that Tom took",
      "vi": "mà Tom đã chụp",
-     "role": "connector"
+     "role": "complement"
     },
     {
      "en": "at the wedding",
@@ -1420,7 +1482,10 @@
   {
    "en": "Is this the book you told me about?",
    "vi": "Đây có phải là cuốn sách mà bạn đã kể cho tôi nghe không?",
-   "accepted": [],
+   "accepted": [
+    "Is this the book that you told me about?",
+    "Is this the book which you told me about?"
+   ],
    "tokens": [
     [
      "Is",
@@ -1469,13 +1534,8 @@
    ],
    "words": [
     {
-     "en": "book",
-     "vi": "cuốn sách",
-     "pos": "noun"
-    },
-    {
-     "en": "tell",
-     "vi": "kể",
+     "en": "tell someone about",
+     "vi": "kể cho ai đó nghe về",
      "pos": "verb"
     }
    ],

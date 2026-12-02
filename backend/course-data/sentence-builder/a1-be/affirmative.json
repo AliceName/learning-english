@@ -1,19 +1,21 @@
 {
  "point": "a1-be",
  "lesson": "affirmative",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I'm a new student in this class.",
    "vi": "Tôi là học sinh mới trong lớp này.",
    "accepted": [
-    "I am a new student in this class."
+    "I am a new student in this class.",
+    "I am a new pupil in this class.",
+    "I'm a new pupil in this class."
    ],
    "tokens": [
     [
      "I'm",
-     "pronoun"
+     "verb"
     ],
     [
      "a",
@@ -80,7 +82,7 @@
    "tokens": [
     [
      "You're",
-     "pronoun"
+     "verb"
     ],
     [
      "very",
@@ -102,7 +104,7 @@
    "chunks": [
     {
      "en": "You're",
-     "vi": "bạn thì",
+     "vi": "bạn",
      "role": "verb"
     },
     {
@@ -132,14 +134,14 @@
   },
   {
    "en": "He's a nurse at the local hospital.",
-   "vi": "Anh ấy là y tá tại bệnh viện địa phương.",
+   "vi": "Anh ấy là y tá ở bệnh viện địa phương.",
    "accepted": [
     "He is a nurse at the local hospital."
    ],
    "tokens": [
     [
      "He's",
-     "pronoun"
+     "verb"
     ],
     [
      "a",
@@ -206,7 +208,7 @@
    "tokens": [
     [
      "She's",
-     "pronoun"
+     "verb"
     ],
     [
      "from",
@@ -240,7 +242,7 @@
    "chunks": [
     {
      "en": "She's",
-     "vi": "cô ấy thì",
+     "vi": "cô ấy",
      "role": "verb"
     },
     {
@@ -277,7 +279,7 @@
    "tokens": [
     [
      "It's",
-     "pronoun"
+     "verb"
     ],
     [
      "quite",
@@ -307,7 +309,7 @@
    "chunks": [
     {
      "en": "It's",
-     "vi": "trời thì",
+     "vi": "trời",
      "role": "verb"
     },
     {
@@ -349,7 +351,7 @@
    "tokens": [
     [
      "We're",
-     "pronoun"
+     "verb"
     ],
     [
      "ready",
@@ -375,7 +377,7 @@
    "chunks": [
     {
      "en": "We're",
-     "vi": "chúng tôi thì",
+     "vi": "chúng tôi",
      "role": "verb"
     },
     {
@@ -405,14 +407,16 @@
   },
   {
    "en": "They're happy with their new apartment.",
-   "vi": "Họ rất vui với căn hộ mới của mình.",
+   "vi": "Họ hài lòng với căn hộ mới của mình.",
    "accepted": [
-    "They are happy with their new apartment."
+    "They are happy with their new apartment.",
+    "They're happy with their new flat.",
+    "They are happy with their new flat."
    ],
    "tokens": [
     [
      "They're",
-     "pronoun"
+     "verb"
     ],
     [
      "happy",
@@ -438,12 +442,12 @@
    "chunks": [
     {
      "en": "They're",
-     "vi": "họ thì",
+     "vi": "họ",
      "role": "verb"
     },
     {
      "en": "happy",
-     "vi": "vui vẻ",
+     "vi": "hài lòng",
      "role": "complement"
     },
     {
@@ -455,7 +459,7 @@
    "words": [
     {
      "en": "happy",
-     "vi": "vui vẻ",
+     "vi": "hài lòng",
      "pos": "adjective"
     },
     {
@@ -469,7 +473,11 @@
   {
    "en": "My older brother is a bus driver.",
    "vi": "Anh trai tôi là tài xế xe buýt.",
-   "accepted": [],
+   "accepted": [
+    "My older brother's a bus driver.",
+    "My elder brother is a bus driver.",
+    "My elder brother's a bus driver."
+   ],
    "tokens": [
     [
      "My",
@@ -485,7 +493,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "a",
@@ -546,7 +554,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "both",
@@ -591,7 +599,9 @@
   {
    "en": "The coffee in this cup is still hot.",
    "vi": "Cà phê trong chiếc cốc này vẫn còn nóng.",
-   "accepted": [],
+   "accepted": [
+    "The coffee in this cup's still hot."
+   ],
    "tokens": [
     [
      "The",
@@ -615,7 +625,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "still",
@@ -628,19 +638,19 @@
    ],
    "chunks": [
     {
-     "en": "The coffee",
-     "vi": "cà phê",
+     "en": "The coffee in this cup",
+     "vi": "cà phê trong chiếc cốc này",
      "role": "subject"
     },
     {
-     "en": "in this cup",
-     "vi": "trong chiếc cốc này",
-     "role": "adverbial"
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
     },
     {
-     "en": "is still hot",
+     "en": "still hot",
      "vi": "vẫn còn nóng",
-     "role": "verb"
+     "role": "complement"
     }
    ],
    "words": [
@@ -660,7 +670,9 @@
   {
    "en": "Our classroom is on the second floor.",
    "vi": "Phòng học của chúng tôi ở tầng hai.",
-   "accepted": [],
+   "accepted": [
+    "Our classroom's on the second floor."
+   ],
    "tokens": [
     [
      "Our",
@@ -672,7 +684,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "on",
@@ -699,7 +711,7 @@
     },
     {
      "en": "is",
-     "vi": "thì ở",
+     "vi": "ở",
      "role": "verb"
     },
     {
@@ -725,7 +737,11 @@
   {
    "en": "The children are outside with their grandmother.",
    "vi": "Những đứa trẻ đang ở bên ngoài cùng bà của chúng.",
-   "accepted": [],
+   "accepted": [
+    "The kids are outside with their grandmother.",
+    "The children are outside with their grandma.",
+    "The kids are outside with their grandma."
+   ],
    "tokens": [
     [
      "The",
@@ -737,7 +753,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "outside",
@@ -780,8 +796,8 @@
    ],
    "words": [
     {
-     "en": "children",
-     "vi": "những đứa trẻ",
+     "en": "child",
+     "vi": "đứa trẻ",
      "pos": "noun"
     },
     {
@@ -795,7 +811,11 @@
   {
    "en": "Anna is twenty years old this year.",
    "vi": "Năm nay Anna hai mươi tuổi.",
-   "accepted": [],
+   "accepted": [
+    "Anna is twenty this year.",
+    "Anna's twenty years old this year.",
+    "Anna's twenty this year."
+   ],
    "tokens": [
     [
      "Anna",
@@ -803,7 +823,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "twenty",
@@ -845,22 +865,19 @@
    ],
    "words": [
     {
-     "en": "twenty",
-     "vi": "hai mươi",
-     "pos": "numeral"
-    },
-    {
-     "en": "old",
-     "vi": "tuổi",
-     "pos": "adjective"
+     "en": "year",
+     "vi": "năm",
+     "pos": "noun"
     }
    ],
    "note": "Khi nói về tuổi, dùng is trước số tuổi với chủ ngữ số ít như Anna."
   },
   {
    "en": "These shoes are too small for me.",
-   "vi": "Đôi giày này quá nhỏ đối với tôi.",
-   "accepted": [],
+   "vi": "Đôi giày này chật quá đối với tôi.",
+   "accepted": [
+    "These shoes are too tight for me."
+   ],
    "tokens": [
     [
      "These",
@@ -872,7 +889,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "too",
@@ -894,7 +911,7 @@
    "chunks": [
     {
      "en": "These shoes",
-     "vi": "những đôi giày này",
+     "vi": "đôi giày này",
      "role": "subject"
     },
     {
@@ -904,7 +921,7 @@
     },
     {
      "en": "too small",
-     "vi": "quá nhỏ",
+     "vi": "chật quá",
      "role": "complement"
     },
     {
@@ -930,7 +947,13 @@
   {
    "en": "My phone is in my bedroom.",
    "vi": "Điện thoại của tôi ở trong phòng ngủ.",
-   "accepted": [],
+   "accepted": [
+    "My phone's in my bedroom.",
+    "My mobile phone is in my bedroom.",
+    "My cell phone is in my bedroom.",
+    "My mobile phone's in my bedroom.",
+    "My cell phone's in my bedroom."
+   ],
    "tokens": [
     [
      "My",
@@ -942,7 +965,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "in",
@@ -965,7 +988,7 @@
     },
     {
      "en": "is",
-     "vi": "thì ở",
+     "vi": "ở",
      "role": "verb"
     },
     {
@@ -989,10 +1012,14 @@
    "note": "My phone là chủ ngữ số ít nên dùng is khi nói về vị trí."
   },
   {
-   "en": "We are neighbors in this quiet street.",
+   "en": "We are neighbors on this quiet street.",
    "vi": "Chúng tôi là hàng xóm trên con phố yên tĩnh này.",
    "accepted": [
-    "We're neighbors in this quiet street."
+    "We're neighbors on this quiet street.",
+    "We are neighbours in this quiet street.",
+    "We're neighbours in this quiet street.",
+    "We are neighbours on this quiet street.",
+    "We're neighbours on this quiet street."
    ],
    "tokens": [
     [
@@ -1001,14 +1028,14 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "neighbors",
      "noun"
     ],
     [
-     "in",
+     "on",
      "preposition"
     ],
     [
@@ -1032,11 +1059,11 @@
     },
     {
      "en": "neighbors",
-     "vi": "những người hàng xóm",
+     "vi": "hàng xóm",
      "role": "complement"
     },
     {
-     "en": "in this quiet street",
+     "en": "on this quiet street",
      "vi": "trên con phố yên tĩnh này",
      "role": "adverbial"
     }
@@ -1053,12 +1080,14 @@
      "pos": "adjective"
     }
    ],
-   "note": "We đi với are; We're là dạng rút gọn tương ứng của we are."
+   "note": "Dùng are với we và có thể gộp thành We're trong câu khẳng định."
   },
   {
    "en": "The airport is quite far from our hotel.",
    "vi": "Sân bay cách khách sạn của chúng tôi khá xa.",
-   "accepted": [],
+   "accepted": [
+    "The airport's quite far from our hotel."
+   ],
    "tokens": [
     [
      "The",
@@ -1070,7 +1099,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "quite",
@@ -1101,12 +1130,12 @@
     },
     {
      "en": "is quite far",
-     "vi": "thì khá xa",
+     "vi": "khá xa",
      "role": "verb"
     },
     {
      "en": "from our hotel",
-     "vi": "so với khách sạn của chúng tôi",
+     "vi": "cách khách sạn của chúng tôi",
      "role": "complement"
     }
    ],
@@ -1127,7 +1156,9 @@
   {
    "en": "Their new neighbors are from Australia.",
    "vi": "Những người hàng xóm mới của họ đến từ Úc.",
-   "accepted": [],
+   "accepted": [
+    "Their new neighbours are from Australia."
+   ],
    "tokens": [
     [
      "Their",
@@ -1143,7 +1174,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "from",
@@ -1176,19 +1207,16 @@
      "en": "neighbor",
      "vi": "hàng xóm",
      "pos": "noun"
-    },
-    {
-     "en": "Australia",
-     "vi": "nước Úc",
-     "pos": "noun"
     }
    ],
    "note": "Their new neighbors là chủ ngữ số nhiều nên dùng are để nói về quốc tịch hoặc quê quán."
   },
   {
    "en": "This soup is perfect for a cold evening.",
-   "vi": "Món súp này rất phù hợp cho một buổi tối lạnh.",
-   "accepted": [],
+   "vi": "Món súp này rất hợp cho một buổi tối lạnh.",
+   "accepted": [
+    "This soup's perfect for a cold evening."
+   ],
    "tokens": [
     [
      "This",
@@ -1200,7 +1228,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "perfect",
@@ -1273,7 +1301,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "good",
@@ -1316,13 +1344,8 @@
    ],
    "words": [
     {
-     "en": "friend",
-     "vi": "bạn bè",
-     "pos": "noun"
-    },
-    {
-     "en": "school",
-     "vi": "trường học",
+     "en": "good friend",
+     "vi": "bạn thân thiết",
      "pos": "noun"
     }
    ],
@@ -1343,7 +1366,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "very",

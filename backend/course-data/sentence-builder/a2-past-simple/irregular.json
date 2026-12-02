@@ -1,8 +1,8 @@
 {
  "point": "a2-past-simple",
  "lesson": "irregular",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "My sister went to the library after lunch.",
@@ -61,11 +61,6 @@
    ],
    "words": [
     {
-     "en": "sister",
-     "vi": "chị/em gái",
-     "pos": "noun"
-    },
-    {
      "en": "library",
      "vi": "thư viện",
      "pos": "noun"
@@ -75,7 +70,7 @@
   },
   {
    "en": "We saw a small deer near the river.",
-   "vi": "Chúng tôi đã nhìn thấy một con hươu nhỏ gần bờ sông.",
+   "vi": "Chúng tôi đã nhìn thấy một con hươu nhỏ gần dòng sông.",
    "accepted": [],
    "tokens": [
     [
@@ -124,7 +119,7 @@
     },
     {
      "en": "near the river",
-     "vi": "gần bờ sông",
+     "vi": "gần dòng sông",
      "role": "adverbial"
     }
    ],
@@ -282,7 +277,7 @@
   },
   {
    "en": "Minh made breakfast before his morning class.",
-   "vi": "Minh đã chuẩn bị bữa sáng trước buổi học sáng.",
+   "vi": "Minh đã chuẩn bị bữa sáng trước buổi học sáng của mình.",
    "accepted": [],
    "tokens": [
     [
@@ -307,7 +302,7 @@
     ],
     [
      "morning",
-     "adjective"
+     "noun"
     ],
     [
      "class",
@@ -348,7 +343,9 @@
   {
    "en": "I took my little brother to the dentist yesterday.",
    "vi": "Hôm qua tôi đã đưa em trai đến nha sĩ.",
-   "accepted": [],
+   "accepted": [
+    "I took my younger brother to the dentist yesterday."
+   ],
    "tokens": [
     [
      "I",
@@ -414,11 +411,6 @@
      "en": "dentist",
      "vi": "nha sĩ",
      "pos": "noun"
-    },
-    {
-     "en": "little",
-     "vi": "nhỏ",
-     "pos": "adjective"
     }
    ],
    "note": "Take có dạng quá khứ bất quy tắc là took, không thêm đuôi -ed."
@@ -490,7 +482,7 @@
   },
   {
    "en": "Anna came home with two heavy bags.",
-   "vi": "Anna đã về nhà với hai chiếc túi nặng.",
+   "vi": "Anna đã mang hai chiếc túi nặng về nhà.",
    "accepted": [],
    "tokens": [
     [
@@ -535,7 +527,7 @@
     },
     {
      "en": "with two heavy bags",
-     "vi": "với hai chiếc túi nặng",
+     "vi": "mang theo hai chiếc túi nặng",
      "role": "adverbial"
     }
    ],
@@ -554,8 +546,8 @@
    "note": "Come là động từ bất quy tắc, có dạng quá khứ là came."
   },
   {
-   "en": "They ate hot soup on the cold evening.",
-   "vi": "Họ đã ăn súp nóng vào buổi tối lạnh giá hôm đó.",
+   "en": "They ate hot soup on that cold evening.",
+   "vi": "Họ đã ăn súp nóng vào buổi tối lạnh hôm đó.",
    "accepted": [],
    "tokens": [
     [
@@ -579,7 +571,7 @@
      "preposition"
     ],
     [
-     "the",
+     "that",
      "determiner"
     ],
     [
@@ -603,8 +595,8 @@
      "role": "verb"
     },
     {
-     "en": "on the cold evening",
-     "vi": "vào buổi tối lạnh giá hôm đó",
+     "en": "on that cold evening",
+     "vi": "vào buổi tối lạnh hôm đó",
      "role": "adverbial"
     }
    ],
@@ -624,7 +616,7 @@
   },
   {
    "en": "Tom wrote a short note to his coach.",
-   "vi": "Tom đã viết một mẩu ghi chú ngắn cho huấn luyện viên của mình.",
+   "vi": "Tom đã viết một lời nhắn ngắn cho huấn luyện viên của mình.",
    "accepted": [],
    "tokens": [
     [
@@ -668,7 +660,7 @@
     },
     {
      "en": "wrote a short note",
-     "vi": "đã viết một mẩu ghi chú ngắn",
+     "vi": "đã viết một lời nhắn ngắn",
      "role": "verb"
     },
     {
@@ -680,7 +672,7 @@
    "words": [
     {
      "en": "note",
-     "vi": "mẩu ghi chú",
+     "vi": "lời nhắn",
      "pos": "noun"
     },
     {
@@ -694,7 +686,10 @@
   {
    "en": "My cousins went camping beside a quiet lake.",
    "vi": "Các anh chị em họ của tôi đã đi cắm trại bên một hồ nước yên tĩnh.",
-   "accepted": [],
+   "accepted": [
+    "My cousins went camping by a quiet lake.",
+    "My cousins went camping next to a quiet lake."
+   ],
    "tokens": [
     [
      "My",
@@ -710,7 +705,7 @@
     ],
     [
      "camping",
-     "noun"
+     "verb"
     ],
     [
      "beside",
@@ -763,7 +758,9 @@
   {
    "en": "Our neighbours saw a fox behind their house.",
    "vi": "Những người hàng xóm của chúng tôi đã nhìn thấy một con cáo phía sau nhà họ.",
-   "accepted": [],
+   "accepted": [
+    "Our neighbors saw a fox behind their house."
+   ],
    "tokens": [
     [
      "Our",
@@ -831,7 +828,7 @@
   },
   {
    "en": "My aunt bought a warm coat for winter.",
-   "vi": "Dì tôi đã mua một chiếc áo khoác ấm cho mùa đông.",
+   "vi": "Dì tôi đã mua một chiếc áo khoác ấm để mặc vào mùa đông.",
    "accepted": [],
    "tokens": [
     [
@@ -880,7 +877,7 @@
     },
     {
      "en": "for winter",
-     "vi": "cho mùa đông",
+     "vi": "để mặc vào mùa đông",
      "role": "adverbial"
     }
    ],
@@ -901,7 +898,9 @@
   {
    "en": "The new manager had lunch with the staff.",
    "vi": "Người quản lý mới đã ăn trưa cùng nhân viên.",
-   "accepted": [],
+   "accepted": [
+    "The new manager ate lunch with the staff."
+   ],
    "tokens": [
     [
      "The",
@@ -969,7 +968,7 @@
   },
   {
    "en": "Her grandmother made a beautiful birthday cake.",
-   "vi": "Bà của cô ấy đã làm một chiếc bánh sinh nhật rất đẹp.",
+   "vi": "Bà của cô ấy đã làm một chiếc bánh sinh nhật đẹp.",
    "accepted": [],
    "tokens": [
     [
@@ -1009,7 +1008,7 @@
     },
     {
      "en": "made a beautiful birthday cake",
-     "vi": "đã làm một chiếc bánh sinh nhật rất đẹp",
+     "vi": "đã làm một chiếc bánh sinh nhật đẹp",
      "role": "verb"
     }
    ],
@@ -1028,8 +1027,8 @@
    "note": "Made là dạng quá khứ bất quy tắc của make."
   },
   {
-   "en": "The nurse took my temperature before lunch.",
-   "vi": "Y tá đã đo nhiệt độ của tôi trước bữa trưa.",
+   "en": "The nurse took my blood pressure before lunch.",
+   "vi": "Y tá đã đo huyết áp cho tôi trước bữa trưa.",
    "accepted": [],
    "tokens": [
     [
@@ -1049,7 +1048,11 @@
      "determiner"
     ],
     [
-     "temperature",
+     "blood",
+     "noun"
+    ],
+    [
+     "pressure",
      "noun"
     ],
     [
@@ -1068,8 +1071,8 @@
      "role": "subject"
     },
     {
-     "en": "took my temperature",
-     "vi": "đã đo nhiệt độ của tôi",
+     "en": "took my blood pressure",
+     "vi": "đã đo huyết áp cho tôi",
      "role": "verb"
     },
     {
@@ -1085,16 +1088,16 @@
      "pos": "noun"
     },
     {
-     "en": "temperature",
-     "vi": "nhiệt độ",
+     "en": "blood pressure",
+     "vi": "huyết áp",
      "pos": "noun"
     }
    ],
-   "note": "Took là dạng quá khứ bất quy tắc của take."
+   "note": "Trong cụm take someone's blood pressure, take đổi thành took ở quá khứ đơn."
   },
   {
-   "en": "My phone got a new message during the meeting.",
-   "vi": "Điện thoại của tôi đã nhận được một tin nhắn mới trong cuộc họp.",
+   "en": "My phone rang during the meeting.",
+   "vi": "Điện thoại của tôi đã reo trong cuộc họp.",
    "accepted": [],
    "tokens": [
     [
@@ -1106,20 +1109,8 @@
      "noun"
     ],
     [
-     "got",
+     "rang",
      "verb"
-    ],
-    [
-     "a",
-     "determiner"
-    ],
-    [
-     "new",
-     "adjective"
-    ],
-    [
-     "message",
-     "noun"
     ],
     [
      "during",
@@ -1141,8 +1132,8 @@
      "role": "subject"
     },
     {
-     "en": "got a new message",
-     "vi": "đã nhận được một tin nhắn mới",
+     "en": "rang",
+     "vi": "đã reo",
      "role": "verb"
     },
     {
@@ -1153,9 +1144,9 @@
    ],
    "words": [
     {
-     "en": "message",
-     "vi": "tin nhắn",
-     "pos": "noun"
+     "en": "ring",
+     "vi": "reo, đổ chuông",
+     "pos": "verb"
     },
     {
      "en": "meeting",
@@ -1163,7 +1154,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Got là dạng quá khứ bất quy tắc của get, diễn tả việc nhận được."
+   "note": "Ring là động từ bất quy tắc và có dạng quá khứ đơn là rang."
   },
   {
    "en": "Several guests came early for the wedding.",
@@ -1218,9 +1209,9 @@
    ],
    "words": [
     {
-     "en": "several",
-     "vi": "một vài",
-     "pos": "determiner"
+     "en": "guest",
+     "vi": "khách",
+     "pos": "noun"
     },
     {
      "en": "wedding",
@@ -1233,7 +1224,10 @@
   {
    "en": "The hungry children ate sandwiches after their game.",
    "vi": "Những đứa trẻ đói bụng đã ăn bánh mì kẹp sau trận đấu của chúng.",
-   "accepted": [],
+   "accepted": [
+    "The hungry kids ate sandwiches after their game.",
+    "The hungry children ate sandwiches after their match."
+   ],
    "tokens": [
     [
      "The",

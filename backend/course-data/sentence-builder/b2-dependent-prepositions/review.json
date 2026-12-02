@@ -1,8 +1,8 @@
 {
  "point": "b2-dependent-prepositions",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The residents are opposed to replacing the park with a car park.",
@@ -98,7 +98,7 @@
   },
   {
    "en": "I believe in giving children more control over their own learning.",
-   "vi": "Tôi tin vào việc trao cho trẻ em nhiều quyền kiểm soát hơn đối với việc học của chính mình.",
+   "vi": "Tôi tin vào việc cho trẻ em tự quyết nhiều hơn về cách học của mình.",
    "accepted": [],
    "tokens": [
     [
@@ -431,7 +431,7 @@
   },
   {
    "en": "Although Tom is afraid of flying, he insists on travelling overseas every summer.",
-   "vi": "Mặc dù Tom sợ đi máy bay, anh ấy vẫn nhất quyết đi du lịch nước ngoài mỗi mùa hè.",
+   "vi": "Dù sợ đi máy bay, mùa hè nào Tom cũng nhất quyết đi nước ngoài.",
    "accepted": [
     "Although Tom is afraid of flying, he insists on traveling overseas every summer.",
     "Although Tom is afraid of flying, he insists on travelling abroad every summer.",
@@ -529,7 +529,7 @@
   },
   {
    "en": "She apologised for being late and explained the reason for the delay.",
-   "vi": "Cô ấy đã xin lỗi vì đến muộn và giải thích lý do của sự chậm trễ.",
+   "vi": "Cô ấy đã xin lỗi vì đến muộn và giải thích lý do mình đến trễ.",
    "accepted": [
     "She apologized for being late and explained the reason for the delay.",
     "She apologised for arriving late and explained the reason for the delay.",
@@ -597,13 +597,8 @@
      "role": "verb"
     },
     {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
-    },
-    {
-     "en": "explained",
-     "vi": "giải thích",
+     "en": "and explained",
+     "vi": "và giải thích",
      "role": "verb"
     },
     {
@@ -1504,7 +1499,7 @@
   },
   {
    "en": "We haven't discussed the reasons for introducing stricter safety regulations yet.",
-   "vi": "Chúng tôi vẫn chưa thảo luận về những lý do đưa ra các quy định an toàn nghiêm ngặt hơn.",
+   "vi": "Chúng tôi vẫn chưa bàn về lý do đưa ra các quy định an toàn nghiêm ngặt hơn.",
    "accepted": [
     "We have not discussed the reasons for introducing stricter safety regulations yet.",
     "We haven't discussed the reasons for introducing stricter safety rules yet.",
@@ -1595,7 +1590,9 @@
   {
    "en": "Despite having a design similar to older models, this device is capable of processing much larger amounts of data.",
    "vi": "Mặc dù có thiết kế tương tự các mẫu cũ hơn, thiết bị này có khả năng xử lý lượng dữ liệu lớn hơn nhiều.",
-   "accepted": [],
+   "accepted": [
+    "Despite having a design similar to older models, this device is capable of processing far larger amounts of data."
+   ],
    "tokens": [
     [
      "Despite",
@@ -1792,13 +1789,8 @@
      "role": "verb"
     },
     {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
-    },
-    {
-     "en": "reduce",
-     "vi": "giảm",
+     "en": "and reduce",
+     "vi": "và giảm",
      "role": "verb"
     },
     {

@@ -1,8 +1,8 @@
 {
  "point": "b2-sva-complex",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "A shortage of trained nurses is putting pressure on the emergency department.",
@@ -182,9 +182,11 @@
   },
   {
    "en": "One of the drawers in this cabinet doesn't close properly.",
-   "vi": "Một trong những ngăn kéo của chiếc tủ này không đóng lại được bình thường.",
+   "vi": "Một trong những ngăn kéo của chiếc tủ này đóng không khít.",
    "accepted": [
-    "One of the drawers in this cabinet does not close properly."
+    "One of the drawers in this cabinet does not close properly.",
+    "One of the drawers in this cabinet doesn't shut properly.",
+    "One of the drawers in this cabinet does not shut properly."
    ],
    "tokens": [
     [
@@ -261,7 +263,7 @@
   },
   {
    "en": "Each of the shortlisted candidates gets fifteen minutes to present their proposal.",
-   "vi": "Mỗi ứng viên lọt vào danh sách tuyển chọn cuối cùng có mười lăm phút để trình bày đề xuất của mình.",
+   "vi": "Mỗi ứng viên lọt vào vòng cuối có mười lăm phút để trình bày đề xuất của mình.",
    "accepted": [
     "Each of the shortlisted candidates has fifteen minutes to present their proposal.",
     "Each of the shortlisted candidates is given fifteen minutes to present their proposal."
@@ -431,24 +433,16 @@
    "note": "Every đứng trước các danh từ số ít nối bằng and nên động từ vẫn chia ở số ít: has."
   },
   {
-   "en": "Neither of these explanations makes sense to me.",
-   "vi": "Đối với tôi, cả hai lời giải thích này đều không hợp lý.",
+   "en": "Neither explanation makes sense to me.",
+   "vi": "Tôi thấy cả hai lời giải thích đều không có lý.",
    "accepted": [],
    "tokens": [
     [
      "Neither",
-     "pronoun"
-    ],
-    [
-     "of",
-     "preposition"
-    ],
-    [
-     "these",
      "determiner"
     ],
     [
-     "explanations",
+     "explanation",
      "noun"
     ],
     [
@@ -470,19 +464,14 @@
    ],
    "chunks": [
     {
-     "en": "Neither of these explanations",
-     "vi": "không lời giải thích nào trong hai lời giải thích này",
+     "en": "Neither explanation",
+     "vi": "cả hai lời giải thích đều không",
      "role": "subject"
     },
     {
-     "en": "makes sense",
-     "vi": "hợp lý",
+     "en": "makes sense to me",
+     "vi": "có lý với tôi",
      "role": "verb"
-    },
-    {
-     "en": "to me",
-     "vi": "đối với tôi",
-     "role": "adverbial"
     }
    ],
    "words": [
@@ -493,11 +482,11 @@
     },
     {
      "en": "make sense",
-     "vi": "hợp lý, có lý",
+     "vi": "có lý",
      "pos": "verb"
     }
    ],
-   "note": "Trong văn phong chuẩn, neither of + danh từ số nhiều đi với động từ số ít: makes."
+   "note": "Neither đứng trước danh từ số ít explanation nên động từ makes hòa hợp ở số ít."
   },
   {
    "en": "Neither the original receipt nor the bank statements show the full amount.",
@@ -679,7 +668,7 @@
   },
   {
    "en": "Has the number of available beds dropped below ten?",
-   "vi": "Số giường còn trống đã giảm xuống dưới mười rồi phải không?",
+   "vi": "Số giường còn trống đã giảm xuống dưới mười chưa?",
    "accepted": [
     "Has the number of available beds fallen below ten?"
    ],
@@ -994,7 +983,7 @@
   },
   {
    "en": "There are still a few vacancies in the evening course.",
-   "vi": "Vẫn còn một vài chỗ trống trong khóa học buổi tối.",
+   "vi": "Khóa học buổi tối vẫn còn vài chỗ trống.",
    "accepted": [
     "There are still a few places available in the evening course.",
     "There are still a few openings in the evening course."
@@ -1140,22 +1129,16 @@
    "note": "Evidence là danh từ không đếm được nên câu hỏi dùng Is there thay vì Are there."
   },
   {
-   "en": "The research team has reached a unanimous conclusion.",
-   "vi": "Nhóm nghiên cứu đã đi đến một kết luận được tất cả thành viên nhất trí.",
-   "accepted": [
-    "The research team has arrived at a unanimous conclusion."
-   ],
+   "en": "The committee has published its final report on the survey.",
+   "vi": "Ủy ban đã công bố báo cáo cuối cùng của mình về cuộc khảo sát.",
+   "accepted": [],
    "tokens": [
     [
      "The",
      "determiner"
     ],
     [
-     "research",
-     "noun"
-    ],
-    [
-     "team",
+     "committee",
      "noun"
     ],
     [
@@ -1163,52 +1146,64 @@
      "auxiliary"
     ],
     [
-     "reached",
+     "published",
      "verb"
     ],
     [
-     "a",
+     "its",
      "determiner"
     ],
     [
-     "unanimous",
+     "final",
      "adjective"
     ],
     [
-     "conclusion",
+     "report",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "survey",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "The research team",
-     "vi": "nhóm nghiên cứu",
+     "en": "The committee",
+     "vi": "ủy ban",
      "role": "subject"
     },
     {
-     "en": "has reached",
-     "vi": "đã đi đến",
+     "en": "has published its final report",
+     "vi": "đã công bố báo cáo cuối cùng của mình",
      "role": "verb"
     },
     {
-     "en": "a unanimous conclusion",
-     "vi": "một kết luận được tất cả thành viên nhất trí",
-     "role": "object"
+     "en": "on the survey",
+     "vi": "về cuộc khảo sát",
+     "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "unanimous",
-     "vi": "nhất trí hoàn toàn",
-     "pos": "adjective"
+     "en": "publish",
+     "vi": "công bố",
+     "pos": "verb"
     },
     {
-     "en": "conclusion",
-     "vi": "kết luận",
+     "en": "survey",
+     "vi": "cuộc khảo sát",
      "pos": "noun"
     }
    ],
-   "note": "Team là danh từ tập hợp; khi cả nhóm hành động như một đơn vị thống nhất, dùng động từ số ít has."
+   "note": "Committee được xem là một đơn vị nên dùng has cho số ít và its để chỉ báo cáo của ủy ban."
   },
   {
    "en": "The jury are still arguing among themselves.",
@@ -1276,7 +1271,7 @@
      "pos": "verb"
     }
    ],
-   "note": "Trong tiếng Anh-Anh, jury có thể đi với động từ số nhiều are khi nhấn mạnh từng thành viên trong nhóm."
+   "note": "Trong tiếng Anh Anh, jury có thể đi với are khi nhấn mạnh các thành viên có ý kiến khác nhau."
   },
   {
    "en": "The rent, as well as the utility bills, is due on Friday.",

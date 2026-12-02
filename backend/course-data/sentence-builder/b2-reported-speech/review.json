@@ -1,8 +1,8 @@
 {
  "point": "b2-reported-speech",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The engineer explained that the device had overheated because of poor ventilation.",
@@ -384,7 +384,7 @@
   },
   {
    "en": "The instructor recommended that we practise negotiating with a partner before the assessment.",
-   "vi": "Người hướng dẫn khuyên chúng tôi nên luyện tập đàm phán với một bạn cùng cặp trước buổi đánh giá.",
+   "vi": "Người hướng dẫn khuyên chúng tôi luyện đàm phán với một bạn trước buổi đánh giá.",
    "accepted": [
     "The instructor recommended that we practice negotiating with a partner before the assessment.",
     "The instructor recommended we practise negotiating with a partner before the assessment.",
@@ -458,14 +458,9 @@
      "role": "verb"
     },
     {
-     "en": "that we practise negotiating",
-     "vi": "chúng tôi nên luyện tập đàm phán",
+     "en": "that we practise negotiating with a partner",
+     "vi": "chúng tôi nên luyện tập đàm phán với một bạn cùng cặp",
      "role": "object"
-    },
-    {
-     "en": "with a partner",
-     "vi": "với một bạn cùng cặp",
-     "role": "adverbial"
     },
     {
      "en": "before the assessment",
@@ -558,14 +553,9 @@
      "role": "subject"
     },
     {
-     "en": "warned",
-     "vi": "cảnh báo",
+     "en": "warned me",
+     "vi": "cảnh báo tôi",
      "role": "verb"
-    },
-    {
-     "en": "me",
-     "vi": "tôi",
-     "role": "object"
     },
     {
      "en": "not to underestimate",
@@ -695,7 +685,9 @@
     "Anna denied she had deliberately ignored the safety instructions.",
     "Anna denied that she'd deliberately ignored the safety instructions.",
     "Anna denied she'd deliberately ignored the safety instructions.",
-    "Anna denied that she had intentionally ignored the safety instructions."
+    "Anna denied that she had intentionally ignored the safety instructions.",
+    "Anna denied having deliberately ignored the safety instructions.",
+    "Anna denied she had intentionally ignored the safety instructions."
    ],
    "tokens": [
     [
@@ -839,14 +831,9 @@
      "role": "subject"
     },
     {
-     "en": "advised",
-     "vi": "khuyên",
+     "en": "advised me",
+     "vi": "khuyên tôi",
      "role": "verb"
-    },
-    {
-     "en": "me",
-     "vi": "tôi",
-     "role": "object"
     },
     {
      "en": "to cut down on sugary snacks",
@@ -1032,14 +1019,9 @@
      "role": "subject"
     },
     {
-     "en": "reminded",
-     "vi": "nhắc",
+     "en": "reminded his roommate",
+     "vi": "nhắc bạn cùng phòng của mình",
      "role": "verb"
-    },
-    {
-     "en": "his roommate",
-     "vi": "bạn cùng phòng của mình",
-     "role": "object"
     },
     {
      "en": "to cancel the subscription",
@@ -1170,7 +1152,7 @@
   },
   {
    "en": "Did the organiser mention whether the admission fee included refreshments?",
-   "vi": "Người tổ chức có đề cập đến việc liệu phí vào cửa có bao gồm đồ ăn nhẹ và thức uống không?",
+   "vi": "Người tổ chức có nói phí vào cửa có bao gồm đồ ăn nhẹ và thức uống hay không?",
    "accepted": [
     "Did the organizer mention whether the admission fee included refreshments?",
     "Did the organiser mention if the admission fee included refreshments?",
@@ -1427,14 +1409,9 @@
      "role": "object"
     },
     {
-     "en": "stricter regulations",
-     "vi": "các quy định nghiêm ngặt hơn",
+     "en": "stricter regulations on waste disposal",
+     "vi": "các quy định nghiêm ngặt hơn về xử lý rác thải",
      "role": "object"
-    },
-    {
-     "en": "on waste disposal",
-     "vi": "về xử lý rác thải",
-     "role": "complement"
     }
    ],
    "words": [
@@ -1453,7 +1430,7 @@
   },
   {
    "en": "The cyclist insisted that he had not exceeded the speed limit.",
-   "vi": "Người đi xe đạp khẳng định rằng anh ấy đã không vượt quá giới hạn tốc độ.",
+   "vi": "Người đi xe đạp quả quyết mình không vượt quá tốc độ cho phép.",
    "accepted": [
     "The cyclist insisted that he hadn't exceeded the speed limit.",
     "The cyclist insisted he had not exceeded the speed limit.",
@@ -1919,13 +1896,8 @@
      "role": "verb"
     },
     {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
-    },
-    {
-     "en": "assured me",
-     "vi": "cam đoan với tôi",
+     "en": "and assured me",
+     "vi": "và cam đoan với tôi",
      "role": "verb"
     },
     {

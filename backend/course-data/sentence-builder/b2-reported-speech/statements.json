@@ -1,13 +1,15 @@
 {
  "point": "b2-reported-speech",
  "lesson": "statements",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Maya said that she was exhausted then.",
-   "vi": "Maya nói rằng lúc đó cô ấy đã kiệt sức.",
-   "accepted": [],
+   "vi": "Maya nói rằng lúc đó cô ấy đang kiệt sức.",
+   "accepted": [
+    "Maya said she was exhausted then."
+   ],
    "tokens": [
     [
      "Maya",
@@ -67,7 +69,11 @@
   {
    "en": "Dad told us he would collect the parcel the next day.",
    "vi": "Bố nói với chúng tôi rằng ông ấy sẽ lấy bưu kiện vào ngày hôm sau.",
-   "accepted": [],
+   "accepted": [
+    "Dad told us he'd collect the parcel the next day.",
+    "Dad told us that he would collect the parcel the next day.",
+    "Dad told us that he'd collect the parcel the next day."
+   ],
    "tokens": [
     [
      "Dad",
@@ -153,7 +159,11 @@
   {
    "en": "Lan said she had submitted the form the day before.",
    "vi": "Lan nói rằng cô ấy đã nộp biểu mẫu vào ngày hôm trước rồi.",
-   "accepted": [],
+   "accepted": [
+    "Lan said she'd submitted the form the day before.",
+    "Lan said that she had submitted the form the day before.",
+    "Lan said that she'd submitted the form the day before."
+   ],
    "tokens": [
     [
      "Lan",
@@ -235,7 +245,9 @@
   {
    "en": "The guide told visitors that the museum was closed that day.",
    "vi": "Hướng dẫn viên nói với khách tham quan rằng bảo tàng đóng cửa vào ngày hôm đó.",
-   "accepted": [],
+   "accepted": [
+    "The guide told visitors the museum was closed that day."
+   ],
    "tokens": [
     [
      "The",
@@ -316,7 +328,11 @@
   {
    "en": "Tom said he had never tried kayaking before.",
    "vi": "Tom nói rằng trước đó anh ấy chưa bao giờ thử chèo thuyền kayak.",
-   "accepted": [],
+   "accepted": [
+    "Tom said he'd never tried kayaking before.",
+    "Tom said that he had never tried kayaking before.",
+    "Tom said that he'd never tried kayaking before."
+   ],
    "tokens": [
     [
      "Tom",
@@ -385,7 +401,9 @@
   {
    "en": "Anna told me she was waiting for a taxi there.",
    "vi": "Anna nói với tôi rằng lúc đó cô ấy đang đợi taxi ở đó.",
-   "accepted": [],
+   "accepted": [
+    "Anna told me that she was waiting for a taxi there."
+   ],
    "tokens": [
     [
      "Anna",
@@ -467,7 +485,11 @@
   {
    "en": "My manager said the deadline would move to Friday the following week.",
    "vi": "Quản lý của tôi nói rằng hạn chót sẽ được chuyển sang thứ Sáu của tuần kế tiếp.",
-   "accepted": [],
+   "accepted": [
+    "My manager said the deadline would be moved to Friday the following week.",
+    "My manager said that the deadline would move to Friday the following week.",
+    "My manager said that the deadline would be moved to Friday the following week."
+   ],
    "tokens": [
     [
      "My",
@@ -555,12 +577,20 @@
    "note": "Will chuyển thành would; next week đổi thành the following week."
   },
   {
-   "en": "The nurse told him his temperature had risen since that morning.",
-   "vi": "Y tá nói với anh ấy rằng nhiệt độ cơ thể của anh ấy đã tăng từ sáng hôm đó rồi.",
-   "accepted": [],
+   "en": "Yesterday, the nurse told him his temperature had risen since dawn.",
+   "vi": "Hôm qua, y tá nói với anh ấy rằng thân nhiệt của anh ấy đã tăng từ lúc rạng sáng hôm đó.",
+   "accepted": [
+    "Yesterday, the nurse told him that his temperature had risen since dawn.",
+    "Yesterday, the nurse told him his temperature had risen since dawn that day.",
+    "Yesterday, the nurse told him that his temperature had risen since dawn that day."
+   ],
    "tokens": [
     [
-     "The",
+     "Yesterday",
+     "adverb"
+    ],
+    [
+     "the",
      "determiner"
     ],
     [
@@ -596,29 +626,25 @@
      "preposition"
     ],
     [
-     "that",
-     "determiner"
-    ],
-    [
-     "morning",
+     "dawn",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "The nurse told him",
-     "vi": "Y tá nói với anh ấy",
-     "role": "verb"
-    },
-    {
-     "en": "his temperature had risen",
-     "vi": "nhiệt độ cơ thể của anh ấy đã tăng",
-     "role": "verb"
-    },
-    {
-     "en": "since that morning",
-     "vi": "từ sáng hôm đó",
+     "en": "Yesterday",
+     "vi": "hôm qua",
      "role": "adverbial"
+    },
+    {
+     "en": "the nurse told him",
+     "vi": "y tá nói với anh ấy",
+     "role": "verb"
+    },
+    {
+     "en": "his temperature had risen since dawn",
+     "vi": "thân nhiệt của anh ấy đã tăng từ lúc rạng sáng hôm đó",
+     "role": "object"
     }
    ],
    "words": [
@@ -633,12 +659,16 @@
      "pos": "verb"
     }
    ],
-   "note": "Hiện tại hoàn thành chuyển thành quá khứ hoàn thành: has risen thành had risen."
+   "note": "Had risen đặt việc tăng thân nhiệt trước lời thông báo của y tá hôm qua."
   },
   {
    "en": "Our neighbour said the builders were repairing her roof that week.",
    "vi": "Hàng xóm của chúng tôi nói rằng những người thợ xây đang sửa mái nhà của bà ấy trong tuần đó.",
-   "accepted": [],
+   "accepted": [
+    "Our neighbor said the builders were repairing her roof that week.",
+    "Our neighbour said that the builders were repairing her roof that week.",
+    "Our neighbor said that the builders were repairing her roof that week."
+   ],
    "tokens": [
     [
      "Our",
@@ -723,9 +753,14 @@
   },
   {
    "en": "Minh told his sister he couldn't attend dinner that night.",
-   "vi": "Minh nói với chị/em gái rằng anh ấy không thể tham dự bữa tối vào tối hôm đó.",
+   "vi": "Minh nói với chị gái mình rằng tối hôm đó anh ấy không thể đến ăn tối.",
    "accepted": [
-    "Minh told his sister he could not attend dinner that night."
+    "Minh told his sister he could not attend dinner that night.",
+    "Minh told his sister he couldn't make it to dinner that night.",
+    "Minh told his sister that he couldn't attend dinner that night.",
+    "Minh told his sister that he could not attend dinner that night.",
+    "Minh told his sister he could not make it to dinner that night.",
+    "Minh told his sister that he couldn't make it to dinner that night."
    ],
    "tokens": [
     [
@@ -807,8 +842,14 @@
   },
   {
    "en": "The pilot said the weather had worsened during the previous hour.",
-   "vi": "Phi công nói rằng thời tiết đã trở nên xấu hơn trong một giờ trước đó.",
-   "accepted": [],
+   "vi": "Phi công nói rằng thời tiết đã xấu đi trong một giờ trước đó.",
+   "accepted": [
+    "The pilot said the weather had got worse during the previous hour.",
+    "The pilot said the weather had gotten worse during the previous hour.",
+    "The pilot said that the weather had worsened during the previous hour.",
+    "The pilot said that the weather had got worse during the previous hour.",
+    "The pilot said that the weather had gotten worse during the previous hour."
+   ],
    "tokens": [
     [
      "The",
@@ -887,9 +928,16 @@
    "note": "Quá khứ đơn chuyển thành quá khứ hoàn thành: worsened thành had worsened."
   },
   {
-   "en": "The technician told us the system did not store passwords there.",
-   "vi": "Kỹ thuật viên nói với chúng tôi rằng hệ thống đó không lưu mật khẩu ở đó.",
-   "accepted": [],
+   "en": "The technician told us the old system did not store passwords at the time.",
+   "vi": "Kỹ thuật viên nói với chúng tôi rằng hệ thống cũ lúc đó không lưu mật khẩu.",
+   "accepted": [
+    "The technician told us that the old system did not store passwords at the time.",
+    "The technician told us the old system didn't store passwords at the time.",
+    "The technician told us that the old system didn't store passwords at the time.",
+    "The technician told us the old system did not store passwords then.",
+    "The technician told us that the old system did not store passwords then.",
+    "The technician told us the old system didn't store passwords then."
+   ],
    "tokens": [
     [
      "The",
@@ -912,6 +960,10 @@
      "determiner"
     ],
     [
+     "old",
+     "adjective"
+    ],
+    [
      "system",
      "noun"
     ],
@@ -932,29 +984,32 @@
      "noun"
     ],
     [
-     "there",
-     "adverb"
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
     ]
    ],
    "chunks": [
     {
      "en": "The technician told us",
-     "vi": "Kỹ thuật viên nói với chúng tôi",
+     "vi": "kỹ thuật viên nói với chúng tôi",
      "role": "verb"
     },
     {
-     "en": "the system did not store",
-     "vi": "hệ thống đó không lưu",
-     "role": "verb"
-    },
-    {
-     "en": "passwords",
-     "vi": "mật khẩu",
+     "en": "the old system did not store passwords",
+     "vi": "hệ thống cũ không lưu mật khẩu",
      "role": "object"
     },
     {
-     "en": "there",
-     "vi": "ở đó",
+     "en": "at the time",
+     "vi": "vào lúc đó",
      "role": "adverbial"
     }
    ],
@@ -970,12 +1025,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Hiện tại đơn phủ định chuyển thành quá khứ đơn phủ định: doesn't thành did not; here đổi thành there."
+   "note": "Did not store tường thuật đặc điểm của hệ thống cũ vào thời điểm được nhắc tới."
   },
   {
    "en": "Sarah said her parents were planning a short trip the following month.",
    "vi": "Sarah nói rằng bố mẹ cô ấy đang lên kế hoạch cho một chuyến đi ngắn vào tháng tiếp theo.",
-   "accepted": [],
+   "accepted": [
+    "Sarah said that her parents were planning a short trip the following month."
+   ],
    "tokens": [
     [
      "Sarah",
@@ -1063,12 +1120,28 @@
    "note": "Hiện tại tiếp diễn chuyển thành quá khứ tiếp diễn; next month đổi thành the following month."
   },
   {
-   "en": "The coach told players they had to warm up before every match.",
-   "vi": "Huấn luyện viên nói với các cầu thủ rằng họ phải khởi động trước mỗi trận đấu.",
-   "accepted": [],
+   "en": "Before yesterday's match, the coach told the players they had to warm up.",
+   "vi": "Trước trận đấu hôm qua, huấn luyện viên nói với các cầu thủ rằng họ phải khởi động.",
+   "accepted": [
+    "Before yesterday's match, the coach told the players that they had to warm up.",
+    "Before the match yesterday, the coach told the players they had to warm up.",
+    "Before the match yesterday, the coach told the players that they had to warm up."
+   ],
    "tokens": [
     [
-     "The",
+     "Before",
+     "preposition"
+    ],
+    [
+     "yesterday's",
+     "determiner"
+    ],
+    [
+     "match",
+     "noun"
+    ],
+    [
+     "the",
      "determiner"
     ],
     [
@@ -1080,6 +1153,10 @@
      "verb"
     ],
     [
+     "the",
+     "determiner"
+    ],
+    [
      "players",
      "noun"
     ],
@@ -1089,7 +1166,7 @@
     ],
     [
      "had",
-     "auxiliary"
+     "verb"
     ],
     [
      "to",
@@ -1102,35 +1179,23 @@
     [
      "up",
      "particle"
-    ],
-    [
-     "before",
-     "preposition"
-    ],
-    [
-     "every",
-     "determiner"
-    ],
-    [
-     "match",
-     "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "The coach told players",
-     "vi": "Huấn luyện viên nói với các cầu thủ",
+     "en": "Before yesterday's match",
+     "vi": "trước trận đấu hôm qua",
+     "role": "adverbial"
+    },
+    {
+     "en": "the coach told the players",
+     "vi": "huấn luyện viên nói với các cầu thủ",
      "role": "verb"
     },
     {
      "en": "they had to warm up",
      "vi": "họ phải khởi động",
-     "role": "verb"
-    },
-    {
-     "en": "before every match",
-     "vi": "trước mỗi trận đấu",
-     "role": "adverbial"
+     "role": "object"
     }
    ],
    "words": [
@@ -1145,12 +1210,16 @@
      "pos": "verb"
     }
    ],
-   "note": "Must chuyển thành had to khi tường thuật ở quá khứ."
+   "note": "Had to diễn tả yêu cầu khởi động được tường thuật lại cho một trận đấu đã qua."
   },
   {
    "en": "The receptionist said our room was not ready yet.",
-   "vi": "Nhân viên lễ tân nói rằng phòng của chúng tôi vẫn chưa sẵn sàng.",
-   "accepted": [],
+   "vi": "Nhân viên lễ tân nói rằng phòng của chúng tôi lúc đó vẫn chưa sẵn sàng.",
+   "accepted": [
+    "The receptionist said our room wasn't ready yet.",
+    "The receptionist said that our room was not ready yet.",
+    "The receptionist said that our room wasn't ready yet."
+   ],
    "tokens": [
     [
      "The",
@@ -1228,7 +1297,11 @@
   {
    "en": "My cousin told me she would send the photographs after lunch.",
    "vi": "Em họ tôi nói với tôi rằng cô ấy sẽ gửi những bức ảnh sau bữa trưa.",
-   "accepted": [],
+   "accepted": [
+    "My cousin told me she'd send the photographs after lunch.",
+    "My cousin told me that she would send the photographs after lunch.",
+    "My cousin told me that she'd send the photographs after lunch."
+   ],
    "tokens": [
     [
      "My",
@@ -1313,8 +1386,10 @@
   },
   {
    "en": "The lecturer said the research had revealed unexpected patterns.",
-   "vi": "Giảng viên nói rằng nghiên cứu đã phát hiện ra những quy luật bất ngờ rồi.",
-   "accepted": [],
+   "vi": "Giảng viên nói rằng nghiên cứu trước đó đã phát hiện ra những quy luật bất ngờ.",
+   "accepted": [
+    "The lecturer said that the research had revealed unexpected patterns."
+   ],
    "tokens": [
     [
      "The",
@@ -1385,9 +1460,16 @@
    "note": "Hiện tại hoàn thành chuyển thành quá khứ hoàn thành: has revealed thành had revealed."
   },
   {
-   "en": "The farmer told reporters he did not use chemicals on those fields.",
-   "vi": "Người nông dân nói với các phóng viên rằng ông ấy không sử dụng hóa chất trên những cánh đồng đó.",
-   "accepted": [],
+   "en": "The farmer told reporters he didn't use chemicals on those fields back then.",
+   "vi": "Người nông dân nói với các phóng viên rằng hồi ấy ông không sử dụng hóa chất trên những cánh đồng đó.",
+   "accepted": [
+    "The farmer told reporters that he didn't use chemicals on those fields back then.",
+    "The farmer told reporters he did not use chemicals on those fields back then.",
+    "The farmer told reporters that he did not use chemicals on those fields back then.",
+    "The farmer told reporters he didn't use chemicals on those fields at the time.",
+    "The farmer told reporters that he didn't use chemicals on those fields at the time.",
+    "The farmer told reporters he did not use chemicals on those fields at the time."
+   ],
    "tokens": [
     [
      "The",
@@ -1410,12 +1492,8 @@
      "pronoun"
     ],
     [
-     "did",
+     "didn't",
      "auxiliary"
-    ],
-    [
-     "not",
-     "adverb"
     ],
     [
      "use",
@@ -1436,27 +1514,35 @@
     [
      "fields",
      "noun"
+    ],
+    [
+     "back",
+     "adverb"
+    ],
+    [
+     "then",
+     "adverb"
     ]
    ],
    "chunks": [
     {
      "en": "The farmer told reporters",
-     "vi": "Người nông dân nói với các phóng viên",
+     "vi": "người nông dân nói với các phóng viên",
      "role": "verb"
     },
     {
-     "en": "he did not use",
-     "vi": "ông ấy không sử dụng",
-     "role": "verb"
-    },
-    {
-     "en": "chemicals",
-     "vi": "hóa chất",
+     "en": "he didn't use chemicals",
+     "vi": "ông không sử dụng hóa chất",
      "role": "object"
     },
     {
      "en": "on those fields",
      "vi": "trên những cánh đồng đó",
+     "role": "adverbial"
+    },
+    {
+     "en": "back then",
+     "vi": "hồi ấy",
      "role": "adverbial"
     }
    ],
@@ -1472,12 +1558,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Hiện tại đơn phủ định chuyển thành quá khứ đơn phủ định; these đổi thành those."
+   "note": "Didn't use kết hợp với back then để đặt thói quen được tường thuật vào thời quá khứ."
   },
   {
    "en": "The mechanic said my car had been making a strange noise since Monday.",
-   "vi": "Thợ sửa xe nói rằng chiếc xe của tôi đã phát ra tiếng động lạ kể từ thứ Hai rồi.",
-   "accepted": [],
+   "vi": "Thợ sửa xe nói rằng từ thứ Hai đến lúc đó xe tôi vẫn phát ra tiếng động lạ.",
+   "accepted": [
+    "The mechanic said that my car had been making a strange noise since Monday."
+   ],
    "tokens": [
     [
      "The",
@@ -1571,7 +1659,14 @@
   {
    "en": "Emma told her colleagues she would meet them there the next day.",
    "vi": "Emma nói với các đồng nghiệp rằng cô ấy sẽ gặp họ ở đó vào ngày hôm sau.",
-   "accepted": [],
+   "accepted": [
+    "Emma told her colleagues she would meet them there the following day.",
+    "Emma told her colleagues she'd meet them there the next day.",
+    "Emma told her that colleagues she would meet them there the next day.",
+    "Emma told her colleagues she'd meet them there the following day.",
+    "Emma told her that colleagues she would meet them there the following day.",
+    "Emma told her that colleagues she'd meet them there the next day."
+   ],
    "tokens": [
     [
      "Emma",

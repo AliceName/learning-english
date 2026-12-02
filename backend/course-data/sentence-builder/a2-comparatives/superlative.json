@@ -1,13 +1,15 @@
 {
  "point": "a2-comparatives",
  "lesson": "superlative",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Mai is the tallest girl in her family.",
    "vi": "Mai là cô gái cao nhất trong gia đình mình.",
-   "accepted": [],
+   "accepted": [
+    "Mai's the tallest girl in her family."
+   ],
    "tokens": [
     [
      "Mai",
@@ -149,7 +151,11 @@
   {
    "en": "Sunday is the busiest day at our shop.",
    "vi": "Chủ nhật là ngày bận rộn nhất ở cửa hàng chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "Sunday is the busiest day at our store.",
+    "Sunday's the busiest day at our shop.",
+    "Sunday's the busiest day at our store."
+   ],
    "tokens": [
     [
      "Sunday",
@@ -290,8 +296,12 @@
   },
   {
    "en": "That was the worst meal we had on holiday.",
-   "vi": "Đó là bữa ăn tệ nhất mà chúng tôi đã có trong kỳ nghỉ.",
-   "accepted": [],
+   "vi": "Đó là bữa ăn tệ nhất mà chúng tôi đã ăn trong kỳ nghỉ.",
+   "accepted": [
+    "That was the worst meal we had on vacation.",
+    "That was the worst meal we ate on holiday.",
+    "That was the worst meal we ate on vacation."
+   ],
    "tokens": [
     [
      "That",
@@ -343,7 +353,7 @@
     },
     {
      "en": "we had on holiday",
-     "vi": "mà chúng tôi đã có trong kỳ nghỉ",
+     "vi": "mà chúng tôi đã ăn trong kỳ nghỉ",
      "role": "adverbial"
     }
    ],
@@ -363,8 +373,15 @@
   },
   {
    "en": "My little brother is the youngest person in our house.",
-   "vi": "Em trai nhỏ của tôi là người trẻ tuổi nhất trong nhà chúng tôi.",
-   "accepted": [],
+   "vi": "Em trai tôi là người nhỏ tuổi nhất nhà.",
+   "accepted": [
+    "My younger brother is the youngest person in our house.",
+    "My little brother is the youngest person in our family.",
+    "My younger brother is the youngest person in our family.",
+    "My little brother is the youngest in our family.",
+    "My little brother's the youngest person in our house.",
+    "My younger brother's the youngest person in our house."
+   ],
    "tokens": [
     [
      "My",
@@ -410,12 +427,12 @@
    "chunks": [
     {
      "en": "My little brother",
-     "vi": "em trai nhỏ của tôi",
+     "vi": "em trai tôi",
      "role": "subject"
     },
     {
      "en": "is the youngest person",
-     "vi": "là người trẻ tuổi nhất",
+     "vi": "là người nhỏ tuổi nhất",
      "role": "complement"
     },
     {
@@ -441,7 +458,9 @@
   {
    "en": "This is the most useful app on my phone.",
    "vi": "Đây là ứng dụng hữu ích nhất trên điện thoại của tôi.",
-   "accepted": [],
+   "accepted": [
+    "This is the most useful application on my phone."
+   ],
    "tokens": [
     [
      "This",
@@ -514,7 +533,11 @@
   {
    "en": "Who is the fastest runner on your team?",
    "vi": "Ai là người chạy nhanh nhất trong đội của bạn?",
-   "accepted": [],
+   "accepted": [
+    "Who is the fastest runner in your team?",
+    "Who's the fastest runner on your team?",
+    "Who's the fastest runner in your team?"
+   ],
    "tokens": [
     [
      "Who",
@@ -583,7 +606,9 @@
   {
    "en": "Our new washing machine is the most expensive item here.",
    "vi": "Máy giặt mới của chúng tôi là món đồ đắt nhất ở đây.",
-   "accepted": [],
+   "accepted": [
+    "Our new washing machine's the most expensive item here."
+   ],
    "tokens": [
     [
      "Our",
@@ -724,7 +749,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Tính từ ngắn small gấp đôi phụ âm cuối rồi thêm -est thành the smallest."
+   "note": "Small đã kết thúc bằng hai chữ l, nên chỉ thêm -est để thành the smallest."
   },
   {
    "en": "This is the most interesting book in the library.",
@@ -866,7 +891,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Tính từ ngắn safe thêm -est thành safest và dùng the trong cấu trúc so sánh nhất."
+   "note": "Safe kết thúc bằng e nên thêm -st để tạo dạng so sánh nhất the safest."
   },
   {
    "en": "Tom made the biggest cake for his mother's birthday.",
@@ -1013,7 +1038,9 @@
   {
    "en": "We visited the oldest temple in the village.",
    "vi": "Chúng tôi đã thăm ngôi đền cổ nhất trong làng.",
-   "accepted": [],
+   "accepted": [
+    "We went to the oldest temple in the village."
+   ],
    "tokens": [
     [
      "We",
@@ -1081,8 +1108,12 @@
   },
   {
    "en": "This is the worst headache I have ever had.",
-   "vi": "Đây là cơn đau đầu tệ nhất mà tôi từng bị từ trước đến nay.",
-   "accepted": [],
+   "vi": "Đây là cơn đau đầu dữ dội nhất tôi từng bị.",
+   "accepted": [
+    "This is the most severe headache I have ever had.",
+    "This is the worst headache I've ever had.",
+    "This is the most severe headache I've ever had."
+   ],
    "tokens": [
     [
      "This",
@@ -1129,24 +1160,24 @@
     },
     {
      "en": "is the worst headache",
-     "vi": "là cơn đau đầu tệ nhất",
+     "vi": "là cơn đau đầu dữ dội nhất",
      "role": "complement"
     },
     {
      "en": "I have ever had",
-     "vi": "mà tôi từng bị từ trước đến nay",
+     "vi": "mà tôi từng bị",
      "role": "adverbial"
     }
    ],
    "words": [
     {
      "en": "headache",
-     "vi": "đau đầu",
+     "vi": "cơn đau đầu",
      "pos": "noun"
     },
     {
      "en": "ever",
-     "vi": "từng, từ trước đến nay",
+     "vi": "từng",
      "pos": "adverb"
     }
    ],
@@ -1155,7 +1186,9 @@
   {
    "en": "Which month is the hottest in this country?",
    "vi": "Tháng nào nóng nhất ở đất nước này?",
-   "accepted": [],
+   "accepted": [
+    "Which month's the hottest in this country?"
+   ],
    "tokens": [
     [
      "Which",
@@ -1222,9 +1255,12 @@
    "note": "Tính từ hot gấp đôi phụ âm cuối rồi thêm -est thành the hottest."
   },
   {
-   "en": "My father drives the most carefully in our family.",
-   "vi": "Bố tôi lái xe cẩn thận nhất trong gia đình chúng tôi.",
-   "accepted": [],
+   "en": "My father is the most careful driver in our family.",
+   "vi": "Bố tôi là người lái xe cẩn thận nhất nhà.",
+   "accepted": [
+    "My dad is the most careful driver in our family.",
+    "My father's the most careful driver in our family."
+   ],
    "tokens": [
     [
      "My",
@@ -1235,7 +1271,7 @@
      "noun"
     ],
     [
-     "drives",
+     "is",
      "verb"
     ],
     [
@@ -1247,8 +1283,12 @@
      "adverb"
     ],
     [
-     "carefully",
-     "adverb"
+     "careful",
+     "adjective"
+    ],
+    [
+     "driver",
+     "noun"
     ],
     [
      "in",
@@ -1270,9 +1310,9 @@
      "role": "subject"
     },
     {
-     "en": "drives the most carefully",
-     "vi": "lái xe cẩn thận nhất",
-     "role": "verb"
+     "en": "is the most careful driver",
+     "vi": "là người lái xe cẩn thận nhất",
+     "role": "complement"
     },
     {
      "en": "in our family",
@@ -1282,22 +1322,24 @@
    ],
    "words": [
     {
-     "en": "carefully",
-     "vi": "một cách cẩn thận",
-     "pos": "adverb"
+     "en": "careful",
+     "vi": "cẩn thận",
+     "pos": "adjective"
     },
     {
-     "en": "drive",
-     "vi": "lái xe",
-     "pos": "verb"
+     "en": "driver",
+     "vi": "người lái xe",
+     "pos": "noun"
     }
    ],
-   "note": "Trạng từ carefully dùng the most để diễn tả hành động được thực hiện cẩn thận nhất."
+   "note": "Dùng the most trước tính từ careful để chỉ người lái xe cẩn thận nhất trong gia đình."
   },
   {
    "en": "That was the best holiday of my life.",
    "vi": "Đó là kỳ nghỉ tuyệt vời nhất trong cuộc đời tôi.",
-   "accepted": [],
+   "accepted": [
+    "That was the best vacation of my life."
+   ],
    "tokens": [
     [
      "That",
@@ -1364,33 +1406,13 @@
    "note": "Best là dạng so sánh nhất bất quy tắc của good, thường đi với of để chỉ phạm vi."
   },
   {
-   "en": "No other room in this hotel is the quietest.",
-   "vi": "Không có căn phòng nào khác trong khách sạn này yên tĩnh nhất.",
+   "en": "This is the quietest room in the hotel.",
+   "vi": "Đây là căn phòng yên tĩnh nhất trong khách sạn.",
    "accepted": [],
    "tokens": [
     [
-     "No",
-     "determiner"
-    ],
-    [
-     "other",
-     "adjective"
-    ],
-    [
-     "room",
-     "noun"
-    ],
-    [
-     "in",
-     "preposition"
-    ],
-    [
-     "this",
-     "determiner"
-    ],
-    [
-     "hotel",
-     "noun"
+     "This",
+     "pronoun"
     ],
     [
      "is",
@@ -1403,23 +1425,39 @@
     [
      "quietest",
      "adjective"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "No other room",
-     "vi": "không có căn phòng nào khác",
+     "en": "This",
+     "vi": "đây",
      "role": "subject"
     },
     {
-     "en": "in this hotel",
-     "vi": "trong khách sạn này",
-     "role": "adverbial"
+     "en": "is the quietest room",
+     "vi": "là căn phòng yên tĩnh nhất",
+     "role": "complement"
     },
     {
-     "en": "is the quietest",
-     "vi": "là yên tĩnh nhất",
-     "role": "complement"
+     "en": "in the hotel",
+     "vi": "trong khách sạn",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -1434,7 +1472,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Quiet thêm -est thành quietest; the đứng trước tính từ ở dạng so sánh nhất."
+   "note": "Quiet dùng đuôi -est trong the quietest để chỉ căn phòng yên tĩnh nhất trong khách sạn."
   }
  ]
 }

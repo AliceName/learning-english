@@ -1,12 +1,12 @@
 {
  "point": "b1-conditionals",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "If you enter the wrong password three times, the account locks automatically.",
-   "vi": "Nếu bạn nhập sai mật khẩu ba lần, tài khoản sẽ tự động bị khóa.",
+   "vi": "Cứ nhập sai mật khẩu ba lần là tài khoản tự động bị khóa.",
    "accepted": [
     "The account locks automatically if you enter the wrong password three times."
    ],
@@ -179,7 +179,7 @@
   },
   {
    "en": "I would switch to another app if this one kept crashing.",
-   "vi": "Tôi sẽ chuyển sang ứng dụng khác nếu ứng dụng này cứ liên tục bị lỗi.",
+   "vi": "Giả sử ứng dụng này cứ bị lỗi liên tục, tôi sẽ chuyển sang ứng dụng khác.",
    "accepted": [
     "I'd switch to another app if this one kept crashing.",
     "I would switch to another application if this one kept crashing.",
@@ -260,8 +260,8 @@
      "pos": "verb"
     },
     {
-     "en": "keep",
-     "vi": "tiếp tục làm gì",
+     "en": "crash",
+     "vi": "bị lỗi và ngừng hoạt động",
      "pos": "verb"
     }
    ],
@@ -359,7 +359,7 @@
   },
   {
    "en": "If we owned a tent, we would not need to rent one.",
-   "vi": "Nếu chúng tôi có lều riêng thì đã không cần thuê lều.",
+   "vi": "Giả sử chúng tôi có lều riêng thì sẽ không cần thuê lều.",
    "accepted": [
     "If we owned a tent, we wouldn't need to rent one.",
     "If we had a tent, we would not need to rent one.",
@@ -453,7 +453,7 @@
   },
   {
    "en": "Bread goes stale if you leave it uncovered.",
-   "vi": "Bánh mì bị ỉu nếu bạn để nó mà không che đậy.",
+   "vi": "Bánh mì để hở lâu thì thường bị khô cứng.",
    "accepted": [
     "If you leave bread uncovered, it goes stale.",
     "Bread becomes stale if you leave it uncovered."
@@ -629,7 +629,7 @@
   },
   {
    "en": "I would bake my own bread if I had an oven.",
-   "vi": "Tôi sẽ tự nướng bánh mì nếu tôi có lò nướng, nhưng hiện giờ tôi không có.",
+   "vi": "Giả sử tôi có lò nướng thì tôi sẽ tự nướng bánh mì.",
    "accepted": [
     "I'd bake my own bread if I had an oven."
    ],
@@ -1059,11 +1059,9 @@
   },
   {
    "en": "I will lend you my notes if you miss tomorrow's lecture.",
-   "vi": "Tôi sẽ cho bạn mượn vở ghi chép của tôi nếu bạn bỏ lỡ buổi học ngày mai.",
+   "vi": "Tôi sẽ cho bạn mượn ghi chép của tôi nếu bạn bỏ lỡ buổi giảng ngày mai.",
    "accepted": [
-    "I'll lend you my notes if you miss tomorrow's lecture.",
-    "I will lend you my notes if you miss tomorrow's class.",
-    "I'll lend you my notes if you miss tomorrow's class."
+    "I'll lend you my notes if you miss tomorrow's lecture."
    ],
    "tokens": [
     [
@@ -1118,14 +1116,9 @@
      "role": "subject"
     },
     {
-     "en": "will lend",
-     "vi": "sẽ cho mượn",
+     "en": "will lend you",
+     "vi": "sẽ cho bạn mượn",
      "role": "verb"
-    },
-    {
-     "en": "you",
-     "vi": "bạn",
-     "role": "object"
     },
     {
      "en": "my notes",
@@ -1154,7 +1147,7 @@
   },
   {
    "en": "If the course were shorter, I would sign up for it.",
-   "vi": "Nếu khóa học ngắn hơn thì tôi đã đăng ký tham gia rồi.",
+   "vi": "Giả sử khóa học ngắn hơn thì tôi sẽ đăng ký tham gia.",
    "accepted": [
     "If the course were shorter, I'd sign up for it.",
     "If the course were shorter, I would enrol in it.",

@@ -1,12 +1,12 @@
 {
  "point": "b2-sva-complex",
  "lesson": "long-subjects",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The list of ingredients on the kitchen shelf is missing two essential items.",
-   "vi": "Danh sách các nguyên liệu trên kệ bếp đang thiếu hai món thiết yếu.",
+   "vi": "Danh sách nguyên liệu trên kệ bếp còn thiếu hai món thiết yếu.",
    "accepted": [],
    "tokens": [
     [
@@ -101,7 +101,9 @@
   {
    "en": "The results of the recent survey are surprising to most employees.",
    "vi": "Kết quả của cuộc khảo sát gần đây khiến hầu hết nhân viên ngạc nhiên.",
-   "accepted": [],
+   "accepted": [
+    "The results of the recent survey are surprising for most employees."
+   ],
    "tokens": [
     [
      "The",
@@ -180,8 +182,8 @@
    "note": "Danh từ chính results ở số nhiều nên động từ phải là are, dù survey đứng gần hơn."
   },
   {
-   "en": "The manager, along with two senior colleagues, is attending the international conference.",
-   "vi": "Người quản lý, cùng với hai đồng nghiệp cấp cao, đang tham dự hội nghị quốc tế.",
+   "en": "The manager, unlike her two senior colleagues, is attending the international conference.",
+   "vi": "Người quản lý, khác với hai đồng nghiệp cấp cao của cô ấy, đang tham dự hội nghị quốc tế.",
    "accepted": [],
    "tokens": [
     [
@@ -193,12 +195,12 @@
      "noun"
     ],
     [
-     "along",
-     "adverb"
+     "unlike",
+     "preposition"
     ],
     [
-     "with",
-     "preposition"
+     "her",
+     "determiner"
     ],
     [
      "two",
@@ -214,7 +216,7 @@
     ],
     [
      "is",
-     "verb"
+     "auxiliary"
     ],
     [
      "attending",
@@ -236,23 +238,18 @@
    "chunks": [
     {
      "en": "The manager",
-     "vi": "Người quản lý",
+     "vi": "người quản lý",
      "role": "subject"
     },
     {
-     "en": "along with two senior colleagues",
-     "vi": "cùng với hai đồng nghiệp cấp cao",
-     "role": "connector"
+     "en": "unlike her two senior colleagues",
+     "vi": "khác với hai đồng nghiệp cấp cao của cô ấy",
+     "role": "adverbial"
     },
     {
-     "en": "is attending",
-     "vi": "đang tham dự",
+     "en": "is attending the international conference",
+     "vi": "đang tham dự hội nghị quốc tế",
      "role": "verb"
-    },
-    {
-     "en": "the international conference",
-     "vi": "hội nghị quốc tế",
-     "role": "object"
     }
    ],
    "words": [
@@ -267,12 +264,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Cụm along with không làm thay đổi chủ ngữ chính manager ở số ít, nên dùng is."
+   "note": "Is hòa hợp với danh từ số ít manager dù cụm chen giữa chứa danh từ số nhiều colleagues."
   },
   {
    "en": "The quality of the vegetables sold at this market has improved considerably.",
    "vi": "Chất lượng của các loại rau được bán ở khu chợ này đã cải thiện đáng kể.",
-   "accepted": [],
+   "accepted": [
+    "The quality of the vegetables sold at this market has improved significantly."
+   ],
    "tokens": [
     [
      "The",
@@ -450,7 +449,7 @@
   },
   {
    "en": "The cost of repairing the damaged equipment is higher than we expected.",
-   "vi": "Chi phí sửa chữa thiết bị bị hỏng cao hơn mức chúng tôi đã dự kiến.",
+   "vi": "Chi phí sửa thiết bị hỏng cao hơn chúng tôi dự tính.",
    "accepted": [],
    "tokens": [
     [
@@ -534,16 +533,20 @@
    "note": "Cost là danh từ chính số ít nên động từ là is, dù equipment đứng ngay trước động từ."
   },
   {
-   "en": "The photographs from our family holiday, together with the old letters, are stored upstairs.",
-   "vi": "Những bức ảnh từ kỳ nghỉ gia đình, cùng với những lá thư cũ, đang được cất trên tầng trên.",
-   "accepted": [],
+   "en": "The photos from our family trip, apart from the framed portrait, are stored upstairs.",
+   "vi": "Những bức ảnh chụp trong chuyến đi của gia đình, ngoại trừ bức chân dung đóng khung, được cất trên tầng trên.",
+   "accepted": [
+    "The photographs from our family trip, apart from the framed portrait, are stored upstairs.",
+    "The photos from our family trip, except for the framed portrait, are stored upstairs.",
+    "The photographs from our family trip, except for the framed portrait, are stored upstairs."
+   ],
    "tokens": [
     [
      "The",
      "determiner"
     ],
     [
-     "photographs",
+     "photos",
      "noun"
     ],
     [
@@ -559,15 +562,15 @@
      "noun"
     ],
     [
-     "holiday",
+     "trip",
      "noun"
     ],
     [
-     "together",
+     "apart",
      "adverb"
     ],
     [
-     "with",
+     "from",
      "preposition"
     ],
     [
@@ -575,16 +578,16 @@
      "determiner"
     ],
     [
-     "old",
+     "framed",
      "adjective"
     ],
     [
-     "letters",
+     "portrait",
      "noun"
     ],
     [
      "are",
-     "verb"
+     "auxiliary"
     ],
     [
      "stored",
@@ -597,44 +600,43 @@
    ],
    "chunks": [
     {
-     "en": "The photographs from our family holiday",
-     "vi": "Những bức ảnh từ kỳ nghỉ gia đình",
+     "en": "The photos from our family trip",
+     "vi": "những bức ảnh chụp trong chuyến đi của gia đình",
      "role": "subject"
     },
     {
-     "en": "together with the old letters",
-     "vi": "cùng với những lá thư cũ",
-     "role": "connector"
-    },
-    {
-     "en": "are stored",
-     "vi": "đang được cất giữ",
-     "role": "verb"
-    },
-    {
-     "en": "upstairs",
-     "vi": "trên tầng trên",
+     "en": "apart from the framed portrait",
+     "vi": "ngoại trừ bức chân dung đóng khung",
      "role": "adverbial"
+    },
+    {
+     "en": "are stored upstairs",
+     "vi": "được cất trên tầng trên",
+     "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "photograph",
-     "vi": "bức ảnh",
+     "en": "portrait",
+     "vi": "ảnh chân dung",
      "pos": "noun"
     },
     {
      "en": "upstairs",
-     "vi": "trên tầng trên",
+     "vi": "ở tầng trên",
      "pos": "adverb"
     }
    ],
-   "note": "Photographs là danh từ chính số nhiều nên dùng are; cụm together with không quyết định sự hòa hợp."
+   "note": "Are hòa hợp với photos số nhiều, còn cụm apart from chỉ loại trừ một bức chân dung."
   },
   {
-   "en": "The teacher, as well as several parents, is concerned about the sudden change in schedule.",
-   "vi": "Giáo viên, cũng như một vài phụ huynh, đang lo ngại về sự thay đổi lịch trình đột ngột.",
-   "accepted": [],
+   "en": "The teacher, despite several parents' complaints, is keeping the original schedule.",
+   "vi": "Giáo viên, bất chấp lời phàn nàn của một số phụ huynh, vẫn đang giữ lịch ban đầu.",
+   "accepted": [
+    "The teacher, despite several parents' complaints, is sticking to the original schedule.",
+    "The teacher, despite complaints from several parents, is keeping the original schedule.",
+    "The teacher, despite complaints from several parents, is sticking to the original schedule."
+   ],
    "tokens": [
     [
      "The",
@@ -645,16 +647,8 @@
      "noun"
     ],
     [
-     "as",
-     "adverb"
-    ],
-    [
-     "well",
-     "adverb"
-    ],
-    [
-     "as",
-     "conjunction"
+     "despite",
+     "preposition"
     ],
     [
      "several",
@@ -665,32 +659,24 @@
      "noun"
     ],
     [
+     "complaints",
+     "noun"
+    ],
+    [
      "is",
+     "auxiliary"
+    ],
+    [
+     "keeping",
      "verb"
-    ],
-    [
-     "concerned",
-     "adjective"
-    ],
-    [
-     "about",
-     "preposition"
     ],
     [
      "the",
      "determiner"
     ],
     [
-     "sudden",
+     "original",
      "adjective"
-    ],
-    [
-     "change",
-     "noun"
-    ],
-    [
-     "in",
-     "preposition"
     ],
     [
      "schedule",
@@ -700,30 +686,25 @@
    "chunks": [
     {
      "en": "The teacher",
-     "vi": "Giáo viên",
+     "vi": "giáo viên",
      "role": "subject"
     },
     {
-     "en": "as well as several parents",
-     "vi": "cũng như một vài phụ huynh",
-     "role": "connector"
-    },
-    {
-     "en": "is concerned",
-     "vi": "đang lo ngại",
-     "role": "verb"
-    },
-    {
-     "en": "about the sudden change in schedule",
-     "vi": "về sự thay đổi lịch trình đột ngột",
+     "en": "despite several parents' complaints",
+     "vi": "bất chấp lời phàn nàn của một số phụ huynh",
      "role": "adverbial"
+    },
+    {
+     "en": "is keeping the original schedule",
+     "vi": "vẫn đang giữ lịch ban đầu",
+     "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "concerned",
-     "vi": "lo ngại",
-     "pos": "adjective"
+     "en": "complaint",
+     "vi": "lời phàn nàn",
+     "pos": "noun"
     },
     {
      "en": "schedule",
@@ -731,7 +712,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Chủ ngữ chính teacher ở số ít nên dùng is, không dùng are theo parents."
+   "note": "Is hòa hợp với teacher số ít dù complaints trong cụm chen giữa ở số nhiều."
   },
   {
    "en": "The benefits of regular exercise for older adults are often underestimated.",
@@ -817,7 +798,9 @@
   {
    "en": "The percentage of students who commute by bus is increasing every semester.",
    "vi": "Tỷ lệ học sinh đi học bằng xe buýt đang tăng lên sau mỗi học kỳ.",
-   "accepted": [],
+   "accepted": [
+    "The percentage of students who travel to school by bus is increasing every semester."
+   ],
    "tokens": [
     [
      "The",
@@ -1257,7 +1240,7 @@
     {
      "en": "despite his demanding work schedule",
      "vi": "bất chấp lịch làm việc bận rộn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "is planning",
@@ -1384,7 +1367,7 @@
   },
   {
    "en": "The paintings in the hallway, including the one from my grandmother, look remarkably realistic.",
-   "vi": "Những bức tranh trong hành lang, bao gồm cả bức do bà tôi tặng, trông chân thực đến kinh ngạc.",
+   "vi": "Những bức tranh treo ở hành lang, kể cả bức bà tôi tặng, trông giống thật đến kinh ngạc.",
    "accepted": [],
    "tokens": [
     [
@@ -1453,7 +1436,7 @@
     {
      "en": "including the one from my grandmother",
      "vi": "bao gồm cả bức do bà tôi tặng",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "look remarkably realistic",
@@ -1477,7 +1460,7 @@
   },
   {
    "en": "Why is the battery in my old laptop losing power so quickly?",
-   "vi": "Tại sao pin trong chiếc máy tính xách tay cũ của tôi lại đang hết điện nhanh như vậy?",
+   "vi": "Sao pin của chiếc máy tính xách tay cũ của tôi lại tụt nhanh thế?",
    "accepted": [],
    "tokens": [
     [
@@ -1566,44 +1549,26 @@
    "note": "Battery là danh từ chính số ít nên câu hỏi dùng is, không chia theo laptop hay danh từ khác trong cụm."
   },
   {
-   "en": "The captain of the two competing teams, together with his assistant, was interviewed after the match.",
-   "vi": "Đội trưởng của hai đội đang thi đấu, cùng với trợ lý của mình, đã được phỏng vấn sau trận đấu.",
-   "accepted": [],
+   "en": "The coach, surrounded by his youngest players, was interviewed after the match.",
+   "vi": "Huấn luyện viên, được các cầu thủ nhỏ tuổi nhất của mình vây quanh, đã được phỏng vấn sau trận đấu.",
+   "accepted": [
+    "The coach, surrounded by his youngest players, was interviewed after the game."
+   ],
    "tokens": [
     [
      "The",
      "determiner"
     ],
     [
-     "captain",
+     "coach",
      "noun"
     ],
     [
-     "of",
-     "preposition"
+     "surrounded",
+     "verb"
     ],
     [
-     "the",
-     "determiner"
-    ],
-    [
-     "two",
-     "numeral"
-    ],
-    [
-     "competing",
-     "adjective"
-    ],
-    [
-     "teams",
-     "noun"
-    ],
-    [
-     "together",
-     "adverb"
-    ],
-    [
-     "with",
+     "by",
      "preposition"
     ],
     [
@@ -1611,7 +1576,11 @@
      "determiner"
     ],
     [
-     "assistant",
+     "youngest",
+     "adjective"
+    ],
+    [
+     "players",
      "noun"
     ],
     [
@@ -1637,14 +1606,14 @@
    ],
    "chunks": [
     {
-     "en": "The captain of the two competing teams",
-     "vi": "Đội trưởng của hai đội đang thi đấu",
+     "en": "The coach",
+     "vi": "huấn luyện viên",
      "role": "subject"
     },
     {
-     "en": "together with his assistant",
-     "vi": "cùng với trợ lý của mình",
-     "role": "connector"
+     "en": "surrounded by his youngest players",
+     "vi": "được các cầu thủ nhỏ tuổi nhất của mình vây quanh",
+     "role": "complement"
     },
     {
      "en": "was interviewed",
@@ -1659,22 +1628,24 @@
    ],
    "words": [
     {
-     "en": "captain",
-     "vi": "đội trưởng",
-     "pos": "noun"
+     "en": "surround",
+     "vi": "vây quanh",
+     "pos": "verb"
     },
     {
-     "en": "competing",
-     "vi": "đang cạnh tranh",
-     "pos": "adjective"
+     "en": "interview",
+     "vi": "phỏng vấn",
+     "pos": "verb"
     }
    ],
-   "note": "Captain là danh từ chính số ít nên dùng was; teams và assistant nằm trong các cụm bổ sung."
+   "note": "Was hòa hợp với coach số ít, còn players nằm trong cụm bổ sung về huấn luyện viên."
   },
   {
    "en": "The reasons for delaying the construction project are still unclear to local residents.",
    "vi": "Những lý do trì hoãn dự án xây dựng vẫn chưa rõ ràng đối với cư dân địa phương.",
-   "accepted": [],
+   "accepted": [
+    "The reasons for putting off the construction project are still unclear to local residents."
+   ],
    "tokens": [
     [
      "The",
@@ -1945,7 +1916,7 @@
     {
      "en": "despite recent improvements to the drainage system",
      "vi": "bất chấp những cải thiện gần đây đối với hệ thống thoát nước",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "remain vulnerable",

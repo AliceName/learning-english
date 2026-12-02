@@ -1,8 +1,8 @@
 {
  "point": "b1-past-continuous",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "While I was packing my suitcase, my brother was printing our tickets.",
@@ -286,7 +286,7 @@
   },
   {
    "en": "I wasn't wearing my glasses when I mistook a stranger for my uncle.",
-   "vi": "Tôi đang không đeo kính khi tôi nhầm một người lạ là chú mình.",
+   "vi": "Lúc đó tôi không đeo kính nên nhìn nhầm một người lạ thành chú mình.",
    "accepted": [
     "I was not wearing my glasses when I mistook a stranger for my uncle."
    ],
@@ -554,13 +554,8 @@
      "role": "adverbial"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
-     "en": "they forgot the butter",
-     "vi": "họ đã quên bơ",
+     "en": "but they forgot the butter",
+     "vi": "nhưng họ đã quên bơ",
      "role": "complement"
     }
    ],
@@ -772,7 +767,7 @@
   },
   {
    "en": "We missed our stop because we were chatting when the bus reached the station.",
-   "vi": "Chúng tôi đã lỡ điểm xuống xe vì đang trò chuyện khi xe buýt đến nhà ga.",
+   "vi": "Chúng tôi lỡ điểm xuống xe vì vẫn đang mải trò chuyện lúc xe buýt tới bến.",
    "accepted": [],
    "tokens": [
     [
@@ -839,14 +834,9 @@
      "role": "subject"
     },
     {
-     "en": "missed",
-     "vi": "đã bỏ lỡ",
+     "en": "missed our stop",
+     "vi": "đã bỏ lỡ điểm xuống xe của chúng tôi",
      "role": "verb"
-    },
-    {
-     "en": "our stop",
-     "vi": "điểm xuống xe của chúng tôi",
-     "role": "object"
     },
     {
      "en": "because we were chatting",
@@ -1043,13 +1033,8 @@
      "role": "verb"
     },
     {
-     "en": "and",
-     "vi": "rồi",
-     "role": "connector"
-    },
-    {
-     "en": "started a fire",
-     "vi": "nhóm lửa",
+     "en": "and started a fire",
+     "vi": "rồi nhóm lửa",
      "role": "verb"
     }
    ],
@@ -1070,7 +1055,9 @@
   {
    "en": "The printer ran out of paper while Anna was printing the final report.",
    "vi": "Máy in hết giấy trong khi Anna đang in bản báo cáo cuối cùng.",
-   "accepted": [],
+   "accepted": [
+    "The printer ran out of paper while Anna was printing the final version of the report."
+   ],
    "tokens": [
     [
      "The",
@@ -1160,7 +1147,8 @@
    "en": "While everyone else was celebrating, Tom was quietly cleaning up the mess.",
    "vi": "Trong khi tất cả những người khác đang ăn mừng, Tom đang lặng lẽ dọn dẹp đống bừa bộn.",
    "accepted": [
-    "While everybody else was celebrating, Tom was quietly cleaning up the mess."
+    "While everybody else was celebrating, Tom was quietly cleaning up the mess.",
+    "While everyone else was celebrating, Tom was cleaning up the mess quietly."
    ],
    "tokens": [
     [
@@ -1250,7 +1238,7 @@
   },
   {
    "en": "Why weren't the passengers wearing their seat belts when the driver braked suddenly?",
-   "vi": "Tại sao các hành khách lại không thắt dây an toàn khi tài xế đột ngột phanh xe?",
+   "vi": "Lúc tài xế đột ngột phanh xe, tại sao hành khách lại đang không thắt dây an toàn?",
    "accepted": [
     "Why were the passengers not wearing their seat belts when the driver braked suddenly?",
     "Why weren't the passengers wearing their seat belts when the driver suddenly braked?",
@@ -1804,13 +1792,8 @@
      "role": "verb"
     },
     {
-     "en": "so",
-     "vi": "nên",
-     "role": "connector"
-    },
-    {
-     "en": "I restarted the router",
-     "vi": "tôi đã khởi động lại bộ định tuyến",
+     "en": "so I restarted the router",
+     "vi": "nên tôi đã khởi động lại bộ định tuyến",
      "role": "complement"
     }
    ],
@@ -1910,14 +1893,9 @@
      "role": "subject"
     },
     {
-     "en": "was decorating",
-     "vi": "đang trang trí",
+     "en": "was decorating the cake",
+     "vi": "đang trang trí bánh kem",
      "role": "verb"
-    },
-    {
-     "en": "the cake",
-     "vi": "bánh kem",
-     "role": "object"
     },
     {
      "en": "while Dad was arranging the chairs",

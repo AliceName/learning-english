@@ -1,8 +1,8 @@
 {
  "point": "a2-modals",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "You can use the lift but you mustn't block the doors.",
@@ -60,13 +60,8 @@
    ],
    "chunks": [
     {
-     "en": "You",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "can use the lift",
-     "vi": "được phép sử dụng thang máy",
+     "en": "You can use the lift",
+     "vi": "bạn được phép sử dụng thang máy",
      "role": "verb"
     },
     {
@@ -75,13 +70,8 @@
      "role": "connector"
     },
     {
-     "en": "you",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "mustn't block the doors",
-     "vi": "tuyệt đối không được chắn cửa",
+     "en": "you mustn't block the doors",
+     "vi": "bạn tuyệt đối không được chắn cửa",
      "role": "verb"
     }
    ],
@@ -155,13 +145,8 @@
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "have to wear gloves",
-     "vi": "bắt buộc phải đeo găng tay",
+     "en": "We have to wear gloves",
+     "vi": "chúng ta bắt buộc phải đeo găng tay",
      "role": "verb"
     },
     {
@@ -170,13 +155,8 @@
      "role": "connector"
     },
     {
-     "en": "we",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "should wash our hands first",
-     "vi": "nên rửa tay trước",
+     "en": "we should wash our hands first",
+     "vi": "chúng ta nên rửa tay trước",
      "role": "verb"
     }
    ],
@@ -195,79 +175,80 @@
    "note": "Have to diễn tả sự bắt buộc, còn should đưa ra lời khuyên."
   },
   {
-   "en": "Could I leave early if I finish my work?",
-   "vi": "Xin phép cho tôi về sớm nếu tôi hoàn thành công việc được không ạ?",
+   "en": "At my old school, we could borrow books during lunch.",
+   "vi": "Ở trường cũ, chúng tôi được phép mượn sách trong giờ ăn trưa.",
    "accepted": [
-    "Could I leave early if I finish my job?"
+    "At my old school, we could borrow books during lunchtime.",
+    "At our old school, we could borrow books during lunch.",
+    "At our old school, we could borrow books during lunchtime."
    ],
    "tokens": [
     [
-     "Could",
-     "modal"
-    ],
-    [
-     "I",
-     "pronoun"
-    ],
-    [
-     "leave",
-     "verb"
-    ],
-    [
-     "early",
-     "adverb"
-    ],
-    [
-     "if",
-     "conjunction"
-    ],
-    [
-     "I",
-     "pronoun"
-    ],
-    [
-     "finish",
-     "verb"
+     "At",
+     "preposition"
     ],
     [
      "my",
      "determiner"
     ],
     [
-     "work",
+     "old",
+     "adjective"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "borrow",
+     "verb"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "lunch",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Could I leave",
-     "vi": "tôi có thể xin phép về được không",
-     "role": "question"
-    },
-    {
-     "en": "early",
-     "vi": "sớm",
+     "en": "At my old school",
+     "vi": "ở trường cũ của tôi",
      "role": "adverbial"
     },
     {
-     "en": "if I finish my work",
-     "vi": "nếu tôi hoàn thành công việc",
+     "en": "we could borrow books",
+     "vi": "chúng tôi được phép mượn sách",
+     "role": "verb"
+    },
+    {
+     "en": "during lunch",
+     "vi": "trong giờ ăn trưa",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "leave early",
-     "vi": "về sớm",
-     "pos": "verb"
-    },
-    {
-     "en": "finish",
-     "vi": "hoàn thành",
+     "en": "borrow",
+     "vi": "mượn",
      "pos": "verb"
     }
    ],
-   "note": "Could I + động từ nguyên mẫu được dùng để xin phép một cách lịch sự."
+   "note": "Could đi với nguyên mẫu borrow để nói về quyền được làm gì trong quá khứ."
   },
   {
    "en": "You don't have to print the form but you must sign it.",
@@ -327,13 +308,8 @@
    ],
    "chunks": [
     {
-     "en": "You",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "don't have to print the form",
-     "vi": "không cần phải in biểu mẫu",
+     "en": "You don't have to print the form",
+     "vi": "bạn không cần phải in biểu mẫu",
      "role": "verb"
     },
     {
@@ -342,13 +318,8 @@
      "role": "connector"
     },
     {
-     "en": "you",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "must sign it",
-     "vi": "nhất định phải ký vào đó",
+     "en": "you must sign it",
+     "vi": "bạn nhất định phải ký vào đó",
      "role": "verb"
     }
    ],
@@ -425,14 +396,9 @@
      "role": "subject"
     },
     {
-     "en": "can stay up late",
-     "vi": "được phép thức khuya",
+     "en": "can stay up late on Fridays",
+     "vi": "được phép thức khuya vào các tối thứ Sáu",
      "role": "verb"
-    },
-    {
-     "en": "on Fridays",
-     "vi": "vào các tối thứ Sáu",
-     "role": "adverbial"
     },
     {
      "en": "but",
@@ -614,14 +580,9 @@
      "role": "subject"
     },
     {
-     "en": "mustn't eat",
-     "vi": "không được phép ăn",
+     "en": "mustn't eat at their desks",
+     "vi": "không được ăn tại bàn làm việc",
      "role": "verb"
-    },
-    {
-     "en": "at their desks",
-     "vi": "tại bàn làm việc của họ",
-     "role": "adverbial"
     },
     {
      "en": "but",
@@ -702,29 +663,14 @@
    ],
    "chunks": [
     {
-     "en": "You",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "should ask for help",
-     "vi": "nên nhờ giúp đỡ",
+     "en": "You should ask for help",
+     "vi": "bạn nên nhờ giúp đỡ",
      "role": "verb"
     },
     {
-     "en": "if",
-     "vi": "nếu",
-     "role": "connector"
-    },
-    {
-     "en": "you",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "can't lift the box",
-     "vi": "không thể nhấc chiếc hộp lên",
-     "role": "verb"
+     "en": "if you can't lift the box",
+     "vi": "nếu bạn không thể nhấc chiếc hộp lên",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -837,7 +783,7 @@
   },
   {
    "en": "Could we use the hall for our club meeting?",
-   "vi": "Xin phép cho chúng em sử dụng hội trường để họp câu lạc bộ được không ạ?",
+   "vi": "Cho chúng em dùng hội trường để họp câu lạc bộ được không ạ?",
    "accepted": [],
    "tokens": [
     [
@@ -880,7 +826,7 @@
    "chunks": [
     {
      "en": "Could we use",
-     "vi": "chúng em có thể xin phép sử dụng không",
+     "vi": "cho chúng em sử dụng được không ạ",
      "role": "question"
     },
     {
@@ -972,13 +918,8 @@
    ],
    "chunks": [
     {
-     "en": "You",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "must save your work",
-     "vi": "nhất định phải lưu công việc đang làm",
+     "en": "You must save your work",
+     "vi": "bạn nhất định phải lưu công việc đang làm",
      "role": "verb"
     },
     {
@@ -987,13 +928,8 @@
      "role": "connector"
     },
     {
-     "en": "you",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "don't have to close the program",
-     "vi": "không cần phải đóng chương trình",
+     "en": "you don't have to close the program",
+     "vi": "bạn không cần phải đóng chương trình",
      "role": "verb"
     }
    ],
@@ -1012,16 +948,19 @@
    "note": "Must diễn tả việc bắt buộc phải làm, còn don't have to diễn tả việc không cần làm."
   },
   {
-   "en": "Does Lan have to collect her little brother from school?",
-   "vi": "Lan có bắt buộc phải đón em trai ở trường không?",
+   "en": "Did Lan have to pick up her brother yesterday?",
+   "vi": "Hôm qua Lan có bắt buộc phải đi đón em trai không?",
    "accepted": [
-    "Does Lan have to collect her younger brother from school?",
-    "Does Lan have to pick up her little brother from school?",
-    "Does Lan have to pick up her younger brother from school?"
+    "Did Lan have to pick up her little brother yesterday?",
+    "Did Lan have to pick up her younger brother yesterday?",
+    "Did Lan have to collect her brother yesterday?",
+    "Did Lan have to collect her little brother yesterday?",
+    "Did Lan have to collect her younger brother yesterday?",
+    "Yesterday, did Lan have to pick up her brother?"
    ],
    "tokens": [
     [
-     "Does",
+     "Did",
      "auxiliary"
     ],
     [
@@ -1037,64 +976,55 @@
      "particle"
     ],
     [
-     "collect",
+     "pick",
      "verb"
+    ],
+    [
+     "up",
+     "particle"
     ],
     [
      "her",
      "determiner"
     ],
     [
-     "little",
-     "adjective"
-    ],
-    [
      "brother",
      "noun"
     ],
     [
-     "from",
-     "preposition"
-    ],
-    [
-     "school",
-     "noun"
+     "yesterday",
+     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Does Lan have to collect",
-     "vi": "Lan có bắt buộc phải đón không",
+     "en": "Did Lan have to",
+     "vi": "Lan có bắt buộc phải",
      "role": "question"
     },
     {
-     "en": "her little brother",
-     "vi": "em trai của Lan",
-     "role": "object"
+     "en": "pick up her brother",
+     "vi": "đi đón em trai",
+     "role": "verb"
     },
     {
-     "en": "from school",
-     "vi": "ở trường",
+     "en": "yesterday",
+     "vi": "hôm qua",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "collect",
+     "en": "pick up",
      "vi": "đón ai đó",
      "pos": "verb"
-    },
-    {
-     "en": "little brother",
-     "vi": "em trai",
-     "pos": "noun"
     }
    ],
-   "note": "Dùng Does + chủ ngữ + have to + động từ nguyên mẫu để hỏi về nghĩa vụ của ngôi thứ ba số ít."
+   "note": "Dùng did và have to trong câu hỏi về nghĩa vụ vào một thời điểm đã qua."
   },
   {
    "en": "We can talk quietly but we mustn't disturb other readers.",
-   "vi": "Chúng ta được phép nói chuyện nhỏ nhẹ nhưng tuyệt đối không được làm phiền những người đọc khác.",
+   "vi": "Chúng ta được nói chuyện khẽ, nhưng tuyệt đối không được làm phiền những người khác đang đọc.",
    "accepted": [
     "We can talk quietly but we must not disturb other readers.",
     "We can speak quietly but we mustn't disturb other readers.",
@@ -1146,13 +1076,8 @@
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "can talk quietly",
-     "vi": "được phép nói chuyện nhỏ nhẹ",
+     "en": "We can talk quietly",
+     "vi": "chúng ta được phép nói chuyện khẽ",
      "role": "verb"
     },
     {
@@ -1161,13 +1086,8 @@
      "role": "connector"
     },
     {
-     "en": "we",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "mustn't disturb other readers",
-     "vi": "tuyệt đối không được làm phiền những người đọc khác",
+     "en": "we mustn't disturb other readers",
+     "vi": "chúng ta tuyệt đối không được làm phiền những người đang đọc khác",
      "role": "verb"
     }
    ],
@@ -1333,13 +1253,8 @@
    ],
    "chunks": [
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "couldn't find my key",
-     "vi": "đã không thể tìm thấy chìa khóa của mình",
+     "en": "I couldn't find my key",
+     "vi": "tôi không tìm thấy chìa khóa của mình",
      "role": "verb"
     },
     {
@@ -1348,13 +1263,8 @@
      "role": "connector"
     },
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "had to call Dad",
-     "vi": "đã phải gọi cho bố",
+     "en": "I had to call Dad",
+     "vi": "tôi đã phải gọi cho bố",
      "role": "verb"
     }
    ],
@@ -1370,7 +1280,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Couldn't diễn tả sự bất khả thi trong quá khứ, còn had to diễn tả việc đã phải làm."
+   "note": "Couldn't diễn tả việc tôi không tìm được chìa khóa, còn had to diễn tả việc tôi buộc phải gọi cho bố."
   },
   {
    "en": "Can visitors park here or do they have to park outside?",
@@ -1461,7 +1371,8 @@
     "On this bus children under five years old don't have to pay.",
     "On this bus children under five years old do not have to pay.",
     "On this bus kids under five don't have to pay.",
-    "On this bus kids under five do not have to pay."
+    "On this bus kids under five do not have to pay.",
+    "On this bus kids under five years old don't have to pay."
    ],
    "tokens": [
     [
@@ -1624,7 +1535,7 @@
   },
   {
    "en": "Should I report the broken chair or can you fix it?",
-   "vi": "Tôi có nên báo về chiếc ghế bị hỏng hay bạn có thể sửa nó?",
+   "vi": "Tôi có nên báo là chiếc ghế bị hỏng không, hay bạn sửa được nó?",
    "accepted": [
     "Should I report the broken chair or can you repair it?"
    ],
@@ -1676,14 +1587,9 @@
    ],
    "chunks": [
     {
-     "en": "Should I report",
-     "vi": "tôi có nên báo không",
+     "en": "Should I report the broken chair",
+     "vi": "tôi có nên báo là chiếc ghế bị hỏng không",
      "role": "question"
-    },
-    {
-     "en": "the broken chair",
-     "vi": "chiếc ghế bị hỏng",
-     "role": "object"
     },
     {
      "en": "or",
@@ -1692,7 +1598,7 @@
     },
     {
      "en": "can you fix it",
-     "vi": "bạn có thể sửa nó không",
+     "vi": "bạn sửa được nó không",
      "role": "question"
     }
    ],

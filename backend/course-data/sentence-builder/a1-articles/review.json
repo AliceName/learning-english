@@ -1,8 +1,8 @@
 {
  "point": "a1-articles",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Claude (AI review)",
  "sentences": [
   {
    "en": "Lan has an egg, but the egg is for her dad.",
@@ -58,13 +58,8 @@
    ],
    "chunks": [
     {
-     "en": "Lan",
-     "vi": "Lan",
-     "role": "subject"
-    },
-    {
-     "en": "has an egg",
-     "vi": "có một quả trứng",
+     "en": "Lan has an egg",
+     "vi": "Lan có một quả trứng",
      "role": "verb"
     },
     {
@@ -174,24 +169,32 @@
      "pos": "noun"
     },
     {
-     "en": "stairs",
-     "vi": "cầu thang bộ",
+     "en": "stair",
+     "vi": "bậc thang",
      "pos": "noun"
     }
    ],
    "note": "Dùng a lift khi hỏi có thang máy không và the stairs khi nói đến cầu thang bộ tại nơi đang ở."
   },
   {
-   "en": "We eat rice, but the rice here is cold.",
-   "vi": "Chúng tôi ăn cơm, nhưng cơm ở đây thì nguội.",
-   "accepted": [],
+   "en": "I often buy rice, and the rice in this shop is cheap.",
+   "vi": "Tôi hay mua gạo, và gạo ở cửa hàng này rẻ.",
+   "accepted": [
+    "I often buy rice, and the rice at this shop is cheap.",
+    "I often buy rice, and the rice in this store is cheap.",
+    "I often buy rice, and the rice at this store is cheap."
+   ],
    "tokens": [
     [
-     "We",
+     "I",
      "pronoun"
     ],
     [
-     "eat",
+     "often",
+     "adverb"
+    ],
+    [
+     "buy",
      "verb"
     ],
     [
@@ -199,7 +202,7 @@
      "noun"
     ],
     [
-     "but",
+     "and",
      "conjunction"
     ],
     [
@@ -211,58 +214,61 @@
      "noun"
     ],
     [
-     "here",
-     "adverb"
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
     ],
     [
      "is",
      "verb"
     ],
     [
-     "cold",
+     "cheap",
      "adjective"
     ]
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng tôi",
-     "role": "subject"
-    },
-    {
-     "en": "eat rice",
-     "vi": "ăn cơm",
+     "en": "I often buy rice",
+     "vi": "tôi hay mua gạo",
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
+     "en": "and",
+     "vi": "và",
      "role": "connector"
     },
     {
-     "en": "the rice here",
-     "vi": "cơm ở đây",
+     "en": "the rice in this shop",
+     "vi": "gạo ở cửa hàng này",
      "role": "subject"
     },
     {
-     "en": "is cold",
-     "vi": "thì nguội",
+     "en": "is cheap",
+     "vi": "rẻ",
      "role": "verb"
     }
    ],
    "words": [
     {
      "en": "rice",
-     "vi": "cơm, gạo",
+     "vi": "gạo, cơm",
      "pos": "noun"
     },
     {
-     "en": "cold",
-     "vi": "lạnh, nguội",
+     "en": "cheap",
+     "vi": "rẻ",
      "pos": "adjective"
     }
    ],
-   "note": "Rice không có mạo từ khi nói chung, còn the rice here chỉ lượng cơm cụ thể ở đây."
+   "note": "Rice không có mạo từ khi nói chung; the rice in this shop là gạo cụ thể của cửa hàng này nên dùng the."
   },
   {
    "en": "I need a pen because the one on my desk is broken.",
@@ -325,14 +331,9 @@
      "role": "subject"
     },
     {
-     "en": "need",
-     "vi": "cần",
+     "en": "need a pen",
+     "vi": "cần một cây bút",
      "role": "verb"
-    },
-    {
-     "en": "a pen",
-     "vi": "một cây bút",
-     "role": "object"
     },
     {
      "en": "because",
@@ -422,14 +423,9 @@
      "role": "connector"
     },
     {
-     "en": "do you prefer",
-     "vi": "bạn thích hơn",
+     "en": "do you prefer grapes",
+     "vi": "bạn thích nho hơn",
      "role": "question"
-    },
-    {
-     "en": "grapes",
-     "vi": "nho",
-     "role": "object"
     }
    ],
    "words": [
@@ -448,7 +444,7 @@
   },
   {
    "en": "My sister is a cook, and she makes soup every day.",
-   "vi": "Chị gái tôi là một đầu bếp và chị ấy nấu súp mỗi ngày.",
+   "vi": "Chị gái tôi làm đầu bếp và nấu súp mỗi ngày.",
    "accepted": [
     "My sister's a cook, and she makes soup every day.",
     "My sister is a cook, and she cooks soup every day.",
@@ -517,13 +513,8 @@
      "role": "connector"
     },
     {
-     "en": "she",
-     "vi": "chị ấy",
-     "role": "subject"
-    },
-    {
-     "en": "makes soup every day",
-     "vi": "nấu súp mỗi ngày",
+     "en": "she makes soup every day",
+     "vi": "chị ấy nấu súp mỗi ngày",
      "role": "verb"
     }
    ],
@@ -602,14 +593,9 @@
      "role": "connector"
     },
     {
-     "en": "take",
-     "vi": "hãy mang theo",
+     "en": "take a flashlight",
+     "vi": "hãy mang theo một chiếc đèn pin",
      "role": "verb"
-    },
-    {
-     "en": "a flashlight",
-     "vi": "một chiếc đèn pin",
-     "role": "object"
     }
    ],
    "words": [
@@ -628,7 +614,7 @@
   },
   {
    "en": "I wear glasses, but the glasses on the table aren't mine.",
-   "vi": "Tôi đeo kính, nhưng chiếc kính trên bàn không phải của tôi.",
+   "vi": "Tôi đeo kính, nhưng cặp kính trên bàn không phải của tôi.",
    "accepted": [
     "I wear glasses, but the glasses on the table are not mine."
    ],
@@ -680,13 +666,8 @@
    ],
    "chunks": [
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "wear glasses",
-     "vi": "đeo kính",
+     "en": "I wear glasses",
+     "vi": "tôi đeo kính",
      "role": "verb"
     },
     {
@@ -769,13 +750,8 @@
    ],
    "chunks": [
     {
-     "en": "Milk",
-     "vi": "sữa",
-     "role": "subject"
-    },
-    {
-     "en": "is cheap",
-     "vi": "thì rẻ",
+     "en": "Milk is cheap",
+     "vi": "sữa thì rẻ",
      "role": "verb"
     },
     {
@@ -873,13 +849,8 @@
      "role": "connector"
     },
     {
-     "en": "he",
-     "vi": "anh ấy",
-     "role": "subject"
-    },
-    {
-     "en": "wants a cheese sandwich",
-     "vi": "muốn một chiếc bánh mì kẹp phô mai",
+     "en": "he wants a cheese sandwich",
+     "vi": "anh ấy muốn một chiếc bánh mì kẹp phô mai",
      "role": "verb"
     }
    ],
@@ -949,13 +920,8 @@
    ],
    "chunks": [
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "got an email",
-     "vi": "đã nhận được một email",
+     "en": "I got an email",
+     "vi": "tôi đã nhận được một email",
      "role": "verb"
     },
     {
@@ -990,7 +956,7 @@
   },
   {
    "en": "Is the printer busy, or can I print a photo?",
-   "vi": "Máy in đang bận hay tôi có thể in một bức ảnh?",
+   "vi": "Máy in đang có người dùng hay tôi có thể in một bức ảnh?",
    "accepted": [
     "Is the printer busy, or can I print a picture?",
     "Is the printer busy, or can I print a photograph?"
@@ -1040,7 +1006,7 @@
    "chunks": [
     {
      "en": "Is the printer busy",
-     "vi": "máy in đang bận à",
+     "vi": "máy in đang có người dùng",
      "role": "question"
     },
     {
@@ -1136,14 +1102,9 @@
      "role": "connector"
     },
     {
-     "en": "there was a ring",
-     "vi": "có một chiếc nhẫn",
+     "en": "there was a ring inside",
+     "vi": "bên trong có một chiếc nhẫn",
      "role": "verb"
-    },
-    {
-     "en": "inside",
-     "vi": "bên trong",
-     "role": "adverbial"
     }
    ],
    "words": [
@@ -1227,14 +1188,9 @@
      "role": "connector"
     },
     {
-     "en": "there is only a bench",
-     "vi": "chỉ có một chiếc ghế dài",
+     "en": "there is only a bench here",
+     "vi": "ở đây chỉ có một chiếc ghế dài",
      "role": "verb"
-    },
-    {
-     "en": "here",
-     "vi": "ở đây",
-     "role": "adverbial"
     }
    ],
    "words": [
@@ -1253,7 +1209,7 @@
   },
   {
    "en": "Is that an onion, or is it a potato?",
-   "vi": "Đó là một củ hành tây hay nó là một củ khoai tây?",
+   "vi": "Đó là củ hành tây hay củ khoai tây?",
    "accepted": [],
    "tokens": [
     [
@@ -1310,14 +1266,9 @@
      "role": "connector"
     },
     {
-     "en": "is it",
-     "vi": "nó là",
+     "en": "is it a potato",
+     "vi": "đó là một củ khoai tây",
      "role": "question"
-    },
-    {
-     "en": "a potato",
-     "vi": "một củ khoai tây",
-     "role": "complement"
     }
    ],
    "words": [
@@ -1397,13 +1348,8 @@
      "role": "connector"
     },
     {
-     "en": "we",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "don't have tickets",
-     "vi": "không có vé",
+     "en": "we don't have tickets",
+     "vi": "chúng ta không có vé",
      "role": "verb"
     }
    ],
@@ -1484,13 +1430,8 @@
      "role": "connector"
     },
     {
-     "en": "my dad",
-     "vi": "bố tôi",
-     "role": "subject"
-    },
-    {
-     "en": "plays the guitar",
-     "vi": "chơi đàn ghi-ta",
+     "en": "my dad plays the guitar",
+     "vi": "bố tôi chơi đàn ghi-ta",
      "role": "verb"
     }
    ],
@@ -1512,6 +1453,7 @@
    "en": "We have an hour, and the museum is nearby.",
    "vi": "Chúng ta có một giờ, và bảo tàng ở gần đây.",
    "accepted": [
+    "We have an hour, and the museum's near here.",
     "We have an hour, and the museum is near here.",
     "We have an hour, and the museum's nearby.",
     "We've got an hour, and the museum is nearby.",
@@ -1558,13 +1500,8 @@
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "have an hour",
-     "vi": "có một giờ",
+     "en": "We have an hour",
+     "vi": "chúng ta có một giờ",
      "role": "verb"
     },
     {
@@ -1601,7 +1538,9 @@
    "en": "She is an English teacher, and her students are adults.",
    "vi": "Cô ấy là một giáo viên tiếng Anh, và học viên của cô ấy là người lớn.",
    "accepted": [
-    "She's an English teacher, and her students are adults."
+    "She's an English teacher, and her students are adults.",
+    "She's an English teacher, and her pupils are adults.",
+    "She is an English teacher, and her pupils are adults."
    ],
    "tokens": [
     [
@@ -1618,7 +1557,7 @@
     ],
     [
      "English",
-     "adjective"
+     "noun"
     ],
     [
      "teacher",
@@ -1647,13 +1586,8 @@
    ],
    "chunks": [
     {
-     "en": "She",
-     "vi": "cô ấy",
-     "role": "subject"
-    },
-    {
-     "en": "is an English teacher",
-     "vi": "là một giáo viên tiếng Anh",
+     "en": "She is an English teacher",
+     "vi": "cô ấy là giáo viên tiếng Anh",
      "role": "verb"
     },
     {
@@ -1690,7 +1624,9 @@
    "en": "An elephant is big, but a mouse is small.",
    "vi": "Một con voi thì to, nhưng một con chuột thì nhỏ.",
    "accepted": [
-    "An elephant is large, but a mouse is small."
+    "An elephant is large, but a mouse is small.",
+    "Elephants are big, but mice are small.",
+    "Elephants are large, but mice are small."
    ],
    "tokens": [
     [
@@ -1732,13 +1668,8 @@
    ],
    "chunks": [
     {
-     "en": "An elephant",
-     "vi": "một con voi",
-     "role": "subject"
-    },
-    {
-     "en": "is big",
-     "vi": "thì to",
+     "en": "An elephant is big",
+     "vi": "một con voi thì to",
      "role": "verb"
     },
     {

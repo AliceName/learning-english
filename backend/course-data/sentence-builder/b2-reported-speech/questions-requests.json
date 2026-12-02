@@ -1,13 +1,17 @@
 {
  "point": "b2-reported-speech",
  "lesson": "questions-requests",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "She asked whether I had submitted the application before the deadline.",
    "vi": "Cô ấy hỏi liệu tôi đã nộp đơn trước hạn chót hay chưa.",
-   "accepted": [],
+   "accepted": [
+    "She asked whether I'd submitted the application before the deadline.",
+    "She asked if I had submitted the application before the deadline.",
+    "She asked if I'd submitted the application before the deadline."
+   ],
    "tokens": [
     [
      "She",
@@ -174,7 +178,9 @@
   {
    "en": "My manager told us not to disclose confidential information to external clients.",
    "vi": "Quản lý đã dặn chúng tôi không tiết lộ thông tin bảo mật cho khách hàng bên ngoài.",
-   "accepted": [],
+   "accepted": [
+    "My manager told us that not to disclose confidential information to external clients."
+   ],
    "tokens": [
     [
      "My",
@@ -264,7 +270,9 @@
   {
    "en": "Tom asked if the train would stop at the next station.",
    "vi": "Tom hỏi liệu tàu có dừng ở ga tiếp theo hay không.",
-   "accepted": [],
+   "accepted": [
+    "Tom asked whether the train would stop at the next station."
+   ],
    "tokens": [
     [
      "Tom",
@@ -345,7 +353,9 @@
   {
    "en": "The doctor asked how long I had been experiencing those symptoms.",
    "vi": "Bác sĩ hỏi tôi đã gặp những triệu chứng đó trong bao lâu.",
-   "accepted": [],
+   "accepted": [
+    "The doctor asked how long I'd been experiencing those symptoms."
+   ],
    "tokens": [
     [
      "The",
@@ -426,7 +436,9 @@
   {
    "en": "Anna asked me whether I could help her move the furniture that weekend.",
    "vi": "Anna hỏi tôi liệu tôi có thể giúp cô ấy chuyển đồ đạc vào cuối tuần đó không.",
-   "accepted": [],
+   "accepted": [
+    "Anna asked me if I could help her move the furniture that weekend."
+   ],
    "tokens": [
     [
      "Anna",
@@ -519,7 +531,7 @@
   },
   {
    "en": "Our teacher asked why several students had missed the afternoon lecture.",
-   "vi": "Giáo viên hỏi tại sao một số học sinh đã bỏ lỡ buổi giảng chiều hôm đó.",
+   "vi": "Giáo viên của chúng tôi hỏi vì sao một số học sinh đã bỏ lỡ bài giảng buổi chiều.",
    "accepted": [],
    "tokens": [
     [
@@ -601,7 +613,10 @@
   {
    "en": "The flight attendant told passengers to fasten their seat belts before departure.",
    "vi": "Tiếp viên hàng không yêu cầu hành khách thắt dây an toàn trước khi khởi hành.",
-   "accepted": [],
+   "accepted": [
+    "The flight attendant told passengers to fasten their seatbelts before departure.",
+    "The flight attendant told passengers to buckle their seat belts before departure."
+   ],
    "tokens": [
     [
      "The",
@@ -691,7 +706,14 @@
   {
    "en": "My sister asked whether I had remembered to renew my driving licence.",
    "vi": "Chị tôi hỏi liệu tôi đã nhớ gia hạn bằng lái xe hay chưa.",
-   "accepted": [],
+   "accepted": [
+    "My sister asked whether I'd remembered to renew my driving licence.",
+    "My sister asked whether I had remembered to renew my driver's license.",
+    "My sister asked if I had remembered to renew my driving licence.",
+    "My sister asked whether I'd remembered to renew my driver's license.",
+    "My sister asked if I'd remembered to renew my driving licence.",
+    "My sister asked if I had remembered to renew my driver's license."
+   ],
    "tokens": [
     [
      "My",
@@ -948,7 +970,9 @@
   {
    "en": "Minh asked if the new software was compatible with older devices.",
    "vi": "Minh hỏi liệu phần mềm mới có tương thích với các thiết bị cũ hay không.",
-   "accepted": [],
+   "accepted": [
+    "Minh asked whether the new software was compatible with older devices."
+   ],
    "tokens": [
     [
      "Minh",
@@ -1097,7 +1121,9 @@
   {
    "en": "Her father told her to check the weather forecast before setting off.",
    "vi": "Bố cô ấy dặn cô ấy kiểm tra dự báo thời tiết trước khi lên đường.",
-   "accepted": [],
+   "accepted": [
+    "Her father told her that to check the weather forecast before setting off."
+   ],
    "tokens": [
     [
      "Her",
@@ -1186,8 +1212,10 @@
   },
   {
    "en": "The interviewer asked why I had chosen to change careers at that stage.",
-   "vi": "Người phỏng vấn hỏi tại sao tôi đã chọn chuyển nghề vào giai đoạn đó.",
-   "accepted": [],
+   "vi": "Người phỏng vấn hỏi vì sao đến giai đoạn đó tôi lại chọn chuyển nghề.",
+   "accepted": [
+    "The interviewer asked why I'd chosen to change careers at that stage."
+   ],
    "tokens": [
     [
      "The",
@@ -1281,7 +1309,9 @@
   {
    "en": "The nurse asked whether the patient had taken his medication that morning.",
    "vi": "Y tá hỏi liệu bệnh nhân đã uống thuốc vào sáng hôm đó hay chưa.",
-   "accepted": [],
+   "accepted": [
+    "The nurse asked if the patient had taken his medication that morning."
+   ],
    "tokens": [
     [
      "The",
@@ -1460,8 +1490,12 @@
   },
   {
    "en": "The librarian told visitors not to leave their belongings unattended.",
-   "vi": "Thủ thư yêu cầu khách đến thư viện không để đồ đạc của họ mà không có người trông coi.",
-   "accepted": [],
+   "vi": "Thủ thư dặn khách đừng để đồ đạc ở chỗ không có ai trông.",
+   "accepted": [
+    "The librarian told visitors not to leave their things unattended.",
+    "The librarian told visitors that not to leave their belongings unattended.",
+    "The librarian told visitors that not to leave their things unattended."
+   ],
    "tokens": [
     [
      "The",
@@ -1537,8 +1571,10 @@
   },
   {
    "en": "The travel agent asked if we preferred a direct flight or a cheaper connection.",
-   "vi": "Nhân viên du lịch hỏi liệu chúng tôi thích chuyến bay thẳng hay chuyến nối chuyến rẻ hơn.",
-   "accepted": [],
+   "vi": "Nhân viên đại lý du lịch hỏi chúng tôi thích bay thẳng hay đi chuyến nối chuyến rẻ hơn.",
+   "accepted": [
+    "The travel agent asked whether we preferred a direct flight or a cheaper connection."
+   ],
    "tokens": [
     [
      "The",
@@ -1730,7 +1766,9 @@
   {
    "en": "The security officer asked whether anyone had noticed a suspicious vehicle near the entrance.",
    "vi": "Nhân viên an ninh hỏi liệu có ai đã nhìn thấy một chiếc xe đáng ngờ gần lối vào hay chưa.",
-   "accepted": [],
+   "accepted": [
+    "The security officer asked if anyone had noticed a suspicious vehicle near the entrance."
+   ],
    "tokens": [
     [
      "The",

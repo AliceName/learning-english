@@ -1,8 +1,8 @@
 {
  "point": "b2-third-conditional",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "If I were in your position, I would negotiate a higher salary.",
@@ -254,14 +254,9 @@
      "role": "subject"
     },
     {
-     "en": "would have",
-     "vi": "sẽ có",
+     "en": "would have more savings",
+     "vi": "sẽ có nhiều tiền tiết kiệm hơn",
      "role": "verb"
-    },
-    {
-     "en": "more savings",
-     "vi": "nhiều tiền tiết kiệm hơn",
-     "role": "object"
     },
     {
      "en": "now",
@@ -542,7 +537,7 @@
   },
   {
    "en": "If our kitchen were bigger, we could have hosted the family dinner last Sunday.",
-   "vi": "Nếu nhà bếp của chúng tôi rộng hơn, chúng tôi đã có thể tổ chức bữa tối gia đình vào Chủ nhật tuần trước.",
+   "vi": "Nếu nhà bếp của chúng tôi rộng hơn hiện tại thì Chủ nhật tuần trước chúng tôi đã có thể tổ chức bữa tối gia đình.",
    "accepted": [
     "If our kitchen were larger, we could have hosted the family dinner last Sunday.",
     "If our kitchen were bigger, we could've hosted the family dinner last Sunday.",
@@ -618,14 +613,9 @@
      "role": "subject"
     },
     {
-     "en": "could have hosted",
-     "vi": "đã có thể tổ chức",
+     "en": "could have hosted the family dinner",
+     "vi": "đã có thể tổ chức bữa tối gia đình",
      "role": "verb"
-    },
-    {
-     "en": "the family dinner",
-     "vi": "bữa tối gia đình",
-     "role": "object"
     },
     {
      "en": "last Sunday",
@@ -650,7 +640,8 @@
     "Don't you wish you'd asked for a refund?",
     "Do you not wish you'd asked for a refund?",
     "Don't you wish you had requested a refund?",
-    "Don't you wish you'd requested a refund?"
+    "Don't you wish you'd requested a refund?",
+    "Do you not wish you had requested a refund?"
    ],
    "tokens": [
     [
@@ -1070,14 +1061,9 @@
      "role": "verb"
     },
     {
-     "en": "she hadn't revealed",
-     "vi": "mình đã không tiết lộ",
-     "role": "verb"
-    },
-    {
-     "en": "the confidential information",
-     "vi": "thông tin mật",
-     "role": "object"
+     "en": "she hadn't revealed the confidential information",
+     "vi": "mình đã không tiết lộ thông tin mật",
+     "role": "complement"
     },
     {
      "en": "during the interview",
@@ -1188,11 +1174,13 @@
   },
   {
    "en": "The museum wouldn't have withdrawn the exhibition if the artist had obtained permission.",
-   "vi": "Bảo tàng đã không rút lại triển lãm nếu nghệ sĩ đã xin được sự cho phép.",
+   "vi": "Bảo tàng đã không hủy triển lãm nếu nghệ sĩ xin được phép từ trước.",
    "accepted": [
     "The museum would not have withdrawn the exhibition if the artist had obtained permission.",
     "The museum wouldn't have withdrawn the exhibition if the artist had received permission.",
-    "The museum would not have withdrawn the exhibition if the artist had received permission."
+    "The museum would not have withdrawn the exhibition if the artist had received permission.",
+    "The museum wouldn't have pulled the exhibition if the artist had obtained permission.",
+    "The museum would not have pulled the exhibition if the artist had obtained permission."
    ],
    "tokens": [
     [
@@ -1450,14 +1438,9 @@
      "role": "verb"
     },
     {
-     "en": "we had discussed",
-     "vi": "mình đã thảo luận",
-     "role": "verb"
-    },
-    {
-     "en": "our concerns",
-     "vi": "những điều lo ngại của mình",
-     "role": "object"
+     "en": "we had discussed our concerns",
+     "vi": "mình đã thảo luận những điều lo ngại của mình",
+     "role": "complement"
     },
     {
      "en": "before signing the contract",

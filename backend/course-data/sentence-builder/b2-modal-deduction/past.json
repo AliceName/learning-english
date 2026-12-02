@@ -1,8 +1,8 @@
 {
  "point": "b2-modal-deduction",
  "lesson": "past",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The kitchen floor is wet, so someone must have spilled their drink.",
@@ -97,7 +97,10 @@
   {
    "en": "Maya might have misunderstood the instructions because she completed the task incorrectly.",
    "vi": "Maya có thể đã hiểu nhầm hướng dẫn vì cô ấy hoàn thành nhiệm vụ không chính xác.",
-   "accepted": [],
+   "accepted": [
+    "Maya may have misunderstood the instructions because she completed the task incorrectly.",
+    "Maya could have misunderstood the instructions because she completed the task incorrectly."
+   ],
    "tokens": [
     [
      "Maya",
@@ -167,7 +170,7 @@
     {
      "en": "because she completed",
      "vi": "bởi vì cô ấy đã hoàn thành",
-     "role": "connector"
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -187,7 +190,9 @@
   {
    "en": "The children can't have reached school yet because their bus is still outside.",
    "vi": "Bọn trẻ không thể đã đến trường rồi vì xe buýt của chúng vẫn còn ở bên ngoài.",
-   "accepted": [],
+   "accepted": [
+    "The children cannot have reached school yet because their bus is still outside."
+   ],
    "tokens": [
     [
      "The",
@@ -261,7 +266,7 @@
     {
      "en": "because their bus",
      "vi": "vì xe buýt của chúng",
-     "role": "connector"
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -280,8 +285,14 @@
   },
   {
    "en": "You couldn't have received my email before noon because I sent it at two.",
-   "vi": "Bạn không thể đã nhận được email của tôi trước buổi trưa vì tôi gửi nó lúc hai giờ.",
-   "accepted": [],
+   "vi": "Tôi gửi email lúc hai giờ chiều, nên bạn không thể nào đã nhận trước buổi trưa.",
+   "accepted": [
+    "You can't have received my email before noon because I sent it at two.",
+    "You could not have received my email before noon because I sent it at two.",
+    "You cannot have received my email before noon because I sent it at two.",
+    "You might not have received my email before noon because I sent it at two.",
+    "You may not have received my email before noon because I sent it at two."
+   ],
    "tokens": [
     [
      "You",
@@ -378,8 +389,10 @@
   },
   {
    "en": "Could the technician have damaged the laptop while replacing its battery?",
-   "vi": "Có phải kỹ thuật viên đã làm hỏng máy tính xách tay trong khi thay pin của nó không?",
-   "accepted": [],
+   "vi": "Liệu kỹ thuật viên có thể đã làm hỏng máy tính xách tay lúc thay pin không?",
+   "accepted": [
+    "Might the technician have damaged the laptop while replacing its battery?"
+   ],
    "tokens": [
     [
      "Could",
@@ -551,7 +564,10 @@
   {
    "en": "Anna may have left her passport in the hotel safe.",
    "vi": "Anna có thể đã để hộ chiếu của mình trong két sắt khách sạn.",
-   "accepted": [],
+   "accepted": [
+    "Anna might have left her passport in the hotel safe.",
+    "Anna could have left her passport in the hotel safe."
+   ],
    "tokens": [
     [
      "Anna",
@@ -633,7 +649,9 @@
   {
    "en": "The neighbours must have heard the argument through the thin walls.",
    "vi": "Hàng xóm chắc hẳn đã nghe thấy cuộc cãi vã qua những bức tường mỏng.",
-   "accepted": [],
+   "accepted": [
+    "The neighbors must have heard the argument through the thin walls."
+   ],
    "tokens": [
     [
      "The",
@@ -719,7 +737,10 @@
   {
    "en": "He might have taken the wrong train at the central station.",
    "vi": "Anh ấy có thể đã lên nhầm chuyến tàu ở nhà ga trung tâm.",
-   "accepted": [],
+   "accepted": [
+    "He may have taken the wrong train at the central station.",
+    "He could have taken the wrong train at the central station."
+   ],
    "tokens": [
     [
      "He",
@@ -790,22 +811,24 @@
    ],
    "words": [
     {
-     "en": "take",
-     "vi": "lên hoặc bắt phương tiện",
+     "en": "take the train",
+     "vi": "đi tàu",
      "pos": "verb"
     },
     {
-     "en": "central",
-     "vi": "ở trung tâm",
-     "pos": "adjective"
+     "en": "central station",
+     "vi": "ga trung tâm",
+     "pos": "noun"
     }
    ],
    "note": "Might have + V3 diễn tả một khả năng về hành động đã xảy ra trong quá khứ."
   },
   {
    "en": "The doctor can't have prescribed this medicine without checking your allergies.",
-   "vi": "Bác sĩ không thể đã kê loại thuốc này mà không kiểm tra các dị ứng của bạn.",
-   "accepted": [],
+   "vi": "Không thể nào bác sĩ đã kê thuốc này mà chưa kiểm tra xem bạn bị dị ứng với gì.",
+   "accepted": [
+    "The doctor cannot have prescribed this medicine without checking your allergies."
+   ],
    "tokens": [
     [
      "The",
@@ -889,17 +912,24 @@
    "note": "Can't have + V3 diễn tả sự không tin rằng hành động kê thuốc đã xảy ra."
   },
   {
-   "en": "Have they forgotten about the meeting, or has the invitation gone missing?",
-   "vi": "Liệu họ đã quên cuộc họp, hay lời mời đã bị thất lạc rồi?",
-   "accepted": [],
+   "en": "They might have forgotten about the meeting; nobody has joined the call.",
+   "vi": "Có thể họ đã quên cuộc họp, vì vẫn chưa có ai tham gia cuộc gọi.",
+   "accepted": [
+    "They may have forgotten about the meeting; nobody has joined the call.",
+    "They could have forgotten about the meeting; nobody has joined the call."
+   ],
    "tokens": [
     [
-     "Have",
-     "auxiliary"
+     "They",
+     "pronoun"
     ],
     [
-     "they",
-     "pronoun"
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
     ],
     [
      "forgotten",
@@ -918,70 +948,59 @@
      "noun"
     ],
     [
-     "or",
-     "conjunction"
+     "nobody",
+     "pronoun"
     ],
     [
      "has",
      "auxiliary"
     ],
     [
+     "joined",
+     "verb"
+    ],
+    [
      "the",
      "determiner"
     ],
     [
-     "invitation",
+     "call",
      "noun"
-    ],
-    [
-     "gone",
-     "verb"
-    ],
-    [
-     "missing",
-     "adjective"
     ]
    ],
    "chunks": [
     {
-     "en": "Have they forgotten",
-     "vi": "liệu họ đã quên",
-     "role": "question"
+     "en": "They",
+     "vi": "họ",
+     "role": "subject"
     },
     {
-     "en": "about the meeting",
-     "vi": "về cuộc họp",
-     "role": "adverbial"
+     "en": "might have forgotten about the meeting",
+     "vi": "có thể đã quên cuộc họp",
+     "role": "verb"
     },
     {
-     "en": "or",
-     "vi": "hay",
-     "role": "connector"
-    },
-    {
-     "en": "has the invitation gone missing",
-     "vi": "lời mời đã bị thất lạc rồi",
-     "role": "question"
+     "en": "nobody has joined the call",
+     "vi": "vẫn chưa có ai tham gia cuộc gọi",
+     "role": "complement"
     }
    ],
    "words": [
     {
-     "en": "forget",
-     "vi": "quên",
+     "en": "join",
+     "vi": "tham gia",
      "pos": "verb"
-    },
-    {
-     "en": "invitation",
-     "vi": "lời mời",
-     "pos": "noun"
     }
    ],
-   "note": "Câu hỏi với have + V3 hỏi về một sự việc đã xảy ra, không dùng cấu trúc suy đoán của bài học."
+   "note": "Might have + V3 nêu một khả năng về việc đã xảy ra dựa trên tình hình hiện tại."
   },
   {
    "en": "The flight could have been delayed by severe weather conditions.",
    "vi": "Chuyến bay có thể đã bị hoãn do điều kiện thời tiết khắc nghiệt.",
-   "accepted": [],
+   "accepted": [
+    "The flight might have been delayed by severe weather conditions.",
+    "The flight may have been delayed by severe weather conditions."
+   ],
    "tokens": [
     [
      "The",
@@ -1057,7 +1076,7 @@
   },
   {
    "en": "My brother must have deleted the photographs accidentally while clearing his phone.",
-   "vi": "Anh trai tôi chắc hẳn đã vô tình xóa những bức ảnh khi dọn dẹp điện thoại.",
+   "vi": "Anh trai tôi chắc hẳn đã lỡ xóa những bức ảnh khi dọn dữ liệu trên điện thoại.",
    "accepted": [],
    "tokens": [
     [
@@ -1148,7 +1167,10 @@
   {
    "en": "Sarah might have missed the deadline because her computer suddenly crashed.",
    "vi": "Sarah có thể đã lỡ hạn chót vì máy tính của cô ấy đột nhiên bị sập.",
-   "accepted": [],
+   "accepted": [
+    "Sarah may have missed the deadline because her computer suddenly crashed.",
+    "Sarah could have missed the deadline because her computer suddenly crashed."
+   ],
    "tokens": [
     [
      "Sarah",
@@ -1234,7 +1256,9 @@
   {
    "en": "Your parents can't have enjoyed the concert if they left halfway through.",
    "vi": "Bố mẹ bạn không thể đã thích buổi hòa nhạc nếu họ rời đi giữa chừng.",
-   "accepted": [],
+   "accepted": [
+    "Your parents cannot have enjoyed the concert if they left halfway through."
+   ],
    "tokens": [
     [
      "Your",
@@ -1324,7 +1348,9 @@
   {
    "en": "Could Tom have left his wallet at the restaurant after dinner?",
    "vi": "Liệu Tom có thể đã để quên ví ở nhà hàng sau bữa tối không?",
-   "accepted": [],
+   "accepted": [
+    "Might Tom have left his wallet at the restaurant after dinner?"
+   ],
    "tokens": [
     [
      "Could",
@@ -1495,8 +1521,11 @@
   },
   {
    "en": "She may have forgotten to lock the front door when she rushed out.",
-   "vi": "Cô ấy có thể đã quên khóa cửa trước khi vội vã đi ra ngoài.",
-   "accepted": [],
+   "vi": "Cô ấy có thể đã quên khóa cửa chính lúc vội đi ra ngoài.",
+   "accepted": [
+    "She might have forgotten to lock the front door when she rushed out.",
+    "She could have forgotten to lock the front door when she rushed out."
+   ],
    "tokens": [
     [
      "She",
@@ -1588,16 +1617,23 @@
    "note": "May have + V3 diễn tả khả năng cô ấy đã quên làm một việc trong quá khứ."
   },
   {
-   "en": "The package couldn't have arrived yesterday because nobody was home to receive it.",
-   "vi": "Gói hàng không thể đã đến vào hôm qua vì không có ai ở nhà để nhận nó.",
-   "accepted": [],
+   "en": "The parcel couldn't have arrived yesterday; it was still at the sorting centre.",
+   "vi": "Bưu kiện không thể nào đã đến hôm qua vì lúc đó vẫn còn ở trung tâm phân loại.",
+   "accepted": [
+    "The package couldn't have arrived yesterday; it was still at the sorting center.",
+    "The parcel could not have arrived yesterday; it was still at the sorting centre.",
+    "The package could not have arrived yesterday; it was still at the sorting center.",
+    "The parcel might not have arrived yesterday; it was still at the sorting centre.",
+    "The parcel may not have arrived yesterday; it was still at the sorting centre.",
+    "The package might not have arrived yesterday; it was still at the sorting center."
+   ],
    "tokens": [
     [
      "The",
      "determiner"
     ],
     [
-     "package",
+     "parcel",
      "noun"
     ],
     [
@@ -1617,82 +1653,97 @@
      "adverb"
     ],
     [
-     "because",
-     "conjunction"
-    ],
-    [
-     "nobody",
+     "it",
      "pronoun"
     ],
     [
      "was",
-     "auxiliary"
-    ],
-    [
-     "home",
-     "adverb"
-    ],
-    [
-     "to",
-     "particle"
-    ],
-    [
-     "receive",
      "verb"
     ],
     [
-     "it",
-     "pronoun"
+     "still",
+     "adverb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sorting",
+     "noun"
+    ],
+    [
+     "centre",
+     "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "The package",
-     "vi": "gói hàng",
+     "en": "The parcel",
+     "vi": "bưu kiện",
      "role": "subject"
     },
     {
-     "en": "couldn't have arrived",
-     "vi": "không thể đã đến",
+     "en": "couldn't have arrived yesterday",
+     "vi": "không thể nào đã đến hôm qua",
      "role": "verb"
     },
     {
-     "en": "yesterday",
-     "vi": "vào hôm qua",
-     "role": "adverbial"
-    },
-    {
-     "en": "because nobody was home",
-     "vi": "vì không có ai ở nhà",
-     "role": "adverbial"
+     "en": "it was still at the sorting centre",
+     "vi": "lúc đó vẫn còn ở trung tâm phân loại",
+     "role": "complement"
     }
    ],
    "words": [
     {
-     "en": "package",
-     "vi": "gói hàng",
+     "en": "parcel",
+     "vi": "bưu kiện",
      "pos": "noun"
     },
     {
-     "en": "receive",
-     "vi": "nhận",
-     "pos": "verb"
+     "en": "sorting centre",
+     "vi": "trung tâm phân loại",
+     "pos": "noun"
     }
    ],
-   "note": "Couldn't have + V3 diễn tả kết luận rằng gói hàng gần như chắc chắn đã không đến vào thời điểm đó."
+   "note": "Couldn't have + V3 bác bỏ một khả năng quá khứ dựa trên bằng chứng về vị trí bưu kiện."
   },
   {
-   "en": "Why must the guests have cancelled their reservations at such short notice?",
-   "vi": "Tại sao những vị khách chắc hẳn đã hủy đặt chỗ của họ vào sát giờ như vậy?",
-   "accepted": [],
+   "en": "The table is still empty, so the guests must have cancelled their booking.",
+   "vi": "Bàn vẫn còn trống, vậy chắc hẳn khách đã hủy chỗ đặt trước.",
+   "accepted": [
+    "The table is still empty, so the guests must have cancelled their reservation.",
+    "The table is still empty, so the guests must have canceled their booking.",
+    "The table is still empty, so the guests must have canceled their reservation."
+   ],
    "tokens": [
     [
-     "Why",
+     "The",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "still",
      "adverb"
     ],
     [
-     "must",
-     "modal"
+     "empty",
+     "adjective"
+    ],
+    [
+     "so",
+     "conjunction"
     ],
     [
      "the",
@@ -1701,6 +1752,10 @@
     [
      "guests",
      "noun"
+    ],
+    [
+     "must",
+     "modal"
     ],
     [
      "have",
@@ -1715,46 +1770,25 @@
      "determiner"
     ],
     [
-     "reservations",
-     "noun"
-    ],
-    [
-     "at",
-     "preposition"
-    ],
-    [
-     "such",
-     "determiner"
-    ],
-    [
-     "short",
-     "adjective"
-    ],
-    [
-     "notice",
+     "booking",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Why",
-     "vi": "tại sao",
-     "role": "question"
+     "en": "The table is still empty",
+     "vi": "bàn vẫn còn trống",
+     "role": "complement"
     },
     {
-     "en": "must the guests have cancelled",
-     "vi": "những vị khách chắc hẳn đã hủy",
-     "role": "question"
+     "en": "the guests",
+     "vi": "khách",
+     "role": "subject"
     },
     {
-     "en": "their reservations",
-     "vi": "các đặt chỗ của họ",
-     "role": "object"
-    },
-    {
-     "en": "at such short notice",
-     "vi": "vào sát giờ như vậy",
-     "role": "adverbial"
+     "en": "must have cancelled their booking",
+     "vi": "chắc hẳn đã hủy chỗ đặt trước",
+     "role": "verb"
     }
    ],
    "words": [
@@ -1764,24 +1798,47 @@
      "pos": "verb"
     },
     {
-     "en": "reservation",
-     "vi": "sự đặt chỗ",
+     "en": "booking",
+     "vi": "chỗ đặt trước",
      "pos": "noun"
     }
    ],
-   "note": "Must have + V3 trong câu hỏi Wh- dùng để hỏi lý do của một sự việc được cho là gần như chắc chắn đã xảy ra."
+   "note": "Must have + V3 diễn tả kết luận có căn cứ về một việc đã xảy ra."
   },
   {
-   "en": "Minh could have avoided the misunderstanding by explaining his intentions more clearly.",
-   "vi": "Minh có thể đã tránh được sự hiểu lầm bằng cách giải thích ý định của mình rõ ràng hơn.",
-   "accepted": [],
+   "en": "The lights are off, so Minh might have left before we arrived.",
+   "vi": "Đèn tắt rồi, nên có thể Minh đã rời đi trước khi chúng ta đến.",
+   "accepted": [
+    "The lights are off, so Minh may have left before we arrived.",
+    "The lights are off, so Minh could have left before we arrived."
+   ],
    "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "lights",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "off",
+     "adverb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
     [
      "Minh",
      "noun"
     ],
     [
-     "could",
+     "might",
      "modal"
     ],
     [
@@ -1789,77 +1846,52 @@
      "auxiliary"
     ],
     [
-     "avoided",
+     "left",
      "verb"
     ],
     [
-     "the",
-     "determiner"
+     "before",
+     "conjunction"
     ],
     [
-     "misunderstanding",
-     "noun"
+     "we",
+     "pronoun"
     ],
     [
-     "by",
-     "preposition"
-    ],
-    [
-     "explaining",
+     "arrived",
      "verb"
-    ],
-    [
-     "his",
-     "determiner"
-    ],
-    [
-     "intentions",
-     "noun"
-    ],
-    [
-     "more",
-     "adverb"
-    ],
-    [
-     "clearly",
-     "adverb"
     ]
    ],
    "chunks": [
+    {
+     "en": "The lights are off",
+     "vi": "đèn đã tắt",
+     "role": "complement"
+    },
     {
      "en": "Minh",
      "vi": "Minh",
      "role": "subject"
     },
     {
-     "en": "could have avoided",
-     "vi": "có thể đã tránh được",
+     "en": "might have left",
+     "vi": "có thể đã rời đi",
      "role": "verb"
     },
     {
-     "en": "the misunderstanding",
-     "vi": "sự hiểu lầm",
-     "role": "object"
-    },
-    {
-     "en": "by explaining his intentions more clearly",
-     "vi": "bằng cách giải thích ý định rõ ràng hơn",
+     "en": "before we arrived",
+     "vi": "trước khi chúng ta đến",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "avoid",
-     "vi": "tránh",
+     "en": "leave",
+     "vi": "rời đi",
      "pos": "verb"
-    },
-    {
-     "en": "misunderstanding",
-     "vi": "sự hiểu lầm",
-     "pos": "noun"
     }
    ],
-   "note": "Could have + V3 diễn tả một khả năng đã có trong quá khứ nhưng không chắc sự việc có thực sự xảy ra hay không."
+   "note": "Might have + V3 dùng để suy đoán việc Minh có thể đã làm trước một thời điểm trong quá khứ."
   }
  ]
 }

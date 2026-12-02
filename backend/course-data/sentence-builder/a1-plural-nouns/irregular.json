@@ -1,13 +1,15 @@
 {
  "point": "a1-plural-nouns",
  "lesson": "irregular",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The children are playing in the garden.",
-   "vi": "Những đứa trẻ đang chơi trong vườn.",
-   "accepted": [],
+   "vi": "Bọn trẻ đang chơi trong vườn.",
+   "accepted": [
+    "The children are playing in the yard."
+   ],
    "tokens": [
     [
      "The",
@@ -122,8 +124,8 @@
    ],
    "words": [
     {
-     "en": "people",
-     "vi": "mọi người",
+     "en": "person",
+     "vi": "người",
      "pos": "noun"
     },
     {
@@ -202,7 +204,9 @@
   {
    "en": "Three women work at this hospital.",
    "vi": "Ba người phụ nữ làm việc tại bệnh viện này.",
-   "accepted": [],
+   "accepted": [
+    "Three women work in this hospital."
+   ],
    "tokens": [
     [
      "Three",
@@ -262,7 +266,7 @@
   },
   {
    "en": "My feet are cold after the long walk.",
-   "vi": "Hai bàn chân tôi bị lạnh sau chuyến đi bộ dài.",
+   "vi": "Chân tôi bị lạnh sau khi đi bộ một quãng dài.",
    "accepted": [],
    "tokens": [
     [
@@ -275,7 +279,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "cold",
@@ -306,12 +310,12 @@
     },
     {
      "en": "are cold",
-     "vi": "bị lạnh",
+     "vi": "lạnh",
      "role": "complement"
     },
     {
      "en": "after the long walk",
-     "vi": "sau chuyến đi bộ dài",
+     "vi": "sau khi đi bộ một quãng dài",
      "role": "adverbial"
     }
    ],
@@ -397,7 +401,9 @@
   {
    "en": "Two mice live behind our kitchen cupboard.",
    "vi": "Hai con chuột sống phía sau tủ bếp nhà chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "Two mice live behind our kitchen cabinet."
+   ],
    "tokens": [
     [
      "Two",
@@ -453,7 +459,7 @@
     },
     {
      "en": "cupboard",
-     "vi": "tủ chén",
+     "vi": "tủ đựng bát đĩa",
      "pos": "noun"
     }
    ],
@@ -559,7 +565,7 @@
    "chunks": [
     {
      "en": "The children",
-     "vi": "Những đứa trẻ",
+     "vi": "những đứa trẻ",
      "role": "subject"
     },
     {
@@ -568,9 +574,14 @@
      "role": "verb"
     },
     {
-     "en": "meat at school",
-     "vi": "thịt ở trường",
+     "en": "meat",
+     "vi": "thịt",
      "role": "object"
+    },
+    {
+     "en": "at school",
+     "vi": "ở trường",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -594,7 +605,7 @@
    "tokens": [
     [
      "Are",
-     "auxiliary"
+     "verb"
     ],
     [
      "the",
@@ -660,7 +671,9 @@
   {
    "en": "Several people are using the new computers.",
    "vi": "Một vài người đang sử dụng những chiếc máy tính mới.",
-   "accepted": [],
+   "accepted": [
+    "A few people are using the new computers."
+   ],
    "tokens": [
     [
      "Several",
@@ -710,8 +723,8 @@
    ],
    "words": [
     {
-     "en": "people",
-     "vi": "mọi người",
+     "en": "person",
+     "vi": "người",
      "pos": "noun"
     },
     {
@@ -725,7 +738,9 @@
   {
    "en": "My two brothers have big feet.",
    "vi": "Hai anh em trai của tôi có bàn chân to.",
-   "accepted": [],
+   "accepted": [
+    "My two brothers have large feet."
+   ],
    "tokens": [
     [
      "My",
@@ -787,7 +802,9 @@
    "en": "Those men don't drive to work.",
    "vi": "Những người đàn ông đó không lái xe đi làm.",
    "accepted": [
-    "Those men do not drive to work."
+    "Those men do not drive to work.",
+    "Those men don't go to work by car.",
+    "Those men do not go to work by car."
    ],
    "tokens": [
     [
@@ -881,7 +898,7 @@
     {
      "en": "are the children",
      "vi": "những đứa trẻ đang",
-     "role": "subject"
+     "role": "question"
     },
     {
      "en": "crying",
@@ -975,7 +992,9 @@
   {
    "en": "Do these people live near your house?",
    "vi": "Những người này có sống gần nhà bạn không?",
-   "accepted": [],
+   "accepted": [
+    "Do these people live close to your house?"
+   ],
    "tokens": [
     [
      "Do",
@@ -1030,8 +1049,8 @@
    ],
    "words": [
     {
-     "en": "people",
-     "vi": "mọi người",
+     "en": "person",
+     "vi": "người",
      "pos": "noun"
     },
     {
@@ -1057,7 +1076,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "fresh",
@@ -1110,7 +1129,9 @@
   {
    "en": "Anna's children go to bed at eight.",
    "vi": "Những đứa con của Anna đi ngủ lúc tám giờ.",
-   "accepted": [],
+   "accepted": [
+    "Anna's children go to bed at eight o'clock."
+   ],
    "tokens": [
     [
      "Anna's",
@@ -1208,14 +1229,9 @@
    ],
    "chunks": [
     {
-     "en": "The women",
-     "vi": "Những người phụ nữ",
+     "en": "The women in our family",
+     "vi": "những người phụ nữ trong gia đình chúng tôi",
      "role": "subject"
-    },
-    {
-     "en": "in our family",
-     "vi": "trong gia đình chúng tôi",
-     "role": "adverbial"
     },
     {
      "en": "wear glasses",
@@ -1240,7 +1256,11 @@
   {
    "en": "Do your teeth hurt after eating sweets?",
    "vi": "Răng của bạn có đau sau khi ăn đồ ngọt không?",
-   "accepted": [],
+   "accepted": [
+    "Do your teeth hurt after you eat sweets?",
+    "Do your teeth hurt after eating candy?",
+    "Do your teeth hurt after you eat candy?"
+   ],
    "tokens": [
     [
      "Do",
@@ -1301,7 +1321,7 @@
     },
     {
      "en": "sweet",
-     "vi": "kẹo",
+     "vi": "viên kẹo",
      "pos": "noun"
     }
    ],
@@ -1310,7 +1330,9 @@
   {
    "en": "Five men are fixing the broken door.",
    "vi": "Năm người đàn ông đang sửa cánh cửa bị hỏng.",
-   "accepted": [],
+   "accepted": [
+    "Five men are repairing the broken door."
+   ],
    "tokens": [
     [
      "Five",

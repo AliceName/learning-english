@@ -1,8 +1,8 @@
 {
  "point": "b2-past-perfect",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I was sorting through some old boxes when I found a letter my grandmother had written.",
@@ -306,14 +306,9 @@
      "role": "adverbial"
     },
     {
-     "en": "so",
-     "vi": "nên",
-     "role": "connector"
-    },
-    {
-     "en": "we changed the schedule",
-     "vi": "chúng tôi thay đổi lịch trình",
-     "role": "verb"
+     "en": "so we changed the schedule",
+     "vi": "nên chúng tôi thay đổi lịch trình",
+     "role": "complement"
     }
    ],
    "words": [
@@ -337,7 +332,8 @@
     "As I was leaving the office, I remembered I'd left my laptop on the desk.",
     "As I was leaving the office, I remembered I had left my laptop on the desk.",
     "While I was leaving the office, I remembered that I had left my laptop on the desk.",
-    "As I was leaving the office, I remembered that I'd left my laptop on the desk."
+    "As I was leaving the office, I remembered that I'd left my laptop on the desk.",
+    "While I was leaving the office, I remembered that I'd left my laptop on the desk."
    ],
    "tokens": [
     [
@@ -416,13 +412,8 @@
      "role": "adverbial"
     },
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "remembered",
-     "vi": "chợt nhớ ra",
+     "en": "I remembered",
+     "vi": "tôi chợt nhớ ra",
      "role": "verb"
     },
     {
@@ -573,7 +564,8 @@
     "The nurse was updating my records when I mentioned I'd reacted badly to the medication.",
     "The nurse was updating my records when I mentioned I had reacted badly to the medication.",
     "The nurse was updating my records when I mentioned that I'd reacted badly to the medication.",
-    "The nurse was updating my records when I mentioned that I had reacted badly to the medicine."
+    "The nurse was updating my records when I mentioned that I had reacted badly to the medicine.",
+    "The nurse was updating my records when I mentioned that I'd reacted badly to the medicine."
    ],
    "tokens": [
     [
@@ -683,7 +675,7 @@
   },
   {
    "en": "While the students were rehearsing, the lights went out because a fuse had blown.",
-   "vi": "Trong lúc các học sinh đang tập dượt, đèn tắt vì một cầu chì đã bị đứt trước đó.",
+   "vi": "Trong lúc học sinh đang tập dượt thì đèn tắt vì cầu chì trước đó đã bị đứt.",
    "accepted": [
     "While the students were rehearsing, the lights went off because a fuse had blown."
    ],
@@ -1107,12 +1099,13 @@
   },
   {
    "en": "While we were unpacking, we realised the airline had damaged one of our suitcases.",
-   "vi": "Trong lúc đang lấy đồ ra khỏi hành lý, chúng tôi nhận ra hãng hàng không đã làm hỏng một chiếc va li của mình trước đó.",
+   "vi": "Trong lúc lấy đồ ra, chúng tôi nhận ra hãng hàng không đã làm hỏng một chiếc vali của mình.",
    "accepted": [
     "While we were unpacking, we realized the airline had damaged one of our suitcases.",
     "While we were unpacking, we realised that the airline had damaged one of our suitcases.",
     "While we were unpacking, we realized that the airline had damaged one of our suitcases.",
-    "As we were unpacking, we realised the airline had damaged one of our suitcases."
+    "As we were unpacking, we realised the airline had damaged one of our suitcases.",
+    "As we were unpacking, we realized the airline had damaged one of our suitcases."
    ],
    "tokens": [
     [
@@ -1210,7 +1203,7 @@
   },
   {
    "en": "The printer was making a strange noise, so I checked whether a sheet of paper had got stuck.",
-   "vi": "Máy in đang phát ra tiếng động lạ, nên tôi kiểm tra xem trước đó có tờ giấy nào bị kẹt hay không.",
+   "vi": "Máy in đang phát ra tiếng động lạ, nên tôi kiểm tra xem có tờ giấy nào đã bị kẹt trong máy không.",
    "accepted": [
     "The printer was making a strange noise, so I checked whether a sheet of paper had gotten stuck.",
     "The printer was making a strange noise, so I checked if a sheet of paper had got stuck.",
@@ -1302,14 +1295,9 @@
      "role": "verb"
     },
     {
-     "en": "so",
-     "vi": "nên",
-     "role": "connector"
-    },
-    {
-     "en": "I checked",
-     "vi": "tôi kiểm tra",
-     "role": "verb"
+     "en": "so I checked",
+     "vi": "nên tôi kiểm tra",
+     "role": "complement"
     },
     {
      "en": "whether a sheet of paper had got stuck",
@@ -1444,7 +1432,8 @@
     "I could not explain why the screen was flashing, but I suspected that an update had failed.",
     "I couldn't explain why the screen was flashing, but I suspected an update had failed.",
     "I could not explain why the screen was flashing, but I suspected an update had failed.",
-    "I couldn't explain why the screen was flickering, but I suspected that an update had failed."
+    "I couldn't explain why the screen was flickering, but I suspected that an update had failed.",
+    "I could not explain why the screen was flickering, but I suspected that an update had failed."
    ],
    "tokens": [
     [
@@ -1514,13 +1503,8 @@
    ],
    "chunks": [
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "couldn't explain",
-     "vi": "không thể giải thích",
+     "en": "I couldn't explain",
+     "vi": "tôi không thể giải thích",
      "role": "verb"
     },
     {
@@ -1530,12 +1514,12 @@
     },
     {
      "en": "but I suspected",
-     "vi": "nhưng tôi nghi rằng",
+     "vi": "nhưng tôi nghi",
      "role": "verb"
     },
     {
      "en": "that an update had failed",
-     "vi": "một bản cập nhật trước đó đã thất bại",
+     "vi": "rằng trước đó một bản cập nhật đã thất bại",
      "role": "object"
     }
    ],
@@ -1889,7 +1873,7 @@
   },
   {
    "en": "Had the driver already taken a wrong turn when you noticed that we were heading north?",
-   "vi": "Tài xế đã rẽ nhầm đường trước đó rồi phải không, khi bạn nhận ra chúng ta đang đi về hướng bắc?",
+   "vi": "Lúc bạn nhận ra chúng ta đang đi về hướng bắc, tài xế đã rẽ nhầm đường rồi phải không?",
    "accepted": [
     "Had the driver already taken a wrong turn when you noticed we were heading north?",
     "Had the driver already made a wrong turn when you noticed that we were heading north?",
@@ -2095,14 +2079,9 @@
      "role": "adverbial"
     },
     {
-     "en": "so",
-     "vi": "nên",
-     "role": "connector"
-    },
-    {
-     "en": "I brought him inside",
-     "vi": "tôi đưa nó vào nhà",
-     "role": "verb"
+     "en": "so I brought him inside",
+     "vi": "nên tôi đưa nó vào nhà",
+     "role": "complement"
     }
    ],
    "words": [
@@ -2333,13 +2312,8 @@
      "role": "verb"
     },
     {
-     "en": "unaware",
-     "vi": "mà không biết",
-     "role": "complement"
-    },
-    {
-     "en": "that the heavy rain had washed away the bridge",
-     "vi": "rằng mưa lớn trước đó đã cuốn trôi cây cầu",
+     "en": "unaware that the heavy rain had washed away the bridge",
+     "vi": "mà không biết rằng mưa lớn trước đó đã cuốn trôi cây cầu",
      "role": "complement"
     },
     {

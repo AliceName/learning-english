@@ -1,13 +1,20 @@
 {
  "point": "b2-third-conditional",
  "lesson": "third",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "If I had checked the weather, I would have packed a raincoat.",
-   "vi": "Nếu tôi đã kiểm tra thời tiết trước đó, tôi đã mang theo áo mưa rồi.",
-   "accepted": [],
+   "vi": "Nếu lúc đó tôi xem dự báo thời tiết thì đã mang áo mưa theo rồi.",
+   "accepted": [
+    "If I had checked the weather forecast, I would have packed a raincoat.",
+    "If I'd checked the weather, I would have packed a raincoat.",
+    "If I had checked the weather, I'd have packed a raincoat.",
+    "If I'd checked the weather forecast, I would have packed a raincoat.",
+    "If I had checked the weather forecast, I'd have packed a raincoat.",
+    "If I'd checked the weather, I'd have packed a raincoat."
+   ],
    "tokens": [
     [
      "If",
@@ -62,7 +69,7 @@
     {
      "en": "If I had checked",
      "vi": "Nếu tôi đã kiểm tra",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the weather",
@@ -156,7 +163,7 @@
     {
      "en": "If Maya had saved",
      "vi": "Nếu Maya đã tiết kiệm",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "more money",
@@ -191,7 +198,9 @@
   {
    "en": "We might have avoided the delay if the driver had taken the motorway.",
    "vi": "Chúng tôi có lẽ đã tránh được sự chậm trễ nếu tài xế đã đi đường cao tốc.",
-   "accepted": [],
+   "accepted": [
+    "We might have avoided the delay if the driver had taken the highway."
+   ],
    "tokens": [
     [
      "We",
@@ -263,14 +272,9 @@
      "role": "object"
     },
     {
-     "en": "if the driver had taken",
-     "vi": "nếu tài xế đã đi",
-     "role": "connector"
-    },
-    {
-     "en": "the motorway",
-     "vi": "đường cao tốc",
-     "role": "object"
+     "en": "if the driver had taken the motorway",
+     "vi": "nếu tài xế đã đi đường cao tốc",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -291,7 +295,9 @@
    "en": "If the nurse had noticed the allergy, she wouldn't have given him that medicine.",
    "vi": "Nếu y tá đã nhận ra dị ứng của anh ấy, cô ấy đã không cho anh ấy uống loại thuốc đó.",
    "accepted": [
-    "would not have given"
+    "would not have given",
+    "If the nurse had noticed the allergy, she would not have given him that medicine.",
+    "wouldn't have given"
    ],
    "tokens": [
     [
@@ -355,7 +361,7 @@
     {
      "en": "If the nurse had noticed",
      "vi": "Nếu y tá đã nhận ra",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the allergy",
@@ -389,8 +395,12 @@
   },
   {
    "en": "If you had received the warning, would you have acted sooner?",
-   "vi": "Nếu bạn đã nhận được lời cảnh báo, liệu bạn đã hành động sớm hơn chưa?",
-   "accepted": [],
+   "vi": "Giả sử lúc đó bạn nhận được cảnh báo, liệu bạn có hành động sớm hơn không?",
+   "accepted": [
+    "If you'd received the warning, would you have acted sooner?",
+    "If you had received the warning, would you've acted sooner?",
+    "If you'd received the warning, would you've acted sooner?"
+   ],
    "tokens": [
     [
      "If",
@@ -441,7 +451,7 @@
     {
      "en": "If you had received",
      "vi": "Nếu bạn đã nhận được",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the warning",
@@ -478,7 +488,11 @@
    "vi": "Nếu đội đã không luyện tập thường xuyên, họ đã không giành chiến thắng trong trận chung kết.",
    "accepted": [
     "had not practised",
-    "would not have won"
+    "would not have won",
+    "If the team hadn't practised regularly, they would not have won the final match.",
+    "If the team had not practised regularly, they wouldn't have won the final match.",
+    "If the team hadn't practiced regularly, they wouldn't have won the final match.",
+    "hadn't practised"
    ],
    "tokens": [
     [
@@ -538,7 +552,7 @@
     {
      "en": "If the team hadn't practised",
      "vi": "Nếu đội đã không luyện tập",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "regularly",
@@ -573,7 +587,13 @@
   {
    "en": "Had I known about the roadworks, I would have chosen another route.",
    "vi": "Nếu tôi đã biết về công trình sửa đường, tôi đã chọn một tuyến đường khác.",
-   "accepted": [],
+   "accepted": [
+    "If I had known about the roadworks, I would have chosen another route.",
+    "Had I known about the roadworks, I'd have chosen another route.",
+    "If I'd known about the roadworks, I would have chosen another route.",
+    "If I had known about the roadworks, I'd have chosen another route.",
+    "If I'd known about the roadworks, I'd have chosen another route."
+   ],
    "tokens": [
     [
      "Had",
@@ -628,7 +648,7 @@
     {
      "en": "Had I known",
      "vi": "Nếu tôi đã biết",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "about the roadworks",
@@ -664,7 +684,9 @@
    "en": "If Tom had backed up his files, he wouldn't have lost his photos.",
    "vi": "Nếu Tom đã sao lưu các tệp của mình, anh ấy đã không làm mất những bức ảnh.",
    "accepted": [
-    "would not have lost"
+    "would not have lost",
+    "If Tom had backed up his files, he would not have lost his photos.",
+    "wouldn't have lost"
    ],
    "tokens": [
     [
@@ -724,7 +746,7 @@
     {
      "en": "If Tom had backed up",
      "vi": "Nếu Tom đã sao lưu",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "his files",
@@ -818,7 +840,7 @@
     {
      "en": "If Anna had followed",
      "vi": "Nếu Anna đã làm theo",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the instructions",
@@ -929,14 +951,9 @@
      "role": "adverbial"
     },
     {
-     "en": "if their parents had turned off",
-     "vi": "nếu bố mẹ chúng đã tắt",
-     "role": "connector"
-    },
-    {
-     "en": "the television",
-     "vi": "tivi",
-     "role": "object"
+     "en": "if their parents had turned off the television",
+     "vi": "nếu bố mẹ chúng đã tắt tivi",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -958,7 +975,11 @@
    "vi": "Nếu chúng tôi đã không lỡ chuyến xe buýt cuối cùng, chúng tôi đã không cần đi taxi.",
    "accepted": [
     "had not missed",
-    "would not have needed"
+    "would not have needed",
+    "If we hadn't missed the last bus, we would not have needed a taxi.",
+    "If we had not missed the last bus, we wouldn't have needed a taxi.",
+    "hadn't missed",
+    "wouldn't have needed"
    ],
    "tokens": [
     [
@@ -1018,7 +1039,7 @@
     {
      "en": "If we hadn't missed",
      "vi": "Nếu chúng tôi đã không lỡ",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the last bus",
@@ -1112,7 +1133,7 @@
     {
      "en": "If the company had invested",
      "vi": "Nếu công ty đã đầu tư",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "in better equipment",
@@ -1147,7 +1168,9 @@
   {
    "en": "If you had taken the earlier flight, you could have attended the meeting.",
    "vi": "Nếu bạn đã đi chuyến bay sớm hơn, bạn đã có thể tham dự cuộc họp.",
-   "accepted": [],
+   "accepted": [
+    "If you'd taken the earlier flight, you could have attended the meeting."
+   ],
    "tokens": [
     [
      "If",
@@ -1206,7 +1229,7 @@
     {
      "en": "If you had taken",
      "vi": "Nếu bạn đã đi",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the earlier flight",
@@ -1240,10 +1263,14 @@
   },
   {
    "en": "If my brother hadn't broken his ankle, he would have joined us on the hike.",
-   "vi": "Nếu em trai tôi đã không bị gãy mắt cá chân, nó đã tham gia chuyến đi bộ đường dài cùng chúng tôi.",
+   "vi": "Nếu anh trai tôi không bị gãy mắt cá chân lúc đó, anh ấy đã đi bộ đường dài cùng chúng tôi rồi.",
    "accepted": [
     "had not broken",
-    "would have joined"
+    "would have joined",
+    "If my brother had not broken his ankle, he would have joined us on the hike.",
+    "If my brother hadn't broken his ankle, he'd have joined us on the hike.",
+    "hadn't broken",
+    "If my brother had not broken his ankle, he'd have joined us on the hike."
    ],
    "tokens": [
     [
@@ -1311,7 +1338,7 @@
     {
      "en": "If my brother hadn't broken",
      "vi": "Nếu em trai tôi đã không bị gãy",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "his ankle",
@@ -1409,7 +1436,7 @@
     {
      "en": "If the researchers had collected",
      "vi": "Nếu các nhà nghiên cứu đã thu thập",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "more data",
@@ -1443,8 +1470,11 @@
   },
   {
    "en": "Why would the manager have rejected your proposal if you had explained the costs clearly?",
-   "vi": "Tại sao người quản lý lại từ chối đề xuất của bạn nếu bạn đã giải thích rõ ràng các khoản chi phí?",
-   "accepted": [],
+   "vi": "Giả sử lúc đó bạn đã giải thích rõ các khoản chi phí, cớ gì quản lý lại bác đề xuất của bạn?",
+   "accepted": [
+    "Why would the manager have rejected your proposal if you had clearly explained the costs?",
+    "Why would the manager have rejected your proposal if you'd explained the costs clearly?"
+   ],
    "tokens": [
     [
      "Why",
@@ -1524,13 +1554,8 @@
      "role": "object"
     },
     {
-     "en": "if you had explained",
-     "vi": "nếu bạn đã giải thích",
-     "role": "connector"
-    },
-    {
-     "en": "the costs clearly",
-     "vi": "các khoản chi phí một cách rõ ràng",
+     "en": "if you had explained the costs clearly",
+     "vi": "nếu bạn đã giải thích các khoản chi phí một cách rõ ràng",
      "role": "adverbial"
     }
    ],
@@ -1546,13 +1571,15 @@
      "pos": "noun"
     }
    ],
-   "note": "Câu hỏi với Why dùng would + chủ ngữ + have + V3 để hỏi về một kết quả giả định trong quá khứ."
+   "note": "Đảo would lên trước chủ ngữ trong câu hỏi về kết quả giả định của quá khứ và giữ had + V3 trong mệnh đề if."
   },
   {
    "en": "If Sarah had booked the hotel in advance, she wouldn't have paid so much.",
    "vi": "Nếu Sarah đã đặt khách sạn trước, cô ấy đã không phải trả nhiều tiền đến vậy.",
    "accepted": [
-    "would not have paid"
+    "would not have paid",
+    "If Sarah had booked the hotel in advance, she would not have paid so much.",
+    "wouldn't have paid"
    ],
    "tokens": [
     [
@@ -1616,7 +1643,7 @@
     {
      "en": "If Sarah had booked",
      "vi": "Nếu Sarah đã đặt",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the hotel in advance",
@@ -1651,7 +1678,14 @@
   {
    "en": "If I had remembered her birthday, I would have bought her a present.",
    "vi": "Nếu tôi đã nhớ ngày sinh nhật của cô ấy, tôi đã mua tặng cô ấy một món quà.",
-   "accepted": [],
+   "accepted": [
+    "If I had remembered her birthday, I would have bought her a gift.",
+    "If I'd remembered her birthday, I would have bought her a present.",
+    "If I had remembered her birthday, I'd have bought her a present.",
+    "If I'd remembered her birthday, I would have bought her a gift.",
+    "If I had remembered her birthday, I'd have bought her a gift.",
+    "If I'd remembered her birthday, I'd have bought her a present."
+   ],
    "tokens": [
     [
      "If",
@@ -1710,7 +1744,7 @@
     {
      "en": "If I had remembered",
      "vi": "Nếu tôi đã nhớ",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "her birthday",
@@ -1746,7 +1780,9 @@
    "en": "If the technician hadn't updated the software, the system might have crashed again.",
    "vi": "Nếu kỹ thuật viên đã không cập nhật phần mềm, hệ thống có lẽ đã lại bị sập.",
    "accepted": [
-    "had not updated"
+    "had not updated",
+    "If the technician had not updated the software, the system might have crashed again.",
+    "hadn't updated"
    ],
    "tokens": [
     [
@@ -1806,7 +1842,7 @@
     {
      "en": "If the technician hadn't updated",
      "vi": "Nếu kỹ thuật viên đã không cập nhật",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "the software",
@@ -1841,7 +1877,11 @@
   {
    "en": "We wouldn't have forgotten the tickets if you had put them beside the front door.",
    "vi": "Chúng tôi đã không quên vé nếu bạn đã đặt chúng cạnh cửa trước.",
-   "accepted": [],
+   "accepted": [
+    "We would not have forgotten the tickets if you had put them beside the front door.",
+    "We wouldn't have forgotten the tickets if you'd put them beside the front door.",
+    "We would not have forgotten the tickets if you'd put them beside the front door."
+   ],
    "tokens": [
     [
      "We",
@@ -1918,7 +1958,7 @@
     {
      "en": "if you had put",
      "vi": "nếu bạn đã đặt",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "them beside the front door",
@@ -1942,9 +1982,13 @@
   },
   {
    "en": "If the electricity hadn't gone out, I could have finished the report before midnight.",
-   "vi": "Nếu điện đã không bị mất, tôi đã có thể hoàn thành báo cáo trước nửa đêm.",
+   "vi": "Nếu lúc đó không mất điện, tôi đã có thể hoàn thành báo cáo trước nửa đêm.",
    "accepted": [
-    "had not gone out"
+    "had not gone out",
+    "If the power hadn't gone out, I could have finished the report before midnight.",
+    "If the electricity had not gone out, I could have finished the report before midnight.",
+    "hadn't gone out",
+    "If the power had not gone out, I could have finished the report before midnight."
    ],
    "tokens": [
     [
@@ -2008,7 +2052,7 @@
     {
      "en": "If the electricity hadn't gone out",
      "vi": "Nếu điện đã không bị mất",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "I",
@@ -2016,14 +2060,9 @@
      "role": "subject"
     },
     {
-     "en": "could have finished",
-     "vi": "đã có thể hoàn thành",
+     "en": "could have finished the report",
+     "vi": "đã có thể hoàn thành bản báo cáo",
      "role": "verb"
-    },
-    {
-     "en": "the report",
-     "vi": "bản báo cáo",
-     "role": "object"
     },
     {
      "en": "before midnight",

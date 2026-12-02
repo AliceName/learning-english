@@ -1,8 +1,8 @@
 {
  "point": "a2-countable",
  "lesson": "much-many",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "We don't have much time before the bus leaves.",
@@ -33,7 +33,7 @@
     ],
     [
      "before",
-     "preposition"
+     "conjunction"
     ],
     [
      "the",
@@ -83,7 +83,11 @@
    "en": "There isn't much milk left in the fridge.",
    "vi": "Không còn nhiều sữa trong tủ lạnh.",
    "accepted": [
-    "There is not much milk left in the fridge."
+    "There is not much milk left in the fridge.",
+    "There isn't much milk left in the refrigerator.",
+    "There is not much milk left in the refrigerator.",
+    "There's not much milk left in the fridge.",
+    "There's not much milk left in the refrigerator."
    ],
    "tokens": [
     [
@@ -92,7 +96,7 @@
     ],
     [
      "isn't",
-     "auxiliary"
+     "verb"
     ],
     [
      "much",
@@ -152,7 +156,7 @@
   },
   {
    "en": "How much rice should I cook for dinner?",
-   "vi": "Tôi nên nấu bao nhiêu cơm cho bữa tối?",
+   "vi": "Tôi nên nấu bao nhiêu gạo cho bữa tối?",
    "accepted": [],
    "tokens": [
     [
@@ -191,7 +195,7 @@
    "chunks": [
     {
      "en": "How much rice",
-     "vi": "bao nhiêu cơm",
+     "vi": "bao nhiêu gạo",
      "role": "question"
     },
     {
@@ -295,7 +299,9 @@
   {
    "en": "How many emails did you get this morning?",
    "vi": "Sáng nay bạn đã nhận được bao nhiêu email?",
-   "accepted": [],
+   "accepted": [
+    "How many emails did you receive this morning?"
+   ],
    "tokens": [
     [
      "How",
@@ -432,7 +438,7 @@
   },
   {
    "en": "Many children enjoy stories before bedtime.",
-   "vi": "Nhiều trẻ em thích nghe những câu chuyện trước giờ đi ngủ.",
+   "vi": "Nhiều trẻ em thích những câu chuyện trước giờ đi ngủ.",
    "accepted": [],
    "tokens": [
     [
@@ -568,8 +574,12 @@
   },
   {
    "en": "A lot of people use phones to pay for things.",
-   "vi": "Rất nhiều người dùng điện thoại để thanh toán các món đồ.",
-   "accepted": [],
+   "vi": "Rất nhiều người dùng điện thoại để thanh toán khi mua đồ.",
+   "accepted": [
+    "Lots of people use phones to pay for things.",
+    "A lot of people use their phones to pay for things.",
+    "Lots of people use their phones to pay for things."
+   ],
    "tokens": [
     [
      "A",
@@ -631,11 +641,6 @@
    ],
    "words": [
     {
-     "en": "phone",
-     "vi": "điện thoại",
-     "pos": "noun"
-    },
-    {
      "en": "pay",
      "vi": "thanh toán",
      "pos": "verb"
@@ -646,7 +651,9 @@
   {
    "en": "We bought a lot of fresh fruit at the market.",
    "vi": "Chúng tôi đã mua rất nhiều trái cây tươi ở chợ.",
-   "accepted": [],
+   "accepted": [
+    "We bought lots of fresh fruit at the market."
+   ],
    "tokens": [
     [
      "We",
@@ -723,7 +730,11 @@
   {
    "en": "There is a lot of traffic near my office today.",
    "vi": "Hôm nay có rất nhiều xe cộ gần văn phòng của tôi.",
-   "accepted": [],
+   "accepted": [
+    "There is lots of traffic near my office today.",
+    "There's a lot of traffic near my office today.",
+    "There's lots of traffic near my office today."
+   ],
    "tokens": [
     [
      "There",
@@ -799,8 +810,10 @@
   },
   {
    "en": "Our teacher gave us a lot of useful advice.",
-   "vi": "Giáo viên đã cho chúng tôi rất nhiều lời khuyên hữu ích.",
-   "accepted": [],
+   "vi": "Giáo viên của chúng tôi đã cho chúng tôi rất nhiều lời khuyên hữu ích.",
+   "accepted": [
+    "Our teacher gave us lots of useful advice."
+   ],
    "tokens": [
     [
      "Our",
@@ -872,8 +885,10 @@
   },
   {
    "en": "How many bags are you taking on holiday?",
-   "vi": "Bạn sẽ mang theo bao nhiêu chiếc túi trong kỳ nghỉ?",
-   "accepted": [],
+   "vi": "Bạn đã sắp xếp mang bao nhiêu túi cho kỳ nghỉ?",
+   "accepted": [
+    "How many bags are you taking on vacation?"
+   ],
    "tokens": [
     [
      "How",
@@ -916,7 +931,7 @@
     },
     {
      "en": "are you taking",
-     "vi": "bạn sẽ mang theo",
+     "vi": "bạn đã sắp xếp mang theo",
      "role": "verb"
     },
     {
@@ -942,7 +957,9 @@
   {
    "en": "How much water does this plant need each day?",
    "vi": "Cây này cần bao nhiêu nước mỗi ngày?",
-   "accepted": [],
+   "accepted": [
+    "How much water does this plant need every day?"
+   ],
    "tokens": [
     [
      "How",
@@ -1013,9 +1030,16 @@
    "note": "How much dùng với water vì đây là danh từ không đếm được."
   },
   {
-   "en": "I have a few questions about the homework.",
-   "vi": "Tôi có một vài câu hỏi về bài tập về nhà.",
-   "accepted": [],
+   "en": "I have only a few questions about the homework.",
+   "vi": "Tôi chỉ có vài câu hỏi về bài tập về nhà.",
+   "accepted": [
+    "I only have a few questions about the homework.",
+    "I've only got a few questions about the homework.",
+    "I have just a few questions about the homework.",
+    "I just have a few questions about the homework.",
+    "I have only a few questions about my homework.",
+    "I only have a few questions about my homework."
+   ],
    "tokens": [
     [
      "I",
@@ -1026,12 +1050,16 @@
      "verb"
     ],
     [
+     "only",
+     "adverb"
+    ],
+    [
      "a",
      "determiner"
     ],
     [
      "few",
-     "adjective"
+     "determiner"
     ],
     [
      "questions",
@@ -1052,14 +1080,9 @@
    ],
    "chunks": [
     {
-     "en": "I have",
-     "vi": "tôi có",
+     "en": "I have only a few questions",
+     "vi": "tôi chỉ có vài câu hỏi",
      "role": "verb"
-    },
-    {
-     "en": "a few questions",
-     "vi": "một vài câu hỏi",
-     "role": "object"
     },
     {
      "en": "about the homework",
@@ -1079,12 +1102,14 @@
      "pos": "noun"
     }
    ],
-   "note": "A few đi với danh từ đếm được số nhiều questions, nghĩa là một vài."
+   "note": "Only a few nhấn mạnh số lượng ít với danh từ đếm được số nhiều questions."
   },
   {
    "en": "There are a few clean cups in the cupboard.",
    "vi": "Có một vài chiếc cốc sạch trong tủ bát.",
-   "accepted": [],
+   "accepted": [
+    "There are a few clean cups in the cabinet."
+   ],
    "tokens": [
     [
      "There",
@@ -1100,7 +1125,7 @@
     ],
     [
      "few",
-     "adjective"
+     "determiner"
     ],
     [
      "clean",
@@ -1152,7 +1177,9 @@
   {
    "en": "Add a little salt to the soup before serving.",
    "vi": "Hãy thêm một chút muối vào súp trước khi dọn ra.",
-   "accepted": [],
+   "accepted": [
+    "Add a little salt to the soup before you serve it."
+   ],
    "tokens": [
     [
      "Add",
@@ -1164,7 +1191,7 @@
     ],
     [
      "little",
-     "adjective"
+     "determiner"
     ],
     [
      "salt",
@@ -1188,7 +1215,7 @@
     ],
     [
      "serving",
-     "noun"
+     "verb"
     ]
    ],
    "chunks": [
@@ -1241,7 +1268,7 @@
     ],
     [
      "little",
-     "adjective"
+     "determiner"
     ],
     [
      "time",
@@ -1299,7 +1326,9 @@
    "en": "The new laptop doesn't use much power.",
    "vi": "Chiếc máy tính xách tay mới không tiêu thụ nhiều điện năng.",
    "accepted": [
-    "The new laptop does not use much power."
+    "The new laptop does not use much power.",
+    "The new laptop doesn't consume much power.",
+    "The new laptop does not consume much power."
    ],
    "tokens": [
     [
@@ -1359,7 +1388,7 @@
   },
   {
    "en": "Many workers take a short break after lunch.",
-   "vi": "Nhiều công nhân nghỉ giải lao ngắn sau bữa trưa.",
+   "vi": "Nhiều người lao động nghỉ giải lao một lát sau bữa trưa.",
    "accepted": [],
    "tokens": [
     [

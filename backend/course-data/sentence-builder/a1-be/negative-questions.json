@@ -1,8 +1,8 @@
 {
  "point": "a1-be",
  "lesson": "negative-questions",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I am not hungry yet.",
@@ -42,7 +42,7 @@
     },
     {
      "en": "am not",
-     "vi": "chưa",
+     "vi": "không",
      "role": "verb"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
      "en": "yet",
-     "vi": "vẫn chưa",
+     "vi": "chưa",
      "role": "adverbial"
     }
    ],
@@ -72,9 +72,11 @@
   },
   {
    "en": "Is the shop open on Sundays?",
-   "vi": "Cửa hàng có mở cửa vào các ngày Chủ nhật không?",
+   "vi": "Cửa hàng có mở cửa vào Chủ nhật hằng tuần không?",
    "accepted": [
-    "Is the store open on Sundays?"
+    "Is the store open on Sundays?",
+    "Is the shop open every Sunday?",
+    "Is the store open every Sunday?"
    ],
    "tokens": [
     [
@@ -330,8 +332,10 @@
   },
   {
    "en": "Am I too early for dinner?",
-   "vi": "Tôi có đến quá sớm cho bữa tối không?",
-   "accepted": [],
+   "vi": "Tôi đến sớm quá so với giờ ăn tối phải không?",
+   "accepted": [
+    "Am I too early for the evening meal?"
+   ],
    "tokens": [
     [
      "Am",
@@ -442,7 +446,7 @@
   },
   {
    "en": "Are both windows closed?",
-   "vi": "Cả hai cửa sổ đều đóng phải không?",
+   "vi": "Cả hai cửa sổ có đóng không?",
    "accepted": [
     "Are both of the windows closed?",
     "Are both the windows closed?"
@@ -478,11 +482,6 @@
     }
    ],
    "words": [
-    {
-     "en": "both",
-     "vi": "cả hai",
-     "pos": "determiner"
-    },
     {
      "en": "closed",
      "vi": "đóng",
@@ -540,11 +539,6 @@
      "en": "math",
      "vi": "môn toán",
      "pos": "noun"
-    },
-    {
-     "en": "good",
-     "vi": "giỏi",
-     "pos": "adjective"
     }
    ],
    "note": "I'm not là dạng viết tắt của I am not; sau đó có thể dùng tính từ good."
@@ -667,7 +661,7 @@
     },
     {
      "en": "aren't",
-     "vi": "chưa ở",
+     "vi": "không ở",
      "role": "verb"
     },
     {
@@ -677,7 +671,7 @@
     },
     {
      "en": "yet",
-     "vi": "vẫn chưa",
+     "vi": "chưa",
      "role": "adverbial"
     }
    ],
@@ -754,7 +748,7 @@
   },
   {
    "en": "The twins aren't twelve yet.",
-   "vi": "Hai anh chị em sinh đôi vẫn chưa đủ mười hai tuổi.",
+   "vi": "Cặp song sinh vẫn chưa đủ mười hai tuổi.",
    "accepted": [
     "The twins are not twelve yet.",
     "The twins aren't twelve years old yet.",
@@ -785,7 +779,7 @@
    "chunks": [
     {
      "en": "The twins",
-     "vi": "hai anh chị em sinh đôi",
+     "vi": "cặp song sinh",
      "role": "subject"
     },
     {
@@ -800,7 +794,7 @@
     },
     {
      "en": "yet",
-     "vi": "vẫn chưa",
+     "vi": "tính đến lúc này",
      "role": "adverbial"
     }
    ],
@@ -809,18 +803,13 @@
      "en": "twin",
      "vi": "người sinh đôi",
      "pos": "noun"
-    },
-    {
-     "en": "twelve",
-     "vi": "mười hai",
-     "pos": "numeral"
     }
    ],
    "note": "Dùng aren't với chủ ngữ số nhiều để phủ định tuổi; không dùng have để nói tuổi."
   },
   {
    "en": "Are those books for sale?",
-   "vi": "Những cuốn sách kia có được bán không?",
+   "vi": "Những cuốn sách kia có để bán không?",
    "accepted": [],
    "tokens": [
     [
@@ -852,7 +841,7 @@
     },
     {
      "en": "for sale",
-     "vi": "được bán",
+     "vi": "để bán",
      "role": "complement"
     }
    ],
@@ -876,9 +865,9 @@
    "accepted": [
     "She isn't well today.",
     "She's not well today.",
-    "She is not feeling well today.",
-    "She isn't feeling well today.",
-    "She's not feeling well today."
+    "Today she is not well.",
+    "Today she isn't well.",
+    "Today she's not well."
    ],
    "tokens": [
     [
@@ -993,7 +982,7 @@
   },
   {
    "en": "You aren't late for the lesson.",
-   "vi": "Bạn không đến muộn buổi học.",
+   "vi": "Bạn không muộn giờ học.",
    "accepted": [
     "You are not late for the lesson.",
     "You're not late for the lesson.",
@@ -1040,7 +1029,7 @@
     },
     {
      "en": "late for the lesson",
-     "vi": "đến muộn buổi học",
+     "vi": "muộn giờ học",
      "role": "complement"
     }
    ],
@@ -1107,12 +1096,12 @@
    "en": "It isn't sunny anymore.",
    "vi": "Trời không còn nắng nữa.",
    "accepted": [
+    "It is no longer sunny.",
+    "It's no longer sunny.",
     "It is not sunny anymore.",
     "It's not sunny anymore.",
-    "It isn't sunny any more.",
     "It is not sunny any more.",
-    "It's not sunny any more.",
-    "It is no longer sunny."
+    "It's not sunny any more."
    ],
    "tokens": [
     [
@@ -1170,7 +1159,7 @@
   },
   {
    "en": "Are the kids asleep? No, they aren't.",
-   "vi": "Bọn trẻ đã ngủ chưa? Chưa, chúng vẫn chưa ngủ.",
+   "vi": "Bọn trẻ ngủ rồi à? Chưa, các em chưa ngủ.",
    "accepted": [
     "Are the kids asleep? No, they are not.",
     "Are the children asleep? No, they aren't.",
@@ -1221,7 +1210,7 @@
     },
     {
      "en": "No, they aren't",
-     "vi": "chưa, chúng vẫn chưa ngủ",
+     "vi": "chưa, các em chưa ngủ",
      "role": "verb"
     }
    ],

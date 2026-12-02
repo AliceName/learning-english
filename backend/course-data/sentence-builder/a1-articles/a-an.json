@@ -1,8 +1,8 @@
 {
  "point": "a1-articles",
  "lesson": "a-an",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I found a key under my chair.",
@@ -67,7 +67,9 @@
   {
    "en": "She is an artist from a small town.",
    "vi": "Cô ấy là một nghệ sĩ đến từ một thị trấn nhỏ.",
-   "accepted": [],
+   "accepted": [
+    "She's an artist from a small town."
+   ],
    "tokens": [
     [
      "She",
@@ -106,7 +108,7 @@
     {
      "en": "She is an artist",
      "vi": "Cô ấy là một nghệ sĩ",
-     "role": "complement"
+     "role": "verb"
     },
     {
      "en": "from a small town",
@@ -175,11 +177,6 @@
     }
    ],
    "words": [
-    {
-     "en": "need",
-     "vi": "cần",
-     "pos": "verb"
-    },
     {
      "en": "umbrella",
      "vi": "chiếc ô",
@@ -255,7 +252,7 @@
     ],
     [
      "there",
-     "adverb"
+     "pronoun"
     ],
     [
      "a",
@@ -307,7 +304,10 @@
   {
    "en": "My brother works as a nurse.",
    "vi": "Anh trai tôi làm nghề y tá.",
-   "accepted": [],
+   "accepted": [
+    "My brother is a nurse.",
+    "My brother's a nurse."
+   ],
    "tokens": [
     [
      "My",
@@ -358,12 +358,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Dùng a trước danh từ nghề nghiệp số ít nurse."
+   "note": "Dùng a trước danh từ chỉ nghề nghiệp số ít nurse, bắt đầu bằng âm phụ âm."
   },
   {
    "en": "It takes an hour to reach the airport.",
    "vi": "Mất một tiếng để đến sân bay.",
-   "accepted": [],
+   "accepted": [
+    "It takes an hour to get to the airport."
+   ],
    "tokens": [
     [
      "It",
@@ -491,19 +493,21 @@
      "pos": "noun"
     }
    ],
-   "note": "Dùng a trước university vì từ này bắt đầu bằng âm /juː/, là âm phụ âm."
+   "note": "Dùng a trước university vì từ này bắt đầu bằng âm phụ âm /j/."
   },
   {
-   "en": "Dad drives a bus to work every morning.",
-   "vi": "Bố lái một chiếc xe buýt đi làm mỗi sáng.",
-   "accepted": [],
+   "en": "There is a bus outside our house.",
+   "vi": "Có một chiếc xe buýt ở bên ngoài nhà chúng tôi.",
+   "accepted": [
+    "There's a bus outside our house."
+   ],
    "tokens": [
     [
-     "Dad",
-     "noun"
+     "There",
+     "pronoun"
     ],
     [
-     "drives",
+     "is",
      "verb"
     ],
     [
@@ -515,52 +519,43 @@
      "noun"
     ],
     [
-     "to",
+     "outside",
      "preposition"
     ],
     [
-     "work",
-     "noun"
-    ],
-    [
-     "every",
+     "our",
      "determiner"
     ],
     [
-     "morning",
+     "house",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Dad drives a bus",
-     "vi": "Bố lái một chiếc xe buýt",
+     "en": "There is",
+     "vi": "có",
      "role": "verb"
     },
     {
-     "en": "to work",
-     "vi": "đi làm",
-     "role": "adverbial"
+     "en": "a bus",
+     "vi": "một chiếc xe buýt",
+     "role": "subject"
     },
     {
-     "en": "every morning",
-     "vi": "mỗi sáng",
+     "en": "outside our house",
+     "vi": "bên ngoài nhà chúng tôi",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "drive",
-     "vi": "lái xe",
-     "pos": "verb"
-    },
-    {
-     "en": "bus",
-     "vi": "xe buýt",
-     "pos": "noun"
+     "en": "outside",
+     "vi": "bên ngoài",
+     "pos": "preposition"
     }
    ],
-   "note": "Dùng a trước danh từ đếm được số ít bus khi nói đến một chiếc xe buýt."
+   "note": "Dùng a trước bus vì đây là danh từ đếm được số ít bắt đầu bằng âm phụ âm."
   },
   {
    "en": "I don't have an answer to that question.",
@@ -635,8 +630,12 @@
   },
   {
    "en": "Can you lend me a pencil for class?",
-   "vi": "Bạn có thể cho tôi mượn một cây bút chì để học không?",
-   "accepted": [],
+   "vi": "Bạn cho tôi mượn một cây bút chì dùng trong giờ học được không?",
+   "accepted": [
+    "Could you lend me a pencil for class?",
+    "Can I borrow a pencil from you for class?",
+    "Could I borrow a pencil from you for class?"
+   ],
    "tokens": [
     [
      "Can",
@@ -778,7 +777,9 @@
   {
    "en": "We stayed in a hotel near the beach.",
    "vi": "Chúng tôi đã ở trong một khách sạn gần bãi biển.",
-   "accepted": [],
+   "accepted": [
+    "We stayed at a hotel near the beach."
+   ],
    "tokens": [
     [
      "We",
@@ -846,7 +847,7 @@
   },
   {
    "en": "He wants a new phone for his birthday.",
-   "vi": "Anh ấy muốn một chiếc điện thoại mới vào ngày sinh nhật.",
+   "vi": "Anh ấy muốn được tặng một chiếc điện thoại mới vào dịp sinh nhật.",
    "accepted": [],
    "tokens": [
     [
@@ -895,7 +896,7 @@
     },
     {
      "en": "for his birthday",
-     "vi": "vào ngày sinh nhật của anh ấy",
+     "vi": "làm quà sinh nhật cho anh ấy",
      "role": "adverbial"
     }
    ],
@@ -924,7 +925,7 @@
     ],
     [
      "that",
-     "determiner"
+     "pronoun"
     ],
     [
      "an",
@@ -960,7 +961,7 @@
     {
      "en": "of this area",
      "vi": "của khu vực này",
-     "role": "adverbial"
+     "role": "complement"
     }
    ],
    "words": [
@@ -979,7 +980,7 @@
   },
   {
    "en": "I heard a strange noise outside my room.",
-   "vi": "Tôi đã nghe thấy một tiếng động lạ bên ngoài phòng mình.",
+   "vi": "Tôi nghe thấy một tiếng động lạ bên ngoài phòng mình.",
    "accepted": [],
    "tokens": [
     [
@@ -1035,7 +1036,7 @@
     },
     {
      "en": "noise",
-     "vi": "tiếng ồn",
+     "vi": "tiếng động",
      "pos": "noun"
     }
    ],
@@ -1103,8 +1104,8 @@
      "pos": "noun"
     },
     {
-     "en": "pie",
-     "vi": "bánh nướng",
+     "en": "apple pie",
+     "vi": "bánh táo nướng",
      "pos": "noun"
     }
    ],
@@ -1113,7 +1114,10 @@
   {
    "en": "Tom has a cold and needs some rest.",
    "vi": "Tom bị cảm lạnh và cần nghỉ ngơi một chút.",
-   "accepted": [],
+   "accepted": [
+    "Tom's got a cold and needs some rest.",
+    "Tom has got a cold and needs some rest."
+   ],
    "tokens": [
     [
      "Tom",
@@ -1250,7 +1254,7 @@
   },
   {
    "en": "He needs an ID card for work.",
-   "vi": "Anh ấy cần một thẻ căn cước để đi làm.",
+   "vi": "Anh ấy cần một thẻ tùy thân để đi làm.",
    "accepted": [],
    "tokens": [
     [
@@ -1290,7 +1294,7 @@
     },
     {
      "en": "an ID card",
-     "vi": "một thẻ căn cước",
+     "vi": "một thẻ tùy thân",
      "role": "object"
     },
     {
@@ -1301,13 +1305,8 @@
    ],
    "words": [
     {
-     "en": "ID",
-     "vi": "căn cước, giấy tờ tùy thân",
-     "pos": "noun"
-    },
-    {
-     "en": "card",
-     "vi": "thẻ",
+     "en": "ID card",
+     "vi": "thẻ tùy thân",
      "pos": "noun"
     }
    ],

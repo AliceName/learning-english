@@ -1,8 +1,8 @@
 {
  "point": "b2-past-perfect",
  "lesson": "negative-questions",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "She hadn't received the revised schedule when the manager called.",
@@ -84,9 +84,11 @@
    "note": "Hadn't + V3 diễn tả việc chưa xảy ra trước một thời điểm hoặc sự việc trong quá khứ."
   },
   {
-   "en": "Had you backed up the files before the computer suddenly crashed?",
-   "vi": "Bạn đã sao lưu các tệp trước khi máy tính đột ngột bị hỏng chưa?",
-   "accepted": [],
+   "en": "Had you already backed up the files when the computer crashed?",
+   "vi": "Lúc máy tính bị sập, bạn đã sao lưu tệp xong rồi phải không?",
+   "accepted": [
+    "Had you backed up the files already when the computer crashed?"
+   ],
    "tokens": [
     [
      "Had",
@@ -95,6 +97,10 @@
     [
      "you",
      "pronoun"
+    ],
+    [
+     "already",
+     "adverb"
     ],
     [
      "backed",
@@ -113,7 +119,7 @@
      "noun"
     ],
     [
-     "before",
+     "when",
      "conjunction"
     ],
     [
@@ -125,34 +131,20 @@
      "noun"
     ],
     [
-     "suddenly",
-     "adverb"
-    ],
-    [
      "crashed",
      "verb"
     ]
    ],
    "chunks": [
     {
-     "en": "Had you backed up",
-     "vi": "bạn đã sao lưu chưa",
+     "en": "Had you already backed up the files",
+     "vi": "bạn đã sao lưu tệp rồi phải không",
      "role": "question"
     },
     {
-     "en": "the files",
-     "vi": "các tệp",
-     "role": "object"
-    },
-    {
-     "en": "before the computer",
-     "vi": "trước khi máy tính",
-     "role": "connector"
-    },
-    {
-     "en": "suddenly crashed",
-     "vi": "đột ngột bị hỏng",
-     "role": "verb"
+     "en": "when the computer crashed",
+     "vi": "lúc máy tính bị sập",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -160,14 +152,9 @@
      "en": "back up",
      "vi": "sao lưu",
      "pos": "verb"
-    },
-    {
-     "en": "crash",
-     "vi": "bị hỏng đột ngột",
-     "pos": "verb"
     }
    ],
-   "note": "Câu hỏi quá khứ hoàn thành đảo Had lên trước chủ ngữ, theo sau là V3."
+   "note": "Had đứng trước chủ ngữ trong câu hỏi; already cho biết việc sao lưu có thể đã hoàn tất lúc máy tính gặp sự cố."
   },
   {
    "en": "They hadn't booked a hotel because they were still comparing prices.",
@@ -235,7 +222,7 @@
     {
      "en": "because they were",
      "vi": "bởi vì họ lúc đó đang",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "still comparing prices",
@@ -259,7 +246,7 @@
   },
   {
    "en": "How long had Minh been working there when he received his promotion?",
-   "vi": "Minh đã làm việc ở đó được bao lâu khi anh ấy nhận được quyết định thăng chức?",
+   "vi": "Lúc được thăng chức, Minh đã làm việc ở đó được bao lâu rồi?",
    "accepted": [],
    "tokens": [
     [
@@ -348,10 +335,10 @@
    "note": "Had been + V-ing hỏi về khoảng thời gian một hành động đã diễn ra trước một mốc quá khứ."
   },
   {
-   "en": "I hadn't noticed the warning signs until my colleague pointed them out.",
-   "vi": "Tôi đã không nhận ra những dấu hiệu cảnh báo cho đến khi đồng nghiệp chỉ ra chúng.",
+   "en": "I hadn't noticed the errors when my colleague pointed them out.",
+   "vi": "Lúc đồng nghiệp chỉ ra các lỗi đó, tôi vẫn chưa nhận thấy chúng.",
    "accepted": [
-    "I had not noticed the warning signs until my colleague pointed them out."
+    "I had not noticed the errors when my colleague pointed them out."
    ],
    "tokens": [
     [
@@ -371,15 +358,11 @@
      "determiner"
     ],
     [
-     "warning",
-     "adjective"
-    ],
-    [
-     "signs",
+     "errors",
      "noun"
     ],
     [
-     "until",
+     "when",
      "conjunction"
     ],
     [
@@ -405,43 +388,33 @@
    ],
    "chunks": [
     {
-     "en": "I hadn't noticed",
-     "vi": "tôi đã không nhận ra",
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "hadn't noticed the errors",
+     "vi": "vẫn chưa nhận thấy các lỗi đó",
      "role": "verb"
     },
     {
-     "en": "the warning signs",
-     "vi": "những dấu hiệu cảnh báo",
-     "role": "object"
-    },
-    {
-     "en": "until my colleague",
-     "vi": "cho đến khi đồng nghiệp tôi",
-     "role": "connector"
-    },
-    {
-     "en": "pointed them out",
-     "vi": "chỉ ra chúng",
-     "role": "verb"
+     "en": "when my colleague pointed them out",
+     "vi": "lúc đồng nghiệp chỉ ra chúng",
+     "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "notice",
-     "vi": "nhận thấy",
+     "en": "point out",
+     "vi": "chỉ ra",
      "pos": "verb"
-    },
-    {
-     "en": "colleague",
-     "vi": "đồng nghiệp",
-     "pos": "noun"
     }
    ],
-   "note": "Hadn't + V3 diễn tả việc không nhận ra điều gì trước khi một sự việc khác xảy ra."
+   "note": "Hadn't noticed diễn tả việc chưa xảy ra vào lúc đồng nghiệp chỉ ra lỗi."
   },
   {
    "en": "Had the children been sleeping long before the storm woke them?",
-   "vi": "Bọn trẻ đã ngủ được lâu chưa trước khi cơn bão đánh thức chúng?",
+   "vi": "Tính đến lúc cơn bão đánh thức bọn trẻ, chúng đã ngủ được lâu chưa?",
    "accepted": [],
    "tokens": [
     [
@@ -503,7 +476,7 @@
     {
      "en": "before the storm",
      "vi": "trước khi cơn bão",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "woke them",
@@ -527,7 +500,7 @@
   },
   {
    "en": "We hadn't eaten anything since breakfast when the meeting finally ended.",
-   "vi": "Chúng tôi đã không ăn gì kể từ bữa sáng cho đến khi cuộc họp cuối cùng kết thúc.",
+   "vi": "Đến lúc cuộc họp cuối cùng cũng kết thúc, chúng tôi vẫn chưa ăn gì kể từ bữa sáng.",
    "accepted": [
     "We had not eaten anything since breakfast when the meeting finally ended."
    ],
@@ -614,9 +587,11 @@
    "note": "Hadn't + V3 diễn tả việc chưa ăn gì trong khoảng thời gian trước khi cuộc họp kết thúc."
   },
   {
-   "en": "Had Anna been studying for several hours before her parents came home?",
-   "vi": "Anna đã học liên tục trong vài giờ trước khi bố mẹ cô ấy về nhà phải không?",
-   "accepted": [],
+   "en": "Had Anna been studying for several hours when her parents came home?",
+   "vi": "Lúc bố mẹ về đến nhà, Anna đã học liên tục được mấy tiếng rồi phải không?",
+   "accepted": [
+    "Had Anna been studying for several hours when her parents got home?"
+   ],
    "tokens": [
     [
      "Had",
@@ -624,7 +599,7 @@
     ],
     [
      "Anna",
-     "pronoun"
+     "noun"
     ],
     [
      "been",
@@ -647,7 +622,7 @@
      "noun"
     ],
     [
-     "before",
+     "when",
      "conjunction"
     ],
     [
@@ -670,23 +645,18 @@
    "chunks": [
     {
      "en": "Had Anna been studying",
-     "vi": "Anna đã học liên tục",
+     "vi": "Anna đã học phải không",
      "role": "question"
     },
     {
      "en": "for several hours",
-     "vi": "trong vài giờ",
+     "vi": "liên tục được mấy tiếng",
      "role": "adverbial"
     },
     {
-     "en": "before her parents",
-     "vi": "trước khi bố mẹ cô ấy",
-     "role": "connector"
-    },
-    {
-     "en": "came home",
-     "vi": "về nhà",
-     "role": "verb"
+     "en": "when her parents came home",
+     "vi": "lúc bố mẹ cô ấy về đến nhà",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -694,14 +664,9 @@
      "en": "several",
      "vi": "một vài",
      "pos": "determiner"
-    },
-    {
-     "en": "parent",
-     "vi": "bố hoặc mẹ",
-     "pos": "noun"
     }
    ],
-   "note": "Had been + V-ing với for diễn tả thời lượng của việc học trước khi bố mẹ về."
+   "note": "Had been + V-ing và for diễn tả thời lượng học tính đến lúc bố mẹ Anna về nhà."
   },
   {
    "en": "The technician hadn't repaired the heating system when winter arrived.",
@@ -789,8 +754,10 @@
   },
   {
    "en": "Why hadn't Tom told us about the change before the deadline passed?",
-   "vi": "Tại sao Tom đã không báo cho chúng tôi về sự thay đổi trước khi thời hạn kết thúc?",
-   "accepted": [],
+   "vi": "Tại sao đến lúc hết hạn Tom vẫn chưa báo cho chúng tôi về thay đổi đó?",
+   "accepted": [
+    "Why had Tom not told us about the change before the deadline passed?"
+   ],
    "tokens": [
     [
      "Why",
@@ -1072,12 +1039,12 @@
    "note": "Had been + V-ing hỏi về tình trạng kéo dài trong nhiều ngày trước một sự kiện quá khứ."
   },
   {
-   "en": "We hadn't realised how expensive the repairs were until we received the bill.",
-   "vi": "Chúng tôi đã không nhận ra việc sửa chữa tốn kém đến mức nào cho đến khi nhận được hóa đơn.",
+   "en": "We hadn't realised how expensive the repairs were when the bill arrived.",
+   "vi": "Lúc hóa đơn tới, chúng tôi vẫn chưa biết việc sửa chữa tốn kém đến mức nào.",
    "accepted": [
-    "We had not realised how expensive the repairs were until we received the bill.",
-    "We hadn't realized how expensive the repairs were until we received the bill.",
-    "We had not realized how expensive the repairs were until we received the bill."
+    "We had not realised how expensive the repairs were when the bill arrived.",
+    "We hadn't realized how expensive the repairs were when the bill arrived.",
+    "We had not realized how expensive the repairs were when the bill arrived."
    ],
    "tokens": [
     [
@@ -1113,16 +1080,8 @@
      "verb"
     ],
     [
-     "until",
+     "when",
      "conjunction"
-    ],
-    [
-     "we",
-     "pronoun"
-    ],
-    [
-     "received",
-     "verb"
     ],
     [
      "the",
@@ -1131,28 +1090,27 @@
     [
      "bill",
      "noun"
+    ],
+    [
+     "arrived",
+     "verb"
     ]
    ],
    "chunks": [
     {
-     "en": "We hadn't realised",
-     "vi": "chúng tôi đã không nhận ra",
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "hadn't realised how expensive the repairs were",
+     "vi": "vẫn chưa biết việc sửa chữa tốn kém đến mức nào",
      "role": "verb"
     },
     {
-     "en": "how expensive the repairs were",
-     "vi": "việc sửa chữa tốn kém đến mức nào",
-     "role": "object"
-    },
-    {
-     "en": "until we received",
-     "vi": "cho đến khi chúng tôi nhận được",
-     "role": "connector"
-    },
-    {
-     "en": "the bill",
-     "vi": "hóa đơn",
-     "role": "object"
+     "en": "when the bill arrived",
+     "vi": "lúc hóa đơn tới",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -1165,18 +1123,13 @@
      "en": "repair",
      "vi": "việc sửa chữa",
      "pos": "noun"
-    },
-    {
-     "en": "expensive",
-     "vi": "đắt đỏ",
-     "pos": "adjective"
     }
    ],
-   "note": "Hadn't + V3 diễn tả việc chưa nhận ra một điều trước khi hóa đơn được gửi đến."
+   "note": "Hadn't realised chỉ trạng thái chưa biết tính đến lúc hóa đơn tới."
   },
   {
    "en": "Had the flight already been delayed when you checked the departure board?",
-   "vi": "Chuyến bay đã bị hoãn trước đó khi bạn kiểm tra bảng thông tin khởi hành phải không?",
+   "vi": "Lúc bạn xem bảng giờ khởi hành, chuyến bay đã bị hoãn rồi phải không?",
    "accepted": [],
    "tokens": [
     [
@@ -1267,7 +1220,9 @@
   {
    "en": "The researchers hadn't collected enough evidence when the funding was withdrawn.",
    "vi": "Các nhà nghiên cứu vẫn chưa thu thập đủ bằng chứng khi nguồn tài trợ bị rút lại.",
-   "accepted": [],
+   "accepted": [
+    "The researchers had not collected enough evidence when the funding was withdrawn."
+   ],
    "tokens": [
     [
      "The",
@@ -1442,7 +1397,7 @@
   },
   {
    "en": "I hadn't spoken to my brother for months when he unexpectedly visited me.",
-   "vi": "Tôi đã không nói chuyện với anh trai suốt nhiều tháng cho đến khi anh ấy bất ngờ đến thăm tôi.",
+   "vi": "Khi anh trai tôi bất ngờ đến thăm, tôi đã không nói chuyện với anh ấy suốt mấy tháng rồi.",
    "accepted": [
     "I had not spoken to my brother for months when he unexpectedly visited me."
    ],
@@ -1724,8 +1679,10 @@
   },
   {
    "en": "Had nobody informed the passengers about the cancellation before they reached the airport?",
-   "vi": "Không ai đã thông báo cho hành khách về việc hủy chuyến trước khi họ đến sân bay sao?",
-   "accepted": [],
+   "vi": "Đến lúc hành khách tới sân bay, vẫn chưa ai báo cho họ về việc hủy chuyến sao?",
+   "accepted": [
+    "Had no one informed the passengers about the cancellation before they reached the airport?"
+   ],
    "tokens": [
     [
      "Had",
@@ -1819,7 +1776,9 @@
   {
    "en": "By midnight, the nurses had been caring for the injured passengers for ten hours.",
    "vi": "Đến nửa đêm, các y tá đã chăm sóc những hành khách bị thương liên tục suốt mười tiếng đồng hồ.",
-   "accepted": [],
+   "accepted": [
+    "By midnight, the nurses had been looking after the injured passengers for ten hours."
+   ],
    "tokens": [
     [
      "By",

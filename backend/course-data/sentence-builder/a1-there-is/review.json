@@ -1,8 +1,8 @@
 {
  "point": "a1-there-is",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "In my bag there are three notebooks and a ruler.",
@@ -160,7 +160,7 @@
   },
   {
    "en": "There aren't any pillows on the bed.",
-   "vi": "Không có cái gối nào trên giường.",
+   "vi": "Không có chiếc gối nào trên giường.",
    "accepted": [
     "There are not any pillows on the bed.",
     "There are no pillows on the bed."
@@ -224,9 +224,7 @@
   {
    "en": "Is there a mirror in your room?",
    "vi": "Trong phòng của bạn có một chiếc gương không?",
-   "accepted": [
-    "Is there a mirror in your bedroom?"
-   ],
+   "accepted": [],
    "tokens": [
     [
      "Is",
@@ -652,10 +650,7 @@
    "accepted": [
     "There is not a ball in the sports bag.",
     "There is no ball in the sports bag.",
-    "There's no ball in the sports bag.",
-    "There aren't any balls in the sports bag.",
-    "There are not any balls in the sports bag.",
-    "There are no balls in the sports bag."
+    "There's no ball in the sports bag."
    ],
    "tokens": [
     [
@@ -917,14 +912,9 @@
      "role": "connector"
     },
     {
-     "en": "there aren't",
-     "vi": "không có",
+     "en": "there aren't any glasses",
+     "vi": "không có chiếc ly nào",
      "role": "verb"
-    },
-    {
-     "en": "any glasses",
-     "vi": "chiếc ly nào",
-     "role": "subject"
     }
    ],
    "words": [
@@ -1102,7 +1092,7 @@
   },
   {
    "en": "How many pockets are there in your backpack?",
-   "vi": "Có bao nhiêu ngăn trong ba lô của bạn?",
+   "vi": "Ba lô của bạn có bao nhiêu ngăn?",
    "accepted": [
     "How many pockets are there on your backpack?",
     "How many pockets are there in your rucksack?",
@@ -1411,7 +1401,8 @@
    "accepted": [
     "There's no hot water in our bathroom.",
     "There isn't any hot water in our bathroom.",
-    "There is not any hot water in our bathroom."
+    "There is not any hot water in our bathroom.",
+    "There's not any hot water in our bathroom."
    ],
    "tokens": [
     [
@@ -1455,7 +1446,7 @@
     },
     {
      "en": "no hot water",
-     "vi": "không có nước nóng",
+     "vi": "chút nước nóng nào",
      "role": "subject"
     },
     {

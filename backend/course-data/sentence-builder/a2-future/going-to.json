@@ -1,8 +1,8 @@
 {
  "point": "a2-future",
  "lesson": "going-to",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I am going to study medicine at university.",
@@ -78,7 +78,9 @@
   {
    "en": "Lan is going to visit her grandparents this weekend.",
    "vi": "Lan đã lên kế hoạch thăm ông bà vào cuối tuần này.",
-   "accepted": [],
+   "accepted": [
+    "Lan's going to visit her grandparents this weekend."
+   ],
    "tokens": [
     [
      "Lan",
@@ -239,7 +241,9 @@
   {
    "en": "My brother is going to start a new job next month.",
    "vi": "Anh trai tôi đã có kế hoạch bắt đầu công việc mới vào tháng tới.",
-   "accepted": [],
+   "accepted": [
+    "My brother's going to start a new job next month."
+   ],
    "tokens": [
     [
      "My",
@@ -326,7 +330,8 @@
    "en": "They are not going to travel abroad during the winter.",
    "vi": "Họ đã quyết định sẽ không đi du lịch nước ngoài vào mùa đông.",
    "accepted": [
-    "They aren't going to travel abroad during the winter."
+    "They aren't going to travel abroad during the winter.",
+    "They're not going to travel abroad during the winter."
    ],
    "tokens": [
     [
@@ -403,7 +408,7 @@
   },
   {
    "en": "Are you going to cook dinner for everyone tonight?",
-   "vi": "Tối nay bạn đã định nấu bữa tối cho mọi người phải không?",
+   "vi": "Tối nay bạn có định nấu bữa tối cho mọi người không?",
    "accepted": [],
    "tokens": [
     [
@@ -481,8 +486,10 @@
   },
   {
    "en": "Anna is going to take an English course online.",
-   "vi": "Anna đã đăng ký kế hoạch học một khóa tiếng Anh trực tuyến.",
-   "accepted": [],
+   "vi": "Anna đã dự định học một khóa tiếng Anh trực tuyến.",
+   "accepted": [
+    "Anna's going to take an English course online."
+   ],
    "tokens": [
     [
      "Anna",
@@ -510,7 +517,7 @@
     ],
     [
      "English",
-     "adjective"
+     "noun"
     ],
     [
      "course",
@@ -716,7 +723,9 @@
   {
    "en": "Minh and his friends are going to organize a school concert.",
    "vi": "Minh và các bạn đã quyết định tổ chức một buổi hòa nhạc ở trường.",
-   "accepted": [],
+   "accepted": [
+    "Minh and his friends are going to organise a school concert."
+   ],
    "tokens": [
     [
      "Minh",
@@ -796,7 +805,7 @@
   },
   {
    "en": "Look at those dark clouds; it is going to rain.",
-   "vi": "Nhìn những đám mây đen kia kìa; trời sắp mưa rồi.",
+   "vi": "Nhìn những đám mây đen kia kìa. Trời sắp mưa rồi.",
    "accepted": [
     "Look at those dark clouds; it's going to rain."
    ],
@@ -845,12 +854,12 @@
    "chunks": [
     {
      "en": "Look at those dark clouds",
-     "vi": "Nhìn những đám mây đen kia",
-     "role": "connector"
+     "vi": "nhìn những đám mây đen kia kìa",
+     "role": "verb"
     },
     {
      "en": "it is going to rain",
-     "vi": "trời sắp mưa",
+     "vi": "trời sắp mưa rồi",
      "role": "verb"
     }
    ],
@@ -922,7 +931,7 @@
     {
      "en": "Be careful",
      "vi": "Hãy cẩn thận",
-     "role": "complement"
+     "role": "verb"
     },
     {
      "en": "That glass",
@@ -957,7 +966,11 @@
   {
    "en": "The baby is going to wake up because the dog is barking.",
    "vi": "Em bé sắp thức giấc vì con chó đang sủa.",
-   "accepted": [],
+   "accepted": [
+    "The baby's going to wake up because the dog is barking.",
+    "The baby is going to wake up because the dog's barking.",
+    "The baby's going to wake up because the dog's barking."
+   ],
    "tokens": [
     [
      "The",
@@ -1011,7 +1024,7 @@
    "chunks": [
     {
      "en": "The baby",
-     "vi": "Em bé",
+     "vi": "em bé",
      "role": "subject"
     },
     {
@@ -1020,13 +1033,8 @@
      "role": "verb"
     },
     {
-     "en": "because",
-     "vi": "bởi vì",
-     "role": "connector"
-    },
-    {
-     "en": "the dog is barking",
-     "vi": "con chó đang sủa",
+     "en": "because the dog is barking",
+     "vi": "vì con chó đang sủa",
      "role": "adverbial"
     }
    ],
@@ -1047,7 +1055,9 @@
   {
    "en": "Watch out! The boy is going to hit that tree.",
    "vi": "Coi chừng! Cậu bé sắp đâm vào cái cây kia rồi.",
-   "accepted": [],
+   "accepted": [
+    "Watch out! The boy's going to hit that tree."
+   ],
    "tokens": [
     [
      "Watch",
@@ -1094,7 +1104,7 @@
     {
      "en": "Watch out",
      "vi": "Coi chừng",
-     "role": "connector"
+     "role": "verb"
     },
     {
      "en": "The boy",
@@ -1114,8 +1124,8 @@
    ],
    "words": [
     {
-     "en": "watch",
-     "vi": "quan sát, chú ý",
+     "en": "watch out",
+     "vi": "coi chừng",
      "pos": "verb"
     },
     {
@@ -1127,9 +1137,13 @@
    "note": "Be going to dùng cho dự đoán có dấu hiệu rõ ràng về một va chạm sắp xảy ra."
   },
   {
-   "en": "She is going to be sick after eating all that food.",
-   "vi": "Cô ấy sắp bị ốm sau khi ăn hết chỗ thức ăn đó.",
-   "accepted": [],
+   "en": "She is going to spill her juice. Her cup is tipping over.",
+   "vi": "Cô ấy sắp làm đổ nước ép rồi. Cốc của cô ấy đang nghiêng.",
+   "accepted": [
+    "She's going to spill her juice. Her cup is tipping over.",
+    "She is going to spill her juice. Her cup's tipping over.",
+    "She's going to spill her juice. Her cup's tipping over."
+   ],
    "tokens": [
     [
      "She",
@@ -1148,69 +1162,75 @@
      "particle"
     ],
     [
-     "be",
+     "spill",
      "verb"
     ],
     [
-     "sick",
-     "adjective"
-    ],
-    [
-     "after",
-     "preposition"
-    ],
-    [
-     "eating",
-     "verb"
-    ],
-    [
-     "all",
+     "her",
      "determiner"
     ],
     [
-     "that",
-     "determiner"
-    ],
-    [
-     "food",
+     "juice",
      "noun"
+    ],
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "cup",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "tipping",
+     "verb"
+    ],
+    [
+     "over",
+     "particle"
     ]
    ],
    "chunks": [
     {
      "en": "She",
-     "vi": "Cô ấy",
+     "vi": "cô ấy",
      "role": "subject"
     },
     {
-     "en": "is going to be sick",
-     "vi": "sắp bị ốm",
+     "en": "is going to spill her juice",
+     "vi": "sắp làm đổ nước ép của mình",
      "role": "verb"
     },
     {
-     "en": "after eating all that food",
-     "vi": "sau khi ăn hết chỗ thức ăn đó",
-     "role": "adverbial"
+     "en": "Her cup is tipping over",
+     "vi": "cốc của cô ấy đang nghiêng đổ",
+     "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "sick",
-     "vi": "ốm, bị bệnh",
-     "pos": "adjective"
+     "en": "spill",
+     "vi": "làm đổ",
+     "pos": "verb"
     },
     {
-     "en": "food",
-     "vi": "thức ăn",
+     "en": "juice",
+     "vi": "nước ép",
      "pos": "noun"
     }
    ],
-   "note": "Be going to diễn tả dự đoán về sức khỏe dựa trên dấu hiệu vừa ăn quá nhiều."
+   "note": "Is going to spill dự đoán nước ép sắp đổ dựa vào dấu hiệu chiếc cốc đang nghiêng."
   },
   {
-   "en": "The road is wet, so the driver is going to slow down.",
-   "vi": "Đường đang ướt, vì vậy người lái xe sắp giảm tốc độ.",
-   "accepted": [],
+   "en": "The road is wet, so those shoes are going to get dirty.",
+   "vi": "Đường ướt nên đôi giày kia sắp bị bẩn rồi.",
+   "accepted": [
+    "The road's wet, so those shoes are going to get dirty."
+   ],
    "tokens": [
     [
      "The",
@@ -1233,15 +1253,15 @@
      "conjunction"
     ],
     [
-     "the",
+     "those",
      "determiner"
     ],
     [
-     "driver",
+     "shoes",
      "noun"
     ],
     [
-     "is",
+     "are",
      "auxiliary"
     ],
     [
@@ -1253,54 +1273,56 @@
      "particle"
     ],
     [
-     "slow",
+     "get",
      "verb"
     ],
     [
-     "down",
-     "particle"
+     "dirty",
+     "adjective"
     ]
    ],
    "chunks": [
     {
      "en": "The road is wet",
-     "vi": "Con đường đang ướt",
-     "role": "subject"
+     "vi": "đường ướt",
+     "role": "verb"
     },
     {
      "en": "so",
-     "vi": "vì vậy",
+     "vi": "nên",
      "role": "connector"
     },
     {
-     "en": "the driver",
-     "vi": "người lái xe",
+     "en": "those shoes",
+     "vi": "đôi giày kia",
      "role": "subject"
     },
     {
-     "en": "is going to slow down",
-     "vi": "sắp giảm tốc độ",
+     "en": "are going to get dirty",
+     "vi": "sắp bị bẩn",
      "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "road",
-     "vi": "con đường",
-     "pos": "noun"
+     "en": "wet",
+     "vi": "ướt",
+     "pos": "adjective"
     },
     {
-     "en": "driver",
-     "vi": "người lái xe",
-     "pos": "noun"
+     "en": "dirty",
+     "vi": "bẩn",
+     "pos": "adjective"
     }
    ],
-   "note": "Be going to diễn tả dự đoán người lái xe sẽ giảm tốc dựa trên mặt đường ướt."
+   "note": "Are going to get dirty là dự đoán dựa vào dấu hiệu thấy được là đường ướt."
   },
   {
    "en": "That little plant is going to grow quickly in this sunlight.",
-   "vi": "Cây nhỏ đó sắp phát triển nhanh dưới ánh nắng này.",
-   "accepted": [],
+   "vi": "Cây nhỏ kia sẽ lớn nhanh dưới ánh nắng này.",
+   "accepted": [
+    "That little plant's going to grow quickly in this sunlight."
+   ],
    "tokens": [
     [
      "That",
@@ -1355,7 +1377,7 @@
     },
     {
      "en": "is going to grow",
-     "vi": "sắp phát triển",
+     "vi": "sẽ lớn",
      "role": "verb"
     },
     {
@@ -1384,34 +1406,36 @@
    "note": "Be going to diễn tả dự đoán về sự phát triển của cây dựa trên điều kiện hiện tại."
   },
   {
-   "en": "Those black clouds mean it is going to snow tonight.",
-   "vi": "Những đám mây đen kia cho thấy tối nay trời sắp có tuyết.",
+   "en": "The floor is wet. You are going to slip!",
+   "vi": "Sàn ướt đấy. Bạn sắp trượt chân rồi!",
    "accepted": [
-    "Those black clouds mean it's going to snow tonight."
+    "The floor's wet. You are going to slip!",
+    "The floor is wet. You're going to slip!",
+    "The floor's wet. You're going to slip!"
    ],
    "tokens": [
     [
-     "Those",
+     "The",
      "determiner"
     ],
     [
-     "black",
-     "adjective"
-    ],
-    [
-     "clouds",
+     "floor",
      "noun"
     ],
     [
-     "mean",
+     "is",
      "verb"
     ],
     [
-     "it",
+     "wet",
+     "adjective"
+    ],
+    [
+     "You",
      "pronoun"
     ],
     [
-     "is",
+     "are",
      "auxiliary"
     ],
     [
@@ -1423,49 +1447,30 @@
      "particle"
     ],
     [
-     "snow",
+     "slip",
      "verb"
-    ],
-    [
-     "tonight",
-     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Those black clouds",
-     "vi": "Những đám mây đen kia",
-     "role": "subject"
-    },
-    {
-     "en": "mean",
-     "vi": "cho thấy",
+     "en": "The floor is wet",
+     "vi": "sàn ướt đấy",
      "role": "verb"
     },
     {
-     "en": "it is going to snow",
-     "vi": "trời sắp có tuyết",
-     "role": "object"
-    },
-    {
-     "en": "tonight",
-     "vi": "tối nay",
-     "role": "adverbial"
+     "en": "You are going to slip",
+     "vi": "bạn sắp trượt chân rồi",
+     "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "black",
-     "vi": "đen",
-     "pos": "adjective"
-    },
-    {
-     "en": "snow",
-     "vi": "có tuyết, tuyết rơi",
+     "en": "slip",
+     "vi": "trượt chân",
      "pos": "verb"
     }
    ],
-   "note": "Be going to diễn tả dự đoán thời tiết dựa trên dấu hiệu là những đám mây đen."
+   "note": "Are going to slip dự đoán dựa vào dấu hiệu đang thấy là sàn ướt."
   },
   {
    "en": "Is your computer going to stop working again?",
@@ -1535,7 +1540,12 @@
    "en": "The children are not going to swim because the water is freezing.",
    "vi": "Bọn trẻ sẽ không đi bơi vì nước đang lạnh cóng.",
    "accepted": [
-    "The children aren't going to swim because the water is freezing."
+    "The children aren't going to swim because the water is freezing.",
+    "The kids aren't going to swim because the water is freezing.",
+    "The kids are not going to swim because the water is freezing.",
+    "The children are not going to swim because the water's freezing.",
+    "The children aren't going to swim because the water's freezing.",
+    "The kids aren't going to swim because the water's freezing."
    ],
    "tokens": [
     [
@@ -1580,7 +1590,7 @@
     ],
     [
      "is",
-     "auxiliary"
+     "verb"
     ],
     [
      "freezing",
@@ -1590,7 +1600,7 @@
    "chunks": [
     {
      "en": "The children",
-     "vi": "Bọn trẻ",
+     "vi": "bọn trẻ",
      "role": "subject"
     },
     {
@@ -1599,13 +1609,8 @@
      "role": "verb"
     },
     {
-     "en": "because",
-     "vi": "bởi vì",
-     "role": "connector"
-    },
-    {
-     "en": "the water is freezing",
-     "vi": "nước đang lạnh cóng",
+     "en": "because the water is freezing",
+     "vi": "vì nước lạnh cóng",
      "role": "adverbial"
     }
    ],
@@ -1621,7 +1626,7 @@
      "pos": "adjective"
     }
    ],
-   "note": "Be not going to diễn tả dự đoán hoặc ý định không thực hiện hành động trong tình huống này."
+   "note": "Thêm not sau are khi nói bọn trẻ không định bơi vì nước lạnh cóng."
   },
   {
    "en": "Are those flowers going to bloom soon?",

@@ -1,13 +1,15 @@
 {
  "point": "b1-conditionals",
  "lesson": "second",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "If I had more free time, I would take a cooking class.",
-   "vi": "Nếu tôi có nhiều thời gian rảnh hơn, tôi sẽ tham gia một lớp học nấu ăn.",
-   "accepted": [],
+   "vi": "Giả sử tôi có nhiều thời gian rảnh hơn, tôi sẽ tham gia một lớp học nấu ăn.",
+   "accepted": [
+    "If I had more free time, I'd take a cooking class."
+   ],
    "tokens": [
     [
      "If",
@@ -62,7 +64,7 @@
     {
      "en": "If I had more free time",
      "vi": "Nếu tôi có nhiều thời gian rảnh hơn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "I would take",
@@ -91,8 +93,10 @@
   },
   {
    "en": "If Mai lived closer, she would visit her grandparents every weekend.",
-   "vi": "Nếu Mai sống gần hơn, cô ấy sẽ đến thăm ông bà mỗi cuối tuần.",
-   "accepted": [],
+   "vi": "Giả sử Mai sống gần hơn, cô ấy sẽ đến thăm ông bà mỗi cuối tuần.",
+   "accepted": [
+    "If Mai lived closer, she'd visit her grandparents every weekend."
+   ],
    "tokens": [
     [
      "If",
@@ -143,7 +147,7 @@
     {
      "en": "If Mai lived closer",
      "vi": "Nếu Mai sống gần hơn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "she would visit",
@@ -178,7 +182,9 @@
   {
    "en": "If I were you, I would talk to the manager about the problem.",
    "vi": "Nếu tôi là bạn, tôi sẽ nói chuyện với người quản lý về vấn đề đó.",
-   "accepted": [],
+   "accepted": [
+    "If I were you, I'd talk to the manager about the problem."
+   ],
    "tokens": [
     [
      "If",
@@ -237,7 +243,7 @@
     {
      "en": "If I were you",
      "vi": "Nếu tôi là bạn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "I would talk",
@@ -271,7 +277,7 @@
   },
   {
    "en": "Would you move abroad if you found a better job?",
-   "vi": "Bạn có chuyển ra nước ngoài không nếu bạn tìm được một công việc tốt hơn?",
+   "vi": "Giả sử tìm được một công việc tốt hơn, bạn có chuyển ra nước ngoài không?",
    "accepted": [],
    "tokens": [
     [
@@ -329,7 +335,7 @@
     {
      "en": "if you found",
      "vi": "nếu bạn tìm được",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "a better job",
@@ -353,8 +359,10 @@
   },
   {
    "en": "If our house had a garden, we would grow fresh vegetables.",
-   "vi": "Nếu ngôi nhà của chúng tôi có vườn, chúng tôi sẽ trồng rau tươi.",
-   "accepted": [],
+   "vi": "Giả sử ngôi nhà của chúng tôi có vườn, chúng tôi sẽ trồng rau tươi.",
+   "accepted": [
+    "If our house had a garden, we'd grow fresh vegetables."
+   ],
    "tokens": [
     [
      "If",
@@ -405,7 +413,7 @@
     {
      "en": "If our house had a garden",
      "vi": "Nếu nhà chúng tôi có vườn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "we would grow",
@@ -434,7 +442,7 @@
   },
   {
    "en": "If Tom studied harder, he wouldn't feel so nervous before exams.",
-   "vi": "Nếu Tom học chăm chỉ hơn, cậu ấy sẽ không cảm thấy lo lắng như vậy trước các kỳ thi.",
+   "vi": "Giả sử Tom học chăm chỉ hơn, cậu ấy sẽ bớt lo lắng trước các kỳ thi.",
    "accepted": [
     "If Tom studied harder, he would not feel so nervous before exams."
    ],
@@ -488,7 +496,7 @@
     {
      "en": "If Tom studied harder",
      "vi": "Nếu Tom học chăm chỉ hơn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "he wouldn't feel",
@@ -522,9 +530,14 @@
   },
   {
    "en": "If I knew how to repair computers, I would help my neighbours.",
-   "vi": "Nếu tôi biết cách sửa máy tính, tôi sẽ giúp những người hàng xóm của mình.",
+   "vi": "Giả sử tôi biết cách sửa máy tính, tôi sẽ giúp những người hàng xóm của mình.",
    "accepted": [
-    "If I knew how to repair computers, I would help my neighbors."
+    "If I knew how to repair computers, I would help my neighbors.",
+    "If I knew how to fix computers, I would help my neighbours.",
+    "If I knew how to fix computers, I would help my neighbors.",
+    "If I knew how to repair computers, I'd help my neighbours.",
+    "If I knew how to repair computers, I'd help my neighbors.",
+    "If I knew how to fix computers, I'd help my neighbours."
    ],
    "tokens": [
     [
@@ -580,7 +593,7 @@
     {
      "en": "If I knew",
      "vi": "Nếu tôi biết",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "how to repair computers",
@@ -614,8 +627,11 @@
   },
   {
    "en": "Anna would feel healthier if she walked to work instead of driving.",
-   "vi": "Anna sẽ cảm thấy khỏe mạnh hơn nếu cô ấy đi bộ đến chỗ làm thay vì lái xe.",
-   "accepted": [],
+   "vi": "Giả sử Anna đi bộ đến chỗ làm thay vì lái xe thì cô ấy sẽ thấy khỏe hơn.",
+   "accepted": [
+    "If Anna walked to work instead of driving, she would feel healthier.",
+    "If Anna walked to work instead of driving, she'd feel healthier."
+   ],
    "tokens": [
     [
      "Anna",
@@ -680,7 +696,7 @@
     {
      "en": "if she walked",
      "vi": "nếu cô ấy đi bộ",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "to work instead of driving",
@@ -704,8 +720,11 @@
   },
   {
    "en": "If the train were cheaper, more students would travel by rail.",
-   "vi": "Nếu tàu hỏa rẻ hơn, nhiều sinh viên hơn sẽ đi lại bằng đường sắt.",
-   "accepted": [],
+   "vi": "Giả sử đi tàu rẻ hơn thì sẽ có thêm nhiều sinh viên đi tàu hỏa.",
+   "accepted": [
+    "If train tickets were cheaper, more students would travel by train.",
+    "If the train were cheaper, more students would travel by train."
+   ],
    "tokens": [
     [
      "If",
@@ -756,7 +775,7 @@
     {
      "en": "If the train were cheaper",
      "vi": "Nếu tàu hỏa rẻ hơn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "more students",
@@ -776,11 +795,6 @@
    ],
    "words": [
     {
-     "en": "cheaper",
-     "vi": "rẻ hơn",
-     "pos": "adjective"
-    },
-    {
      "en": "rail",
      "vi": "đường sắt",
      "pos": "noun"
@@ -790,7 +804,7 @@
   },
   {
    "en": "What would you do if your phone stopped working during a trip?",
-   "vi": "Bạn sẽ làm gì nếu điện thoại của bạn ngừng hoạt động trong một chuyến đi?",
+   "vi": "Giả sử điện thoại bị hỏng trong một chuyến đi, bạn sẽ làm gì?",
    "accepted": [],
    "tokens": [
     [
@@ -851,7 +865,7 @@
     {
      "en": "if your phone stopped working",
      "vi": "nếu điện thoại của bạn ngừng hoạt động",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "during a trip",
@@ -875,9 +889,14 @@
   },
   {
    "en": "If my brother weren't so busy, he would join our family dinners.",
-   "vi": "Nếu anh trai tôi không quá bận, anh ấy sẽ tham gia những bữa tối gia đình của chúng tôi.",
+   "vi": "Giả sử anh trai tôi bớt bận thì anh ấy sẽ ăn tối cùng gia đình chúng tôi.",
    "accepted": [
-    "If my brother were not so busy, he would join our family dinners."
+    "If my brother were not so busy, he would join our family dinners.",
+    "If my brother weren't so busy, he would have dinner with our family.",
+    "If my brother weren't so busy, he'd join our family dinners.",
+    "If my brother were not so busy, he'd join our family dinners.",
+    "If my brother were not so busy, he would have dinner with our family.",
+    "If my brother weren't so busy, he'd have dinner with our family."
    ],
    "tokens": [
     [
@@ -933,7 +952,7 @@
     {
      "en": "If my brother weren't so busy",
      "vi": "Nếu anh trai tôi không quá bận",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "he would join",
@@ -962,9 +981,11 @@
   },
   {
    "en": "I would buy a bicycle if I didn't live so far from school.",
-   "vi": "Tôi sẽ mua một chiếc xe đạp nếu tôi không sống quá xa trường học.",
+   "vi": "Giả sử nhà tôi không xa trường đến vậy, tôi sẽ mua một chiếc xe đạp.",
    "accepted": [
-    "I would buy a bicycle if I did not live so far from school."
+    "I would buy a bicycle if I did not live so far from school.",
+    "I'd buy a bicycle if I didn't live so far from school.",
+    "I'd buy a bicycle if I did not live so far from school."
    ],
    "tokens": [
     [
@@ -1034,7 +1055,7 @@
     {
      "en": "if I didn't live",
      "vi": "nếu tôi không sống",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "so far from school",
@@ -1058,7 +1079,7 @@
   },
   {
    "en": "If we owned a larger apartment, our children would have separate bedrooms.",
-   "vi": "Nếu chúng tôi sở hữu một căn hộ rộng hơn, các con sẽ có phòng ngủ riêng.",
+   "vi": "Giả sử chúng tôi sở hữu một căn hộ rộng hơn, các con sẽ có phòng ngủ riêng.",
    "accepted": [],
    "tokens": [
     [
@@ -1114,7 +1135,7 @@
     {
      "en": "If we owned",
      "vi": "Nếu chúng tôi sở hữu",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "a larger apartment",
@@ -1148,7 +1169,7 @@
   },
   {
    "en": "If the weather were warmer, we could eat outside this evening.",
-   "vi": "Nếu thời tiết ấm hơn, tối nay chúng tôi có thể ăn ở ngoài trời.",
+   "vi": "Giả sử thời tiết ấm hơn, tối nay chúng tôi có thể ăn ở ngoài trời.",
    "accepted": [],
    "tokens": [
     [
@@ -1200,7 +1221,7 @@
     {
      "en": "If the weather were warmer",
      "vi": "Nếu thời tiết ấm hơn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "we could eat",
@@ -1230,12 +1251,14 @@
      "pos": "adjective"
     }
    ],
-   "note": "Were diễn tả điều kiện trái với hiện tại; could + động từ nguyên mẫu cũng có thể nêu kết quả giả định."
+   "note": "Trong câu điều kiện loại 2, were nêu giả định; could + động từ nguyên mẫu nêu điều có thể làm nếu giả định đúng."
   },
   {
    "en": "If Lan spoke French, she would apply for that hotel job.",
-   "vi": "Nếu Lan nói được tiếng Pháp, cô ấy sẽ ứng tuyển vào công việc ở khách sạn đó.",
-   "accepted": [],
+   "vi": "Giả sử Lan nói được tiếng Pháp, cô ấy sẽ ứng tuyển vào công việc ở khách sạn đó.",
+   "accepted": [
+    "If Lan spoke French, she'd apply for that hotel job."
+   ],
    "tokens": [
     [
      "If",
@@ -1286,7 +1309,7 @@
     {
      "en": "If Lan spoke French",
      "vi": "Nếu Lan nói tiếng Pháp",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "she would apply",
@@ -1315,7 +1338,7 @@
   },
   {
    "en": "Would your parents let you travel alone if you were older?",
-   "vi": "Bố mẹ bạn có cho phép bạn đi du lịch một mình không nếu bạn lớn tuổi hơn?",
+   "vi": "Giả sử bạn lớn hơn bây giờ, bố mẹ có cho bạn đi du lịch một mình không?",
    "accepted": [],
    "tokens": [
     [
@@ -1377,7 +1400,7 @@
     {
      "en": "if you were older",
      "vi": "nếu bạn lớn tuổi hơn",
-     "role": "connector"
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -1396,9 +1419,11 @@
   },
   {
    "en": "If I didn't need to work tomorrow, I would stay up late tonight.",
-   "vi": "Nếu ngày mai tôi không phải đi làm, tối nay tôi sẽ thức khuya.",
+   "vi": "Giả sử ngày mai tôi không phải đi làm, tối nay tôi sẽ thức khuya.",
    "accepted": [
-    "If I did not need to work tomorrow, I would stay up late tonight."
+    "If I did not need to work tomorrow, I would stay up late tonight.",
+    "If I didn't need to work tomorrow, I'd stay up late tonight.",
+    "If I did not need to work tomorrow, I'd stay up late tonight."
    ],
    "tokens": [
     [
@@ -1458,7 +1483,7 @@
     {
      "en": "If I didn't need",
      "vi": "Nếu tôi không cần",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "to work tomorrow",
@@ -1492,7 +1517,7 @@
   },
   {
    "en": "If our school had a swimming pool, more students would exercise regularly.",
-   "vi": "Nếu trường chúng tôi có hồ bơi, nhiều học sinh hơn sẽ tập thể dục thường xuyên.",
+   "vi": "Giả sử trường chúng tôi có hồ bơi, nhiều học sinh hơn sẽ tập thể dục thường xuyên.",
    "accepted": [],
    "tokens": [
     [
@@ -1548,7 +1573,7 @@
     {
      "en": "If our school had",
      "vi": "Nếu trường chúng tôi có",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "a swimming pool",
@@ -1582,7 +1607,7 @@
   },
   {
    "en": "I wouldn't complain about the noise if my neighbours were quieter.",
-   "vi": "Tôi sẽ không phàn nàn về tiếng ồn nếu hàng xóm của tôi yên tĩnh hơn.",
+   "vi": "Giả sử hàng xóm của tôi bớt ồn, tôi sẽ không phàn nàn về tiếng ồn.",
    "accepted": [
     "I would not complain about the noise if my neighbours were quieter.",
     "I wouldn't complain about the noise if my neighbors were quieter.",
@@ -1648,7 +1673,7 @@
     {
      "en": "if my neighbours were quieter",
      "vi": "nếu hàng xóm của tôi yên tĩnh hơn",
-     "role": "connector"
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -1667,8 +1692,10 @@
   },
   {
    "en": "If Minh knew the answer, he would explain it to the whole class.",
-   "vi": "Nếu Minh biết câu trả lời, cậu ấy sẽ giải thích nó cho cả lớp.",
-   "accepted": [],
+   "vi": "Giả sử Minh biết câu trả lời, cậu ấy sẽ giải thích nó cho cả lớp.",
+   "accepted": [
+    "If Minh knew the answer, he'd explain it to the whole class."
+   ],
    "tokens": [
     [
      "If",
@@ -1727,7 +1754,7 @@
     {
      "en": "If Minh knew the answer",
      "vi": "Nếu Minh biết câu trả lời",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "he would explain",
@@ -1761,7 +1788,7 @@
   },
   {
    "en": "If people used less plastic, our beaches would look much cleaner.",
-   "vi": "Nếu mọi người sử dụng ít nhựa hơn, các bãi biển của chúng ta sẽ trông sạch hơn nhiều.",
+   "vi": "Giả sử mọi người sử dụng ít nhựa hơn, các bãi biển của chúng ta sẽ trông sạch hơn nhiều.",
    "accepted": [],
    "tokens": [
     [
@@ -1813,7 +1840,7 @@
     {
      "en": "If people used less plastic",
      "vi": "Nếu mọi người sử dụng ít nhựa hơn",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "our beaches",

@@ -1,8 +1,8 @@
 {
  "point": "a1-prepositions-time",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Every evening, I feed the cat at seven.",
@@ -53,13 +53,8 @@
      "role": "adverbial"
     },
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "feed",
-     "vi": "cho ăn",
+     "en": "I feed",
+     "vi": "tôi cho ăn",
      "role": "verb"
     },
     {
@@ -89,7 +84,7 @@
   },
   {
    "en": "We're having a picnic on Sunday this week.",
-   "vi": "Chúng tôi có kế hoạch đi dã ngoại vào Chủ nhật tuần này.",
+   "vi": "Chúng tôi sẽ đi dã ngoại vào Chủ nhật tuần này.",
    "accepted": [
     "We are having a picnic on Sunday this week.",
     "This week, we're having a picnic on Sunday.",
@@ -98,7 +93,7 @@
    "tokens": [
     [
      "We're",
-     "pronoun"
+     "auxiliary"
     ],
     [
      "having",
@@ -204,14 +199,9 @@
    ],
    "chunks": [
     {
-     "en": "Is",
-     "vi": "có ... không",
+     "en": "Is the swimming pool",
+     "vi": "bể bơi có",
      "role": "question"
-    },
-    {
-     "en": "the swimming pool",
-     "vi": "bể bơi",
-     "role": "subject"
     },
     {
      "en": "open",
@@ -249,7 +239,7 @@
    "tokens": [
     [
      "It's",
-     "pronoun"
+     "verb"
     ],
     [
      "hot",
@@ -265,7 +255,7 @@
     ],
     [
      "it's",
-     "pronoun"
+     "verb"
     ],
     [
      "usually",
@@ -286,14 +276,9 @@
    ],
    "chunks": [
     {
-     "en": "It's hot",
-     "vi": "trời nóng",
-     "role": "complement"
-    },
-    {
-     "en": "today",
-     "vi": "hôm nay",
-     "role": "adverbial"
+     "en": "It's hot today",
+     "vi": "hôm nay trời nóng",
+     "role": "verb"
     },
     {
      "en": "but",
@@ -327,7 +312,7 @@
   },
   {
    "en": "The shop is closed on Tuesdays this month.",
-   "vi": "Cửa hàng đóng cửa vào các ngày thứ Ba trong tháng này.",
+   "vi": "Tháng này, cửa hàng đóng cửa vào các ngày thứ Ba.",
    "accepted": [
     "The store is closed on Tuesdays this month.",
     "This month, the shop is closed on Tuesdays.",
@@ -374,14 +359,9 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "ở trạng thái",
-     "role": "verb"
-    },
-    {
-     "en": "closed",
+     "en": "is closed",
      "vi": "đóng cửa",
-     "role": "complement"
+     "role": "verb"
     },
     {
      "en": "on Tuesdays",
@@ -429,7 +409,7 @@
     ],
     [
      "we'll",
-     "pronoun"
+     "modal"
     ],
     [
      "move",
@@ -485,7 +465,7 @@
   },
   {
    "en": "Did you finish your homework at midnight last night?",
-   "vi": "Bạn đã làm xong bài tập về nhà lúc nửa đêm tối qua phải không?",
+   "vi": "Bạn có làm xong bài tập về nhà lúc nửa đêm qua không?",
    "accepted": [
     "Did you finish your homework last night at midnight?"
    ],
@@ -529,14 +509,9 @@
    ],
    "chunks": [
     {
-     "en": "Did you",
-     "vi": "bạn đã ... phải không",
+     "en": "Did you finish",
+     "vi": "bạn có làm xong không",
      "role": "question"
-    },
-    {
-     "en": "finish",
-     "vi": "hoàn thành",
-     "role": "verb"
     },
     {
      "en": "your homework",
@@ -622,14 +597,9 @@
      "role": "subject"
     },
     {
-     "en": "sets",
-     "vi": "lặn",
+     "en": "sets early",
+     "vi": "lặn sớm",
      "role": "verb"
-    },
-    {
-     "en": "early",
-     "vi": "sớm",
-     "role": "adverbial"
     },
     {
      "en": "every day",
@@ -722,7 +692,7 @@
   },
   {
    "en": "What are you doing at lunchtime today?",
-   "vi": "Bạn định làm gì vào giờ ăn trưa hôm nay?",
+   "vi": "Hôm nay bạn định làm gì vào giờ ăn trưa?",
    "accepted": [
     "What are you doing at lunch today?",
     "What are you doing today at lunchtime?"
@@ -785,7 +755,7 @@
   },
   {
    "en": "The market was busy on Monday, but it's quiet today.",
-   "vi": "Chợ đã rất đông vào thứ Hai, nhưng hôm nay lại vắng vẻ.",
+   "vi": "Thứ Hai chợ đông, nhưng hôm nay lại vắng.",
    "accepted": [
     "The market was busy on Monday, but it is quiet today."
    ],
@@ -848,14 +818,9 @@
      "role": "adverbial"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
-     "en": "it's quiet today",
-     "vi": "hôm nay lại vắng vẻ",
-     "role": "complement"
+     "en": "but it's quiet today",
+     "vi": "nhưng hôm nay lại vắng vẻ",
+     "role": "verb"
     }
    ],
    "words": [
@@ -930,14 +895,9 @@
      "role": "subject"
     },
     {
-     "en": "has",
-     "vi": "tổ chức",
+     "en": "has a concert",
+     "vi": "tổ chức một buổi hòa nhạc",
      "role": "verb"
-    },
-    {
-     "en": "a concert",
-     "vi": "một buổi hòa nhạc",
-     "role": "object"
     },
     {
      "en": "in December",
@@ -1012,14 +972,9 @@
      "role": "question"
     },
     {
-     "en": "talk",
-     "vi": "nói chuyện",
+     "en": "talk on the phone",
+     "vi": "nói chuyện qua điện thoại",
      "role": "verb"
-    },
-    {
-     "en": "on the phone",
-     "vi": "qua điện thoại",
-     "role": "adverbial"
     },
     {
      "en": "at eight",
@@ -1043,7 +998,7 @@
   },
   {
    "en": "I'm taking a dance class on Thursdays this term.",
-   "vi": "Học kỳ này, tôi đang theo học một lớp nhảy vào các ngày thứ Năm.",
+   "vi": "Học kỳ này, tôi học nhảy vào các ngày thứ Năm.",
    "accepted": [
     "I am taking a dance class on Thursdays this term.",
     "I'm taking a dance class on Thursdays this semester.",
@@ -1054,7 +1009,7 @@
    "tokens": [
     [
      "I'm",
-     "pronoun"
+     "auxiliary"
     ],
     [
      "taking",
@@ -1177,14 +1132,9 @@
      "role": "subject"
     },
     {
-     "en": "stayed",
-     "vi": "đã ở lại",
+     "en": "stayed in Paris",
+     "vi": "đã ở lại Paris",
      "role": "verb"
-    },
-    {
-     "en": "in Paris",
-     "vi": "ở Paris",
-     "role": "adverbial"
     },
     {
      "en": "in April",
@@ -1345,14 +1295,9 @@
      "role": "subject"
     },
     {
-     "en": "have",
-     "vi": "có",
+     "en": "have a day off",
+     "vi": "có một ngày nghỉ",
      "role": "verb"
-    },
-    {
-     "en": "a day off",
-     "vi": "một ngày nghỉ",
-     "role": "object"
     },
     {
      "en": "on Wednesday",
@@ -1421,14 +1366,9 @@
      "role": "adverbial"
     },
     {
-     "en": "don't call",
-     "vi": "đừng gọi",
+     "en": "don't call me",
+     "vi": "đừng gọi cho tôi",
      "role": "verb"
-    },
-    {
-     "en": "me",
-     "vi": "cho tôi",
-     "role": "object"
     },
     {
      "en": "at ten",
@@ -1514,13 +1454,8 @@
      "role": "adverbial"
     },
     {
-     "en": "on Sunday",
-     "vi": "vào Chủ nhật",
-     "role": "adverbial"
-    },
-    {
-     "en": "next week",
-     "vi": "tuần sau",
+     "en": "on Sunday next week",
+     "vi": "vào Chủ nhật tuần sau",
      "role": "adverbial"
     }
    ],
@@ -1540,13 +1475,14 @@
   },
   {
    "en": "She checks her emails at noon every weekday.",
-   "vi": "Cô ấy kiểm tra email của mình vào buổi trưa mỗi ngày trong tuần làm việc.",
+   "vi": "Cô ấy kiểm tra email lúc giữa trưa mỗi ngày từ thứ Hai đến thứ Sáu.",
    "accepted": [
     "She checks her email at noon every weekday.",
     "Every weekday, she checks her emails at noon.",
     "Every weekday, she checks her email at noon.",
     "She checks her emails at midday every weekday.",
-    "She checks her email at midday every weekday."
+    "She checks her email at midday every weekday.",
+    "Every weekday, she checks her email at midday."
    ],
    "tokens": [
     [
@@ -1589,18 +1525,13 @@
      "role": "subject"
     },
     {
-     "en": "checks",
-     "vi": "kiểm tra",
+     "en": "checks her emails",
+     "vi": "kiểm tra email của cô ấy",
      "role": "verb"
     },
     {
-     "en": "her emails",
-     "vi": "email của cô ấy",
-     "role": "object"
-    },
-    {
      "en": "at noon",
-     "vi": "vào buổi trưa",
+     "vi": "lúc giữa trưa",
      "role": "adverbial"
     },
     {

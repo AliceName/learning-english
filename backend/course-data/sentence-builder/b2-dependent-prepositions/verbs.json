@@ -1,13 +1,15 @@
 {
  "point": "b2-dependent-prepositions",
  "lesson": "verbs",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The clinic relies on volunteers to deliver meals to elderly patients.",
    "vi": "Phòng khám dựa vào các tình nguyện viên để giao bữa ăn cho những bệnh nhân cao tuổi.",
-   "accepted": [],
+   "accepted": [
+    "The clinic depends on volunteers to deliver meals to elderly patients."
+   ],
    "tokens": [
     [
      "The",
@@ -92,8 +94,10 @@
   },
   {
    "en": "How much does your travel plan depend on the weather?",
-   "vi": "Kế hoạch du lịch của bạn phụ thuộc vào thời tiết ở mức độ nào?",
-   "accepted": [],
+   "vi": "Kế hoạch chuyến đi của bạn phụ thuộc vào thời tiết đến mức nào?",
+   "accepted": [
+    "How much do your travel plans depend on the weather?"
+   ],
    "tokens": [
     [
      "How",
@@ -169,9 +173,11 @@
   },
   {
    "en": "Mia apologised for interrupting the meeting, although she had been under pressure.",
-   "vi": "Mia đã xin lỗi vì ngắt lời cuộc họp, mặc dù trước đó cô ấy đã chịu nhiều áp lực.",
+   "vi": "Mia đã xin lỗi vì làm gián đoạn cuộc họp, dù trước đó cô ấy chịu nhiều áp lực.",
    "accepted": [
-    "Mia apologized for interrupting the meeting, although she had been under pressure."
+    "Mia apologized for interrupting the meeting, although she had been under pressure.",
+    "Mia apologised for interrupting the meeting, although she'd been under pressure.",
+    "Mia apologized for interrupting the meeting, although she'd been under pressure."
    ],
    "tokens": [
     [
@@ -351,7 +357,7 @@
   },
   {
    "en": "He succeeded in persuading his manager to extend the deadline.",
-   "vi": "Anh ấy đã thành công trong việc thuyết phục người quản lý gia hạn thời hạn hoàn thành.",
+   "vi": "Anh ấy đã thành công trong việc thuyết phục người quản lý gia hạn thời hạn nộp.",
    "accepted": [],
    "tokens": [
     [
@@ -522,7 +528,9 @@
   {
    "en": "Does this charger belong to anyone in your team?",
    "vi": "Bộ sạc này có thuộc về bất kỳ ai trong nhóm của bạn không?",
-   "accepted": [],
+   "accepted": [
+    "Does this charger belong to anyone on your team?"
+   ],
    "tokens": [
     [
      "Does",
@@ -863,7 +871,9 @@
   {
    "en": "Small businesses often depend on regular customers during quiet months.",
    "vi": "Các doanh nghiệp nhỏ thường phụ thuộc vào những khách hàng quen trong những tháng kinh doanh trầm lắng.",
-   "accepted": [],
+   "accepted": [
+    "Small businesses often rely on regular customers during quiet months."
+   ],
    "tokens": [
     [
      "Small",
@@ -945,7 +955,9 @@
   {
    "en": "Can we rely on the figures in this report when making our decision?",
    "vi": "Chúng ta có thể tin cậy vào những số liệu trong báo cáo này khi đưa ra quyết định không?",
-   "accepted": [],
+   "accepted": [
+    "Can we depend on the figures in this report when making our decision?"
+   ],
    "tokens": [
     [
      "Can",
@@ -1038,7 +1050,7 @@
   },
   {
    "en": "The airline apologised for cancelling the flight at such short notice.",
-   "vi": "Hãng hàng không đã xin lỗi vì hủy chuyến bay với thông báo quá gấp.",
+   "vi": "Hãng hàng không đã xin lỗi vì thông báo hủy chuyến bay quá gấp.",
    "accepted": [
     "The airline apologized for cancelling the flight at such short notice.",
     "The airline apologised for canceling the flight at such short notice.",
@@ -1222,7 +1234,7 @@
   },
   {
    "en": "You won't succeed in improving your writing without regular feedback.",
-   "vi": "Bạn sẽ không thành công trong việc cải thiện kỹ năng viết nếu không có phản hồi thường xuyên.",
+   "vi": "Bạn sẽ không thành công trong việc cải thiện kỹ năng viết nếu không nhận phản hồi thường xuyên.",
    "accepted": [
     "You will not succeed in improving your writing without regular feedback."
    ],
@@ -1233,7 +1245,7 @@
     ],
     [
      "won't",
-     "auxiliary"
+     "modal"
     ],
     [
      "succeed",
@@ -1549,13 +1561,13 @@
    ],
    "words": [
     {
-     "en": "approve",
+     "en": "approve of",
      "vi": "tán thành",
      "pos": "verb"
     },
     {
-     "en": "quieter",
-     "vi": "yên tĩnh hơn",
+     "en": "quiet",
+     "vi": "yên tĩnh",
      "pos": "adjective"
     }
    ],

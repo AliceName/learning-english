@@ -1,13 +1,16 @@
 {
  "point": "a1-plural-nouns",
  "lesson": "regular",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I bought three books at the shop yesterday.",
    "vi": "Hôm qua tôi đã mua ba quyển sách ở cửa hàng.",
-   "accepted": [],
+   "accepted": [
+    "I bought three books at the store yesterday.",
+    "Yesterday I bought three books at the shop."
+   ],
    "tokens": [
     [
      "I",
@@ -81,7 +84,9 @@
   {
    "en": "These boxes are too heavy for me.",
    "vi": "Những chiếc hộp này quá nặng đối với tôi.",
-   "accepted": [],
+   "accepted": [
+    "These boxes are too heavy for me to lift."
+   ],
    "tokens": [
     [
      "These",
@@ -272,8 +277,11 @@
   },
   {
    "en": "How many watches do you own?",
-   "vi": "Bạn sở hữu bao nhiêu chiếc đồng hồ?",
-   "accepted": [],
+   "vi": "Bạn có bao nhiêu chiếc đồng hồ đeo tay?",
+   "accepted": [
+    "How many watches do you have?",
+    "How many watches have you got?"
+   ],
    "tokens": [
     [
      "How",
@@ -320,7 +328,7 @@
     },
     {
      "en": "own",
-     "vi": "sở hữu",
+     "vi": "có, sở hữu",
      "pos": "verb"
     }
    ],
@@ -329,7 +337,9 @@
   {
    "en": "The babies play with colorful toys.",
    "vi": "Những em bé chơi với các món đồ chơi đầy màu sắc.",
-   "accepted": [],
+   "accepted": [
+    "The babies play with colourful toys."
+   ],
    "tokens": [
     [
      "The",
@@ -512,7 +522,9 @@
   {
    "en": "Are these sandwiches for the children?",
    "vi": "Những chiếc bánh mì kẹp này dành cho các em nhỏ phải không?",
-   "accepted": [],
+   "accepted": [
+    "Are these sandwiches for the kids?"
+   ],
    "tokens": [
     [
      "Are",
@@ -556,11 +568,6 @@
      "en": "sandwich",
      "vi": "bánh mì kẹp",
      "pos": "noun"
-    },
-    {
-     "en": "sandwiches",
-     "vi": "những chiếc bánh mì kẹp",
-     "pos": "noun"
     }
    ],
    "note": "Sandwich kết thúc bằng ch nên thêm -es thành sandwiches."
@@ -568,7 +575,9 @@
   {
    "en": "Several families live in those houses.",
    "vi": "Một vài gia đình sống trong những ngôi nhà đó.",
-   "accepted": [],
+   "accepted": [
+    "A few families live in those houses."
+   ],
    "tokens": [
     [
      "Several",
@@ -629,7 +638,9 @@
   {
    "en": "Please put five potatoes in the basket.",
    "vi": "Làm ơn đặt năm củ khoai tây vào giỏ.",
-   "accepted": [],
+   "accepted": [
+    "Put five potatoes in the basket."
+   ],
    "tokens": [
     [
      "Please",
@@ -884,7 +895,7 @@
   },
   {
    "en": "Our nurses help many sick patients.",
-   "vi": "Các y tá của chúng tôi giúp đỡ nhiều bệnh nhân bị ốm.",
+   "vi": "Các y tá của chúng tôi giúp đỡ nhiều bệnh nhân đang ốm.",
    "accepted": [],
    "tokens": [
     [
@@ -945,7 +956,7 @@
   },
   {
    "en": "I cannot find my clean socks anywhere.",
-   "vi": "Tôi không thể tìm thấy những đôi tất sạch của mình ở đâu cả.",
+   "vi": "Tôi tìm mãi mà không thấy tất sạch của mình.",
    "accepted": [
     "I can't find my clean socks anywhere."
    ],
@@ -987,7 +998,7 @@
     },
     {
      "en": "my clean socks",
-     "vi": "những đôi tất sạch của tôi",
+     "vi": "tất sạch của tôi",
      "role": "object"
     },
     {
@@ -1011,70 +1022,70 @@
    "note": "Sock thêm -s thành socks để chỉ nhiều chiếc tất."
   },
   {
-   "en": "Two families share this small apartment.",
-   "vi": "Hai gia đình cùng sống trong căn hộ nhỏ này.",
-   "accepted": [],
+   "en": "Two puppies sleep by the door.",
+   "vi": "Hai chú cún con ngủ cạnh cửa ra vào.",
+   "accepted": [
+    "Two puppies sleep next to the door.",
+    "Two puppies sleep beside the door."
+   ],
    "tokens": [
     [
      "Two",
      "numeral"
     ],
     [
-     "families",
+     "puppies",
      "noun"
     ],
     [
-     "share",
+     "sleep",
      "verb"
     ],
     [
-     "this",
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
      "determiner"
     ],
     [
-     "small",
-     "adjective"
-    ],
-    [
-     "apartment",
+     "door",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Two families",
-     "vi": "hai gia đình",
+     "en": "Two puppies",
+     "vi": "hai chú cún con",
      "role": "subject"
     },
     {
-     "en": "share",
-     "vi": "cùng sử dụng",
+     "en": "sleep",
+     "vi": "ngủ",
      "role": "verb"
     },
     {
-     "en": "this small apartment",
-     "vi": "căn hộ nhỏ này",
-     "role": "object"
+     "en": "by the door",
+     "vi": "cạnh cửa ra vào",
+     "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "family",
-     "vi": "gia đình",
-     "pos": "noun"
-    },
-    {
-     "en": "apartment",
-     "vi": "căn hộ",
+     "en": "puppy",
+     "vi": "chó con",
      "pos": "noun"
     }
    ],
-   "note": "Family đổi y thành ies khi tạo số nhiều; sau two phải dùng families."
+   "note": "Puppy kết thúc bằng phụ âm và y nên đổi y thành -ies sau số đếm two."
   },
   {
-   "en": "These dishes need more hot water.",
-   "vi": "Những chiếc đĩa này cần thêm nước nóng.",
-   "accepted": [],
+   "en": "These dishes are still dirty.",
+   "vi": "Những chiếc đĩa này vẫn còn bẩn.",
+   "accepted": [
+    "These plates are still dirty."
+   ],
    "tokens": [
     [
      "These",
@@ -1085,20 +1096,16 @@
      "noun"
     ],
     [
-     "need",
+     "are",
      "verb"
     ],
     [
-     "more",
-     "adjective"
+     "still",
+     "adverb"
     ],
     [
-     "hot",
+     "dirty",
      "adjective"
-    ],
-    [
-     "water",
-     "noun"
     ]
    ],
    "chunks": [
@@ -1108,14 +1115,14 @@
      "role": "subject"
     },
     {
-     "en": "need",
-     "vi": "cần",
+     "en": "are",
+     "vi": "thì",
      "role": "verb"
     },
     {
-     "en": "more hot water",
-     "vi": "thêm nước nóng",
-     "role": "object"
+     "en": "still dirty",
+     "vi": "vẫn còn bẩn",
+     "role": "complement"
     }
    ],
    "words": [
@@ -1125,17 +1132,19 @@
      "pos": "noun"
     },
     {
-     "en": "water",
-     "vi": "nước",
-     "pos": "noun"
+     "en": "dirty",
+     "vi": "bẩn",
+     "pos": "adjective"
     }
    ],
-   "note": "Dish kết thúc bằng sh nên thêm -es thành dishes."
+   "note": "Dish kết thúc bằng sh nên thêm -es và dùng dishes sau these."
   },
   {
    "en": "Many tourists take photos of those beaches.",
    "vi": "Nhiều khách du lịch chụp ảnh những bãi biển đó.",
-   "accepted": [],
+   "accepted": [
+    "Many tourists take pictures of those beaches."
+   ],
    "tokens": [
     [
      "Many",
@@ -1242,14 +1251,9 @@
      "role": "verb"
     },
     {
-     "en": "three loaves",
+     "en": "three loaves of bread",
      "vi": "ba ổ bánh mì",
      "role": "object"
-    },
-    {
-     "en": "of bread",
-     "vi": "bánh mì",
-     "role": "adverbial"
     },
     {
      "en": "for breakfast",

@@ -1,8 +1,8 @@
 {
  "point": "a1-plural-nouns",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "There are two women and three boys on the bus.",
@@ -136,7 +136,7 @@
      "pos": "noun"
     }
    ],
-   "note": "These đi với danh từ số nhiều children; chủ ngữ số nhiều dùng have, không dùng has."
+   "note": "These đi với danh từ số nhiều children, chủ ngữ số nhiều dùng have và shoe thêm -s thành shoes."
   },
   {
    "en": "Those men sell oranges at the market.",
@@ -209,71 +209,63 @@
    "note": "Man có dạng số nhiều là men; those men đi với động từ sell không thêm -s."
   },
   {
-   "en": "Are there any people in the shops?",
-   "vi": "Có người nào trong các cửa hàng không?",
+   "en": "These boxes hold six watches.",
+   "vi": "Những chiếc hộp này đựng sáu chiếc đồng hồ đeo tay.",
    "accepted": [
-    "Are there any people in the stores?"
+    "There are six watches in these boxes."
    ],
    "tokens": [
     [
-     "Are",
-     "verb"
-    ],
-    [
-     "there",
-     "pronoun"
-    ],
-    [
-     "any",
+     "These",
      "determiner"
     ],
     [
-     "people",
+     "boxes",
      "noun"
     ],
     [
-     "in",
-     "preposition"
+     "hold",
+     "verb"
     ],
     [
-     "the",
-     "determiner"
+     "six",
+     "numeral"
     ],
     [
-     "shops",
+     "watches",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Are there",
-     "vi": "có hay không",
-     "role": "question"
-    },
-    {
-     "en": "any people",
-     "vi": "người nào",
+     "en": "These boxes",
+     "vi": "những chiếc hộp này",
      "role": "subject"
     },
     {
-     "en": "in the shops",
-     "vi": "trong các cửa hàng",
-     "role": "adverbial"
+     "en": "hold",
+     "vi": "đựng",
+     "role": "verb"
+    },
+    {
+     "en": "six watches",
+     "vi": "sáu chiếc đồng hồ đeo tay",
+     "role": "object"
     }
    ],
    "words": [
     {
-     "en": "person",
-     "vi": "người",
+     "en": "box",
+     "vi": "chiếc hộp",
      "pos": "noun"
     },
     {
-     "en": "shop",
-     "vi": "cửa hàng",
+     "en": "watch",
+     "vi": "đồng hồ đeo tay",
      "pos": "noun"
     }
    ],
-   "note": "Dùng Are there để hỏi về danh từ số nhiều; people là dạng số nhiều bất quy tắc của person."
+   "note": "Box và watch đều thêm -es ở số nhiều vì kết thúc bằng x và ch."
   },
   {
    "en": "My teeth are white, but my gums are red.",
@@ -319,13 +311,8 @@
    ],
    "chunks": [
     {
-     "en": "My teeth",
-     "vi": "răng của tôi",
-     "role": "subject"
-    },
-    {
-     "en": "are white",
-     "vi": "có màu trắng",
+     "en": "My teeth are white",
+     "vi": "răng của tôi trắng",
      "role": "verb"
     },
     {
@@ -341,7 +328,7 @@
     {
      "en": "are red",
      "vi": "có màu đỏ",
-     "role": "verb"
+     "role": "complement"
     }
    ],
    "words": [
@@ -557,69 +544,66 @@
    "note": "Sock thêm -s thành socks, còn foot đổi thành feet; these socks đi với keep không thêm -s."
   },
   {
-   "en": "The women and their daughters sing together.",
-   "vi": "Những người phụ nữ và các con gái của họ hát cùng nhau.",
-   "accepted": [],
+   "en": "The shops in those cities close early.",
+   "vi": "Các cửa hàng ở những thành phố kia đóng cửa sớm.",
+   "accepted": [
+    "The stores in those cities close early."
+   ],
    "tokens": [
     [
      "The",
      "determiner"
     ],
     [
-     "women",
+     "shops",
      "noun"
     ],
     [
-     "and",
-     "conjunction"
+     "in",
+     "preposition"
     ],
     [
-     "their",
+     "those",
      "determiner"
     ],
     [
-     "daughters",
+     "cities",
      "noun"
     ],
     [
-     "sing",
+     "close",
      "verb"
     ],
     [
-     "together",
+     "early",
      "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "The women and their daughters",
-     "vi": "những người phụ nữ và các con gái của họ",
+     "en": "The shops in those cities",
+     "vi": "các cửa hàng ở những thành phố kia",
      "role": "subject"
     },
     {
-     "en": "sing",
-     "vi": "hát",
+     "en": "close early",
+     "vi": "đóng cửa sớm",
      "role": "verb"
-    },
-    {
-     "en": "together",
-     "vi": "cùng nhau",
-     "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "daughter",
-     "vi": "con gái",
+     "en": "shop",
+     "vi": "cửa hàng",
      "pos": "noun"
     },
     {
-     "en": "together",
-     "vi": "cùng nhau",
-     "pos": "adverb"
+     "en": "city",
+     "vi": "thành phố",
+     "pos": "noun"
     }
    ],
-   "note": "Women là số nhiều bất quy tắc, daughters là số nhiều có quy tắc; chủ ngữ số nhiều dùng sing."
+   "note": "Shop thêm -s, city đổi y thành -ies và chủ ngữ số nhiều đi với close."
   },
   {
    "en": "Those fish have red spots.",
@@ -682,11 +666,7 @@
    "en": "There aren't enough chairs for all the people.",
    "vi": "Không có đủ ghế cho tất cả mọi người.",
    "accepted": [
-    "There are not enough chairs for all the people.",
-    "There aren't enough chairs for everyone.",
-    "There are not enough chairs for everyone.",
-    "There aren't enough chairs for everybody.",
-    "There are not enough chairs for everybody."
+    "There are not enough chairs for all the people."
    ],
    "tokens": [
     [
@@ -795,14 +775,9 @@
    ],
    "chunks": [
     {
-     "en": "Do",
-     "vi": "có hay không",
+     "en": "Do the men",
+     "vi": "những người đàn ông có",
      "role": "question"
-    },
-    {
-     "en": "the men",
-     "vi": "những người đàn ông",
-     "role": "subject"
     },
     {
      "en": "wear",
@@ -981,7 +956,10 @@
    "vi": "Những người trong các bức ảnh này trông vui vẻ.",
    "accepted": [
     "The people in these pictures look happy.",
-    "The people in these photographs look happy."
+    "The people in these photographs look happy.",
+    "The people in these photos seem happy.",
+    "The people in these pictures seem happy.",
+    "The people in these photographs seem happy."
    ],
    "tokens": [
     [
@@ -1045,83 +1023,75 @@
    "note": "People là danh từ số nhiều nên dùng look; photo chỉ thêm -s thành photos, không thêm -es."
   },
   {
-   "en": "The men and women at work share three printers.",
-   "vi": "Những người đàn ông và phụ nữ ở nơi làm việc dùng chung ba máy in.",
+   "en": "There are two knives beside those plates.",
+   "vi": "Có hai con dao cạnh những chiếc đĩa kia.",
    "accepted": [
-    "The men and women at work share three printing machines."
+    "There are two knives next to those plates."
    ],
    "tokens": [
     [
-     "The",
-     "determiner"
+     "There",
+     "pronoun"
     ],
     [
-     "men",
-     "noun"
-    ],
-    [
-     "and",
-     "conjunction"
-    ],
-    [
-     "women",
-     "noun"
-    ],
-    [
-     "at",
-     "preposition"
-    ],
-    [
-     "work",
-     "noun"
-    ],
-    [
-     "share",
+     "are",
      "verb"
     ],
     [
-     "three",
+     "two",
      "numeral"
     ],
     [
-     "printers",
+     "knives",
+     "noun"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "plates",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "The men and women at work",
-     "vi": "những người đàn ông và phụ nữ ở nơi làm việc",
-     "role": "subject"
-    },
-    {
-     "en": "share",
-     "vi": "dùng chung",
+     "en": "There are",
+     "vi": "có",
      "role": "verb"
     },
     {
-     "en": "three printers",
-     "vi": "ba máy in",
-     "role": "object"
+     "en": "two knives",
+     "vi": "hai con dao",
+     "role": "subject"
+    },
+    {
+     "en": "beside those plates",
+     "vi": "cạnh những chiếc đĩa kia",
+     "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "share",
-     "vi": "chia sẻ, dùng chung",
-     "pos": "verb"
+     "en": "knife",
+     "vi": "con dao",
+     "pos": "noun"
     },
     {
-     "en": "printer",
-     "vi": "máy in",
+     "en": "plate",
+     "vi": "chiếc đĩa",
      "pos": "noun"
     }
    ],
-   "note": "Men và women là số nhiều bất quy tắc nên dùng share; sau three, printer phải thêm -s."
+   "note": "Dùng there are trước two knives, trong đó knife đổi -fe thành -ves."
   },
   {
    "en": "There are no mice in the boxes.",
-   "vi": "Không có con chuột nào trong các chiếc hộp.",
+   "vi": "Không có con chuột nào trong những chiếc hộp.",
    "accepted": [
     "There aren't any mice in the boxes.",
     "There are not any mice in the boxes."
@@ -1164,12 +1134,12 @@
     },
     {
      "en": "no mice",
-     "vi": "không có con chuột nào",
+     "vi": "chẳng con chuột nào",
      "role": "subject"
     },
     {
      "en": "in the boxes",
-     "vi": "trong các chiếc hộp",
+     "vi": "trong những chiếc hộp",
      "role": "adverbial"
     }
    ],
@@ -1259,7 +1229,9 @@
   {
    "en": "Why are those women wearing coats?",
    "vi": "Tại sao những người phụ nữ kia đang mặc áo khoác?",
-   "accepted": [],
+   "accepted": [
+    "Why are those women wearing jackets?"
+   ],
    "tokens": [
     [
      "Why",
@@ -1288,14 +1260,9 @@
    ],
    "chunks": [
     {
-     "en": "Why",
-     "vi": "tại sao",
+     "en": "Why are",
+     "vi": "tại sao lại đang",
      "role": "question"
-    },
-    {
-     "en": "are",
-     "vi": "đang",
-     "role": "verb"
     },
     {
      "en": "those women",
@@ -1328,61 +1295,61 @@
    "note": "Those women là chủ ngữ số nhiều nên dùng are trong câu hỏi; coat thêm -s thành coats."
   },
   {
-   "en": "These people speak different languages.",
-   "vi": "Những người này nói các ngôn ngữ khác nhau.",
+   "en": "Those beaches have small cafes.",
+   "vi": "Những bãi biển kia có các quán cà phê nhỏ.",
    "accepted": [],
    "tokens": [
     [
-     "These",
+     "Those",
      "determiner"
     ],
     [
-     "people",
+     "beaches",
      "noun"
     ],
     [
-     "speak",
+     "have",
      "verb"
     ],
     [
-     "different",
+     "small",
      "adjective"
     ],
     [
-     "languages",
+     "cafes",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "These people",
-     "vi": "những người này",
+     "en": "Those beaches",
+     "vi": "những bãi biển kia",
      "role": "subject"
     },
     {
-     "en": "speak",
-     "vi": "nói",
+     "en": "have",
+     "vi": "có",
      "role": "verb"
     },
     {
-     "en": "different languages",
-     "vi": "các ngôn ngữ khác nhau",
+     "en": "small cafes",
+     "vi": "các quán cà phê nhỏ",
      "role": "object"
     }
    ],
    "words": [
     {
-     "en": "different",
-     "vi": "khác nhau",
-     "pos": "adjective"
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
     },
     {
-     "en": "language",
-     "vi": "ngôn ngữ",
+     "en": "cafe",
+     "vi": "quán cà phê",
      "pos": "noun"
     }
    ],
-   "note": "These đi với people số nhiều nên động từ speak không thêm -s; language thêm -s thành languages."
+   "note": "Beach thêm -es sau ch, cafe thêm -s và chủ ngữ those beaches đi với have."
   }
  ]
 }

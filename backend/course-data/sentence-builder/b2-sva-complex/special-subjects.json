@@ -1,13 +1,15 @@
 {
  "point": "b2-sva-complex",
  "lesson": "special-subjects",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "Each applicant needs to submit a recent photograph with the application.",
    "vi": "Mỗi ứng viên cần nộp một bức ảnh gần đây kèm theo đơn đăng ký.",
-   "accepted": [],
+   "accepted": [
+    "Each applicant needs to submit a recent photo with the application."
+   ],
    "tokens": [
     [
      "Each",
@@ -93,7 +95,10 @@
   {
    "en": "Every employee receives a detailed payslip at the end of the month.",
    "vi": "Mỗi nhân viên đều nhận được một phiếu lương chi tiết vào cuối tháng.",
-   "accepted": [],
+   "accepted": [
+    "Every employee receives a detailed pay slip at the end of the month.",
+    "Every employee gets a detailed payslip at the end of the month."
+   ],
    "tokens": [
     [
      "Every",
@@ -183,7 +188,9 @@
   {
    "en": "Everyone in our neighbourhood enjoys the weekend street market.",
    "vi": "Mọi người trong khu phố chúng tôi đều thích khu chợ đường phố cuối tuần.",
-   "accepted": [],
+   "accepted": [
+    "Everyone in our neighborhood enjoys the weekend street market."
+   ],
    "tokens": [
     [
      "Everyone",
@@ -340,7 +347,7 @@
   },
   {
    "en": "Either the drivers or the manager is responsible for checking the fuel levels.",
-   "vi": "Hoặc những tài xế hoặc người quản lý chịu trách nhiệm kiểm tra mức nhiên liệu.",
+   "vi": "Các tài xế hoặc người quản lý chịu trách nhiệm kiểm tra mức nhiên liệu.",
    "accepted": [],
    "tokens": [
     [
@@ -695,7 +702,9 @@
   {
    "en": "The news about the delayed flights is disappointing for many travellers.",
    "vi": "Tin tức về những chuyến bay bị hoãn thật đáng thất vọng đối với nhiều hành khách.",
-   "accepted": [],
+   "accepted": [
+    "The news about the delayed flights is disappointing for many travelers."
+   ],
    "tokens": [
     [
      "The",
@@ -949,7 +958,7 @@
   },
   {
    "en": "Swimming in cold water improves circulation and helps reduce stress.",
-   "vi": "Việc bơi trong nước lạnh cải thiện tuần hoàn máu và giúp giảm căng thẳng.",
+   "vi": "Bơi trong nước lạnh giúp máu lưu thông tốt hơn và giúp giảm căng thẳng.",
    "accepted": [],
    "tokens": [
     [
@@ -1027,7 +1036,9 @@
   {
    "en": "Reading before bedtime helps me sleep more peacefully.",
    "vi": "Việc đọc sách trước giờ đi ngủ giúp tôi ngủ yên bình hơn.",
-   "accepted": [],
+   "accepted": [
+    "Reading before bed helps me sleep more peacefully."
+   ],
    "tokens": [
     [
      "Reading",
@@ -1094,24 +1105,22 @@
    "note": "Reading là danh động từ làm chủ ngữ nên động từ chính helps được chia ở dạng số ít."
   },
   {
-   "en": "Is either your brother or your parents collecting you from the airport tonight?",
-   "vi": "Tối nay có phải anh trai bạn hoặc bố mẹ bạn sẽ đón bạn ở sân bay không?",
-   "accepted": [],
+   "en": "Either the driver or the tour guides are meeting us at the airport tonight.",
+   "vi": "Tối nay, tài xế hoặc các hướng dẫn viên du lịch sẽ đón chúng tôi tại sân bay.",
+   "accepted": [
+    "Either the driver or the tour guides are picking us up at the airport tonight."
+   ],
    "tokens": [
     [
-     "Is",
-     "auxiliary"
-    ],
-    [
-     "either",
+     "Either",
      "conjunction"
     ],
     [
-     "your",
+     "the",
      "determiner"
     ],
     [
-     "brother",
+     "driver",
      "noun"
     ],
     [
@@ -1119,23 +1128,31 @@
      "conjunction"
     ],
     [
-     "your",
+     "the",
      "determiner"
     ],
     [
-     "parents",
+     "tour",
      "noun"
     ],
     [
-     "collecting",
+     "guides",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "meeting",
      "verb"
     ],
     [
-     "you",
+     "us",
      "pronoun"
     ],
     [
-     "from",
+     "at",
      "preposition"
     ],
     [
@@ -1153,51 +1170,39 @@
    ],
    "chunks": [
     {
-     "en": "Is either your brother or your parents",
-     "vi": "Có phải anh trai bạn hoặc bố mẹ bạn",
-     "role": "question"
+     "en": "Either the driver or the tour guides",
+     "vi": "tài xế hoặc các hướng dẫn viên du lịch",
+     "role": "subject"
     },
     {
-     "en": "collecting you",
-     "vi": "đang đón bạn",
+     "en": "are meeting us",
+     "vi": "sẽ đón chúng tôi",
      "role": "verb"
     },
     {
-     "en": "from the airport",
-     "vi": "ở sân bay",
-     "role": "adverbial"
-    },
-    {
-     "en": "tonight",
-     "vi": "tối nay",
+     "en": "at the airport tonight",
+     "vi": "tại sân bay tối nay",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "airport",
-     "vi": "sân bay",
+     "en": "tour guide",
+     "vi": "hướng dẫn viên du lịch",
      "pos": "noun"
-    },
-    {
-     "en": "collect",
-     "vi": "đón, đưa đón",
-     "pos": "verb"
     }
    ],
-   "note": "Trong câu hỏi với either...or, parents là chủ ngữ gần nhất nên phải dùng are thay vì is."
+   "note": "Trong either ... or, are hòa hợp với danh từ số nhiều tour guides đứng gần động từ nhất."
   },
   {
-   "en": "Do neither the coach nor the players understand the new training rules?",
-   "vi": "Cả huấn luyện viên lẫn các cầu thủ đều không hiểu những quy định tập luyện mới phải không?",
-   "accepted": [],
+   "en": "Neither the coaches nor the captain understands the new training rules.",
+   "vi": "Cả các huấn luyện viên lẫn đội trưởng đều không hiểu quy định tập luyện mới.",
+   "accepted": [
+    "Neither the coaches nor the captain understands the new rules for training."
+   ],
    "tokens": [
     [
-     "Do",
-     "auxiliary"
-    ],
-    [
-     "neither",
+     "Neither",
      "conjunction"
     ],
     [
@@ -1205,7 +1210,7 @@
      "determiner"
     ],
     [
-     "coach",
+     "coaches",
      "noun"
     ],
     [
@@ -1217,11 +1222,11 @@
      "determiner"
     ],
     [
-     "players",
+     "captain",
      "noun"
     ],
     [
-     "understand",
+     "understands",
      "verb"
     ],
     [
@@ -1243,29 +1248,24 @@
    ],
    "chunks": [
     {
-     "en": "Do neither the coach nor the players",
-     "vi": "Cả huấn luyện viên lẫn các cầu thủ có",
-     "role": "question"
+     "en": "Neither the coaches nor the captain",
+     "vi": "cả các huấn luyện viên lẫn đội trưởng đều không",
+     "role": "subject"
     },
     {
-     "en": "understand the new training rules",
-     "vi": "hiểu những quy định tập luyện mới",
+     "en": "understands the new training rules",
+     "vi": "hiểu quy định tập luyện mới",
      "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "coach",
-     "vi": "huấn luyện viên",
-     "pos": "noun"
-    },
-    {
-     "en": "training",
-     "vi": "việc tập luyện",
+     "en": "captain",
+     "vi": "đội trưởng",
      "pos": "noun"
     }
    ],
-   "note": "Players đứng gần động từ hơn và là chủ ngữ số nhiều nên câu hỏi dùng Do."
+   "note": "Trong neither ... nor, understands hòa hợp với danh từ số ít captain đứng gần động từ nhất."
   },
   {
    "en": "Each of these online platforms offers several free language courses.",
@@ -1514,11 +1514,6 @@
      "en": "nobody",
      "vi": "không ai",
      "pos": "pronoun"
-    },
-    {
-     "en": "another",
-     "vi": "một ... khác",
-     "pos": "determiner"
     }
    ],
    "note": "Nobody là đại từ bất định số ít nên động từ theo sau phải chia ở ngôi thứ ba số ít."
@@ -1611,7 +1606,7 @@
   },
   {
    "en": "The staff are preparing their presentations for tomorrow's annual meeting.",
-   "vi": "Các nhân viên đang chuẩn bị bài thuyết trình của họ cho cuộc họp thường niên ngày mai.",
+   "vi": "Các nhân viên đang chuẩn bị bài thuyết trình riêng của mình cho cuộc họp thường niên ngày mai.",
    "accepted": [],
    "tokens": [
     [
@@ -1689,12 +1684,14 @@
      "pos": "adjective"
     }
    ],
-   "note": "Staff được hiểu là các thành viên riêng lẻ trong tập thể nên dùng are để nhấn mạnh số nhiều."
+   "note": "Trong tiếng Anh Anh, staff đi với are khi nhấn mạnh từng nhân viên đang chuẩn bị bài thuyết trình của mình."
   },
   {
-   "en": "Either the washing machine or the kitchen appliances need replacing before the next holiday.",
-   "vi": "Hoặc máy giặt hoặc các thiết bị nhà bếp cần được thay thế trước kỳ nghỉ tiếp theo.",
-   "accepted": [],
+   "en": "Either the kettle or the two ovens need replacing before the holidays.",
+   "vi": "Trước kỳ nghỉ, cần thay ấm đun nước hoặc hai chiếc lò nướng.",
+   "accepted": [
+    "Either the kettle or the two ovens need to be replaced before the holidays."
+   ],
    "tokens": [
     [
      "Either",
@@ -1705,11 +1702,7 @@
      "determiner"
     ],
     [
-     "washing",
-     "noun"
-    ],
-    [
-     "machine",
+     "kettle",
      "noun"
     ],
     [
@@ -1721,11 +1714,11 @@
      "determiner"
     ],
     [
-     "kitchen",
-     "noun"
+     "two",
+     "numeral"
     ],
     [
-     "appliances",
+     "ovens",
      "noun"
     ],
     [
@@ -1745,48 +1738,44 @@
      "determiner"
     ],
     [
-     "next",
-     "adjective"
-    ],
-    [
-     "holiday",
+     "holidays",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Either the washing machine or the kitchen appliances",
-     "vi": "Hoặc máy giặt hoặc các thiết bị nhà bếp",
+     "en": "Either the kettle or the two ovens",
+     "vi": "ấm đun nước hoặc hai chiếc lò nướng",
      "role": "subject"
     },
     {
      "en": "need replacing",
-     "vi": "cần được thay thế",
+     "vi": "cần được thay",
      "role": "verb"
     },
     {
-     "en": "before the next holiday",
-     "vi": "trước kỳ nghỉ tiếp theo",
+     "en": "before the holidays",
+     "vi": "trước kỳ nghỉ",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "appliance",
-     "vi": "thiết bị gia dụng",
+     "en": "kettle",
+     "vi": "ấm đun nước",
      "pos": "noun"
     },
     {
-     "en": "replace",
-     "vi": "thay thế",
-     "pos": "verb"
+     "en": "oven",
+     "vi": "lò nướng",
+     "pos": "noun"
     }
    ],
-   "note": "Appliances là chủ ngữ gần động từ nhất và ở số nhiều nên động từ need không thêm -s."
+   "note": "Trong either ... or, need hòa hợp với danh từ số nhiều ovens đứng gần động từ nhất."
   },
   {
    "en": "A number of patients are waiting outside because the clinic is running behind schedule.",
-   "vi": "Một số bệnh nhân đang đợi bên ngoài vì phòng khám đang hoạt động chậm hơn lịch dự kiến.",
+   "vi": "Một số bệnh nhân đang đợi bên ngoài vì phòng khám đang chậm lịch.",
    "accepted": [],
    "tokens": [
     [
@@ -1860,7 +1849,7 @@
     {
      "en": "because the clinic",
      "vi": "vì phòng khám",
-     "role": "connector"
+     "role": "adverbial"
     },
     {
      "en": "is running behind schedule",
@@ -1880,7 +1869,7 @@
      "pos": "noun"
     }
    ],
-   "note": "A number of patients mang nghĩa nhiều bệnh nhân nên chủ ngữ số nhiều đi với are."
+   "note": "A number of patients nghĩa là một số bệnh nhân, nên động từ chia số nhiều là are."
   },
   {
    "en": "Is the number of people using public transport rising in your area?",

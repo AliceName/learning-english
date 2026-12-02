@@ -1,13 +1,20 @@
 {
  "point": "a2-countable",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
-   "en": "We need a few carrots and a little cream for dinner.",
-   "vi": "Chúng ta cần vài củ cà rốt và một ít kem sữa cho bữa tối.",
-   "accepted": [],
+   "en": "We need just a few carrots and a little cream.",
+   "vi": "Chúng ta chỉ cần vài củ cà rốt và chút kem sữa thôi.",
+   "accepted": [
+    "We only need a few carrots and a little cream.",
+    "We need only a few carrots and a little cream.",
+    "We just need a few carrots and a little cream.",
+    "We need just a few carrots and just a little cream.",
+    "We need just a few carrots and a little bit of cream.",
+    "We only need a few carrots and a little bit of cream."
+   ],
    "tokens": [
     [
      "We",
@@ -16,6 +23,10 @@
     [
      "need",
      "verb"
+    ],
+    [
+     "just",
+     "adverb"
     ],
     [
      "a",
@@ -39,41 +50,28 @@
     ],
     [
      "little",
-     "determiner"
+     "adjective"
     ],
     [
      "cream",
-     "noun"
-    ],
-    [
-     "for",
-     "preposition"
-    ],
-    [
-     "dinner",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng ta",
-     "role": "subject"
-    },
-    {
-     "en": "need",
-     "vi": "cần",
+     "en": "We need",
+     "vi": "chúng ta cần",
      "role": "verb"
     },
     {
-     "en": "a few carrots and a little cream",
-     "vi": "vài củ cà rốt và một ít kem sữa",
+     "en": "just a few carrots",
+     "vi": "chỉ vài củ cà rốt",
      "role": "object"
     },
     {
-     "en": "for dinner",
-     "vi": "cho bữa tối",
-     "role": "adverbial"
+     "en": "a little cream",
+     "vi": "chút kem sữa",
+     "role": "object"
     }
    ],
    "words": [
@@ -88,7 +86,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Dùng a few với carrots đếm được số nhiều và a little với cream không đếm được."
+   "note": "A few đi với danh từ đếm được số nhiều carrots, còn a little đi với danh từ không đếm được cream."
   },
   {
    "en": "Do you have any flour or should I buy some?",
@@ -138,14 +136,9 @@
    ],
    "chunks": [
     {
-     "en": "Do you have",
-     "vi": "bạn có không",
+     "en": "Do you have any flour",
+     "vi": "bạn có bột mì không",
      "role": "question"
-    },
-    {
-     "en": "any flour",
-     "vi": "bột mì",
-     "role": "object"
     },
     {
      "en": "or",
@@ -257,7 +250,7 @@
   },
   {
    "en": "How many lemons do we need to make some lemonade?",
-   "vi": "Chúng ta cần bao nhiêu quả chanh vàng để làm một ít nước chanh?",
+   "vi": "Chúng ta cần bao nhiêu quả chanh vàng để pha một ít nước chanh?",
    "accepted": [],
    "tokens": [
     [
@@ -314,7 +307,7 @@
     },
     {
      "en": "to make some lemonade",
-     "vi": "để làm một ít nước chanh",
+     "vi": "để pha một ít nước chanh",
      "role": "adverbial"
     }
    ],
@@ -336,7 +329,8 @@
    "en": "There isn't much butter, so use a little oil instead.",
    "vi": "Không có nhiều bơ, vì vậy hãy dùng một ít dầu để thay thế.",
    "accepted": [
-    "There is not much butter, so use a little oil instead."
+    "There is not much butter, so use a little oil instead.",
+    "There's not much butter, so use a little oil instead."
    ],
    "tokens": [
     [
@@ -384,7 +378,7 @@
     {
      "en": "There isn't much butter",
      "vi": "không có nhiều bơ",
-     "role": "complement"
+     "role": "verb"
     },
     {
      "en": "so",
@@ -392,14 +386,9 @@
      "role": "connector"
     },
     {
-     "en": "use",
-     "vi": "hãy dùng",
+     "en": "use a little oil",
+     "vi": "hãy dùng một ít dầu",
      "role": "verb"
-    },
-    {
-     "en": "a little oil",
-     "vi": "một ít dầu",
-     "role": "object"
     },
     {
      "en": "instead",
@@ -567,11 +556,6 @@
      "role": "object"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "not much cheese",
      "vi": "không nhiều phô mai",
      "role": "object"
@@ -680,7 +664,9 @@
    "en": "How much yogurt and how many bananas should I buy?",
    "vi": "Tôi nên mua bao nhiêu sữa chua và bao nhiêu quả chuối?",
    "accepted": [
-    "How much yoghurt and how many bananas should I buy?"
+    "How much yoghurt and how many bananas should I buy?",
+    "How much yoghurt and how many bananas should I get?",
+    "How much yogurt and how many bananas should I get?"
    ],
    "tokens": [
     [
@@ -757,7 +743,7 @@
   },
   {
    "en": "The shop didn't have many pears, but I found some peaches.",
-   "vi": "Cửa hàng không có nhiều lê, nhưng tôi đã tìm thấy một số quả đào.",
+   "vi": "Cửa hàng không có nhiều lê, nhưng tôi tìm được vài quả đào.",
    "accepted": [
     "The shop did not have many pears, but I found some peaches.",
     "The store didn't have many pears, but I found some peaches.",
@@ -811,19 +797,9 @@
    ],
    "chunks": [
     {
-     "en": "The shop",
-     "vi": "cửa hàng",
-     "role": "subject"
-    },
-    {
-     "en": "didn't have",
-     "vi": "đã không có",
+     "en": "The shop didn't have many pears",
+     "vi": "cửa hàng không có nhiều lê",
      "role": "verb"
-    },
-    {
-     "en": "many pears",
-     "vi": "nhiều quả lê",
-     "role": "object"
     },
     {
      "en": "but",
@@ -832,8 +808,8 @@
     },
     {
      "en": "I found some peaches",
-     "vi": "tôi đã tìm thấy một số quả đào",
-     "role": "complement"
+     "vi": "tôi tìm được một số quả đào",
+     "role": "verb"
     }
    ],
    "words": [
@@ -990,14 +966,9 @@
    ],
    "chunks": [
     {
-     "en": "Are there",
-     "vi": "có không",
+     "en": "Are there any noodles left",
+     "vi": "còn chút mì nào không",
      "role": "question"
-    },
-    {
-     "en": "any noodles left",
-     "vi": "chút mì nào còn lại",
-     "role": "complement"
     },
     {
      "en": "or",
@@ -1005,14 +976,9 @@
      "role": "connector"
     },
     {
-     "en": "should I cook",
-     "vi": "tôi nên nấu",
+     "en": "should I cook some more",
+     "vi": "tôi nên nấu thêm một ít",
      "role": "question"
-    },
-    {
-     "en": "some more",
-     "vi": "thêm một ít",
-     "role": "object"
     }
    ],
    "words": [
@@ -1030,13 +996,12 @@
    "note": "Any dùng để hỏi còn mì hay không; some more diễn tả một lượng mì bổ sung mà không lặp danh từ."
   },
   {
-   "en": "You can make a lot of soup with a few vegetables.",
-   "vi": "Bạn có thể nấu nhiều súp chỉ với vài loại rau củ.",
+   "en": "You can make a lot of soup with a few carrots.",
+   "vi": "Bạn có thể nấu nhiều súp với vài củ cà rốt.",
    "accepted": [
-    "You can make lots of soup with a few vegetables.",
-    "You can make a lot of soup with just a few vegetables.",
-    "You can make lots of soup with just a few vegetables.",
-    "You can cook a lot of soup with a few vegetables."
+    "You can make lots of soup with a few carrots.",
+    "You can cook a lot of soup with a few carrots.",
+    "You can cook lots of soup with a few carrots."
    ],
    "tokens": [
     [
@@ -1080,7 +1045,7 @@
      "determiner"
     ],
     [
-     "vegetables",
+     "carrots",
      "noun"
     ]
    ],
@@ -1101,15 +1066,15 @@
      "role": "object"
     },
     {
-     "en": "with a few vegetables",
-     "vi": "với vài loại rau củ",
+     "en": "with a few carrots",
+     "vi": "với vài củ cà rốt",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "vegetable",
-     "vi": "rau củ",
+     "en": "carrot",
+     "vi": "cà rốt",
      "pos": "noun"
     },
     {
@@ -1118,7 +1083,7 @@
      "pos": "noun"
     }
    ],
-   "note": "A lot of đi với soup không đếm được; a few đi với vegetables đếm được số nhiều."
+   "note": "A lot of đi với soup không đếm được, còn a few đi với carrots đếm được số nhiều."
   },
   {
    "en": "My dad uses a little pepper but never adds much salt.",
@@ -1179,14 +1144,9 @@
      "role": "subject"
     },
     {
-     "en": "uses",
-     "vi": "dùng",
+     "en": "uses a little pepper",
+     "vi": "dùng một ít tiêu",
      "role": "verb"
-    },
-    {
-     "en": "a little pepper",
-     "vi": "một ít tiêu",
-     "role": "object"
     },
     {
      "en": "but",
@@ -1219,7 +1179,9 @@
    "accepted": [
     "We only bought a few rolls because we did not need much bread.",
     "We bought only a few rolls because we didn't need much bread.",
-    "We only bought a few bread rolls because we didn't need much bread."
+    "We only bought a few bread rolls because we didn't need much bread.",
+    "We bought only a few rolls because we did not need much bread.",
+    "We only bought a few bread rolls because we did not need much bread."
    ],
    "tokens": [
     [
@@ -1360,7 +1322,7 @@
    "chunks": [
     {
      "en": "Could I have",
-     "vi": "cho tôi được không",
+     "vi": "cho tôi xin được không",
      "role": "question"
     },
     {
@@ -1369,18 +1331,13 @@
      "role": "object"
     },
     {
-     "en": "and",
-     "vi": "và",
-     "role": "connector"
-    },
-    {
-     "en": "a little extra sauce",
-     "vi": "thêm một chút nước sốt",
+     "en": "and a little extra sauce",
+     "vi": "và thêm một chút nước sốt",
      "role": "object"
     },
     {
      "en": "please",
-     "vi": "xin vui lòng",
+     "vi": "vui lòng",
      "role": "adverbial"
     }
    ],
@@ -1400,7 +1357,7 @@
   },
   {
    "en": "She packed some crackers but didn't take any fruit.",
-   "vi": "Cô ấy đã đóng gói một ít bánh quy giòn nhưng không mang theo chút trái cây nào.",
+   "vi": "Cô ấy đã gói một ít bánh quy giòn nhưng không mang theo chút trái cây nào.",
    "accepted": [
     "She packed some crackers but did not take any fruit.",
     "She packed some crackers but didn't bring any fruit.",
@@ -1451,14 +1408,9 @@
      "role": "subject"
     },
     {
-     "en": "packed",
-     "vi": "đã đóng gói",
+     "en": "packed some crackers",
+     "vi": "đã gói một ít bánh quy giòn",
      "role": "verb"
-    },
-    {
-     "en": "some crackers",
-     "vi": "một ít bánh quy giòn",
-     "role": "object"
     },
     {
      "en": "but",
@@ -1546,8 +1498,8 @@
    "chunks": [
     {
      "en": "There weren't many customers",
-     "vi": "không có nhiều khách hàng",
-     "role": "complement"
+     "vi": "lúc đó không có nhiều khách hàng",
+     "role": "verb"
     },
     {
      "en": "so",
@@ -1555,14 +1507,9 @@
      "role": "connector"
     },
     {
-     "en": "I had",
-     "vi": "tôi đã có",
+     "en": "I had a little time",
+     "vi": "tôi có một chút thời gian",
      "role": "verb"
-    },
-    {
-     "en": "a little time",
-     "vi": "một chút thời gian",
-     "role": "object"
     },
     {
      "en": "to shop",
@@ -1588,7 +1535,9 @@
    "en": "How much flour is enough for a few small pancakes?",
    "vi": "Bao nhiêu bột mì là đủ để làm vài chiếc bánh kếp nhỏ?",
    "accepted": [
-    "How much flour is enough to make a few small pancakes?"
+    "How much flour is enough to make a few small pancakes?",
+    "How much flour's enough for a few small pancakes?",
+    "How much flour's enough to make a few small pancakes?"
    ],
    "tokens": [
     [
@@ -1639,13 +1588,8 @@
      "role": "question"
     },
     {
-     "en": "is",
-     "vi": "là",
-     "role": "verb"
-    },
-    {
-     "en": "enough",
-     "vi": "đủ",
+     "en": "is enough",
+     "vi": "là đủ",
      "role": "complement"
     },
     {

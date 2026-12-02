@@ -1,8 +1,8 @@
 {
  "point": "b2-dependent-prepositions",
  "lesson": "adjectives-nouns",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "My sister is keen on learning foreign languages.",
@@ -77,7 +77,9 @@
    "en": "The manager is responsible for organising the weekly team meetings.",
    "vi": "Người quản lý chịu trách nhiệm tổ chức các cuộc họp nhóm hằng tuần.",
    "accepted": [
-    "organizing"
+    "organizing",
+    "The manager is responsible for organizing the weekly team meetings.",
+    "organising"
    ],
    "tokens": [
     [
@@ -155,7 +157,9 @@
   {
    "en": "Are you aware of the changes to the school timetable?",
    "vi": "Bạn có biết về những thay đổi đối với thời khóa biểu của trường không?",
-   "accepted": [],
+   "accepted": [
+    "Are you aware of the changes to the school schedule?"
+   ],
    "tokens": [
     [
      "Are",
@@ -403,7 +407,7 @@
   },
   {
    "en": "The main reason for her absence was a sudden family emergency.",
-   "vi": "Lý do chính khiến cô ấy vắng mặt là một tình huống khẩn cấp bất ngờ trong gia đình.",
+   "vi": "Lý do chính khiến cô ấy vắng mặt là gia đình đột nhiên có việc khẩn cấp.",
    "accepted": [],
    "tokens": [
     [
@@ -489,7 +493,7 @@
   },
   {
    "en": "There has been a noticeable increase in online shopping recently.",
-   "vi": "Gần đây đã có một sự gia tăng đáng kể trong hoạt động mua sắm trực tuyến.",
+   "vi": "Gần đây có một đợt tăng rõ rệt về lượng mua sắm trực tuyến.",
    "accepted": [
     "There's been a noticeable increase in online shopping recently."
    ],
@@ -657,7 +661,9 @@
   {
    "en": "One advantage of working remotely is having more time for family.",
    "vi": "Một lợi thế của việc làm việc từ xa là có thêm thời gian dành cho gia đình.",
-   "accepted": [],
+   "accepted": [
+    "One advantage of working remotely is having more time for your family."
+   ],
    "tokens": [
     [
      "One",
@@ -902,9 +908,11 @@
   },
   {
    "en": "Our teacher wasn't aware of the internet outage during the online examination.",
-   "vi": "Giáo viên của chúng tôi đã không biết về sự cố mất kết nối internet trong suốt bài thi trực tuyến.",
+   "vi": "Trong lúc thi trực tuyến, giáo viên của chúng tôi không biết mạng đã bị mất kết nối.",
    "accepted": [
-    "Our teacher was not aware of the internet outage during the online examination."
+    "Our teacher was not aware of the internet outage during the online examination.",
+    "Our teacher wasn't aware of the internet outage during the online exam.",
+    "Our teacher was not aware of the internet outage during the online exam."
    ],
    "tokens": [
     [
@@ -1273,8 +1281,10 @@
   },
   {
    "en": "There was a sharp increase in electricity bills during the winter months.",
-   "vi": "Đã có một sự tăng mạnh trong hóa đơn tiền điện vào những tháng mùa đông.",
-   "accepted": [],
+   "vi": "Những tháng mùa đông có một đợt tăng mạnh về tiền điện.",
+   "accepted": [
+    "There was a sharp increase in electricity bills over the winter months."
+   ],
    "tokens": [
     [
      "There",
@@ -1362,37 +1372,15 @@
    "note": "Increase in chỉ sự gia tăng về số lượng, mức độ hoặc giá trị của một đối tượng."
   },
   {
-   "en": "A reliable internet connection is one major advantage of working from home.",
-   "vi": "Kết nối internet ổn định là một lợi thế lớn của việc làm việc tại nhà.",
-   "accepted": [],
+   "en": "One advantage of buying in bulk is the lower price per item.",
+   "vi": "Một lợi thế của việc mua số lượng lớn là giá mỗi món thấp hơn.",
+   "accepted": [
+    "One advantage of buying in bulk is the lower price per unit."
+   ],
    "tokens": [
     [
-     "A",
-     "determiner"
-    ],
-    [
-     "reliable",
-     "adjective"
-    ],
-    [
-     "internet",
-     "noun"
-    ],
-    [
-     "connection",
-     "noun"
-    ],
-    [
-     "is",
-     "verb"
-    ],
-    [
-     "one",
+     "One",
      "numeral"
-    ],
-    [
-     "major",
-     "adjective"
     ],
     [
      "advantage",
@@ -1403,48 +1391,67 @@
      "preposition"
     ],
     [
-     "working",
-     "noun"
+     "buying",
+     "verb"
     ],
     [
-     "from",
+     "in",
      "preposition"
     ],
     [
-     "home",
+     "bulk",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lower",
+     "adjective"
+    ],
+    [
+     "price",
+     "noun"
+    ],
+    [
+     "per",
+     "preposition"
+    ],
+    [
+     "item",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "A reliable internet connection",
-     "vi": "một kết nối internet ổn định",
+     "en": "One advantage of buying in bulk",
+     "vi": "một lợi thế của việc mua số lượng lớn",
      "role": "subject"
     },
     {
-     "en": "is one major advantage",
-     "vi": "là một lợi thế lớn",
-     "role": "verb"
+     "en": "is the lower price",
+     "vi": "là giá thấp hơn",
+     "role": "complement"
     },
     {
-     "en": "of working from home",
-     "vi": "của việc làm việc tại nhà",
-     "role": "complement"
+     "en": "per item",
+     "vi": "tính trên từng món",
+     "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "reliable",
-     "vi": "đáng tin cậy, ổn định",
-     "pos": "adjective"
-    },
-    {
-     "en": "connection",
-     "vi": "kết nối",
-     "pos": "noun"
+     "en": "in bulk",
+     "vi": "với số lượng lớn",
+     "pos": "adverb"
     }
    ],
-   "note": "Advantage of giới thiệu lợi thế của một sự vật hoặc hoạt động; sau of có thể dùng V-ing."
+   "note": "Sau danh từ advantage dùng of, rồi dùng buying ở dạng V-ing vì đứng sau giới từ."
   },
   {
    "en": "Many hospitals are struggling to meet the growing demand for mental health services.",
@@ -1727,7 +1734,9 @@
   {
    "en": "The best solution to traffic congestion may involve improving public transport.",
    "vi": "Giải pháp tốt nhất cho tình trạng ùn tắc giao thông có thể bao gồm việc cải thiện giao thông công cộng.",
-   "accepted": [],
+   "accepted": [
+    "The best solution to traffic congestion may involve improving public transportation."
+   ],
    "tokens": [
     [
      "The",

@@ -1,8 +1,8 @@
 {
  "point": "a2-comparatives",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "This jacket is as warm as my winter coat.",
@@ -55,13 +55,8 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "as warm as my winter coat",
-     "vi": "ấm bằng áo khoác mùa đông của tôi",
+     "en": "is as warm as my winter coat",
+     "vi": "ấm bằng chiếc áo khoác mùa đông của tôi",
      "role": "complement"
     }
    ],
@@ -83,7 +78,8 @@
    "en": "The blue sofa is cheaper but just as comfortable.",
    "vi": "Chiếc ghế sofa màu xanh dương rẻ hơn nhưng cũng thoải mái không kém.",
    "accepted": [
-    "The blue couch is cheaper but just as comfortable."
+    "The blue couch is cheaper but just as comfortable.",
+    "The blue sofa's cheaper but just as comfortable."
    ],
    "tokens": [
     [
@@ -130,12 +126,7 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "cheaper",
+     "en": "is cheaper",
      "vi": "rẻ hơn",
      "role": "complement"
     },
@@ -146,7 +137,7 @@
     },
     {
      "en": "just as comfortable",
-     "vi": "thoải mái không kém",
+     "vi": "cũng thoải mái ngang bằng",
      "role": "complement"
     }
    ],
@@ -211,13 +202,8 @@
      "role": "subject"
     },
     {
-     "en": "isn't",
-     "vi": "không",
-     "role": "verb"
-    },
-    {
-     "en": "as bright as the kitchen",
-     "vi": "sáng bằng nhà bếp",
+     "en": "isn't as bright as the kitchen",
+     "vi": "không sáng bằng nhà bếp",
      "role": "complement"
     }
    ],
@@ -285,12 +271,7 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "the hardest",
+     "en": "is the hardest",
      "vi": "khó nhất",
      "role": "complement"
     },
@@ -316,7 +297,7 @@
   },
   {
    "en": "I feel much better now, but I'm not as strong as before.",
-   "vi": "Bây giờ tôi cảm thấy khỏe hơn nhiều, nhưng tôi không khỏe mạnh bằng trước đây.",
+   "vi": "Bây giờ tôi thấy đỡ hơn nhiều, nhưng vẫn chưa khỏe bằng trước.",
    "accepted": [
     "I feel much better now, but I am not as strong as before."
    ],
@@ -387,11 +368,6 @@
      "role": "adverbial"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "I'm not as strong as before",
      "vi": "tôi không khỏe mạnh bằng trước đây",
      "role": "complement"
@@ -455,14 +431,9 @@
    ],
    "chunks": [
     {
-     "en": "Is",
-     "vi": "có ... không",
-     "role": "verb"
-    },
-    {
-     "en": "this camera",
-     "vi": "chiếc máy ảnh này",
-     "role": "subject"
+     "en": "Is this camera",
+     "vi": "chiếc máy ảnh này có",
+     "role": "question"
     },
     {
      "en": "as good as the expensive one",
@@ -552,12 +523,7 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "the closest to the beach",
+     "en": "is the closest to the beach",
      "vi": "gần bãi biển nhất",
      "role": "complement"
     }
@@ -623,13 +589,8 @@
      "role": "subject"
     },
     {
-     "en": "isn't",
-     "vi": "không",
-     "role": "verb"
-    },
-    {
-     "en": "as sweet as this chocolate",
-     "vi": "ngọt bằng loại sô cô la này",
+     "en": "isn't as sweet as this chocolate",
+     "vi": "không ngọt bằng loại sô cô la này",
      "role": "complement"
     }
    ],
@@ -651,7 +612,9 @@
    "en": "Our garden is smaller than yours, but it's just as beautiful.",
    "vi": "Khu vườn của chúng tôi nhỏ hơn khu vườn của bạn, nhưng cũng đẹp không kém.",
    "accepted": [
-    "Our garden is smaller than yours, but it is just as beautiful."
+    "Our garden is smaller than yours, but it is just as beautiful.",
+    "Our garden's smaller than yours, but it's just as beautiful.",
+    "Our garden's smaller than yours, but it is just as beautiful."
    ],
    "tokens": [
     [
@@ -706,12 +669,7 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "smaller than yours",
+     "en": "is smaller than yours",
      "vi": "nhỏ hơn khu vườn của bạn",
      "role": "complement"
     },
@@ -745,7 +703,8 @@
    "vi": "Ai là giáo viên kiên nhẫn nhất ở trường bạn?",
    "accepted": [
     "Who's the most patient teacher at your school?",
-    "Who is the most patient teacher in your school?"
+    "Who is the most patient teacher in your school?",
+    "Who's the most patient teacher in your school?"
    ],
    "tokens": [
     [
@@ -792,13 +751,8 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "là",
-     "role": "verb"
-    },
-    {
-     "en": "the most patient teacher",
-     "vi": "giáo viên kiên nhẫn nhất",
+     "en": "is the most patient teacher",
+     "vi": "là giáo viên kiên nhẫn nhất",
      "role": "complement"
     },
     {
@@ -856,19 +810,9 @@
    ],
    "chunks": [
     {
-     "en": "Can",
-     "vi": "có thể ... không",
-     "role": "verb"
-    },
-    {
-     "en": "you",
-     "vi": "bạn",
-     "role": "subject"
-    },
-    {
-     "en": "swim",
-     "vi": "bơi",
-     "role": "verb"
+     "en": "Can you swim",
+     "vi": "bạn có thể bơi không",
+     "role": "question"
     },
     {
      "en": "as fast as your cousin",
@@ -889,7 +833,9 @@
    "en": "This puzzle is harder than the first but easier than the last.",
    "vi": "Câu đố này khó hơn câu đầu tiên nhưng dễ hơn câu cuối cùng.",
    "accepted": [
-    "This puzzle is more difficult than the first but easier than the last."
+    "This puzzle is more difficult than the first but easier than the last.",
+    "This puzzle's harder than the first but easier than the last.",
+    "This puzzle's more difficult than the first but easier than the last."
    ],
    "tokens": [
     [
@@ -948,12 +894,7 @@
      "role": "subject"
     },
     {
-     "en": "is",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "harder than the first",
+     "en": "is harder than the first",
      "vi": "khó hơn câu đầu tiên",
      "role": "complement"
     },
@@ -983,18 +924,19 @@
    "note": "Hard thêm -er thành harder, còn easy đổi -y thành -ier; cả hai đều đi với than."
   },
   {
-   "en": "The lift isn't always as quick as taking the stairs.",
-   "vi": "Đi thang máy không phải lúc nào cũng nhanh bằng đi cầu thang bộ.",
+   "en": "Taking the lift is sometimes slower than taking the stairs.",
+   "vi": "Đi thang máy đôi khi chậm hơn đi cầu thang bộ.",
    "accepted": [
-    "The lift is not always as quick as taking the stairs.",
-    "The elevator isn't always as quick as taking the stairs.",
-    "The elevator is not always as quick as taking the stairs.",
-    "The lift isn't always as fast as taking the stairs.",
-    "The elevator isn't always as fast as taking the stairs."
+    "Taking the elevator is sometimes slower than taking the stairs.",
+    "Taking the lift's sometimes slower than taking the stairs."
    ],
    "tokens": [
     [
-     "The",
+     "Taking",
+     "verb"
+    ],
+    [
+     "the",
      "determiner"
     ],
     [
@@ -1002,23 +944,19 @@
      "noun"
     ],
     [
-     "isn't",
+     "is",
      "verb"
     ],
     [
-     "always",
+     "sometimes",
      "adverb"
     ],
     [
-     "as",
-     "adverb"
-    ],
-    [
-     "quick",
+     "slower",
      "adjective"
     ],
     [
-     "as",
+     "than",
      "preposition"
     ],
     [
@@ -1036,23 +974,18 @@
    ],
    "chunks": [
     {
-     "en": "The lift",
-     "vi": "việc đi thang máy",
+     "en": "Taking the lift",
+     "vi": "đi thang máy",
      "role": "subject"
     },
     {
-     "en": "isn't",
-     "vi": "không",
-     "role": "verb"
+     "en": "is sometimes slower",
+     "vi": "đôi khi chậm hơn",
+     "role": "complement"
     },
     {
-     "en": "always",
-     "vi": "phải lúc nào cũng",
-     "role": "adverbial"
-    },
-    {
-     "en": "as quick as taking the stairs",
-     "vi": "nhanh bằng đi cầu thang bộ",
+     "en": "than taking the stairs",
+     "vi": "so với đi cầu thang bộ",
      "role": "complement"
     }
    ],
@@ -1068,7 +1001,7 @@
      "pos": "noun"
     }
    ],
-   "note": "Not always as quick as nghĩa là không phải lúc nào cũng nhanh bằng, khác với việc luôn chậm hơn."
+   "note": "Slow thêm -er thành slower và dùng than để so sánh thời gian đi bằng hai cách."
   },
   {
    "en": "These gloves are the cheapest, but are they as warm as yours?",
@@ -1131,12 +1064,7 @@
      "role": "subject"
     },
     {
-     "en": "are",
-     "vi": "thì",
-     "role": "verb"
-    },
-    {
-     "en": "the cheapest",
+     "en": "are the cheapest",
      "vi": "rẻ nhất",
      "role": "complement"
     },
@@ -1241,7 +1169,7 @@
   },
   {
    "en": "Does this battery last as long as the original one?",
-   "vi": "Viên pin này có dùng được lâu bằng viên pin gốc không?",
+   "vi": "Viên pin này có dùng được lâu bằng viên pin ban đầu không?",
    "accepted": [],
    "tokens": [
     [
@@ -1287,23 +1215,13 @@
    ],
    "chunks": [
     {
-     "en": "Does",
-     "vi": "có ... không",
-     "role": "verb"
-    },
-    {
-     "en": "this battery",
-     "vi": "viên pin này",
-     "role": "subject"
-    },
-    {
-     "en": "last",
-     "vi": "dùng được",
-     "role": "verb"
+     "en": "Does this battery last",
+     "vi": "viên pin này có dùng được không",
+     "role": "question"
     },
     {
      "en": "as long as the original one",
-     "vi": "lâu bằng viên pin gốc",
+     "vi": "lâu bằng viên pin ban đầu",
      "role": "adverbial"
     }
    ],
@@ -1397,10 +1315,12 @@
    "note": "Dùng as well as để so sánh khả năng thực hiện hành động; nobody tạo nghĩa phủ định."
   },
   {
-   "en": "Friday is our busiest day, and Monday isn't nearly as busy.",
-   "vi": "Thứ Sáu là ngày bận rộn nhất của chúng tôi, còn thứ Hai không bận rộn bằng chút nào.",
+   "en": "Friday is busier than Tuesday, but Monday isn't as busy as Tuesday.",
+   "vi": "Thứ Sáu bận hơn thứ Ba, nhưng thứ Hai không bận bằng thứ Ba.",
    "accepted": [
-    "Friday is our busiest day, and Monday is not nearly as busy."
+    "Friday is busier than Tuesday, but Monday is not as busy as Tuesday.",
+    "Friday's busier than Tuesday, but Monday isn't as busy as Tuesday.",
+    "Friday's busier than Tuesday, but Monday is not as busy as Tuesday."
    ],
    "tokens": [
     [
@@ -1412,19 +1332,19 @@
      "verb"
     ],
     [
-     "our",
-     "determiner"
-    ],
-    [
-     "busiest",
+     "busier",
      "adjective"
     ],
     [
-     "day",
+     "than",
+     "preposition"
+    ],
+    [
+     "Tuesday",
      "noun"
     ],
     [
-     "and",
+     "but",
      "conjunction"
     ],
     [
@@ -1433,11 +1353,7 @@
     ],
     [
      "isn't",
-     "verb"
-    ],
-    [
-     "nearly",
-     "adverb"
+     "auxiliary"
     ],
     [
      "as",
@@ -1446,118 +1362,20 @@
     [
      "busy",
      "adjective"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "Tuesday",
+     "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "Friday",
-     "vi": "thứ Sáu",
-     "role": "subject"
-    },
-    {
-     "en": "is",
-     "vi": "là",
-     "role": "verb"
-    },
-    {
-     "en": "our busiest day",
-     "vi": "ngày bận rộn nhất của chúng tôi",
-     "role": "complement"
-    },
-    {
-     "en": "and",
-     "vi": "còn",
-     "role": "connector"
-    },
-    {
-     "en": "Monday isn't nearly as busy",
-     "vi": "thứ Hai không bận rộn bằng chút nào",
-     "role": "complement"
-    }
-   ],
-   "words": [
-    {
-     "en": "busy",
-     "vi": "bận rộn",
-     "pos": "adjective"
-    },
-    {
-     "en": "nearly",
-     "vi": "gần như",
-     "pos": "adverb"
-    }
-   ],
-   "note": "Our busiest không cần the vì đã có our; not nearly as busy nhấn mạnh mức độ bận rộn thấp hơn nhiều."
-  },
-  {
-   "en": "Minh is taller than Tom, but Anna is the tallest of the three.",
-   "vi": "Minh cao hơn Tom, nhưng Anna là người cao nhất trong ba người.",
-   "accepted": [
-    "Minh is taller than Tom, but Anna's the tallest of the three."
-   ],
-   "tokens": [
-    [
-     "Minh",
-     "noun"
-    ],
-    [
-     "is",
-     "verb"
-    ],
-    [
-     "taller",
-     "adjective"
-    ],
-    [
-     "than",
-     "preposition"
-    ],
-    [
-     "Tom",
-     "noun"
-    ],
-    [
-     "but",
-     "conjunction"
-    ],
-    [
-     "Anna",
-     "noun"
-    ],
-    [
-     "is",
-     "verb"
-    ],
-    [
-     "the",
-     "determiner"
-    ],
-    [
-     "tallest",
-     "adjective"
-    ],
-    [
-     "of",
-     "preposition"
-    ],
-    [
-     "the",
-     "determiner"
-    ],
-    [
-     "three",
-     "numeral"
-    ]
-   ],
-   "chunks": [
-    {
-     "en": "Minh",
-     "vi": "Minh",
-     "role": "subject"
-    },
-    {
-     "en": "is taller than Tom",
-     "vi": "cao hơn Tom",
+     "en": "Friday is busier than Tuesday",
+     "vi": "thứ Sáu bận hơn thứ Ba",
      "role": "verb"
     },
     {
@@ -1566,29 +1384,114 @@
      "role": "connector"
     },
     {
-     "en": "Anna",
-     "vi": "Anna",
-     "role": "subject"
-    },
-    {
-     "en": "is the tallest of the three",
-     "vi": "là người cao nhất trong ba người",
+     "en": "Monday isn't as busy as Tuesday",
+     "vi": "thứ Hai không bận bằng thứ Ba",
      "role": "verb"
     }
    ],
    "words": [
     {
-     "en": "tall",
+     "en": "busy",
+     "vi": "bận rộn",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Busier than là so sánh hơn, còn not as busy as nghĩa là không bận bằng."
+  },
+  {
+   "en": "Minh's kite is higher than Tom's, but Anna's is the highest.",
+   "vi": "Diều của Minh bay cao hơn diều của Tom, nhưng diều của Anna bay cao nhất.",
+   "accepted": [
+    "Minh's kite's higher than Tom's, but Anna's is the highest."
+   ],
+   "tokens": [
+    [
+     "Minh's",
+     "noun"
+    ],
+    [
+     "kite",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "higher",
+     "adjective"
+    ],
+    [
+     "than",
+     "preposition"
+    ],
+    [
+     "Tom's",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "Anna's",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "highest",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh's kite",
+     "vi": "diều của Minh",
+     "role": "subject"
+    },
+    {
+     "en": "is higher than Tom's",
+     "vi": "bay cao hơn diều của Tom",
+     "role": "complement"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "Anna's is the highest",
+     "vi": "diều của Anna bay cao nhất",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "kite",
+     "vi": "diều",
+     "pos": "noun"
+    },
+    {
+     "en": "high",
      "vi": "cao",
      "pos": "adjective"
     }
    ],
-   "note": "Taller than so sánh hai người, còn the tallest of the three xác định người cao nhất trong nhóm ba người."
+   "note": "Higher than so sánh độ cao của hai con diều, còn the highest chỉ con diều bay cao nhất."
   },
   {
    "en": "Even the best speakers were once as nervous as you are now.",
    "vi": "Ngay cả những người diễn thuyết giỏi nhất cũng từng hồi hộp như bạn bây giờ.",
-   "accepted": [],
+   "accepted": [
+    "Even the best speakers were once as nervous as you are right now."
+   ],
    "tokens": [
     [
      "Even",
@@ -1646,18 +1549,8 @@
      "role": "subject"
     },
     {
-     "en": "were",
-     "vi": "đã",
-     "role": "verb"
-    },
-    {
-     "en": "once",
-     "vi": "từng",
-     "role": "adverbial"
-    },
-    {
-     "en": "as nervous as you are now",
-     "vi": "hồi hộp như bạn bây giờ",
+     "en": "were once as nervous as you are now",
+     "vi": "cũng từng hồi hộp như bạn bây giờ",
      "role": "complement"
     }
    ],

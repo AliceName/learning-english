@@ -1,13 +1,19 @@
 {
  "point": "a1-present-simple",
  "lesson": "third-person-s",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I check the bus times every morning.",
-   "vi": "Tôi kiểm tra giờ xe buýt mỗi buổi sáng.",
-   "accepted": [],
+   "vi": "Tôi xem giờ xe buýt mỗi sáng.",
+   "accepted": [
+    "I check the bus schedule every morning.",
+    "I check the bus timetable every morning.",
+    "Every morning, I check the bus times.",
+    "Every morning, I check the bus schedule.",
+    "Every morning, I check the bus timetable."
+   ],
    "tokens": [
     [
      "I",
@@ -72,7 +78,9 @@
   {
    "en": "She watches cartoons after school.",
    "vi": "Cô ấy xem phim hoạt hình sau giờ học.",
-   "accepted": [],
+   "accepted": [
+    "She watches animated shows after school."
+   ],
    "tokens": [
     [
      "She",
@@ -129,7 +137,14 @@
   {
    "en": "My father fixes bicycles on weekends.",
    "vi": "Bố tôi sửa xe đạp vào những ngày cuối tuần.",
-   "accepted": [],
+   "accepted": [
+    "My dad fixes bikes on weekends.",
+    "My father fixes bikes on weekends.",
+    "My dad fixes bicycles at weekends.",
+    "My father repairs bicycles on weekends.",
+    "My dad repairs bikes on weekends.",
+    "My father fixes bicycles at weekends."
+   ],
    "tokens": [
     [
      "My",
@@ -219,14 +234,19 @@
    ],
    "chunks": [
     {
-     "en": "We eat",
-     "vi": "chúng tôi ăn",
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "eat lunch",
+     "vi": "ăn trưa",
      "role": "verb"
     },
     {
-     "en": "lunch together",
-     "vi": "ăn trưa cùng nhau",
-     "role": "object"
+     "en": "together",
+     "vi": "cùng nhau",
+     "role": "adverbial"
     },
     {
      "en": "at work",
@@ -251,7 +271,9 @@
   {
    "en": "He studies English before breakfast.",
    "vi": "Anh ấy học tiếng Anh trước bữa sáng.",
-   "accepted": [],
+   "accepted": [
+    "He studies English before he has breakfast."
+   ],
    "tokens": [
     [
      "He",
@@ -368,8 +390,11 @@
   },
   {
    "en": "The baby cries when she feels hungry.",
-   "vi": "Em bé khóc khi bé cảm thấy đói.",
-   "accepted": [],
+   "vi": "Em bé khóc khi thấy đói.",
+   "accepted": [
+    "The baby cries when she is hungry.",
+    "The baby cries when she's hungry."
+   ],
    "tokens": [
     [
      "The",
@@ -571,8 +596,10 @@
   },
   {
    "en": "Our teachers give us homework every Friday.",
-   "vi": "Các giáo viên của chúng tôi giao bài tập về nhà cho chúng tôi mỗi thứ Sáu.",
-   "accepted": [],
+   "vi": "Các thầy cô giao bài tập về nhà cho chúng tôi vào mỗi thứ Sáu.",
+   "accepted": [
+    "Our teachers give us homework on Fridays."
+   ],
    "tokens": [
     [
      "Our",
@@ -611,7 +638,7 @@
     },
     {
      "en": "give us homework",
-     "vi": "giao bài tập cho chúng tôi",
+     "vi": "giao bài tập về nhà cho chúng tôi",
      "role": "verb"
     },
     {
@@ -637,7 +664,9 @@
   {
    "en": "It rains a lot in this area.",
    "vi": "Trời mưa nhiều ở khu vực này.",
-   "accepted": [],
+   "accepted": [
+    "It rains a lot around here."
+   ],
    "tokens": [
     [
      "It",
@@ -702,7 +731,11 @@
   {
    "en": "My mother goes shopping on Tuesday afternoons.",
    "vi": "Mẹ tôi đi mua sắm vào các buổi chiều thứ Ba.",
-   "accepted": [],
+   "accepted": [
+    "My mom goes shopping on Tuesday afternoons.",
+    "My mum goes shopping on Tuesday afternoons.",
+    "My mother goes shopping every Tuesday afternoon."
+   ],
    "tokens": [
     [
      "My",
@@ -767,7 +800,11 @@
   {
    "en": "I usually carry an umbrella in winter.",
    "vi": "Tôi thường mang theo ô vào mùa đông.",
-   "accepted": [],
+   "accepted": [
+    "I usually carry an umbrella in the winter.",
+    "I usually take an umbrella in winter.",
+    "I usually take an umbrella in the winter."
+   ],
    "tokens": [
     [
      "I",
@@ -831,7 +868,7 @@
   },
   {
    "en": "Anna teaches music at a local school.",
-   "vi": "Anna dạy nhạc tại một trường học ở địa phương.",
+   "vi": "Anna dạy nhạc tại một trường ở địa phương.",
    "accepted": [],
    "tokens": [
     [
@@ -957,8 +994,10 @@
   },
   {
    "en": "The train leaves the station at noon.",
-   "vi": "Chuyến tàu rời nhà ga vào buổi trưa.",
-   "accepted": [],
+   "vi": "Chuyến tàu rời ga lúc giữa trưa.",
+   "accepted": [
+    "The train leaves the station at midday."
+   ],
    "tokens": [
     [
      "The",
@@ -1002,7 +1041,7 @@
     },
     {
      "en": "at noon",
-     "vi": "vào buổi trưa",
+     "vi": "lúc giữa trưa",
      "role": "adverbial"
     }
    ],
@@ -1096,7 +1135,7 @@
   },
   {
    "en": "His sister washes her hands before meals.",
-   "vi": "Em gái anh ấy rửa tay trước các bữa ăn.",
+   "vi": "Chị hoặc em gái của anh ấy rửa tay trước các bữa ăn.",
    "accepted": [],
    "tokens": [
     [
@@ -1131,7 +1170,7 @@
    "chunks": [
     {
      "en": "His sister",
-     "vi": "em gái anh ấy",
+     "vi": "chị hoặc em gái của anh ấy",
      "role": "subject"
     },
     {
@@ -1231,7 +1270,9 @@
   {
    "en": "Tom brushes his teeth twice every day.",
    "vi": "Tom đánh răng hai lần mỗi ngày.",
-   "accepted": [],
+   "accepted": [
+    "Tom brushes his teeth twice a day."
+   ],
    "tokens": [
     [
      "Tom",
@@ -1264,14 +1305,14 @@
    ],
    "chunks": [
     {
-     "en": "Tom brushes",
-     "vi": "Tom đánh",
-     "role": "verb"
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
     },
     {
-     "en": "his teeth",
-     "vi": "răng của cậu ấy",
-     "role": "object"
+     "en": "brushes his teeth",
+     "vi": "đánh răng",
+     "role": "verb"
     },
     {
      "en": "twice every day",
@@ -1281,8 +1322,8 @@
    ],
    "words": [
     {
-     "en": "brush",
-     "vi": "đánh (răng)",
+     "en": "brush teeth",
+     "vi": "đánh răng",
      "pos": "verb"
     },
     {

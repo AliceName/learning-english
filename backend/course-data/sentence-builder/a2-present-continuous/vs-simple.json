@@ -1,8 +1,8 @@
 {
  "point": "a2-present-continuous",
  "lesson": "vs-simple",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "I usually cook, but I am ordering dinner because I need a break.",
@@ -75,11 +75,6 @@
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "I am ordering",
      "vi": "tôi đang đặt",
      "role": "verb"
@@ -111,7 +106,7 @@
   },
   {
    "en": "Lan likes bright clothes, but she is choosing a black dress.",
-   "vi": "Lan thích quần áo màu tươi sáng, nhưng cô ấy đang chọn một chiếc váy liền màu đen.",
+   "vi": "Lan thích quần áo màu sáng, nhưng lúc này cô ấy đang chọn một chiếc váy liền màu đen.",
    "accepted": [
     "Lan likes bright clothes, but she's choosing a black dress.",
     "Lan likes bright clothes, but she is picking a black dress.",
@@ -173,11 +168,6 @@
      "en": "likes bright clothes",
      "vi": "thích quần áo màu tươi sáng",
      "role": "verb"
-    },
-    {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
     },
     {
      "en": "she is choosing",
@@ -272,11 +262,6 @@
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "he needs",
      "vi": "cậu ấy cần",
      "role": "verb"
@@ -356,23 +341,8 @@
      "role": "question"
     },
     {
-     "en": "why",
-     "vi": "tại sao",
-     "role": "question"
-    },
-    {
-     "en": "the printer",
-     "vi": "máy in",
-     "role": "subject"
-    },
-    {
-     "en": "is making",
-     "vi": "đang phát ra",
-     "role": "verb"
-    },
-    {
-     "en": "that noise",
-     "vi": "tiếng ồn đó",
+     "en": "why the printer is making that noise",
+     "vi": "tại sao máy in đang phát ra tiếng ồn đó",
      "role": "object"
     }
    ],
@@ -462,11 +432,6 @@
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "we are having",
      "vi": "chúng tôi đang ăn",
      "role": "verb"
@@ -498,7 +463,7 @@
   },
   {
    "en": "My dad believes exercise helps, so he is walking to work today.",
-   "vi": "Bố tôi tin rằng tập thể dục có ích, nên hôm nay ông ấy đang đi bộ đi làm.",
+   "vi": "Bố tôi tin rằng tập thể dục có ích, nên hôm nay ông đang đi bộ đến chỗ làm.",
    "accepted": [
     "My dad believes exercise helps, so he's walking to work today.",
     "My father believes exercise helps, so he is walking to work today.",
@@ -569,13 +534,8 @@
      "role": "verb"
     },
     {
-     "en": "so",
-     "vi": "nên",
-     "role": "connector"
-    },
-    {
      "en": "he is walking to work",
-     "vi": "ông ấy đang đi bộ đi làm",
+     "vi": "ông ấy đang đi bộ đến chỗ làm",
      "role": "verb"
     },
     {
@@ -662,11 +622,6 @@
      "en": "the answer",
      "vi": "câu trả lời",
      "role": "object"
-    },
-    {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
     },
     {
      "en": "I am waiting for",
@@ -758,11 +713,6 @@
      "role": "object"
     },
     {
-     "en": "when",
-     "vi": "trong khi",
-     "role": "connector"
-    },
-    {
      "en": "you do not like",
      "vi": "bạn không thích",
      "role": "verb"
@@ -788,15 +738,12 @@
    "note": "'Do not like' chỉ trạng thái không thích; 'are buying' hỏi về hành động mua đang diễn ra."
   },
   {
-   "en": "She usually teaches adults, but today she is helping children who need support.",
-   "vi": "Cô ấy thường dạy người lớn, nhưng hôm nay cô ấy đang giúp những trẻ em cần hỗ trợ.",
+   "en": "She teaches adults every Friday, but today she is teaching her daughter.",
+   "vi": "Cô ấy dạy người lớn vào mỗi thứ Sáu, nhưng hôm nay cô ấy đang dạy con gái mình.",
    "accepted": [
-    "She usually teaches adults, but today she's helping children who need support.",
-    "She usually teaches adults, but today she is helping children who need help.",
-    "She usually teaches adults, but today she's helping children who need help.",
-    "She usually teaches adults, but today she is helping kids who need support.",
-    "She usually teaches adults, but today she's helping kids who need support.",
-    "She normally teaches adults, but today she is helping children who need support."
+    "She teaches adults every Friday, but today she's teaching her daughter.",
+    "She teaches adults on Fridays, but today she is teaching her daughter.",
+    "She teaches adults on Fridays, but today she's teaching her daughter."
    ],
    "tokens": [
     [
@@ -804,15 +751,19 @@
      "pronoun"
     ],
     [
-     "usually",
-     "adverb"
-    ],
-    [
      "teaches",
      "verb"
     ],
     [
      "adults",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "Friday",
      "noun"
     ],
     [
@@ -832,51 +783,38 @@
      "auxiliary"
     ],
     [
-     "helping",
+     "teaching",
      "verb"
     ],
     [
-     "children",
-     "noun"
+     "her",
+     "determiner"
     ],
     [
-     "who",
-     "pronoun"
-    ],
-    [
-     "need",
-     "verb"
-    ],
-    [
-     "support",
+     "daughter",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "She usually teaches adults",
-     "vi": "cô ấy thường dạy người lớn",
+     "en": "She teaches adults",
+     "vi": "cô ấy dạy người lớn",
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
-     "en": "today",
-     "vi": "hôm nay",
+     "en": "every Friday",
+     "vi": "vào mỗi thứ Sáu",
      "role": "adverbial"
     },
     {
-     "en": "she is helping",
-     "vi": "cô ấy đang giúp",
-     "role": "verb"
+     "en": "but today",
+     "vi": "nhưng hôm nay",
+     "role": "adverbial"
     },
     {
-     "en": "children who need support",
-     "vi": "những trẻ em cần hỗ trợ",
-     "role": "object"
+     "en": "she is teaching her daughter",
+     "vi": "cô ấy đang dạy con gái mình",
+     "role": "verb"
     }
    ],
    "words": [
@@ -884,25 +822,20 @@
      "en": "adult",
      "vi": "người lớn",
      "pos": "noun"
-    },
-    {
-     "en": "support",
-     "vi": "sự hỗ trợ",
-     "pos": "noun"
     }
    ],
-   "note": "'Usually teaches' là thói quen; 'is helping' nói việc hôm nay; 'need' diễn tả nhu cầu."
+   "note": "Teaches nói về thói quen vào thứ Sáu, còn is teaching nói về việc cô ấy đang làm hôm nay."
   },
   {
-   "en": "We need more space, so we are looking for a bigger flat.",
-   "vi": "Chúng tôi cần thêm không gian nên chúng tôi đang tìm một căn hộ lớn hơn.",
+   "en": "We need eggs, so we are checking the fridge.",
+   "vi": "Chúng tôi cần trứng nên đang kiểm tra tủ lạnh.",
    "accepted": [
-    "We need more space, so we're looking for a bigger flat.",
-    "We need more space, so we are looking for a bigger apartment.",
-    "We need more space, so we're looking for a bigger apartment.",
-    "We need more space, so we are looking for a larger flat.",
-    "We need more space, so we're looking for a larger flat.",
-    "We need more room, so we are looking for a bigger flat."
+    "We need eggs, so we're checking the fridge.",
+    "We need eggs, so we are checking the refrigerator.",
+    "We need eggs, so we're checking the refrigerator.",
+    "We need some eggs, so we're checking the fridge.",
+    "We need some eggs, so we are checking the fridge.",
+    "We need some eggs, so we're checking the refrigerator."
    ],
    "tokens": [
     [
@@ -914,11 +847,7 @@
      "verb"
     ],
     [
-     "more",
-     "determiner"
-    ],
-    [
-     "space",
+     "eggs",
      "noun"
     ],
     [
@@ -934,35 +863,22 @@
      "auxiliary"
     ],
     [
-     "looking",
+     "checking",
      "verb"
     ],
     [
-     "for",
-     "preposition"
-    ],
-    [
-     "a",
+     "the",
      "determiner"
     ],
     [
-     "bigger",
-     "adjective"
-    ],
-    [
-     "flat",
+     "fridge",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "We",
-     "vi": "chúng tôi",
-     "role": "subject"
-    },
-    {
-     "en": "need more space",
-     "vi": "cần thêm không gian",
+     "en": "We need eggs",
+     "vi": "chúng tôi cần trứng",
      "role": "verb"
     },
     {
@@ -971,29 +887,19 @@
      "role": "connector"
     },
     {
-     "en": "we are looking for",
-     "vi": "chúng tôi đang tìm",
+     "en": "we are checking the fridge",
+     "vi": "chúng tôi đang kiểm tra tủ lạnh",
      "role": "verb"
-    },
-    {
-     "en": "a bigger flat",
-     "vi": "một căn hộ lớn hơn",
-     "role": "object"
     }
    ],
    "words": [
     {
-     "en": "look for",
-     "vi": "tìm kiếm",
-     "pos": "verb"
-    },
-    {
-     "en": "flat",
-     "vi": "căn hộ",
+     "en": "fridge",
+     "vi": "tủ lạnh",
      "pos": "noun"
     }
    ],
-   "note": "'Need' chỉ nhu cầu nên dùng hiện tại đơn; 'are looking for' nói việc tìm nhà đang diễn ra."
+   "note": "Need diễn tả trạng thái, còn are checking diễn tả việc đang làm lúc nói."
   },
   {
    "en": "I want to sleep, but the children are playing loudly.",
@@ -1055,11 +961,6 @@
      "en": "want to sleep",
      "vi": "muốn ngủ",
      "role": "verb"
-    },
-    {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
     },
     {
      "en": "the children",
@@ -1131,29 +1032,14 @@
    ],
    "chunks": [
     {
-     "en": "Are you saving",
-     "vi": "bạn đang tiết kiệm à",
+     "en": "Are you saving money",
+     "vi": "bạn đang tiết kiệm tiền à",
      "role": "question"
     },
     {
-     "en": "money",
-     "vi": "tiền",
-     "role": "object"
-    },
-    {
-     "en": "because",
-     "vi": "vì",
-     "role": "connector"
-    },
-    {
-     "en": "you want",
-     "vi": "bạn muốn có",
-     "role": "verb"
-    },
-    {
-     "en": "a new laptop",
-     "vi": "một chiếc máy tính xách tay mới",
-     "role": "object"
+     "en": "because you want a new laptop",
+     "vi": "vì bạn muốn có máy tính xách tay mới",
+     "role": "adverbial"
     }
    ],
    "words": [
@@ -1243,11 +1129,6 @@
      "role": "verb"
     },
     {
-     "en": "but",
-     "vi": "nhưng",
-     "role": "connector"
-    },
-    {
      "en": "he is studying",
      "vi": "anh ấy đang học",
      "role": "verb"
@@ -1323,14 +1204,9 @@
    ],
    "chunks": [
     {
-     "en": "I do not believe",
-     "vi": "tôi không tin lời",
+     "en": "I do not believe him",
+     "vi": "tôi không tin lời anh ấy",
      "role": "verb"
-    },
-    {
-     "en": "him",
-     "vi": "anh ấy",
-     "role": "object"
     },
     {
      "en": "so",
@@ -1424,13 +1300,8 @@
    ],
    "chunks": [
     {
-     "en": "He",
-     "vi": "cậu ấy",
-     "role": "subject"
-    },
-    {
-     "en": "usually watches cartoons",
-     "vi": "thường xem phim hoạt hình",
+     "en": "He usually watches cartoons",
+     "vi": "cậu ấy thường xem phim hoạt hình",
      "role": "verb"
     },
     {
@@ -1514,14 +1385,9 @@
    ],
    "chunks": [
     {
-     "en": "I do not like",
-     "vi": "tôi không thích",
+     "en": "I do not like crowds",
+     "vi": "tôi không thích đám đông",
      "role": "verb"
-    },
-    {
-     "en": "crowds",
-     "vi": "đám đông",
-     "role": "object"
     },
     {
      "en": "so",
@@ -1618,11 +1484,6 @@
      "en": "We like quiet places",
      "vi": "chúng tôi thích những nơi yên tĩnh",
      "role": "verb"
-    },
-    {
-     "en": "so",
-     "vi": "nên",
-     "role": "connector"
     },
     {
      "en": "we are staying",
@@ -1803,13 +1664,8 @@
    ],
    "chunks": [
     {
-     "en": "I",
-     "vi": "tôi",
-     "role": "subject"
-    },
-    {
-     "en": "want some fresh air",
-     "vi": "muốn có chút không khí trong lành",
+     "en": "I want some fresh air",
+     "vi": "tôi muốn có chút không khí trong lành",
      "role": "verb"
     },
     {
@@ -1911,14 +1767,9 @@
      "role": "connector"
     },
     {
-     "en": "they are not following",
-     "vi": "họ hiện không làm theo",
+     "en": "they are not following them",
+     "vi": "họ không làm theo các quy tắc đó",
      "role": "verb"
-    },
-    {
-     "en": "them",
-     "vi": "các quy tắc đó",
-     "role": "object"
     },
     {
      "en": "now",

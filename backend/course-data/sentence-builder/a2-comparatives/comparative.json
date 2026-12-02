@@ -1,13 +1,17 @@
 {
  "point": "a2-comparatives",
  "lesson": "comparative",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "My sister is taller than me.",
    "vi": "Chị gái tôi cao hơn tôi.",
-   "accepted": [],
+   "accepted": [
+    "My sister is taller than I am.",
+    "My sister's taller than I am.",
+    "My sister's taller than me."
+   ],
    "tokens": [
     [
      "My",
@@ -58,7 +62,9 @@
   {
    "en": "This box is bigger than that one.",
    "vi": "Cái hộp này lớn hơn cái hộp kia.",
-   "accepted": [],
+   "accepted": [
+    "This box's bigger than that one."
+   ],
    "tokens": [
     [
      "This",
@@ -96,14 +102,14 @@
      "role": "subject"
     },
     {
-     "en": "is bigger than",
+     "en": "is bigger",
      "vi": "lớn hơn",
      "role": "complement"
     },
     {
-     "en": "that one",
-     "vi": "cái hộp kia",
-     "role": "object"
+     "en": "than that one",
+     "vi": "so với cái hộp kia",
+     "role": "complement"
     }
    ],
    "words": [
@@ -113,12 +119,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Tính từ ngắn kết thúc bằng phụ âm sau nguyên âm đơn gấp đôi phụ âm rồi thêm -er."
+   "note": "Big gấp đôi g trước khi thêm -er thành bigger, rồi dùng than để nêu vật được đem ra so sánh."
   },
   {
    "en": "Today's homework is easier than yesterday's.",
    "vi": "Bài tập về nhà hôm nay dễ hơn bài tập hôm qua.",
-   "accepted": [],
+   "accepted": [
+    "Today's homework's easier than yesterday's."
+   ],
    "tokens": [
     [
      "Today's",
@@ -152,14 +160,14 @@
      "role": "subject"
     },
     {
-     "en": "is easier than",
+     "en": "is easier",
      "vi": "dễ hơn",
      "role": "complement"
     },
     {
-     "en": "yesterday's",
-     "vi": "bài tập hôm qua",
-     "role": "object"
+     "en": "than yesterday's",
+     "vi": "so với bài tập hôm qua",
+     "role": "complement"
     }
    ],
    "words": [
@@ -169,12 +177,14 @@
      "pos": "noun"
     }
    ],
-   "note": "Tính từ kết thúc bằng phụ âm y đổi y thành i rồi thêm -er: easy thành easier."
+   "note": "Easy kết thúc bằng phụ âm và y, nên đổi y thành i rồi thêm -er để tạo easier."
   },
   {
    "en": "The train is faster than the bus.",
    "vi": "Tàu hỏa chạy nhanh hơn xe buýt.",
-   "accepted": [],
+   "accepted": [
+    "The train's faster than the bus."
+   ],
    "tokens": [
     [
      "The",
@@ -212,14 +222,14 @@
      "role": "subject"
     },
     {
-     "en": "is faster than",
-     "vi": "nhanh hơn",
+     "en": "is faster",
+     "vi": "chạy nhanh hơn",
      "role": "complement"
     },
     {
-     "en": "the bus",
-     "vi": "xe buýt",
-     "role": "object"
+     "en": "than the bus",
+     "vi": "so với xe buýt",
+     "role": "complement"
     }
    ],
    "words": [
@@ -234,7 +244,10 @@
   {
    "en": "Our new apartment is more comfortable than the old one.",
    "vi": "Căn hộ mới của chúng tôi thoải mái hơn căn hộ cũ.",
-   "accepted": [],
+   "accepted": [
+    "Our new flat is more comfortable than the old one.",
+    "Our new apartment's more comfortable than the old one."
+   ],
    "tokens": [
     [
      "Our",
@@ -284,14 +297,14 @@
      "role": "subject"
     },
     {
-     "en": "is more comfortable than",
+     "en": "is more comfortable",
      "vi": "thoải mái hơn",
      "role": "complement"
     },
     {
-     "en": "the old one",
-     "vi": "căn hộ cũ",
-     "role": "object"
+     "en": "than the old one",
+     "vi": "so với căn hộ cũ",
+     "role": "complement"
     }
    ],
    "words": [
@@ -310,12 +323,16 @@
   },
   {
    "en": "Cooking at home is more expensive than I expected.",
-   "vi": "Nấu ăn ở nhà tốn kém hơn tôi đã dự đoán.",
-   "accepted": [],
+   "vi": "Nấu ăn ở nhà tốn kém hơn tôi tưởng.",
+   "accepted": [
+    "Cooking at home is more expensive than I thought.",
+    "Cooking at home's more expensive than I expected.",
+    "Cooking at home's more expensive than I thought."
+   ],
    "tokens": [
     [
      "Cooking",
-     "noun"
+     "verb"
     ],
     [
      "at",
@@ -357,21 +374,21 @@
      "role": "subject"
     },
     {
-     "en": "is more expensive than",
+     "en": "is more expensive",
      "vi": "tốn kém hơn",
      "role": "complement"
     },
     {
-     "en": "I expected",
-     "vi": "tôi đã dự đoán",
-     "role": "object"
+     "en": "than I expected",
+     "vi": "so với tôi tưởng",
+     "role": "complement"
     }
    ],
    "words": [
     {
-     "en": "cooking",
-     "vi": "việc nấu ăn",
-     "pos": "noun"
+     "en": "cook",
+     "vi": "nấu ăn",
+     "pos": "verb"
     },
     {
      "en": "expensive",
@@ -384,7 +401,9 @@
   {
    "en": "This medicine is more effective than the old one.",
    "vi": "Loại thuốc này có hiệu quả cao hơn loại thuốc cũ.",
-   "accepted": [],
+   "accepted": [
+    "This medicine's more effective than the old one."
+   ],
    "tokens": [
     [
      "This",
@@ -430,14 +449,14 @@
      "role": "subject"
     },
     {
-     "en": "is more effective than",
+     "en": "is more effective",
      "vi": "có hiệu quả cao hơn",
      "role": "complement"
     },
     {
-     "en": "the old one",
-     "vi": "loại thuốc cũ",
-     "role": "object"
+     "en": "than the old one",
+     "vi": "so với loại thuốc cũ",
+     "role": "complement"
     }
    ],
    "words": [
@@ -491,18 +510,18 @@
    "chunks": [
     {
      "en": "Is this computer",
-     "vi": "máy tính này có phải",
+     "vi": "máy tính này có",
      "role": "question"
     },
     {
-     "en": "more powerful than",
+     "en": "more powerful",
      "vi": "mạnh hơn",
      "role": "complement"
     },
     {
-     "en": "yours",
-     "vi": "máy tính của bạn",
-     "role": "object"
+     "en": "than yours",
+     "vi": "so với máy tính của bạn",
+     "role": "complement"
     }
    ],
    "words": [
@@ -513,7 +532,7 @@
     },
     {
      "en": "powerful",
-     "vi": "mạnh mẽ",
+     "vi": "mạnh, có hiệu năng cao",
      "pos": "adjective"
     }
    ],
@@ -522,7 +541,10 @@
   {
    "en": "The weather is better today than yesterday.",
    "vi": "Thời tiết hôm nay tốt hơn hôm qua.",
-   "accepted": [],
+   "accepted": [
+    "The weather today is better than yesterday.",
+    "The weather's better today than yesterday."
+   ],
    "tokens": [
     [
      "The",
@@ -565,9 +587,14 @@
      "role": "complement"
     },
     {
-     "en": "today than yesterday",
-     "vi": "hôm nay so với hôm qua",
+     "en": "today",
+     "vi": "hôm nay",
      "role": "adverbial"
+    },
+    {
+     "en": "than yesterday",
+     "vi": "so với hôm qua",
+     "role": "complement"
     }
    ],
    "words": [
@@ -580,9 +607,14 @@
    "note": "Good là tính từ bất quy tắc, có dạng so sánh hơn là better."
   },
   {
-   "en": "My headache feels worse after lunch.",
-   "vi": "Cơn đau đầu của tôi cảm thấy nặng hơn sau bữa trưa.",
-   "accepted": [],
+   "en": "My headache is worse after lunch.",
+   "vi": "Sau bữa trưa, tôi đau đầu nặng hơn.",
+   "accepted": [
+    "My headache gets worse after lunch.",
+    "After lunch, my headache is worse.",
+    "My headache's worse after lunch.",
+    "After lunch, my headache's worse."
+   ],
    "tokens": [
     [
      "My",
@@ -593,7 +625,7 @@
      "noun"
     ],
     [
-     "feels",
+     "is",
      "verb"
     ],
     [
@@ -616,9 +648,9 @@
      "role": "subject"
     },
     {
-     "en": "feels worse",
-     "vi": "cảm thấy nặng hơn",
-     "role": "verb"
+     "en": "is worse",
+     "vi": "nặng hơn",
+     "role": "complement"
     },
     {
      "en": "after lunch",
@@ -629,7 +661,7 @@
    "words": [
     {
      "en": "headache",
-     "vi": "đau đầu",
+     "vi": "cơn đau đầu",
      "pos": "noun"
     }
    ],
@@ -637,8 +669,12 @@
   },
   {
    "en": "The airport is farther from here than the station.",
-   "vi": "Sân bay xa hơn ga tàu so với vị trí ở đây.",
-   "accepted": [],
+   "vi": "Từ đây, sân bay xa hơn nhà ga.",
+   "accepted": [
+    "The airport is further from here than the station.",
+    "The airport's farther from here than the station.",
+    "The airport's further from here than the station."
+   ],
    "tokens": [
     [
      "The",
@@ -685,7 +721,7 @@
     },
     {
      "en": "is farther from here",
-     "vi": "xa hơn so với ở đây",
+     "vi": "ở xa hơn tính từ đây",
      "role": "complement"
     },
     {
@@ -711,7 +747,9 @@
   {
    "en": "This laptop is much lighter than my old one.",
    "vi": "Chiếc máy tính xách tay này nhẹ hơn chiếc cũ của tôi rất nhiều.",
-   "accepted": [],
+   "accepted": [
+    "This laptop's much lighter than my old one."
+   ],
    "tokens": [
     [
      "This",
@@ -757,14 +795,14 @@
      "role": "subject"
     },
     {
-     "en": "is much lighter than",
+     "en": "is much lighter",
      "vi": "nhẹ hơn rất nhiều",
      "role": "complement"
     },
     {
-     "en": "my old one",
-     "vi": "chiếc cũ của tôi",
-     "role": "object"
+     "en": "than my old one",
+     "vi": "so với chiếc cũ của tôi",
+     "role": "complement"
     }
    ],
    "words": [
@@ -778,8 +816,12 @@
   },
   {
    "en": "A short walk is a bit healthier than driving.",
-   "vi": "Đi bộ một đoạn ngắn lành mạnh hơn lái xe một chút.",
-   "accepted": [],
+   "vi": "Đi bộ một đoạn ngắn tốt cho sức khỏe hơn lái xe một chút.",
+   "accepted": [
+    "A short walk is a little healthier than driving.",
+    "A short walk's a bit healthier than driving.",
+    "A short walk's a little healthier than driving."
+   ],
    "tokens": [
     [
      "A",
@@ -815,7 +857,7 @@
     ],
     [
      "driving",
-     "noun"
+     "verb"
     ]
    ],
    "chunks": [
@@ -826,7 +868,7 @@
     },
     {
      "en": "is a bit healthier",
-     "vi": "lành mạnh hơn một chút",
+     "vi": "tốt cho sức khỏe hơn một chút",
      "role": "complement"
     },
     {
@@ -837,26 +879,30 @@
    ],
    "words": [
     {
-     "en": "healthier",
-     "vi": "lành mạnh hơn",
+     "en": "healthy",
+     "vi": "tốt cho sức khỏe",
      "pos": "adjective"
     },
     {
-     "en": "driving",
-     "vi": "việc lái xe",
-     "pos": "noun"
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
     }
    ],
    "note": "A bit đứng trước tính từ so sánh hơn để diễn tả sự khác biệt nhỏ."
   },
   {
-   "en": "Does your new job pay better than your last one?",
-   "vi": "Công việc mới của bạn có trả lương tốt hơn công việc trước không?",
-   "accepted": [],
+   "en": "Is your new job better than your last one?",
+   "vi": "Công việc mới của bạn có tốt hơn công việc trước không?",
+   "accepted": [
+    "Is your new job better than your previous job?",
+    "Is your new job better than your last job?",
+    "Is your new job better than your previous one?"
+   ],
    "tokens": [
     [
-     "Does",
-     "auxiliary"
+     "Is",
+     "verb"
     ],
     [
      "your",
@@ -869,10 +915,6 @@
     [
      "job",
      "noun"
-    ],
-    [
-     "pay",
-     "verb"
     ],
     [
      "better",
@@ -897,19 +939,14 @@
    ],
    "chunks": [
     {
-     "en": "Does your new job",
+     "en": "Is your new job",
      "vi": "công việc mới của bạn có",
      "role": "question"
     },
     {
-     "en": "pay better than",
-     "vi": "trả lương tốt hơn",
-     "role": "verb"
-    },
-    {
-     "en": "your last one",
-     "vi": "công việc trước của bạn",
-     "role": "object"
+     "en": "better than your last one",
+     "vi": "tốt hơn công việc trước của bạn",
+     "role": "complement"
     }
    ],
    "words": [
@@ -917,87 +954,87 @@
      "en": "job",
      "vi": "công việc",
      "pos": "noun"
-    },
-    {
-     "en": "pay",
-     "vi": "trả lương",
-     "pos": "verb"
     }
    ],
-   "note": "Better là dạng so sánh hơn bất quy tắc của good và được dùng sau động từ pay."
+   "note": "Good có dạng so sánh hơn bất quy tắc là better, theo sau là than và đối tượng được so sánh."
   },
   {
-   "en": "My grandfather walks slower than he did last year.",
-   "vi": "Ông tôi đi bộ chậm hơn so với năm ngoái.",
-   "accepted": [],
+   "en": "The kitchen is warmer than the living room.",
+   "vi": "Nhà bếp ấm hơn phòng khách.",
+   "accepted": [
+    "The kitchen's warmer than the living room."
+   ],
    "tokens": [
     [
-     "My",
+     "The",
      "determiner"
     ],
     [
-     "grandfather",
+     "kitchen",
      "noun"
     ],
     [
-     "walks",
+     "is",
      "verb"
     ],
     [
-     "slower",
-     "adverb"
+     "warmer",
+     "adjective"
     ],
     [
      "than",
      "conjunction"
     ],
     [
-     "he",
-     "pronoun"
+     "the",
+     "determiner"
     ],
     [
-     "did",
-     "auxiliary"
+     "living",
+     "noun"
     ],
     [
-     "last",
-     "adjective"
-    ],
-    [
-     "year",
+     "room",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "My grandfather",
-     "vi": "ông tôi",
+     "en": "The kitchen",
+     "vi": "nhà bếp",
      "role": "subject"
     },
     {
-     "en": "walks slower",
-     "vi": "đi bộ chậm hơn",
-     "role": "verb"
+     "en": "is warmer",
+     "vi": "ấm hơn",
+     "role": "complement"
     },
     {
-     "en": "than he did last year",
-     "vi": "so với năm ngoái",
-     "role": "adverbial"
+     "en": "than the living room",
+     "vi": "so với phòng khách",
+     "role": "complement"
     }
    ],
    "words": [
     {
-     "en": "grandfather",
-     "vi": "ông",
+     "en": "warm",
+     "vi": "ấm",
+     "pos": "adjective"
+    },
+    {
+     "en": "living room",
+     "vi": "phòng khách",
      "pos": "noun"
     }
    ],
-   "note": "Trạng từ ngắn slow có thể thêm -er thành slower để so sánh cách thực hiện hành động."
+   "note": "Warm thêm -er thành warmer, rồi dùng than để so sánh độ ấm của hai phòng."
   },
   {
    "en": "The new library is quieter than our classroom.",
    "vi": "Thư viện mới yên tĩnh hơn lớp học của chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "The new library's quieter than our classroom."
+   ],
    "tokens": [
     [
      "The",
@@ -1039,14 +1076,14 @@
      "role": "subject"
     },
     {
-     "en": "is quieter than",
+     "en": "is quieter",
      "vi": "yên tĩnh hơn",
      "role": "complement"
     },
     {
-     "en": "our classroom",
-     "vi": "lớp học của chúng tôi",
-     "role": "object"
+     "en": "than our classroom",
+     "vi": "so với lớp học của chúng tôi",
+     "role": "complement"
     }
    ],
    "words": [
@@ -1056,21 +1093,24 @@
      "pos": "noun"
     },
     {
-     "en": "quieter",
-     "vi": "yên tĩnh hơn",
+     "en": "quiet",
+     "vi": "yên tĩnh",
      "pos": "adjective"
     }
    ],
-   "note": "Tính từ ngắn quiet thêm -er thành quieter và kết hợp với than."
+   "note": "Quiet dùng đuôi -er trong quieter than để so sánh mức độ yên tĩnh."
   },
   {
    "en": "Taking a taxi is more convenient than waiting for a bus.",
    "vi": "Đi taxi thuận tiện hơn chờ xe buýt.",
-   "accepted": [],
+   "accepted": [
+    "Taking a cab is more convenient than waiting for a bus.",
+    "Taking a taxi's more convenient than waiting for a bus."
+   ],
    "tokens": [
     [
      "Taking",
-     "noun"
+     "verb"
     ],
     [
      "a",
@@ -1098,7 +1138,7 @@
     ],
     [
      "waiting",
-     "noun"
+     "verb"
     ],
     [
      "for",
@@ -1120,14 +1160,14 @@
      "role": "subject"
     },
     {
-     "en": "is more convenient than",
+     "en": "is more convenient",
      "vi": "thuận tiện hơn",
      "role": "complement"
     },
     {
-     "en": "waiting for a bus",
-     "vi": "việc chờ xe buýt",
-     "role": "object"
+     "en": "than waiting for a bus",
+     "vi": "so với việc chờ xe buýt",
+     "role": "complement"
     }
    ],
    "words": [
@@ -1147,7 +1187,11 @@
   {
    "en": "This road is a bit wider than the one near school.",
    "vi": "Con đường này rộng hơn con đường gần trường học một chút.",
-   "accepted": [],
+   "accepted": [
+    "This road is a little wider than the one near school.",
+    "This road's a bit wider than the one near school.",
+    "This road's a little wider than the one near school."
+   ],
    "tokens": [
     [
      "This",
@@ -1201,14 +1245,14 @@
      "role": "subject"
     },
     {
-     "en": "is a bit wider than",
+     "en": "is a bit wider",
      "vi": "rộng hơn một chút",
      "role": "complement"
     },
     {
-     "en": "the one near school",
-     "vi": "con đường gần trường học",
-     "role": "object"
+     "en": "than the one near school",
+     "vi": "so với con đường gần trường",
+     "role": "complement"
     }
    ],
    "words": [
@@ -1218,8 +1262,8 @@
      "pos": "noun"
     },
     {
-     "en": "wider",
-     "vi": "rộng hơn",
+     "en": "wide",
+     "vi": "rộng",
      "pos": "adjective"
     }
    ],
@@ -1228,7 +1272,11 @@
   {
    "en": "Why is learning English easier with a friend?",
    "vi": "Tại sao việc học tiếng Anh lại dễ hơn khi có một người bạn?",
-   "accepted": [],
+   "accepted": [
+    "Why is it easier to learn English with a friend?",
+    "Why's learning English easier with a friend?",
+    "Why's it easier to learn English with a friend?"
+   ],
    "tokens": [
     [
      "Why",
@@ -1240,7 +1288,7 @@
     ],
     [
      "learning",
-     "noun"
+     "verb"
     ],
     [
      "English",
@@ -1282,29 +1330,28 @@
    ],
    "words": [
     {
-     "en": "learning",
-     "vi": "việc học",
-     "pos": "noun"
+     "en": "easy",
+     "vi": "dễ",
+     "pos": "adjective"
     }
    ],
    "note": "Easy đổi y thành i rồi thêm -er thành easier; câu hỏi bắt đầu bằng Why."
   },
   {
-   "en": "The food here tastes worse than it looks.",
-   "vi": "Đồ ăn ở đây có vị tệ hơn vẻ ngoài của nó.",
-   "accepted": [],
+   "en": "The soup tastes worse today than it did yesterday.",
+   "vi": "Món súp hôm nay có vị tệ hơn hôm qua.",
+   "accepted": [
+    "The soup tastes worse today than yesterday.",
+    "Today's soup tastes worse than yesterday's."
+   ],
    "tokens": [
     [
      "The",
      "determiner"
     ],
     [
-     "food",
+     "soup",
      "noun"
-    ],
-    [
-     "here",
-     "adverb"
     ],
     [
      "tastes",
@@ -1315,6 +1362,10 @@
      "adjective"
     ],
     [
+     "today",
+     "adverb"
+    ],
+    [
      "than",
      "conjunction"
     ],
@@ -1323,45 +1374,51 @@
      "pronoun"
     ],
     [
-     "looks",
-     "verb"
+     "did",
+     "auxiliary"
+    ],
+    [
+     "yesterday",
+     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "The food here",
-     "vi": "đồ ăn ở đây",
+     "en": "The soup",
+     "vi": "món súp",
      "role": "subject"
     },
     {
      "en": "tastes worse",
      "vi": "có vị tệ hơn",
-     "role": "verb"
+     "role": "complement"
     },
     {
-     "en": "than it looks",
-     "vi": "so với vẻ ngoài của nó",
-     "role": "connector"
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "than it did yesterday",
+     "vi": "so với hôm qua",
+     "role": "complement"
     }
    ],
    "words": [
-    {
-     "en": "food",
-     "vi": "đồ ăn",
-     "pos": "noun"
-    },
     {
      "en": "taste",
      "vi": "có vị",
      "pos": "verb"
     }
    ],
-   "note": "Worse là dạng so sánh hơn bất quy tắc của bad và được dùng để so sánh hai trải nghiệm."
+   "note": "Worse là dạng so sánh hơn bất quy tắc của bad, theo sau là than để so sánh với hôm qua."
   },
   {
    "en": "My new phone is much more useful than my old one.",
    "vi": "Điện thoại mới của tôi hữu ích hơn điện thoại cũ rất nhiều.",
-   "accepted": [],
+   "accepted": [
+    "My new phone's much more useful than my old one."
+   ],
    "tokens": [
     [
      "My",
@@ -1415,14 +1472,14 @@
      "role": "subject"
     },
     {
-     "en": "is much more useful than",
+     "en": "is much more useful",
      "vi": "hữu ích hơn rất nhiều",
      "role": "complement"
     },
     {
-     "en": "my old one",
-     "vi": "điện thoại cũ của tôi",
-     "role": "object"
+     "en": "than my old one",
+     "vi": "so với điện thoại cũ của tôi",
+     "role": "complement"
     }
    ],
    "words": [
@@ -1442,7 +1499,13 @@
   {
    "en": "The mountain is farther away than we thought.",
    "vi": "Ngọn núi ở xa hơn so với chúng tôi đã nghĩ.",
-   "accepted": [],
+   "accepted": [
+    "The mountain is further away than we thought.",
+    "The mountain is farther away than we expected.",
+    "The mountain's farther away than we thought.",
+    "The mountain's further away than we thought.",
+    "The mountain's farther away than we expected."
+   ],
    "tokens": [
     [
      "The",
@@ -1491,7 +1554,7 @@
     {
      "en": "than we thought",
      "vi": "so với chúng tôi đã nghĩ",
-     "role": "adverbial"
+     "role": "complement"
     }
    ],
    "words": [
@@ -1501,8 +1564,8 @@
      "pos": "noun"
     },
     {
-     "en": "farther",
-     "vi": "xa hơn",
+     "en": "far",
+     "vi": "xa",
      "pos": "adjective"
     }
    ],

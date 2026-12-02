@@ -1,8 +1,8 @@
 {
  "point": "b2-modal-deduction",
  "lesson": "present",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "The lights are on, so Maya must be waiting inside.",
@@ -89,7 +89,10 @@
   {
    "en": "Omar might be stuck in traffic because the roads are unusually busy.",
    "vi": "Omar có thể đang bị kẹt xe vì đường sá đông bất thường.",
-   "accepted": [],
+   "accepted": [
+    "Omar may be stuck in traffic because the roads are unusually busy.",
+    "Omar could be stuck in traffic because the roads are unusually busy."
+   ],
    "tokens": [
     [
      "Omar",
@@ -174,7 +177,9 @@
   {
    "en": "That can't be Tom; he's currently studying in Hanoi.",
    "vi": "Người đó không thể là Tom được; hiện tại cậu ấy đang học ở Hà Nội.",
-   "accepted": [],
+   "accepted": [
+    "That cannot be Tom; he's currently studying in Hanoi."
+   ],
    "tokens": [
     [
      "That",
@@ -194,7 +199,7 @@
     ],
     [
      "he's",
-     "pronoun"
+     "auxiliary"
     ],
     [
      "currently",
@@ -246,7 +251,7 @@
   },
   {
    "en": "Nina must know the answer because she helped write the report.",
-   "vi": "Nina chắc chắn biết câu trả lời vì cô ấy đã giúp viết báo cáo.",
+   "vi": "Nina chắc hẳn biết câu trả lời vì cô ấy đã giúp viết báo cáo.",
    "accepted": [],
    "tokens": [
     [
@@ -409,7 +414,9 @@
   {
    "en": "Could the train be running late again?",
    "vi": "Có khả năng chuyến tàu lại đang bị trễ không?",
-   "accepted": [],
+   "accepted": [
+    "Might the train be running late again?"
+   ],
    "tokens": [
     [
      "Could",
@@ -472,17 +479,20 @@
    "note": "Could + chủ ngữ + be + V-ing dùng để hỏi về khả năng một hành động đang diễn ra."
   },
   {
-   "en": "Might Dad be using the car this afternoon?",
-   "vi": "Liệu bố có thể đang sử dụng chiếc ô tô vào chiều nay không?",
-   "accepted": [],
+   "en": "Dad might be using the car right now; neither car key is here.",
+   "vi": "Có thể bố đang dùng xe ngay lúc này. Cả hai chìa khóa xe đều không có ở đây.",
+   "accepted": [
+    "Dad may be using the car right now; neither car key is here.",
+    "Dad could be using the car right now; neither car key is here."
+   ],
    "tokens": [
-    [
-     "Might",
-     "modal"
-    ],
     [
      "Dad",
      "noun"
+    ],
+    [
+     "might",
+     "modal"
     ],
     [
      "be",
@@ -501,49 +511,66 @@
      "noun"
     ],
     [
-     "this",
+     "right",
+     "adverb"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "neither",
      "determiner"
     ],
     [
-     "afternoon",
+     "car",
      "noun"
+    ],
+    [
+     "key",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "here",
+     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Might Dad",
-     "vi": "Liệu bố có thể",
-     "role": "question"
+     "en": "Dad",
+     "vi": "bố",
+     "role": "subject"
     },
     {
-     "en": "be using the car",
-     "vi": "đang sử dụng chiếc ô tô",
+     "en": "might be using the car right now",
+     "vi": "có thể đang dùng xe ngay lúc này",
      "role": "verb"
     },
     {
-     "en": "this afternoon",
-     "vi": "vào chiều nay",
-     "role": "adverbial"
+     "en": "neither car key is here",
+     "vi": "cả hai chìa khóa xe đều không có ở đây",
+     "role": "complement"
     }
    ],
    "words": [
     {
-     "en": "use",
-     "vi": "sử dụng",
-     "pos": "verb"
-    },
-    {
-     "en": "afternoon",
-     "vi": "buổi chiều",
+     "en": "car key",
+     "vi": "chìa khóa ô tô",
      "pos": "noun"
     }
    ],
-   "note": "Might + chủ ngữ + be + V-ing đặt câu hỏi về một khả năng đang xảy ra ở hiện tại."
+   "note": "Might be + V-ing diễn tả một khả năng đang xảy ra ngay lúc nói."
   },
   {
    "en": "This email can't be genuine; the sender's address looks suspicious.",
    "vi": "Email này không thể là thật được; địa chỉ người gửi trông đáng ngờ.",
-   "accepted": [],
+   "accepted": [
+    "This email cannot be genuine; the sender's address looks suspicious."
+   ],
    "tokens": [
     [
      "This",
@@ -625,7 +652,10 @@
   {
    "en": "They may be discussing the budget in the meeting room.",
    "vi": "Họ có thể đang thảo luận về ngân sách trong phòng họp.",
-   "accepted": [],
+   "accepted": [
+    "They might be discussing the budget in the meeting room.",
+    "They could be discussing the budget in the meeting room."
+   ],
    "tokens": [
     [
      "They",
@@ -702,7 +732,13 @@
   {
    "en": "I could be mistaken, but the keys aren't on the shelf.",
    "vi": "Tôi có thể đang nhầm, nhưng những chiếc chìa khóa không nằm trên kệ.",
-   "accepted": [],
+   "accepted": [
+    "I could be mistaken, but the keys are not on the shelf.",
+    "I might be mistaken, but the keys aren't on the shelf.",
+    "I may be mistaken, but the keys aren't on the shelf.",
+    "I might be mistaken, but the keys are not on the shelf.",
+    "I may be mistaken, but the keys are not on the shelf."
+   ],
    "tokens": [
     [
      "I",
@@ -787,8 +823,10 @@
   },
   {
    "en": "Your brother must feel relieved after that interview.",
-   "vi": "Anh trai hoặc em trai của bạn chắc hẳn cảm thấy nhẹ nhõm sau buổi phỏng vấn đó.",
-   "accepted": [],
+   "vi": "Sau buổi phỏng vấn đó, anh trai bạn chắc hẳn thấy nhẹ nhõm.",
+   "accepted": [
+    "Your brother must be feeling relieved after that interview."
+   ],
    "tokens": [
     [
      "Your",
@@ -856,8 +894,12 @@
   },
   {
    "en": "The neighbours can't be having a party; their house is completely dark.",
-   "vi": "Hàng xóm không thể đang tổ chức tiệc được; nhà họ tối om hoàn toàn.",
-   "accepted": [],
+   "vi": "Hàng xóm không thể đang mở tiệc được. Nhà họ tối om.",
+   "accepted": [
+    "The neighbours cannot be having a party; their house is completely dark.",
+    "The neighbors can't be having a party; their house is completely dark.",
+    "The neighbors cannot be having a party; their house is completely dark."
+   ],
    "tokens": [
     [
      "The",
@@ -947,7 +989,9 @@
   {
    "en": "Why might the printer be making that noise?",
    "vi": "Tại sao máy in có thể đang phát ra tiếng ồn đó?",
-   "accepted": [],
+   "accepted": [
+    "Why could the printer be making that noise?"
+   ],
    "tokens": [
     [
      "Why",
@@ -1015,7 +1059,7 @@
   },
   {
    "en": "With queues like these, the museum must attract thousands of visitors.",
-   "vi": "Với những hàng người xếp hàng dài như thế này, bảo tàng chắc hẳn thu hút hàng nghìn lượt khách.",
+   "vi": "Nhìn hàng người dài thế này thì chắc hẳn bảo tàng thu hút hàng nghìn khách tham quan.",
    "accepted": [],
    "tokens": [
     [
@@ -1102,7 +1146,9 @@
   {
    "en": "That can't be the correct password; the system keeps rejecting it.",
    "vi": "Đó không thể là mật khẩu chính xác được; hệ thống liên tục từ chối nó.",
-   "accepted": [],
+   "accepted": [
+    "That cannot be the correct password; the system keeps rejecting it."
+   ],
    "tokens": [
     [
      "That",
@@ -1187,8 +1233,11 @@
   },
   {
    "en": "Our flight could be boarding now, so let's check the screen.",
-   "vi": "Chuyến bay của chúng ta có thể đang bắt đầu cho hành khách lên máy bay, vì vậy hãy kiểm tra màn hình.",
-   "accepted": [],
+   "vi": "Chuyến bay của chúng ta có thể đang đón khách lên máy bay, nên hãy xem màn hình thông báo.",
+   "accepted": [
+    "Our flight might be boarding now, so let's check the screen.",
+    "Our flight may be boarding now, so let's check the screen."
+   ],
    "tokens": [
     [
      "Our",
@@ -1274,7 +1323,9 @@
   {
    "en": "Could Leo be waiting at the wrong entrance?",
    "vi": "Liệu Leo có thể đang đợi ở nhầm lối vào không?",
-   "accepted": [],
+   "accepted": [
+    "Might Leo be waiting at the wrong entrance?"
+   ],
    "tokens": [
     [
      "Could",
@@ -1343,7 +1394,9 @@
   {
    "en": "The kitchen smells wonderful; Mum must be baking bread.",
    "vi": "Nhà bếp có mùi thơm tuyệt vời; mẹ chắc hẳn đang nướng bánh mì.",
-   "accepted": [],
+   "accepted": [
+    "The kitchen smells wonderful; Mom must be baking bread."
+   ],
    "tokens": [
     [
      "The",
@@ -1419,24 +1472,15 @@
    "note": "Must be + V-ing diễn tả suy đoán gần như chắc chắn về một hoạt động đang diễn ra."
   },
   {
-   "en": "You might find the missing file in the shared folder.",
-   "vi": "Bạn có thể tìm thấy tệp bị mất trong thư mục được chia sẻ.",
-   "accepted": [],
+   "en": "The missing file might be in the shared folder.",
+   "vi": "Tệp thất lạc có thể đang nằm trong thư mục dùng chung.",
+   "accepted": [
+    "The missing file may be in the shared folder.",
+    "The missing file could be in the shared folder."
+   ],
    "tokens": [
     [
-     "You",
-     "pronoun"
-    ],
-    [
-     "might",
-     "modal"
-    ],
-    [
-     "find",
-     "verb"
-    ],
-    [
-     "the",
+     "The",
      "determiner"
     ],
     [
@@ -1446,6 +1490,14 @@
     [
      "file",
      "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
     ],
     [
      "in",
@@ -1466,39 +1518,36 @@
    ],
    "chunks": [
     {
-     "en": "You might find",
-     "vi": "Bạn có thể tìm thấy",
+     "en": "The missing file",
+     "vi": "tệp thất lạc",
+     "role": "subject"
+    },
+    {
+     "en": "might be",
+     "vi": "có thể đang nằm",
      "role": "verb"
     },
     {
-     "en": "the missing file",
-     "vi": "tệp bị mất",
-     "role": "object"
-    },
-    {
      "en": "in the shared folder",
-     "vi": "trong thư mục được chia sẻ",
+     "vi": "trong thư mục dùng chung",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "missing",
-     "vi": "bị mất, thất lạc",
-     "pos": "adjective"
-    },
-    {
-     "en": "folder",
-     "vi": "thư mục",
+     "en": "shared folder",
+     "vi": "thư mục dùng chung",
      "pos": "noun"
     }
    ],
-   "note": "Might + động từ nguyên mẫu find diễn tả khả năng một điều có thể đúng ở hiện tại."
+   "note": "Might + be nêu suy đoán về vị trí hiện tại của tệp."
   },
   {
    "en": "He can't be working today; his office is closed for repairs.",
    "vi": "Anh ấy không thể đang làm việc hôm nay được; văn phòng của anh ấy đóng cửa để sửa chữa.",
-   "accepted": [],
+   "accepted": [
+    "He cannot be working today; his office is closed for repairs."
+   ],
    "tokens": [
     [
      "He",
@@ -1583,7 +1632,7 @@
   },
   {
    "en": "Anna must be feeling exhausted after working two shifts.",
-   "vi": "Anna chắc hẳn đang cảm thấy kiệt sức sau khi làm hai ca liên tiếp.",
+   "vi": "Anna chắc hẳn đang thấy kiệt sức sau khi làm hai ca.",
    "accepted": [],
    "tokens": [
     [
@@ -1662,7 +1711,10 @@
   {
    "en": "The children might be playing outside despite the cold weather.",
    "vi": "Bọn trẻ có thể đang chơi bên ngoài mặc dù thời tiết lạnh.",
-   "accepted": [],
+   "accepted": [
+    "The children may be playing outside despite the cold weather.",
+    "The children could be playing outside despite the cold weather."
+   ],
    "tokens": [
     [
      "The",

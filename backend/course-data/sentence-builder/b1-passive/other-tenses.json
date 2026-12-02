@@ -1,13 +1,15 @@
 {
  "point": "b1-passive",
  "lesson": "other-tenses",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
-   "en": "The kitchen has been cleaned since this morning.",
-   "vi": "Nhà bếp đã được dọn sạch từ sáng nay đến giờ.",
-   "accepted": [],
+   "en": "The kitchen has already been cleaned for the inspection.",
+   "vi": "Nhà bếp đã được dọn sạch để chuẩn bị cho buổi kiểm tra rồi.",
+   "accepted": [
+    "The kitchen has been cleaned for the inspection already."
+   ],
    "tokens": [
     [
      "The",
@@ -22,6 +24,10 @@
      "auxiliary"
     ],
     [
+     "already",
+     "adverb"
+    ],
+    [
      "been",
      "auxiliary"
     ],
@@ -30,15 +36,15 @@
      "verb"
     ],
     [
-     "since",
+     "for",
      "preposition"
     ],
     [
-     "this",
+     "the",
      "determiner"
     ],
     [
-     "morning",
+     "inspection",
      "noun"
     ]
    ],
@@ -49,29 +55,24 @@
      "role": "subject"
     },
     {
-     "en": "has been cleaned",
-     "vi": "đã được dọn sạch",
+     "en": "has already been cleaned",
+     "vi": "đã được dọn sạch rồi",
      "role": "verb"
     },
     {
-     "en": "since this morning",
-     "vi": "từ sáng nay đến giờ",
+     "en": "for the inspection",
+     "vi": "để chuẩn bị cho buổi kiểm tra",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "kitchen",
-     "vi": "nhà bếp",
+     "en": "inspection",
+     "vi": "buổi kiểm tra",
      "pos": "noun"
-    },
-    {
-     "en": "clean",
-     "vi": "dọn sạch",
-     "pos": "verb"
     }
    ],
-   "note": "Hiện tại hoàn thành bị động có dạng has been + V3, diễn tả kết quả còn liên quan đến hiện tại."
+   "note": "Bị động hiện tại hoàn thành dùng has been + V3 để nêu việc đã xong và còn liên quan đến hiện tại."
   },
   {
    "en": "Your package will be sent to the office tomorrow.",
@@ -225,16 +226,23 @@
    "note": "Hiện tại tiếp diễn bị động có dạng am/is/are being + V3, diễn tả hành động đang xảy ra."
   },
   {
-   "en": "These instructions can be followed by new employees.",
-   "vi": "Những hướng dẫn này có thể được làm theo bởi nhân viên mới.",
-   "accepted": [],
+   "en": "The online form can be completed on a phone.",
+   "vi": "Biểu mẫu trực tuyến có thể được điền trên điện thoại.",
+   "accepted": [
+    "The online form can be filled in on a phone.",
+    "The online form can be filled out on a phone."
+   ],
    "tokens": [
     [
-     "These",
+     "The",
      "determiner"
     ],
     [
-     "instructions",
+     "online",
+     "adjective"
+    ],
+    [
+     "form",
      "noun"
     ],
     [
@@ -246,56 +254,51 @@
      "auxiliary"
     ],
     [
-     "followed",
+     "completed",
      "verb"
     ],
     [
-     "by",
+     "on",
      "preposition"
     ],
     [
-     "new",
-     "adjective"
+     "a",
+     "determiner"
     ],
     [
-     "employees",
+     "phone",
      "noun"
     ]
    ],
    "chunks": [
     {
-     "en": "These instructions",
-     "vi": "những hướng dẫn này",
+     "en": "The online form",
+     "vi": "biểu mẫu trực tuyến",
      "role": "subject"
     },
     {
-     "en": "can be followed",
-     "vi": "có thể được làm theo",
+     "en": "can be completed",
+     "vi": "có thể được điền",
      "role": "verb"
     },
     {
-     "en": "by new employees",
-     "vi": "bởi nhân viên mới",
+     "en": "on a phone",
+     "vi": "trên điện thoại",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "instruction",
-     "vi": "hướng dẫn",
-     "pos": "noun"
-    },
-    {
-     "en": "employee",
-     "vi": "nhân viên",
-     "pos": "noun"
+     "en": "complete",
+     "vi": "điền đầy đủ",
+     "pos": "verb"
     }
    ],
-   "note": "Bị động với động từ khuyết thiếu có dạng modal + be + V3."
+   "note": "Dùng can be + V3 để nói một việc có thể được thực hiện."
   },
   {
    "en": "Has the payment been received by the bank yet?",
-   "vi": "Khoản thanh toán đã được ngân hàng nhận chưa?",
+   "vi": "Khoản thanh toán đã được ngân hàng tiếp nhận chưa?",
    "accepted": [],
    "tokens": [
     [
@@ -600,7 +603,9 @@
   {
    "en": "Several changes have been made to the school timetable.",
    "vi": "Một số thay đổi đã được thực hiện đối với thời khóa biểu của trường.",
-   "accepted": [],
+   "accepted": [
+    "Several changes have been made to the school schedule."
+   ],
    "tokens": [
     [
      "Several",
@@ -673,7 +678,9 @@
   {
    "en": "Can this medicine be taken after breakfast?",
    "vi": "Loại thuốc này có thể được uống sau bữa sáng không?",
-   "accepted": [],
+   "accepted": [
+    "Can this medicine be taken after having breakfast?"
+   ],
    "tokens": [
     [
      "Can",
@@ -723,13 +730,8 @@
    ],
    "words": [
     {
-     "en": "medicine",
-     "vi": "thuốc",
-     "pos": "noun"
-    },
-    {
-     "en": "take",
-     "vi": "uống",
+     "en": "take medicine",
+     "vi": "uống thuốc",
      "pos": "verb"
     }
    ],
@@ -1276,9 +1278,11 @@
    "note": "Must be + V3 diễn tả một yêu cầu bắt buộc đối với chủ ngữ trong câu bị động."
   },
   {
-   "en": "Has the broken window been fixed since Monday?",
-   "vi": "Cửa sổ bị vỡ đã được sửa kể từ thứ Hai chưa?",
-   "accepted": [],
+   "en": "Has the broken window been fixed yet?",
+   "vi": "Cửa sổ bị vỡ đã được sửa xong chưa?",
+   "accepted": [
+    "Has the broken window been repaired yet?"
+   ],
    "tokens": [
     [
      "Has",
@@ -1305,49 +1309,39 @@
      "verb"
     ],
     [
-     "since",
-     "preposition"
-    ],
-    [
-     "Monday",
-     "noun"
+     "yet",
+     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Has the broken window",
-     "vi": "cửa sổ bị vỡ đã",
+     "en": "Has the broken window been fixed",
+     "vi": "cửa sổ bị vỡ đã được sửa xong",
      "role": "question"
     },
     {
-     "en": "been fixed",
-     "vi": "được sửa",
-     "role": "verb"
-    },
-    {
-     "en": "since Monday",
-     "vi": "kể từ thứ Hai",
+     "en": "yet",
+     "vi": "chưa",
      "role": "adverbial"
     }
    ],
    "words": [
-    {
-     "en": "broken",
-     "vi": "bị vỡ",
-     "pos": "adjective"
-    },
     {
      "en": "fix",
      "vi": "sửa chữa",
      "pos": "verb"
     }
    ],
-   "note": "Câu hỏi hiện tại hoàn thành bị động có dạng Has + chủ ngữ số ít + been + V3."
+   "note": "Đặt has trước chủ ngữ trong câu hỏi bị động hiện tại hoàn thành và dùng yet để hỏi việc đã xong chưa."
   },
   {
    "en": "Fresh vegetables can be stored in the fridge for days.",
    "vi": "Rau tươi có thể được bảo quản trong tủ lạnh nhiều ngày.",
-   "accepted": [],
+   "accepted": [
+    "Fresh vegetables can be kept in the fridge for days.",
+    "Fresh vegetables can be stored in the refrigerator for days.",
+    "Fresh vegetables can be kept in the refrigerator for days."
+   ],
    "tokens": [
     [
      "Fresh",

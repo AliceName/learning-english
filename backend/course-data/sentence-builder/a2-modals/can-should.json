@@ -1,12 +1,12 @@
 {
  "point": "a2-modals",
  "lesson": "can-should",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "My sister can cook delicious meals.",
-   "vi": "Chị gái tôi có thể nấu những bữa ăn ngon.",
+   "vi": "Chị gái tôi biết nấu những bữa ăn ngon.",
    "accepted": [],
    "tokens": [
     [
@@ -67,8 +67,10 @@
   },
   {
    "en": "Can I borrow your umbrella for a moment?",
-   "vi": "Tôi có thể mượn ô của bạn một lát được không?",
-   "accepted": [],
+   "vi": "Cho tôi mượn ô của bạn một lát được không?",
+   "accepted": [
+    "Can I borrow your umbrella for a minute?"
+   ],
    "tokens": [
     [
      "Can",
@@ -137,7 +139,9 @@
   {
    "en": "Tom can't drive at night because his eyes get tired.",
    "vi": "Tom không thể lái xe vào ban đêm vì mắt cậu ấy bị mỏi.",
-   "accepted": [],
+   "accepted": [
+    "Tom cannot drive at night because his eyes get tired."
+   ],
    "tokens": [
     [
      "Tom",
@@ -214,7 +218,7 @@
      "pos": "adjective"
     }
    ],
-   "note": "Can't diễn tả việc không có khả năng; sau can't dùng động từ nguyên mẫu."
+   "note": "Can't + drive nguyên mẫu diễn tả việc Tom không thể lái xe trong điều kiện này."
   },
   {
    "en": "You should check the train time before leaving home.",
@@ -287,8 +291,8 @@
      "pos": "verb"
     },
     {
-     "en": "train",
-     "vi": "tàu hỏa",
+     "en": "train time",
+     "vi": "giờ tàu chạy",
      "pos": "noun"
     }
    ],
@@ -297,7 +301,11 @@
   {
    "en": "We shouldn't leave wet clothes inside the washing machine.",
    "vi": "Chúng ta không nên để quần áo ướt bên trong máy giặt.",
-   "accepted": [],
+   "accepted": [
+    "We shouldn't leave wet clothes in the washing machine.",
+    "We should not leave wet clothes in the washing machine.",
+    "We should not leave wet clothes inside the washing machine."
+   ],
    "tokens": [
     [
      "We",
@@ -365,8 +373,8 @@
      "pos": "adjective"
     },
     {
-     "en": "machine",
-     "vi": "máy móc",
+     "en": "washing machine",
+     "vi": "máy giặt",
      "pos": "noun"
     }
    ],
@@ -374,8 +382,10 @@
   },
   {
    "en": "Could you speak more slowly, please?",
-   "vi": "Bạn có thể nói chậm hơn một chút được không?",
-   "accepted": [],
+   "vi": "Bạn vui lòng nói chậm hơn được không?",
+   "accepted": [
+    "Could you please speak more slowly?"
+   ],
    "tokens": [
     [
      "Could",
@@ -399,7 +409,7 @@
     ],
     [
      "please",
-     "interjection"
+     "adverb"
     ]
    ],
    "chunks": [
@@ -435,8 +445,10 @@
   },
   {
    "en": "My grandfather could swim across the river when he was young.",
-   "vi": "Ông tôi đã có thể bơi qua sông khi còn trẻ.",
-   "accepted": [],
+   "vi": "Khi còn trẻ, ông tôi có thể bơi qua sông.",
+   "accepted": [
+    "My grandfather could swim across the river when he was younger."
+   ],
    "tokens": [
     [
      "My",
@@ -584,11 +596,6 @@
      "en": "app",
      "vi": "ứng dụng",
      "pos": "noun"
-    },
-    {
-     "en": "without",
-     "vi": "không có",
-     "pos": "preposition"
     }
    ],
    "note": "Can diễn tả khả năng làm được việc gì; sau can dùng động từ nguyên mẫu."
@@ -596,7 +603,9 @@
   {
    "en": "Should we take some water for the long walk?",
    "vi": "Chúng ta có nên mang theo một ít nước cho chuyến đi bộ dài không?",
-   "accepted": [],
+   "accepted": [
+    "Should we bring some water for the long walk?"
+   ],
    "tokens": [
     [
      "Should",
@@ -654,11 +663,6 @@
    ],
    "words": [
     {
-     "en": "take",
-     "vi": "mang theo",
-     "pos": "verb"
-    },
-    {
      "en": "walk",
      "vi": "chuyến đi bộ",
      "pos": "noun"
@@ -669,7 +673,9 @@
   {
    "en": "Children shouldn't play near the busy road.",
    "vi": "Trẻ em không nên chơi gần con đường đông xe cộ.",
-   "accepted": [],
+   "accepted": [
+    "Children should not play near the busy road."
+   ],
    "tokens": [
     [
      "Children",
@@ -734,7 +740,9 @@
   {
    "en": "Could Minh read English books without a dictionary at ten?",
    "vi": "Lúc mười tuổi, Minh đã có thể đọc sách tiếng Anh mà không cần từ điển chưa?",
-   "accepted": [],
+   "accepted": [
+    "Could Minh read English books without a dictionary when he was ten?"
+   ],
    "tokens": [
     [
      "Could",
@@ -750,7 +758,7 @@
     ],
     [
      "English",
-     "adjective"
+     "noun"
     ],
     [
      "books",
@@ -804,18 +812,13 @@
      "en": "dictionary",
      "vi": "từ điển",
      "pos": "noun"
-    },
-    {
-     "en": "English",
-     "vi": "tiếng Anh",
-     "pos": "adjective"
     }
    ],
    "note": "Could trong câu hỏi về quá khứ dùng để hỏi khả năng đã có trước đây."
   },
   {
-   "en": "I can meet you outside the library after lunch.",
-   "vi": "Tôi có thể gặp bạn bên ngoài thư viện sau bữa trưa.",
+   "en": "I can play this song without looking at the keys.",
+   "vi": "Tôi biết chơi bài này mà không cần nhìn phím đàn.",
    "accepted": [],
    "tokens": [
     [
@@ -827,15 +830,27 @@
      "modal"
     ],
     [
-     "meet",
+     "play",
      "verb"
     ],
     [
-     "you",
-     "pronoun"
+     "this",
+     "determiner"
     ],
     [
-     "outside",
+     "song",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "looking",
+     "verb"
+    ],
+    [
+     "at",
      "preposition"
     ],
     [
@@ -843,15 +858,7 @@
      "determiner"
     ],
     [
-     "library",
-     "noun"
-    ],
-    [
-     "after",
-     "preposition"
-    ],
-    [
-     "lunch",
+     "keys",
      "noun"
     ]
    ],
@@ -862,34 +869,29 @@
      "role": "subject"
     },
     {
-     "en": "can meet",
-     "vi": "có thể gặp",
+     "en": "can play this song",
+     "vi": "biết chơi bài này",
      "role": "verb"
     },
     {
-     "en": "you",
-     "vi": "bạn",
-     "role": "object"
-    },
-    {
-     "en": "outside the library",
-     "vi": "bên ngoài thư viện",
+     "en": "without looking at the keys",
+     "vi": "mà không cần nhìn phím đàn",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "meet",
-     "vi": "gặp",
+     "en": "play",
+     "vi": "chơi nhạc",
      "pos": "verb"
     },
     {
-     "en": "library",
-     "vi": "thư viện",
+     "en": "key",
+     "vi": "phím đàn",
      "pos": "noun"
     }
    ],
-   "note": "Can diễn tả khả năng hoặc sự sẵn sàng làm việc gì ở hiện tại."
+   "note": "Can + play nguyên mẫu diễn tả khả năng chơi bài nhạc mà không nhìn phím đàn."
   },
   {
    "en": "You should keep your phone away during the exam.",
@@ -940,14 +942,9 @@
      "role": "subject"
     },
     {
-     "en": "should keep",
-     "vi": "nên cất",
+     "en": "should keep your phone away",
+     "vi": "nên cất điện thoại đi",
      "role": "verb"
-    },
-    {
-     "en": "your phone away",
-     "vi": "điện thoại của bạn sang một bên",
-     "role": "object"
     },
     {
      "en": "during the exam",
@@ -957,11 +954,6 @@
    ],
    "words": [
     {
-     "en": "keep",
-     "vi": "cất giữ",
-     "pos": "verb"
-    },
-    {
      "en": "exam",
      "vi": "kỳ thi",
      "pos": "noun"
@@ -970,20 +962,24 @@
    "note": "Should dùng để khuyên ai đó nên làm gì; keep giữ nguyên dạng nguyên mẫu."
   },
   {
-   "en": "Could I open the window because the room is hot?",
-   "vi": "Tôi có thể mở cửa sổ vì căn phòng đang nóng không?",
-   "accepted": [],
+   "en": "Could you hold the door for me, please?",
+   "vi": "Bạn vui lòng giữ cửa giúp tôi được không ạ?",
+   "accepted": [
+    "Could you please hold the door for me?",
+    "Can you hold the door for me, please?",
+    "Can you please hold the door for me?"
+   ],
    "tokens": [
     [
      "Could",
      "modal"
     ],
     [
-     "I",
+     "you",
      "pronoun"
     ],
     [
-     "open",
+     "hold",
      "verb"
     ],
     [
@@ -991,65 +987,54 @@
      "determiner"
     ],
     [
-     "window",
+     "door",
      "noun"
     ],
     [
-     "because",
-     "conjunction"
+     "for",
+     "preposition"
     ],
     [
-     "the",
-     "determiner"
+     "me",
+     "pronoun"
     ],
     [
-     "room",
-     "noun"
-    ],
-    [
-     "is",
-     "verb"
-    ],
-    [
-     "hot",
-     "adjective"
+     "please",
+     "adverb"
     ]
    ],
    "chunks": [
     {
-     "en": "Could I open",
-     "vi": "tôi có thể mở",
+     "en": "Could you hold the door",
+     "vi": "bạn giữ cửa được không",
      "role": "question"
     },
     {
-     "en": "the window",
-     "vi": "cửa sổ",
-     "role": "object"
+     "en": "for me",
+     "vi": "giúp tôi",
+     "role": "adverbial"
     },
     {
-     "en": "because the room is hot",
-     "vi": "vì căn phòng đang nóng",
+     "en": "please",
+     "vi": "vui lòng",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "open",
-     "vi": "mở",
+     "en": "hold",
+     "vi": "giữ",
      "pos": "verb"
-    },
-    {
-     "en": "window",
-     "vi": "cửa sổ",
-     "pos": "noun"
     }
    ],
-   "note": "Could I...? là cách xin phép lịch sự; động từ theo sau could không có to."
+   "note": "Could đi với động từ nguyên mẫu hold để nhờ ai đó làm gì một cách lịch sự."
   },
   {
    "en": "My brother can't remember where he parked the car.",
    "vi": "Em trai tôi không thể nhớ mình đã đỗ xe ở đâu.",
-   "accepted": [],
+   "accepted": [
+    "My brother cannot remember where he parked the car."
+   ],
    "tokens": [
     [
      "My",
@@ -1121,8 +1106,11 @@
   },
   {
    "en": "We could see the mountains clearly from our hotel room.",
-   "vi": "Chúng tôi đã có thể nhìn thấy những ngọn núi rõ ràng từ phòng khách sạn.",
-   "accepted": [],
+   "vi": "Từ phòng khách sạn của mình, chúng tôi có thể nhìn rõ những ngọn núi.",
+   "accepted": [
+    "We could clearly see the mountains from our hotel room.",
+    "From our hotel room, we could see the mountains clearly."
+   ],
    "tokens": [
     [
      "We",
@@ -1203,7 +1191,7 @@
   },
   {
    "en": "Should Anna call the doctor about her headache?",
-   "vi": "Anna có nên gọi bác sĩ về cơn đau đầu của cô ấy không?",
+   "vi": "Anna có nên gọi cho bác sĩ để hỏi về cơn đau đầu của mình không?",
    "accepted": [],
    "tokens": [
     [
@@ -1258,13 +1246,8 @@
    ],
    "words": [
     {
-     "en": "doctor",
-     "vi": "bác sĩ",
-     "pos": "noun"
-    },
-    {
      "en": "headache",
-     "vi": "đau đầu",
+     "vi": "cơn đau đầu",
      "pos": "noun"
     }
    ],
@@ -1272,7 +1255,7 @@
   },
   {
    "en": "Passengers can charge their phones at the station.",
-   "vi": "Hành khách có thể sạc điện thoại tại nhà ga.",
+   "vi": "Hành khách có thể sạc điện thoại ở nhà ga.",
    "accepted": [],
    "tokens": [
     [
@@ -1342,12 +1325,14 @@
      "pos": "verb"
     }
    ],
-   "note": "Can diễn tả khả năng hoặc sự cho phép; sau can dùng động từ nguyên mẫu."
+   "note": "Can + charge nguyên mẫu diễn tả việc hành khách có thể sạc điện thoại ở nhà ga."
   },
   {
    "en": "You shouldn't share your password with strangers online.",
    "vi": "Bạn không nên chia sẻ mật khẩu với người lạ trên mạng.",
-   "accepted": [],
+   "accepted": [
+    "You should not share your password with strangers online."
+   ],
    "tokens": [
     [
      "You",
@@ -1421,7 +1406,9 @@
   {
    "en": "Could your daughter ride a bicycle before she started school?",
    "vi": "Con gái bạn đã có thể đi xe đạp trước khi bé bắt đầu đi học chưa?",
-   "accepted": [],
+   "accepted": [
+    "Could your daughter ride a bike before she started school?"
+   ],
    "tokens": [
     [
      "Could",

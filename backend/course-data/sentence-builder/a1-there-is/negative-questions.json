@@ -1,13 +1,16 @@
 {
  "point": "a1-there-is",
  "lesson": "negative-questions",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "There isn't any bread in the kitchen.",
    "vi": "Không có chút bánh mì nào trong bếp.",
-   "accepted": [],
+   "accepted": [
+    "There is not any bread in the kitchen.",
+    "There is no bread in the kitchen."
+   ],
    "tokens": [
     [
      "There",
@@ -15,7 +18,7 @@
     ],
     [
      "isn't",
-     "auxiliary"
+     "verb"
     ],
     [
      "any",
@@ -47,7 +50,7 @@
     {
      "en": "any bread",
      "vi": "chút bánh mì nào",
-     "role": "object"
+     "role": "subject"
     },
     {
      "en": "in the kitchen",
@@ -72,7 +75,10 @@
   {
    "en": "There aren't any clean cups on the table.",
    "vi": "Không có chiếc cốc sạch nào trên bàn.",
-   "accepted": [],
+   "accepted": [
+    "There are not any clean cups on the table.",
+    "There are no clean cups on the table."
+   ],
    "tokens": [
     [
      "There",
@@ -80,7 +86,7 @@
     ],
     [
      "aren't",
-     "auxiliary"
+     "verb"
     ],
     [
      "any",
@@ -116,7 +122,7 @@
     {
      "en": "any clean cups",
      "vi": "bất kỳ chiếc cốc sạch nào",
-     "role": "object"
+     "role": "subject"
     },
     {
      "en": "on the table",
@@ -141,7 +147,11 @@
   {
    "en": "There isn't a pharmacy near our hotel.",
    "vi": "Không có hiệu thuốc nào gần khách sạn của chúng tôi.",
-   "accepted": [],
+   "accepted": [
+    "There is not a pharmacy near our hotel.",
+    "There isn't a drugstore near our hotel.",
+    "There is not a drugstore near our hotel."
+   ],
    "tokens": [
     [
      "There",
@@ -149,7 +159,7 @@
     ],
     [
      "isn't",
-     "auxiliary"
+     "verb"
     ],
     [
      "a",
@@ -181,7 +191,7 @@
     {
      "en": "a pharmacy",
      "vi": "một hiệu thuốc nào",
-     "role": "object"
+     "role": "subject"
     },
     {
      "en": "near our hotel",
@@ -206,7 +216,10 @@
   {
    "en": "There aren't any students in the library today.",
    "vi": "Hôm nay không có học sinh nào trong thư viện.",
-   "accepted": [],
+   "accepted": [
+    "There are not any students in the library today.",
+    "There are no students in the library today."
+   ],
    "tokens": [
     [
      "There",
@@ -214,7 +227,7 @@
     ],
     [
      "aren't",
-     "auxiliary"
+     "verb"
     ],
     [
      "any",
@@ -250,7 +263,7 @@
     {
      "en": "any students",
      "vi": "bất kỳ học sinh nào",
-     "role": "object"
+     "role": "subject"
     },
     {
      "en": "in the library",
@@ -280,7 +293,9 @@
   {
    "en": "There isn't enough water for everyone.",
    "vi": "Không có đủ nước cho tất cả mọi người.",
-   "accepted": [],
+   "accepted": [
+    "There is not enough water for everyone."
+   ],
    "tokens": [
     [
      "There",
@@ -288,7 +303,7 @@
     ],
     [
      "isn't",
-     "auxiliary"
+     "verb"
     ],
     [
      "enough",
@@ -316,7 +331,7 @@
     {
      "en": "enough water",
      "vi": "đủ nước",
-     "role": "object"
+     "role": "subject"
     },
     {
      "en": "for everyone",
@@ -341,7 +356,10 @@
   {
    "en": "There aren't any trains after midnight.",
    "vi": "Không có chuyến tàu nào sau nửa đêm.",
-   "accepted": [],
+   "accepted": [
+    "There are not any trains after midnight.",
+    "There are no trains after midnight."
+   ],
    "tokens": [
     [
      "There",
@@ -349,7 +367,7 @@
     ],
     [
      "aren't",
-     "auxiliary"
+     "verb"
     ],
     [
      "any",
@@ -377,7 +395,7 @@
     {
      "en": "any trains",
      "vi": "bất kỳ chuyến tàu nào",
-     "role": "object"
+     "role": "subject"
     },
     {
      "en": "after midnight",
@@ -402,11 +420,14 @@
   {
    "en": "Is there a bathroom on this floor?",
    "vi": "Có nhà vệ sinh nào ở tầng này không?",
-   "accepted": [],
+   "accepted": [
+    "Is there a restroom on this floor?",
+    "Is there a toilet on this floor?"
+   ],
    "tokens": [
     [
      "Is",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -467,11 +488,13 @@
   {
    "en": "Are there any eggs in the fridge?",
    "vi": "Có quả trứng nào trong tủ lạnh không?",
-   "accepted": [],
+   "accepted": [
+    "Are there any eggs in the refrigerator?"
+   ],
    "tokens": [
     [
      "Are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -531,12 +554,12 @@
   },
   {
    "en": "Is there a doctor in the building?",
-   "vi": "Có bác sĩ nào trong tòa nhà này không?",
+   "vi": "Có bác sĩ nào trong tòa nhà không?",
    "accepted": [],
    "tokens": [
     [
      "Is",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -595,13 +618,17 @@
    "note": "Cấu trúc Is there + danh từ số ít dùng để đặt câu hỏi có hay không."
   },
   {
-   "en": "Are there any free seats near the window?",
-   "vi": "Có chỗ ngồi trống nào gần cửa sổ không?",
-   "accepted": [],
+   "en": "Are there any clean plates in the cupboard?",
+   "vi": "Có chiếc đĩa sạch nào trong tủ đựng bát đĩa không?",
+   "accepted": [
+    "Are there any clean dishes in the cupboard?",
+    "Are there any clean plates in the cabinet?",
+    "Are there any clean dishes in the cabinet?"
+   ],
    "tokens": [
     [
      "Are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -612,15 +639,15 @@
      "determiner"
     ],
     [
-     "free",
+     "clean",
      "adjective"
     ],
     [
-     "seats",
+     "plates",
      "noun"
     ],
     [
-     "near",
+     "in",
      "preposition"
     ],
     [
@@ -628,49 +655,49 @@
      "determiner"
     ],
     [
-     "window",
+     "cupboard",
      "noun"
     ]
    ],
    "chunks": [
     {
      "en": "Are there",
-     "vi": "có ... không",
+     "vi": "có … không",
      "role": "question"
     },
     {
-     "en": "any free seats",
-     "vi": "bất kỳ chỗ ngồi trống nào",
+     "en": "any clean plates",
+     "vi": "chiếc đĩa sạch nào",
      "role": "subject"
     },
     {
-     "en": "near the window",
-     "vi": "gần cửa sổ",
+     "en": "in the cupboard",
+     "vi": "trong tủ đựng bát đĩa",
      "role": "adverbial"
     }
    ],
    "words": [
     {
-     "en": "seat",
-     "vi": "chỗ ngồi",
+     "en": "plate",
+     "vi": "chiếc đĩa",
      "pos": "noun"
     },
     {
-     "en": "window",
-     "vi": "cửa sổ",
+     "en": "cupboard",
+     "vi": "tủ đựng bát đĩa",
      "pos": "noun"
     }
    ],
-   "note": "Are there any đứng đầu câu hỏi khi danh từ theo sau ở dạng số nhiều."
+   "note": "Dùng are there any trước clean plates vì plates là danh từ đếm được số nhiều."
   },
   {
    "en": "Is there any milk left for breakfast?",
-   "vi": "Còn chút sữa nào cho bữa sáng không?",
+   "vi": "Còn sữa cho bữa sáng không?",
    "accepted": [],
    "tokens": [
     [
      "Is",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -735,7 +762,7 @@
    "tokens": [
     [
      "Are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -794,10 +821,32 @@
    "note": "Are there any dùng với danh từ số nhiều để hỏi xem có thứ gì hay không."
   },
   {
-   "en": "Yes, there is a small shop downstairs.",
-   "vi": "Có, có một cửa hàng nhỏ ở tầng dưới.",
-   "accepted": [],
+   "en": "Is there a shop downstairs? Yes, there is.",
+   "vi": "Ở tầng dưới có cửa hàng không? Có.",
+   "accepted": [
+    "Is there a store downstairs? Yes, there is."
+   ],
    "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "downstairs",
+     "adverb"
+    ],
     [
      "Yes",
      "interjection"
@@ -808,45 +857,24 @@
     ],
     [
      "is",
-     "auxiliary"
-    ],
-    [
-     "a",
-     "determiner"
-    ],
-    [
-     "small",
-     "adjective"
-    ],
-    [
-     "shop",
-     "noun"
-    ],
-    [
-     "downstairs",
-     "adverb"
+     "verb"
     ]
    ],
    "chunks": [
     {
-     "en": "Yes",
-     "vi": "có",
-     "role": "connector"
-    },
-    {
-     "en": "there is",
-     "vi": "có",
-     "role": "verb"
-    },
-    {
-     "en": "a small shop",
-     "vi": "một cửa hàng nhỏ",
-     "role": "subject"
+     "en": "Is there a shop",
+     "vi": "có cửa hàng không",
+     "role": "question"
     },
     {
      "en": "downstairs",
      "vi": "ở tầng dưới",
      "role": "adverbial"
+    },
+    {
+     "en": "Yes, there is",
+     "vi": "có",
+     "role": "verb"
     }
    ],
    "words": [
@@ -861,24 +889,22 @@
      "pos": "adverb"
     }
    ],
-   "note": "Trả lời khẳng định ngắn cho Is there bằng Yes, there is."
+   "note": "Với câu hỏi Is there về một cửa hàng, đáp khẳng định ngắn bằng Yes, there is."
   },
   {
-   "en": "No, there isn't any coffee in the office.",
-   "vi": "Không, không có chút cà phê nào trong văn phòng.",
-   "accepted": [],
+   "en": "Is there any coffee in the office? No, there isn't.",
+   "vi": "Trong văn phòng có cà phê không? Không.",
+   "accepted": [
+    "Is there any coffee in the office? No, there is not."
+   ],
    "tokens": [
     [
-     "No",
-     "interjection"
+     "Is",
+     "verb"
     ],
     [
      "there",
      "pronoun"
-    ],
-    [
-     "isn't",
-     "auxiliary"
     ],
     [
      "any",
@@ -899,28 +925,40 @@
     [
      "office",
      "noun"
+    ],
+    [
+     "No",
+     "interjection"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
     ]
    ],
    "chunks": [
     {
-     "en": "No",
-     "vi": "không",
-     "role": "connector"
-    },
-    {
-     "en": "there isn't",
-     "vi": "không có",
-     "role": "verb"
+     "en": "Is there",
+     "vi": "có … không",
+     "role": "question"
     },
     {
      "en": "any coffee",
-     "vi": "chút cà phê nào",
-     "role": "object"
+     "vi": "cà phê",
+     "role": "subject"
     },
     {
      "en": "in the office",
      "vi": "trong văn phòng",
      "role": "adverbial"
+    },
+    {
+     "en": "No, there isn't",
+     "vi": "không",
+     "role": "verb"
     }
    ],
    "words": [
@@ -935,13 +973,33 @@
      "pos": "noun"
     }
    ],
-   "note": "Trả lời phủ định ngắn cho Is there bằng No, there isn't."
+   "note": "Dùng Is there any với coffee không đếm được và đáp phủ định ngắn bằng No, there isn't."
   },
   {
-   "en": "Yes, there are some clean towels in the bathroom.",
-   "vi": "Có, có vài chiếc khăn sạch trong phòng tắm.",
+   "en": "Are there any towels here? Yes, there are.",
+   "vi": "Ở đây có khăn tắm không? Có.",
    "accepted": [],
    "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "towels",
+     "noun"
+    ],
+    [
+     "here",
+     "adverb"
+    ],
     [
      "Yes",
      "interjection"
@@ -952,53 +1010,29 @@
     ],
     [
      "are",
-     "auxiliary"
-    ],
-    [
-     "some",
-     "determiner"
-    ],
-    [
-     "clean",
-     "adjective"
-    ],
-    [
-     "towels",
-     "noun"
-    ],
-    [
-     "in",
-     "preposition"
-    ],
-    [
-     "the",
-     "determiner"
-    ],
-    [
-     "bathroom",
-     "noun"
+     "verb"
     ]
    ],
    "chunks": [
     {
-     "en": "Yes",
-     "vi": "có",
-     "role": "connector"
+     "en": "Are there",
+     "vi": "có … không",
+     "role": "question"
     },
     {
-     "en": "there are",
-     "vi": "có",
-     "role": "verb"
-    },
-    {
-     "en": "some clean towels",
-     "vi": "một vài chiếc khăn sạch",
+     "en": "any towels",
+     "vi": "khăn tắm",
      "role": "subject"
     },
     {
-     "en": "in the bathroom",
-     "vi": "trong phòng tắm",
+     "en": "here",
+     "vi": "ở đây",
      "role": "adverbial"
+    },
+    {
+     "en": "Yes, there are",
+     "vi": "có",
+     "role": "verb"
     }
    ],
    "words": [
@@ -1006,31 +1040,24 @@
      "en": "towel",
      "vi": "khăn tắm",
      "pos": "noun"
-    },
-    {
-     "en": "bathroom",
-     "vi": "phòng tắm",
-     "pos": "noun"
     }
    ],
-   "note": "Trả lời khẳng định ngắn cho Are there bằng Yes, there are."
+   "note": "Dùng Are there any với towels số nhiều và đáp khẳng định ngắn bằng Yes, there are."
   },
   {
-   "en": "No, there aren't any tickets left.",
-   "vi": "Không, không còn vé nào cả.",
-   "accepted": [],
+   "en": "Are there any tickets left? No, there aren't.",
+   "vi": "Còn vé nào không? Không.",
+   "accepted": [
+    "Are there any tickets left? No, there are not."
+   ],
    "tokens": [
     [
-     "No",
-     "interjection"
+     "Are",
+     "verb"
     ],
     [
      "there",
      "pronoun"
-    ],
-    [
-     "aren't",
-     "auxiliary"
     ],
     [
      "any",
@@ -1043,28 +1070,35 @@
     [
      "left",
      "adjective"
+    ],
+    [
+     "No",
+     "interjection"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
     ]
    ],
    "chunks": [
     {
-     "en": "No",
+     "en": "Are there",
+     "vi": "có … không",
+     "role": "question"
+    },
+    {
+     "en": "any tickets left",
+     "vi": "vé nào còn lại",
+     "role": "subject"
+    },
+    {
+     "en": "No, there aren't",
      "vi": "không",
-     "role": "connector"
-    },
-    {
-     "en": "there aren't",
-     "vi": "không có",
      "role": "verb"
-    },
-    {
-     "en": "any tickets",
-     "vi": "bất kỳ vé nào",
-     "role": "object"
-    },
-    {
-     "en": "left",
-     "vi": "còn lại",
-     "role": "complement"
     }
    ],
    "words": [
@@ -1079,7 +1113,7 @@
      "pos": "adjective"
     }
    ],
-   "note": "Trả lời phủ định ngắn cho Are there bằng No, there aren't."
+   "note": "Dùng Are there any để hỏi xem còn vé và đáp phủ định ngắn bằng No, there aren't."
   },
   {
    "en": "How many windows are there in your bedroom?",
@@ -1100,7 +1134,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -1169,7 +1203,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -1207,8 +1241,8 @@
    ],
    "words": [
     {
-     "en": "people",
-     "vi": "mọi người",
+     "en": "person",
+     "vi": "người",
      "pos": "noun"
     },
     {
@@ -1238,7 +1272,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",
@@ -1303,7 +1337,7 @@
     ],
     [
      "are",
-     "auxiliary"
+     "verb"
     ],
     [
      "there",

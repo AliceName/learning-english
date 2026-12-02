@@ -1,8 +1,8 @@
 {
  "point": "b1-relative-clauses",
  "lesson": "review",
- "status": "draft",
- "reviewedBy": null,
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
  "sentences": [
   {
    "en": "People who cycle to work often save money.",
@@ -10,7 +10,9 @@
    "accepted": [
     "People that cycle to work often save money.",
     "People who ride their bikes to work often save money.",
-    "People that ride their bikes to work often save money."
+    "People that ride their bikes to work often save money.",
+    "People who bike to work often save money.",
+    "People that bike to work often save money."
    ],
    "tokens": [
     [
@@ -541,9 +543,7 @@
    "en": "Is the printer that keeps making that noise yours?",
    "vi": "Chiếc máy in cứ phát ra tiếng ồn đó có phải của bạn không?",
    "accepted": [
-    "Is the printer which keeps making that noise yours?",
-    "Is the printer that keeps making that noise your printer?",
-    "Is the printer which keeps making that noise your printer?"
+    "Is the printer which keeps making that noise yours?"
    ],
    "tokens": [
     [
@@ -696,7 +696,7 @@
   },
   {
    "en": "Anna, whose eyesight is poor, reads books in large print.",
-   "vi": "Anna, vốn có thị lực kém, đọc những cuốn sách được in bằng chữ cỡ lớn.",
+   "vi": "Anna, vốn có thị lực kém, đọc sách in chữ to.",
    "accepted": [
     "Anna, whose eyesight is poor, reads large-print books."
    ],
@@ -778,7 +778,8 @@
    "vi": "Món súp, dù có vị hơi mặn, vẫn rất ngon.",
    "accepted": [
     "The soup, which tasted a bit salty, was still delicious.",
-    "The soup, which tasted slightly salty, was still delicious."
+    "The soup, which tasted slightly salty, was still delicious.",
+    "The soup, which tasted a little salty, was still very tasty."
    ],
    "tokens": [
     [
@@ -859,7 +860,9 @@
    "accepted": [
     "The volunteers who collected the donations did not ask for payment.",
     "The volunteers that collected the donations didn't ask for payment.",
-    "The volunteers that collected the donations did not ask for payment."
+    "The volunteers that collected the donations did not ask for payment.",
+    "The volunteers who collected donations didn't ask for payment.",
+    "The volunteers who collected donations did not ask for payment."
    ],
    "tokens": [
     [
@@ -1026,7 +1029,8 @@
     "The folder in which I keep my receipts is missing.",
     "The folder that I keep my receipts in is missing.",
     "The folder which I keep my receipts in is missing.",
-    "The folder I keep my receipts in is missing."
+    "The folder I keep my receipts in is missing.",
+    "The folder where I keep my receipts has gone missing."
    ],
    "tokens": [
     [
@@ -1179,9 +1183,10 @@
   },
   {
    "en": "The hotel pool, which was empty yesterday, is full of children today.",
-   "vi": "Hồ bơi của khách sạn, vốn vắng người hôm qua, hôm nay lại đầy trẻ em.",
+   "vi": "Hồ bơi của khách sạn, vốn vắng người hôm qua, hôm nay lại đông trẻ em.",
    "accepted": [
-    "The hotel swimming pool, which was empty yesterday, is full of children today."
+    "The hotel swimming pool, which was empty yesterday, is full of children today.",
+    "The hotel pool, which was empty yesterday, is full of kids today."
    ],
    "tokens": [
     [
@@ -1350,15 +1355,12 @@
    "note": "Whose stories chỉ những câu chuyện của nhà văn; whose đứng trước danh từ để diễn tả sự sở hữu."
   },
   {
-   "en": "I didn't recognize the actor who played the main character.",
-   "vi": "Tôi đã không nhận ra diễn viên đóng vai nhân vật chính.",
+   "en": "I saw the actor who played the main character.",
+   "vi": "Tôi đã nhìn thấy diễn viên đóng vai nhân vật chính.",
    "accepted": [
-    "I did not recognize the actor who played the main character.",
-    "I didn't recognise the actor who played the main character.",
-    "I did not recognise the actor who played the main character.",
-    "I didn't recognize the actor that played the main character.",
-    "I did not recognize the actor that played the main character.",
-    "I didn't recognise the actor that played the main character."
+    "I saw the actor that played the main character.",
+    "I spotted the actor who played the main character.",
+    "I spotted the actor that played the main character."
    ],
    "tokens": [
     [
@@ -1366,11 +1368,7 @@
      "pronoun"
     ],
     [
-     "didn't",
-     "auxiliary"
-    ],
-    [
-     "recognize",
+     "saw",
      "verb"
     ],
     [
@@ -1409,36 +1407,32 @@
      "role": "subject"
     },
     {
-     "en": "didn't recognize",
-     "vi": "đã không nhận ra",
+     "en": "saw the actor",
+     "vi": "đã nhìn thấy diễn viên",
      "role": "verb"
     },
     {
-     "en": "the actor who played the main character",
-     "vi": "diễn viên đóng vai nhân vật chính",
-     "role": "object"
+     "en": "who played the main character",
+     "vi": "đóng vai nhân vật chính",
+     "role": "complement"
     }
    ],
    "words": [
-    {
-     "en": "recognize",
-     "vi": "nhận ra",
-     "pos": "verb"
-    },
     {
      "en": "main character",
      "vi": "nhân vật chính",
      "pos": "noun"
     }
    ],
-   "note": "Who bổ nghĩa cho actor trong mệnh đề xác định và làm chủ ngữ của played nên không thể lược bỏ."
+   "note": "Who làm chủ ngữ trong mệnh đề xác định chỉ người và có thể thay bằng that."
   },
   {
    "en": "Our local market, where farmers sell their produce, opens before sunrise.",
-   "vi": "Khu chợ địa phương của chúng tôi, nơi nông dân bán nông sản của họ, mở cửa trước khi mặt trời mọc.",
+   "vi": "Chợ ở khu chúng tôi, nơi nông dân bán nông sản của họ, mở cửa trước khi mặt trời mọc.",
    "accepted": [
     "Our local market, at which farmers sell their produce, opens before sunrise.",
-    "Our local market, where farmers sell their produce, opens before the sun rises."
+    "Our local market, where farmers sell their produce, opens before the sun rises.",
+    "Our local market, where farmers sell their produce, opens before the sun comes up."
    ],
    "tokens": [
     [
@@ -1525,7 +1519,8 @@
     "These are the gloves I wear when I handle hot dishes.",
     "These are the gloves that I wear when I handle hot plates.",
     "These are the gloves which I wear when I handle hot plates.",
-    "These are the gloves I wear when I handle hot plates."
+    "These are the gloves I wear when I handle hot plates.",
+    "These are the gloves I wear when handling hot plates."
    ],
    "tokens": [
     [
