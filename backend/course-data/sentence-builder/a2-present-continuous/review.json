@@ -1,0 +1,1928 @@
+{
+ "point": "a2-present-continuous",
+ "lesson": "review",
+ "status": "draft",
+ "reviewedBy": null,
+ "sentences": [
+  {
+   "en": "I normally take the stairs, but today I am using the lift.",
+   "vi": "Tôi thường đi cầu thang bộ, nhưng hôm nay tôi đang đi thang máy.",
+   "accepted": [
+    "I normally take the stairs, but today I'm using the lift.",
+    "I normally take the stairs, but today I am using the elevator.",
+    "I normally take the stairs, but today I'm using the elevator.",
+    "I usually take the stairs, but today I am using the lift.",
+    "I usually take the stairs, but today I'm using the lift.",
+    "I usually take the stairs, but today I'm using the elevator."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "normally",
+     "adverb"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "today",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lift",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "normally take the stairs",
+     "vi": "thường đi cầu thang bộ",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "I am using the lift",
+     "vi": "tôi đang đi thang máy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "stairs",
+     "vi": "cầu thang bộ",
+     "pos": "noun"
+    },
+    {
+     "en": "lift",
+     "vi": "thang máy",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại đơn với normally diễn tả thói quen, còn hiện tại tiếp diễn diễn tả hành động tạm thời hôm nay."
+  },
+  {
+   "en": "Our shop closes at six, but we are staying open until eight tonight.",
+   "vi": "Cửa hàng của chúng tôi thường đóng cửa lúc sáu giờ, nhưng tối nay chúng tôi mở cửa đến tám giờ.",
+   "accepted": [
+    "Our shop closes at six, but we're staying open until eight tonight.",
+    "Our store closes at six, but we are staying open until eight tonight.",
+    "Our store closes at six, but we're staying open until eight tonight."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "closes",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "six",
+     "numeral"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "staying",
+     "verb"
+    ],
+    [
+     "open",
+     "adjective"
+    ],
+    [
+     "until",
+     "preposition"
+    ],
+    [
+     "eight",
+     "numeral"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our shop",
+     "vi": "cửa hàng của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "closes at six",
+     "vi": "thường đóng cửa lúc sáu giờ",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "we are staying open",
+     "vi": "chúng tôi sẽ tiếp tục mở cửa",
+     "role": "verb"
+    },
+    {
+     "en": "until eight tonight",
+     "vi": "đến tám giờ tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stay open",
+     "vi": "tiếp tục mở cửa",
+     "pos": "verb"
+    },
+    {
+     "en": "until",
+     "vi": "cho đến",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Closes diễn tả giờ đóng cửa thường lệ, còn are staying open diễn tả lịch mở cửa khác thường đã định cho tối nay."
+  },
+  {
+   "en": "Are you taking a taxi tomorrow because you have heavy bags?",
+   "vi": "Ngày mai bạn định đi taxi vì có những chiếc túi nặng phải không?",
+   "accepted": [
+    "Are you taking a cab tomorrow because you have heavy bags?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "taxi",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "bags",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you taking a taxi",
+     "vi": "bạn định đi taxi phải không",
+     "role": "question"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "you have heavy bags",
+     "vi": "bạn có những chiếc túi nặng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take a taxi",
+     "vi": "đi taxi",
+     "pos": "verb"
+    },
+    {
+     "en": "heavy",
+     "vi": "nặng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Are you taking diễn tả kế hoạch ngày mai; have chỉ sự sở hữu nên dùng hiện tại đơn."
+  },
+  {
+   "en": "This coat belongs to Lan, but her sister is wearing it today.",
+   "vi": "Chiếc áo khoác này thuộc về Lan, nhưng hôm nay chị gái cô ấy đang mặc nó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "coat",
+     "noun"
+    ],
+    [
+     "belongs",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "wearing",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This coat",
+     "vi": "chiếc áo khoác này",
+     "role": "subject"
+    },
+    {
+     "en": "belongs to Lan",
+     "vi": "thuộc về Lan",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "her sister",
+     "vi": "chị gái cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "is wearing it today",
+     "vi": "đang mặc nó hôm nay",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "belong to",
+     "vi": "thuộc về",
+     "pos": "verb"
+    },
+    {
+     "en": "coat",
+     "vi": "áo khoác",
+     "pos": "noun"
+    }
+   ],
+   "note": "Belong là động từ trạng thái nên dùng hiện tại đơn, còn is wearing diễn tả hành động đang xảy ra."
+  },
+  {
+   "en": "I don't understand why the screen is flashing.",
+   "vi": "Tôi không hiểu tại sao màn hình đang nhấp nháy.",
+   "accepted": [
+    "I do not understand why the screen is flashing.",
+    "I don't understand why the screen's flashing.",
+    "I don't understand why the screen is blinking.",
+    "I do not understand why the screen is blinking."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "understand",
+     "verb"
+    ],
+    [
+     "why",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "screen",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "flashing",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't understand",
+     "vi": "không hiểu",
+     "role": "verb"
+    },
+    {
+     "en": "why the screen is flashing",
+     "vi": "tại sao màn hình đang nhấp nháy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "flash",
+     "vi": "nhấp nháy",
+     "pos": "verb"
+    },
+    {
+     "en": "screen",
+     "vi": "màn hình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Understand là động từ trạng thái nên dùng don't understand, còn is flashing diễn tả hiện tượng đang xảy ra."
+  },
+  {
+   "en": "We have a free day tomorrow, so we are visiting the museum.",
+   "vi": "Ngày mai chúng tôi có một ngày rảnh, nên chúng tôi đã lên lịch đi thăm bảo tàng.",
+   "accepted": [
+    "We have a free day tomorrow, so we're visiting the museum.",
+    "We have a day off tomorrow, so we are visiting the museum.",
+    "We have a day off tomorrow, so we're visiting the museum."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "visiting",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "have a free day tomorrow",
+     "vi": "có một ngày rảnh vào ngày mai",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are visiting the museum",
+     "vi": "đã lên lịch đi thăm bảo tàng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "free day",
+     "vi": "ngày rảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "museum",
+     "vi": "bảo tàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Have diễn tả tình trạng hiện có, còn are visiting diễn tả kế hoạch đã sắp xếp cho ngày mai."
+  },
+  {
+   "en": "My aunt works from home, but today she is attending a meeting downtown.",
+   "vi": "Dì tôi thường làm việc tại nhà, nhưng hôm nay dì đang tham dự một cuộc họp ở trung tâm thành phố.",
+   "accepted": [
+    "My aunt works from home, but today she's attending a meeting downtown.",
+    "My aunt works from home, but today she is attending a meeting in the city centre.",
+    "My aunt works from home, but today she's attending a meeting in the city centre.",
+    "My aunt works from home, but today she is attending a meeting in the city center.",
+    "My aunt works from home, but today she's attending a meeting in the city center."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ],
+    [
+     "works",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "home",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "today",
+     "adverb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "attending",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "downtown",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My aunt",
+     "vi": "dì tôi",
+     "role": "subject"
+    },
+    {
+     "en": "works from home",
+     "vi": "thường làm việc tại nhà",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "she is attending a meeting downtown",
+     "vi": "dì đang tham dự một cuộc họp ở trung tâm thành phố",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "attend",
+     "vi": "tham dự",
+     "pos": "verb"
+    },
+    {
+     "en": "downtown",
+     "vi": "ở trung tâm thành phố",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Works diễn tả công việc thường ngày, còn is attending diễn tả hoạt động tạm thời đang diễn ra hôm nay."
+  },
+  {
+   "en": "Does your knee still hurt, or are you feeling better today?",
+   "vi": "Đầu gối của bạn vẫn còn đau, hay hôm nay bạn đang cảm thấy đỡ hơn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "knee",
+     "noun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "hurt",
+     "verb"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "feeling",
+     "verb"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does your knee still hurt",
+     "vi": "đầu gối của bạn vẫn còn đau phải không",
+     "role": "question"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "are you feeling better",
+     "vi": "bạn đang cảm thấy đỡ hơn",
+     "role": "question"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "knee",
+     "vi": "đầu gối",
+     "pos": "noun"
+    },
+    {
+     "en": "hurt",
+     "vi": "đau",
+     "pos": "verb"
+    }
+   ],
+   "note": "Does your knee hurt hỏi về tình trạng đau; are you feeling better nhấn mạnh cảm giác tạm thời hôm nay."
+  },
+  {
+   "en": "I am not joining you tonight because I feel ill.",
+   "vi": "Tối nay tôi không tham gia cùng bạn vì tôi cảm thấy không khỏe.",
+   "accepted": [
+    "I'm not joining you tonight because I feel ill.",
+    "I am not joining you tonight because I feel sick.",
+    "I'm not joining you tonight because I feel sick.",
+    "I am not joining you tonight because I feel unwell.",
+    "I'm not joining you tonight because I feel unwell."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "joining",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "ill",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am not joining you",
+     "vi": "không tham gia cùng bạn",
+     "role": "verb"
+    },
+    {
+     "en": "tonight",
+     "vi": "tối nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "I feel ill",
+     "vi": "tôi cảm thấy không khỏe",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "join",
+     "vi": "tham gia cùng",
+     "pos": "verb"
+    },
+    {
+     "en": "ill",
+     "vi": "không khỏe, bị ốm",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Am not joining diễn tả kế hoạch không tham gia tối nay; feel ill dùng hiện tại đơn để nêu tình trạng sức khỏe."
+  },
+  {
+   "en": "The dentist is seeing me tomorrow because I have a toothache.",
+   "vi": "Nha sĩ có lịch khám cho tôi vào ngày mai vì tôi bị đau răng.",
+   "accepted": [
+    "The dentist's seeing me tomorrow because I have a toothache."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dentist",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "seeing",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "toothache",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dentist",
+     "vi": "nha sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "is seeing me",
+     "vi": "có lịch khám cho tôi",
+     "role": "verb"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "I have a toothache",
+     "vi": "tôi bị đau răng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dentist",
+     "vi": "nha sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "toothache",
+     "vi": "cơn đau răng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is seeing chỉ cuộc hẹn đã sắp xếp cho ngày mai, còn have a toothache diễn tả tình trạng hiện tại."
+  },
+  {
+   "en": "He rarely drinks tea, but he is trying some green tea this morning.",
+   "vi": "Anh ấy hiếm khi uống trà, nhưng sáng nay anh ấy đang uống thử một ít trà xanh.",
+   "accepted": [
+    "He rarely drinks tea, but he's trying some green tea this morning.",
+    "He seldom drinks tea, but he is trying some green tea this morning.",
+    "He seldom drinks tea, but he's trying some green tea this morning."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "rarely",
+     "adverb"
+    ],
+    [
+     "drinks",
+     "verb"
+    ],
+    [
+     "tea",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "trying",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "green",
+     "adjective"
+    ],
+    [
+     "tea",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "rarely drinks tea",
+     "vi": "hiếm khi uống trà",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "he is trying some green tea",
+     "vi": "anh ấy đang uống thử một ít trà xanh",
+     "role": "verb"
+    },
+    {
+     "en": "this morning",
+     "vi": "sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rarely",
+     "vi": "hiếm khi",
+     "pos": "adverb"
+    },
+    {
+     "en": "green tea",
+     "vi": "trà xanh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Rarely đi với hiện tại đơn để nói về thói quen; is trying diễn tả trải nghiệm đang diễn ra sáng nay."
+  },
+  {
+   "en": "The children are drawing maps today, although they usually practise spelling.",
+   "vi": "Hôm nay bọn trẻ đang vẽ bản đồ, mặc dù chúng thường luyện đánh vần.",
+   "accepted": [
+    "The children are drawing maps today, although they usually practice spelling.",
+    "The kids are drawing maps today, although they usually practise spelling.",
+    "The kids are drawing maps today, although they usually practice spelling.",
+    "The children are drawing maps today, though they usually practise spelling.",
+    "The children are drawing maps today, though they usually practice spelling."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "drawing",
+     "verb"
+    ],
+    [
+     "maps",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ],
+    [
+     "although",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "practise",
+     "verb"
+    ],
+    [
+     "spelling",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "are drawing maps",
+     "vi": "đang vẽ bản đồ",
+     "role": "verb"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "although",
+     "vi": "mặc dù",
+     "role": "connector"
+    },
+    {
+     "en": "they usually practise spelling",
+     "vi": "chúng thường luyện đánh vần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "although",
+     "vi": "mặc dù",
+     "pos": "conjunction"
+    },
+    {
+     "en": "spelling",
+     "vi": "việc đánh vần",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are drawing nói về hoạt động hôm nay, còn usually practise nói về hoạt động thường xuyên."
+  },
+  {
+   "en": "Our teacher is flying to Paris on Friday and needs a lift.",
+   "vi": "Giáo viên của chúng tôi có lịch bay đến Paris vào thứ Sáu và cần người chở đi.",
+   "accepted": [
+    "Our teacher's flying to Paris on Friday and needs a lift.",
+    "Our teacher is flying to Paris on Friday and needs a ride.",
+    "Our teacher's flying to Paris on Friday and needs a ride."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "flying",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "Paris",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lift",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is flying to Paris",
+     "vi": "có lịch bay đến Paris",
+     "role": "verb"
+    },
+    {
+     "en": "on Friday",
+     "vi": "vào thứ Sáu",
+     "role": "adverbial"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "needs a lift",
+     "vi": "cần người chở đi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "fly",
+     "vi": "đi bằng máy bay",
+     "pos": "verb"
+    },
+    {
+     "en": "lift",
+     "vi": "việc được người khác chở đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Is flying diễn tả chuyến bay đã sắp xếp, còn need là động từ trạng thái nên dùng needs."
+  },
+  {
+   "en": "I am staying with my cousin this month, but I live in Hanoi.",
+   "vi": "Tháng này tôi đang ở tạm với người anh họ, nhưng tôi sống ở Hà Nội.",
+   "accepted": [
+    "I'm staying with my cousin this month, but I live in Hanoi."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "staying",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "cousin",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "month",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Hanoi",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am staying with my cousin",
+     "vi": "đang ở tạm với người anh họ",
+     "role": "verb"
+    },
+    {
+     "en": "this month",
+     "vi": "tháng này",
+     "role": "adverbial"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I live in Hanoi",
+     "vi": "tôi sống ở Hà Nội",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "cousin",
+     "vi": "anh, chị hoặc em họ",
+     "pos": "noun"
+    },
+    {
+     "en": "stay",
+     "vi": "ở tạm, lưu trú",
+     "pos": "verb"
+    }
+   ],
+   "note": "Am staying diễn tả nơi ở tạm thời trong tháng này, còn live diễn tả nơi sinh sống lâu dài."
+  },
+  {
+   "en": "Why is the cat hiding when it usually sleeps by the door?",
+   "vi": "Tại sao con mèo đang trốn trong khi nó thường ngủ cạnh cửa ra vào?",
+   "accepted": [
+    "Why's the cat hiding when it usually sleeps by the door?",
+    "Why is the cat hiding when it normally sleeps by the door?",
+    "Why is the cat hiding when it usually sleeps next to the door?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cat",
+     "noun"
+    ],
+    [
+     "hiding",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "sleeps",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why is the cat hiding",
+     "vi": "tại sao con mèo đang trốn",
+     "role": "question"
+    },
+    {
+     "en": "when",
+     "vi": "trong khi",
+     "role": "connector"
+    },
+    {
+     "en": "it usually sleeps",
+     "vi": "nó thường ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "by the door",
+     "vi": "cạnh cửa ra vào",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hide",
+     "vi": "ẩn nấp, trốn",
+     "pos": "verb"
+    },
+    {
+     "en": "by",
+     "vi": "bên cạnh",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Is the cat hiding hỏi về hành động đang xảy ra, còn usually sleeps diễn tả thói quen của con mèo."
+  },
+  {
+   "en": "We don't own a car, but we are renting one for the weekend.",
+   "vi": "Chúng tôi không sở hữu ô tô, nhưng chúng tôi đã sắp xếp thuê một chiếc cho cuối tuần.",
+   "accepted": [
+    "We do not own a car, but we are renting one for the weekend.",
+    "We don't own a car, but we're renting one for the weekend.",
+    "We do not own a car, but we're renting one for the weekend.",
+    "We don't own a car, but we are hiring one for the weekend.",
+    "We don't own a car, but we're hiring one for the weekend.",
+    "We do not own a car, but we are hiring one for the weekend."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "own",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "renting",
+     "verb"
+    ],
+    [
+     "one",
+     "pronoun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't own a car",
+     "vi": "không sở hữu ô tô",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "we are renting one",
+     "vi": "chúng tôi đã sắp xếp thuê một chiếc",
+     "role": "verb"
+    },
+    {
+     "en": "for the weekend",
+     "vi": "cho cuối tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "own",
+     "vi": "sở hữu",
+     "pos": "verb"
+    },
+    {
+     "en": "rent",
+     "vi": "thuê",
+     "pos": "verb"
+    }
+   ],
+   "note": "Own chỉ sự sở hữu nên dùng hiện tại đơn, còn are renting diễn tả kế hoạch thuê xe đã sắp xếp."
+  },
+  {
+   "en": "They are rehearsing now because the show starts tomorrow.",
+   "vi": "Họ đang tập dượt vì theo lịch buổi biểu diễn bắt đầu vào ngày mai.",
+   "accepted": [
+    "They're rehearsing now because the show starts tomorrow.",
+    "They are rehearsing right now because the show starts tomorrow.",
+    "They're rehearsing right now because the show starts tomorrow."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "rehearsing",
+     "verb"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "show",
+     "noun"
+    ],
+    [
+     "starts",
+     "verb"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They",
+     "vi": "họ",
+     "role": "subject"
+    },
+    {
+     "en": "are rehearsing now",
+     "vi": "đang tập dượt",
+     "role": "verb"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "the show",
+     "vi": "buổi biểu diễn",
+     "role": "subject"
+    },
+    {
+     "en": "starts tomorrow",
+     "vi": "bắt đầu vào ngày mai",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "rehearse",
+     "vi": "tập dượt",
+     "pos": "verb"
+    },
+    {
+     "en": "show",
+     "vi": "buổi biểu diễn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are rehearsing diễn tả hành động đang xảy ra; starts dùng hiện tại đơn cho lịch trình cố định trong tương lai."
+  },
+  {
+   "en": "Do you remember who is picking us up at the airport tomorrow?",
+   "vi": "Bạn có nhớ ai đã được sắp xếp để đón chúng ta ở sân bay ngày mai không?",
+   "accepted": [
+    "Do you remember who's picking us up at the airport tomorrow?",
+    "Do you remember who is picking us up from the airport tomorrow?",
+    "Do you remember who's picking us up from the airport tomorrow?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "picking",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you remember",
+     "vi": "bạn có nhớ không",
+     "role": "question"
+    },
+    {
+     "en": "who is picking us up",
+     "vi": "ai sẽ đón chúng ta theo kế hoạch",
+     "role": "object"
+    },
+    {
+     "en": "at the airport",
+     "vi": "ở sân bay",
+     "role": "adverbial"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "remember",
+     "vi": "nhớ",
+     "pos": "verb"
+    },
+    {
+     "en": "pick up",
+     "vi": "đón ai đó",
+     "pos": "verb"
+    }
+   ],
+   "note": "Remember là động từ trạng thái nên dùng hiện tại đơn; is picking up diễn tả việc đón người đã được sắp xếp."
+  },
+  {
+   "en": "The soup smells delicious, and the chef is adding fresh herbs.",
+   "vi": "Món súp có mùi thơm ngon, và đầu bếp đang thêm rau thơm tươi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "smells",
+     "verb"
+    ],
+    [
+     "delicious",
+     "adjective"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "chef",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "adding",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "herbs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The soup",
+     "vi": "món súp",
+     "role": "subject"
+    },
+    {
+     "en": "smells delicious",
+     "vi": "có mùi thơm ngon",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "the chef",
+     "vi": "đầu bếp",
+     "role": "subject"
+    },
+    {
+     "en": "is adding fresh herbs",
+     "vi": "đang thêm rau thơm tươi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "chef",
+     "vi": "đầu bếp",
+     "pos": "noun"
+    },
+    {
+     "en": "herb",
+     "vi": "rau thơm, thảo mộc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Smells diễn tả đặc điểm về mùi nên dùng hiện tại đơn; is adding diễn tả hành động đang thực hiện."
+  },
+  {
+   "en": "Since the office opens late, I am meeting my manager at a cafe tomorrow.",
+   "vi": "Vì văn phòng mở cửa muộn, tôi có hẹn gặp quản lý tại một quán cà phê vào ngày mai.",
+   "accepted": [
+    "Since the office opens late, I'm meeting my manager at a cafe tomorrow.",
+    "Because the office opens late, I am meeting my manager at a cafe tomorrow.",
+    "Because the office opens late, I'm meeting my manager at a cafe tomorrow.",
+    "Since the office opens late, I am meeting my manager at a coffee shop tomorrow.",
+    "Since the office opens late, I'm meeting my manager at a coffee shop tomorrow.",
+    "Because the office opens late, I'm meeting my manager at a coffee shop tomorrow."
+   ],
+   "tokens": [
+    [
+     "Since",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "opens",
+     "verb"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "auxiliary"
+    ],
+    [
+     "meeting",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cafe",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Since the office opens late",
+     "vi": "vì văn phòng mở cửa muộn",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am meeting my manager",
+     "vi": "có hẹn gặp quản lý",
+     "role": "verb"
+    },
+    {
+     "en": "at a cafe",
+     "vi": "tại một quán cà phê",
+     "role": "adverbial"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "vào ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "since",
+     "vi": "vì, bởi vì",
+     "pos": "conjunction"
+    }
+   ],
+   "note": "Opens diễn tả giờ mở cửa thường lệ, còn am meeting diễn tả cuộc hẹn đã sắp xếp cho ngày mai."
+  }
+ ]
+}
