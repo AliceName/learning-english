@@ -7,9 +7,15 @@
   upload    Dry run by default: count the MP3 files whose sentence has no audio for that voice yet. With --apply,
             upload each one (POST admin/uploads, kind=audio; Cloudinary when enabled) and link it
             (PUT admin/dictation/audio/<id>/<voice>). Reruns skip sentences that already have audio.
+  export    Write every stored sentence/voice -> media URL link to --links (default data/dictation-audio/links.json).
+  link      Dry run by default: count the links in --links whose sentence has no audio for that voice yet in this
+            environment. With --apply, link each one (PUT admin/dictation/audio/<id>/<voice>) without uploading.
+            Only works when this environment reads the same media storage (same Cloudinary account and
+            Cloudinary:EnvironmentPrefix) as the one the links were exported from; the API checks every file exists.
 
-Each environment (local, deploy) has its own media storage and DictationAudio table, so run `upload` once per
-environment. The MP3 files can be reused; only `generate` needs Kokoro.
+Each environment (local, deploy) has its own DictationAudio table. An environment with its own media storage needs
+`upload` (the MP3 files can be reused; only `generate` needs Kokoro). A second local database on the same media
+storage, for example a teammate's machine, only needs `export` here and `link --apply` there.
 
 Credentials: for a local API origin the admin login comes from the API project's .NET User Secrets
 (BootstrapAdmin:Email/Password). For any other origin the URL must be https and the login comes from the
@@ -160,17 +166,55 @@ def upload(args, api, sentences):
             print(f'{done}/{len(todo)}', flush=True)
 
 
+def export(args, sentences):
+    links = [dict(id=item['id'], voice=voice, url=url) for item in sentences for voice, url in sorted(item['urls'].items())
+             if voice in args.voices]
+    args.links.parent.mkdir(parents=True, exist_ok=True)
+    temporary = args.links.with_suffix('.tmp')
+    temporary.write_text(json.dumps(dict(version=1, links=links), indent=1) + '\n', encoding='utf-8')
+    temporary.replace(args.links)
+    print(f'{len(links)} links written to {args.links}.')
+
+
+def link(args, api, sentences):
+    links = json.loads(args.links.read_text(encoding='utf-8'))['links']
+    byid = {item['id']: item for item in sentences}
+    todo = [entry for entry in links if entry['voice'] in args.voices and entry['id'] in byid
+            and entry['voice'] not in byid[entry['id']]['voices']]
+    planned = {(entry['id'], entry['voice']) for entry in todo}
+    unknown = sum(entry['id'] not in byid for entry in links)
+    missing = sum(voice not in item['voices'] and (item['id'], voice) not in planned for voice in args.voices for item in sentences)
+    print(f'{len(todo)} links to add; {unknown} links name text this environment does not have; '
+          f'{missing} sentence/voice pairs would still have no audio.', flush=True)
+    if not args.apply:
+        print('Dry run only. Add --apply to link.')
+        return
+    for done, entry in enumerate(todo, 1):
+        try:
+            api.call('PUT', f"admin/dictation/audio/{entry['id']}/{entry['voice']}",
+                     json.dumps(dict(audioUrl=entry['url'])).encode('utf-8'), 'application/json')
+        except RuntimeError as error:
+            if done == 1 and 'HTTP 400' in str(error):
+                raise RuntimeError('The first file is not in this environment\'s media storage. Check that Cloudinary is enabled '
+                                   'with the same account and EnvironmentPrefix as the exporting machine, or run upload instead. '
+                                   f'({error})') from None
+            raise
+        if done % 25 == 0 or done == len(todo):
+            print(f'{done}/{len(todo)}', flush=True)
+
+
 def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('generate', 'upload'))
+    parser.add_argument('command', choices=('generate', 'upload', 'export', 'link'))
     parser.add_argument('--base-url', default='http://localhost:5000')
     parser.add_argument('--out', type=Path, default=REPO / 'data/dictation-audio')
     parser.add_argument('--models', default=str(Path(os.environ.get('LOCALAPPDATA', '.')) / 'lewa-tts/models'))
     parser.add_argument('--voices', nargs='+', choices=tuple(VOICES), default=list(VOICES))
     parser.add_argument('--level', choices=('A1', 'A2', 'B1', 'B2', 'C1'), help='Only this level.')
     parser.add_argument('--limit', type=int, help='Only the first N sentences (for a trial run).')
+    parser.add_argument('--links', type=Path, default=REPO / 'data/dictation-audio/links.json')
     parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
     api = Api(args.base_url)
@@ -178,6 +222,10 @@ def main():
     sentences = sentences[:args.limit] if args.limit else sentences
     if args.command == 'generate':
         generate(args, sentences)
+    elif args.command == 'export':
+        export(args, sentences)
+    elif args.command == 'link':
+        link(args, api, sentences)
     else:
         upload(args, api, sentences)
 

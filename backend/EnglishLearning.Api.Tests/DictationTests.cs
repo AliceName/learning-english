@@ -123,6 +123,10 @@ public sealed class DictationTests
             Assert.IsType<NoContentResult>(await As(admin).SetAudio(tea.Id, "us", new("/api/media/" + new string('a', 32) + ".mp3"), default));
             Assert.IsType<NoContentResult>(await As(admin).SetAudio(tea.Id, "us", new("/api/media/" + new string('b', 32) + ".mp3"), default));
             Assert.Equal("/api/media/" + new string('b', 32) + ".mp3", (await db.DictationAudio.SingleAsync()).AudioUrl);
+            var listed = Assert.IsAssignableFrom<IEnumerable<DictationAdminSentence>>(Assert.IsType<OkObjectResult>(await As(admin).AdminSentences(default)).Value).ToList();
+            Assert.Equal(["us"], listed.Single(item => item.Id == tea.Id).Voices);
+            Assert.Equal("/api/media/" + new string('b', 32) + ".mp3", listed.Single(item => item.Id == tea.Id).Urls["us"]);
+            Assert.Empty(listed.Single(item => item.Id != tea.Id && item.Level == "A1").Urls);
             var both = Assert.IsType<DictationSet>(Assert.IsType<OkObjectResult>(await As(learner).Sentences("A1", 2)).Value);
             Assert.Equal(["us"], both.Sentences.Single(item => item.Id == tea.Id).Voices);
             Assert.Empty(both.Sentences.Single(item => item.Id != tea.Id).Voices);

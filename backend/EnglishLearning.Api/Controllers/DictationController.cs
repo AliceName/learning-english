@@ -16,7 +16,8 @@ namespace EnglishLearning.Api.Controllers;
 public sealed record DictationAttemptRequest(string SentenceId, int CorrectWords, int TotalWords);
 public sealed record DictationLevelProgress(string Level, int Available, int Practised, int Perfect, int Attempts);
 public sealed record DictationAudioRequest(string AudioUrl);
-public sealed record DictationAdminSentence(string Id, string Level, string Text, string[] Voices);
+/// <summary><c>Urls</c>: voice → stored media URL, so another environment that shares the media storage can link the same files.</summary>
+public sealed record DictationAdminSentence(string Id, string Level, string Text, string[] Voices, IReadOnlyDictionary<string, string> Urls);
 
 /// <summary>
 /// Dictation practice: sentences by CEFR level (CEFR-SP file), the learner's checked sentences (DictationAttempts)
@@ -109,7 +110,7 @@ public sealed partial class DictationController(DictationLibrary library, Englis
         return File(read.Body, read.ContentType, enableRangeProcessing: read.EnableRangeProcessing);
     }, ct, cache: false);
 
-    /// <summary>Every sentence with the voices it already has, for the audio import script.</summary>
+    /// <summary>Every sentence with the voices and audio URLs it already has, for the audio import script.</summary>
     [Authorize(Roles = UserRoles.Admin), HttpGet("admin/dictation/sentences")]
     public Task<IActionResult> AdminSentences(CancellationToken ct) => WithUser(async _ =>
     {
@@ -118,8 +119,12 @@ public sealed partial class DictationController(DictationLibrary library, Englis
         // Words, chunks and sentences of the sentence builder share this audio store (same id: SHA-256 of the text).
         entries.AddRange((builder?.AudioTexts ?? new Dictionary<string, (string, string)>())
             .Where(pair => known.Add(pair.Key)).Select(pair => (pair.Key, pair.Value.Level, pair.Value.Text)));
-        var voices = await VoicesAsync(ct);
-        return Ok(entries.Select(item => new DictationAdminSentence(item.Id, item.Level, item.Text, voices.GetValueOrDefault(item.Id) ?? [])));
+        var rows = await db.DictationAudio.AsNoTracking().Select(item => new { item.SentenceHash, item.Voice, item.AudioUrl }).ToListAsync(ct);
+        var urls = rows.GroupBy(row => Convert.ToHexStringLower(row.SentenceHash))
+            .ToDictionary(group => group.Key, group => group.ToDictionary(row => row.Voice, row => row.AudioUrl, StringComparer.Ordinal));
+        return Ok(entries.Select(item => urls.TryGetValue(item.Id, out var mine)
+            ? new DictationAdminSentence(item.Id, item.Level, item.Text, [.. mine.Keys.Order(StringComparer.Ordinal)], mine)
+            : new DictationAdminSentence(item.Id, item.Level, item.Text, [], new Dictionary<string, string>())));
     }, ct, admin: true);
 
     /// <summary>Links an uploaded file (POST admin/uploads, kind=audio) to a sentence and voice; replaces an earlier link.</summary>
