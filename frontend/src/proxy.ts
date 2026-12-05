@@ -47,8 +47,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/", "/account/:path*", "/admin/:path*", "/courses/:path*", "/speaking/:path*", "/writing/:path*", "/flashcards/:path*", "/translation-practice/:path*", "/bookmarks",
+    "/", "/account/:path*", "/admin/:path*", "/courses/:path*", "/speaking/:path*", "/writing/:path*", "/flashcards/:path*", "/translation-practice/:path*", "/bookmarks", "/dictation", "/grammar", "/grammar/:path*",
     "/api/auth/me", "/api/account/:path*", "/api/admin/:path*", "/api/learning/:path*", "/api/speaking/:path*",
-    "/api/flashcards/:path*", "/api/media/:path*", "/api/vocabulary/:path*", "/api/writing/:path*", "/api/translation-practice/:path*", "/api/ai-courses/:path*", "/api/bookmarks/:path*",
+    "/api/flashcards/:path*", "/api/media/:path*", "/api/vocabulary/:path*", "/api/writing/:path*", "/api/translation-practice/:path*", "/api/ai-courses/:path*", "/api/bookmarks/:path*", "/api/dictation/:path*", "/api/sentence-builder/:path*",
   ],
 };

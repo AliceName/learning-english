@@ -388,3 +388,11 @@
   .ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cardList li { flex-wrap: wrap; }
 }
+.cefrDecks { display: grid; gap: 12px; margin-bottom: 20px; padding: clamp(16px, 3vw, 22px); border: 1px solid #e2e6f4; border-radius: 18px; background: #fff; }
+.cefrHeading h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.cefrHeading p { margin: 4px 0 0; color: #50566a; }
+.cefrParts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cefrParts button { display: grid; gap: 2px; width: 100%; padding: 12px 14px; border: 1px solid #e2e6f4; border-radius: 14px; background: #f2f3ff;
+  color: #131b2e; font: inherit; text-align: left; cursor: pointer; }
+.cefrParts button:hover { border-color: #9fb7ef; background: #e8efff; }
+.cefrParts span { color: #50566a; font-size: 13px; }

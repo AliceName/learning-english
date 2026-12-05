@@ -1,0 +1,1875 @@
+{
+ "point": "b2-past-perfect",
+ "lesson": "before-after",
+ "status": "approved",
+ "reviewedBy": "Claude (AI review)",
+ "sentences": [
+  {
+   "en": "When we reached the platform, the train had already departed.",
+   "vi": "Khi chúng tôi đến sân ga, chuyến tàu đã khởi hành rồi.",
+   "accepted": [
+    "When we reached the platform, the train had already left.",
+    "When we got to the platform, the train had already left."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "reached",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "platform",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "departed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "we reached the platform",
+     "vi": "chúng tôi đến sân ga",
+     "role": "verb"
+    },
+    {
+     "en": "the train",
+     "vi": "chuyến tàu",
+     "role": "subject"
+    },
+    {
+     "en": "had already departed",
+     "vi": "đã khởi hành rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "platform",
+     "vi": "sân ga",
+     "pos": "noun"
+    },
+    {
+     "en": "depart",
+     "vi": "khởi hành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Quá khứ hoàn thành diễn tả chuyến tàu đã khởi hành trước thời điểm chúng tôi đến."
+  },
+  {
+   "en": "By the time the manager arrived, the staff had prepared all the documents.",
+   "vi": "Vào lúc người quản lý đến, nhân viên đã chuẩn bị xong toàn bộ tài liệu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "staff",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "prepared",
+     "verb"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "documents",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the manager arrived",
+     "vi": "người quản lý đến",
+     "role": "verb"
+    },
+    {
+     "en": "the staff",
+     "vi": "nhân viên",
+     "role": "subject"
+    },
+    {
+     "en": "had prepared",
+     "vi": "đã chuẩn bị xong",
+     "role": "verb"
+    },
+    {
+     "en": "all the documents",
+     "vi": "toàn bộ tài liệu",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "document",
+     "vi": "tài liệu",
+     "pos": "noun"
+    }
+   ],
+   "note": "By the time kết hợp với quá khứ hoàn thành để nhấn mạnh việc chuẩn bị đã xong trước một thời điểm quá khứ."
+  },
+  {
+   "en": "When Anna found a cheaper option online, she had already booked the hotel.",
+   "vi": "Khi tìm được một lựa chọn rẻ hơn trên mạng, Anna đã đặt khách sạn rồi.",
+   "accepted": [
+    "When Anna found a cheaper option online, she'd already booked the hotel."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cheaper",
+     "adjective"
+    ],
+    [
+     "option",
+     "noun"
+    ],
+    [
+     "online",
+     "adverb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When Anna found a cheaper option online",
+     "vi": "khi Anna tìm được một lựa chọn rẻ hơn trên mạng",
+     "role": "adverbial"
+    },
+    {
+     "en": "she had already booked the hotel",
+     "vi": "cô ấy đã đặt khách sạn rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    },
+    {
+     "en": "option",
+     "vi": "lựa chọn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had already booked đặt việc đặt khách sạn trước lúc Anna tìm được lựa chọn rẻ hơn."
+  },
+  {
+   "en": "By the time their parents got home, the children had already fallen asleep.",
+   "vi": "Đến lúc bố mẹ về đến nhà, bọn trẻ đã ngủ thiếp đi rồi.",
+   "accepted": [
+    "By the time their parents came home, the children had already fallen asleep.",
+    "By the time their parents returned home, the children had already fallen asleep."
+   ],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "got",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "fallen",
+     "verb"
+    ],
+    [
+     "asleep",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "By the time their parents got home",
+     "vi": "đến lúc bố mẹ về đến nhà",
+     "role": "adverbial"
+    },
+    {
+     "en": "the children had already fallen asleep",
+     "vi": "bọn trẻ đã ngủ thiếp đi rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "fall asleep",
+     "vi": "ngủ thiếp đi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had already fallen asleep cho biết bọn trẻ đã ngủ trước mốc bố mẹ về đến nhà."
+  },
+  {
+   "en": "When my laptop broke, I had already saved enough money to replace it.",
+   "vi": "Khi máy tính xách tay của tôi hỏng, tôi đã tiết kiệm đủ tiền để thay máy rồi.",
+   "accepted": [
+    "When my laptop broke, I'd already saved enough money to replace it.",
+    "When my laptop broke down, I had already saved enough money to replace it.",
+    "When my laptop broke down, I'd already saved enough money to replace it."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "broke",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "saved",
+     "verb"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "replace",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When my laptop broke",
+     "vi": "khi máy tính xách tay của tôi hỏng",
+     "role": "adverbial"
+    },
+    {
+     "en": "I had already saved enough money",
+     "vi": "tôi đã tiết kiệm đủ tiền rồi",
+     "role": "verb"
+    },
+    {
+     "en": "to replace it",
+     "vi": "để thay máy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "save",
+     "vi": "tiết kiệm",
+     "pos": "verb"
+    },
+    {
+     "en": "replace",
+     "vi": "thay thế",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had already saved diễn tả số tiền đã tích đủ khi chiếc máy tính hỏng."
+  },
+  {
+   "en": "By the time the doctor examined him, his fever had already disappeared.",
+   "vi": "Đến lúc bác sĩ khám, anh ấy đã hết sốt rồi.",
+   "accepted": [
+    "By the time the doctor examined him, his fever had already gone."
+   ],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "examined",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "fever",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "disappeared",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the doctor examined him",
+     "vi": "bác sĩ khám cho anh ấy",
+     "role": "verb"
+    },
+    {
+     "en": "his fever",
+     "vi": "cơn sốt của anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "had already disappeared",
+     "vi": "đã biến mất rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "examine",
+     "vi": "khám, kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "disappear",
+     "vi": "biến mất",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had already disappeared cho biết cơn sốt đã biến mất trước thời điểm bác sĩ khám."
+  },
+  {
+   "en": "When the internet went down, Tom had already downloaded the presentation.",
+   "vi": "Khi mạng Internet bị mất, Tom đã tải bài thuyết trình xuống rồi.",
+   "accepted": [
+    "When the internet went down, Tom had downloaded the presentation already.",
+    "When the internet went down, Tom had already downloaded the slideshow."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "down",
+     "particle"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "downloaded",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "presentation",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When the internet went down",
+     "vi": "khi mạng Internet bị mất",
+     "role": "adverbial"
+    },
+    {
+     "en": "Tom had already downloaded the presentation",
+     "vi": "Tom đã tải bài thuyết trình xuống rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "download",
+     "vi": "tải xuống",
+     "pos": "verb"
+    },
+    {
+     "en": "presentation",
+     "vi": "bài thuyết trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had already downloaded diễn tả việc tải xuống đã xong vào lúc mất mạng."
+  },
+  {
+   "en": "When the guests arrived, we had arranged the furniture for the party.",
+   "vi": "Khi khách đến, chúng tôi đã kê xong bàn ghế cho bữa tiệc rồi.",
+   "accepted": [
+    "When the guests arrived, we'd arranged the furniture for the party."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "arranged",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "furniture",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "party",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the guests arrived",
+     "vi": "khách đến",
+     "role": "verb"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "had arranged",
+     "vi": "đã sắp xếp xong",
+     "role": "verb"
+    },
+    {
+     "en": "the furniture",
+     "vi": "đồ đạc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "arrange",
+     "vi": "sắp xếp",
+     "pos": "verb"
+    },
+    {
+     "en": "furniture",
+     "vi": "đồ nội thất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had arranged cho biết việc sắp xếp đồ đạc đã hoàn tất trước khi khách đến."
+  },
+  {
+   "en": "By the time Minh sent the report, he had already checked every figure.",
+   "vi": "Đến lúc gửi báo cáo, Minh đã kiểm tra từng số liệu rồi.",
+   "accepted": [
+    "By the time Minh sent the report, he'd already checked every figure.",
+    "By the time Minh sent the report, he had already checked each figure.",
+    "By the time Minh sent the report, he'd already checked each figure."
+   ],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "sent",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "figure",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "By the time Minh sent the report",
+     "vi": "đến lúc Minh gửi báo cáo",
+     "role": "adverbial"
+    },
+    {
+     "en": "he had already checked every figure",
+     "vi": "anh ấy đã kiểm tra từng số liệu rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "figure",
+     "vi": "số liệu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had already checked nêu việc kiểm tra đã xong trước mốc gửi báo cáo."
+  },
+  {
+   "en": "The restaurant had closed by the time we reached the village.",
+   "vi": "Nhà hàng đã đóng cửa trước khi chúng tôi đến ngôi làng.",
+   "accepted": [
+    "By the time we got to the village, the restaurant had already closed."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "restaurant",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "closed",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "reached",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "village",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The restaurant",
+     "vi": "nhà hàng",
+     "role": "subject"
+    },
+    {
+     "en": "had closed",
+     "vi": "đã đóng cửa",
+     "role": "verb"
+    },
+    {
+     "en": "by the time",
+     "vi": "trước thời điểm",
+     "role": "adverbial"
+    },
+    {
+     "en": "we reached the village",
+     "vi": "chúng tôi đến ngôi làng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "restaurant",
+     "vi": "nhà hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "village",
+     "vi": "ngôi làng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had closed cho biết nhà hàng đóng cửa trước thời điểm chúng tôi đến làng."
+  },
+  {
+   "en": "She had never experienced such heavy traffic before she moved to the city.",
+   "vi": "Cô ấy chưa bao giờ trải qua tình trạng giao thông đông đúc như vậy trước khi chuyển đến thành phố.",
+   "accepted": [
+    "She'd never experienced such heavy traffic before she moved to the city."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "experienced",
+     "verb"
+    ],
+    [
+     "such",
+     "determiner"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "traffic",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "moved",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "city",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She had never experienced",
+     "vi": "cô ấy chưa bao giờ trải qua",
+     "role": "verb"
+    },
+    {
+     "en": "such heavy traffic",
+     "vi": "tình trạng giao thông đông đúc như vậy",
+     "role": "object"
+    },
+    {
+     "en": "before she moved",
+     "vi": "trước khi cô ấy chuyển đến",
+     "role": "adverbial"
+    },
+    {
+     "en": "to the city",
+     "vi": "đến thành phố",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "experience",
+     "vi": "trải qua",
+     "pos": "verb"
+    },
+    {
+     "en": "traffic",
+     "vi": "giao thông",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had never experienced diễn tả trải nghiệm chưa từng có trước một mốc thời gian trong quá khứ."
+  },
+  {
+   "en": "When the computers stopped working, the technician had already identified the fault.",
+   "vi": "Khi các máy tính ngừng hoạt động, kỹ thuật viên đã xác định được lỗi rồi.",
+   "accepted": [
+    "When the computers stopped working, the technician had already found the fault.",
+    "When the computers stopped working, the technician had already identified the problem."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "computers",
+     "noun"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "identified",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fault",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When the computers stopped working",
+     "vi": "khi các máy tính ngừng hoạt động",
+     "role": "adverbial"
+    },
+    {
+     "en": "the technician had already identified the fault",
+     "vi": "kỹ thuật viên đã xác định được lỗi rồi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "fault",
+     "vi": "lỗi, sự cố",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had already identified nêu việc xác định lỗi đã xong trước lúc máy tính ngừng hoạt động."
+  },
+  {
+   "en": "By the time I called my sister, she had already heard the surprising news.",
+   "vi": "Đến lúc tôi gọi cho chị gái, chị ấy đã nghe tin bất ngờ đó rồi.",
+   "accepted": [
+    "By the time I called my sister, she'd already heard the surprising news."
+   ],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "called",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "heard",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "surprising",
+     "adjective"
+    ],
+    [
+     "news",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I called my sister",
+     "vi": "tôi gọi cho chị gái",
+     "role": "verb"
+    },
+    {
+     "en": "she",
+     "vi": "chị ấy",
+     "role": "subject"
+    },
+    {
+     "en": "had already heard",
+     "vi": "đã nghe rồi",
+     "role": "verb"
+    },
+    {
+     "en": "the surprising news",
+     "vi": "tin bất ngờ đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "surprising",
+     "vi": "bất ngờ",
+     "pos": "adjective"
+    },
+    {
+     "en": "news",
+     "vi": "tin tức",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had already heard cho biết chị gái đã nghe tin trước khi tôi gọi điện."
+  },
+  {
+   "en": "Before the teacher collected our assignments, I had corrected several mistakes.",
+   "vi": "Trước khi giáo viên thu bài tập, tôi đã sửa một số lỗi.",
+   "accepted": [
+    "Before the teacher collected our assignments, I'd corrected several mistakes.",
+    "Before the teacher collected our assignments, I corrected several mistakes."
+   ],
+   "tokens": [
+    [
+     "Before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "collected",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "assignments",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "corrected",
+     "verb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "mistakes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the teacher collected",
+     "vi": "giáo viên thu",
+     "role": "verb"
+    },
+    {
+     "en": "our assignments",
+     "vi": "bài tập của chúng tôi",
+     "role": "object"
+    },
+    {
+     "en": "I had corrected",
+     "vi": "tôi đã sửa",
+     "role": "verb"
+    },
+    {
+     "en": "several mistakes",
+     "vi": "một số lỗi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "assignment",
+     "vi": "bài tập được giao",
+     "pos": "noun"
+    },
+    {
+     "en": "correct",
+     "vi": "sửa, chỉnh sửa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had corrected diễn tả việc sửa lỗi đã hoàn thành trước khi giáo viên thu bài; dùng quá khứ đơn cũng đúng vì before đã cho biết thứ tự."
+  },
+  {
+   "en": "When the storm finally ended, the rescue team had located every missing passenger.",
+   "vi": "Đến lúc cơn bão cuối cùng cũng tan, đội cứu hộ đã tìm thấy tất cả hành khách mất tích rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "storm",
+     "noun"
+    ],
+    [
+     "finally",
+     "adverb"
+    ],
+    [
+     "ended",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rescue",
+     "noun"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "located",
+     "verb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "missing",
+     "adjective"
+    ],
+    [
+     "passenger",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the storm finally ended",
+     "vi": "cơn bão cuối cùng cũng kết thúc",
+     "role": "verb"
+    },
+    {
+     "en": "the rescue team",
+     "vi": "đội cứu hộ",
+     "role": "subject"
+    },
+    {
+     "en": "had located",
+     "vi": "đã tìm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "every missing passenger",
+     "vi": "tất cả hành khách mất tích",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "rescue",
+     "vi": "cứu hộ",
+     "pos": "noun"
+    },
+    {
+     "en": "locate",
+     "vi": "xác định vị trí, tìm thấy",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had located cho biết đội cứu hộ đã tìm thấy hành khách trước khi cơn bão kết thúc."
+  },
+  {
+   "en": "After the company had reduced its expenses, its financial situation improved considerably.",
+   "vi": "Sau khi công ty đã cắt giảm chi phí, tình hình tài chính của công ty được cải thiện đáng kể.",
+   "accepted": [
+    "After the company reduced its expenses, its financial situation improved considerably."
+   ],
+   "tokens": [
+    [
+     "After",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "reduced",
+     "verb"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "expenses",
+     "noun"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "financial",
+     "adjective"
+    ],
+    [
+     "situation",
+     "noun"
+    ],
+    [
+     "improved",
+     "verb"
+    ],
+    [
+     "considerably",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the company had reduced",
+     "vi": "công ty đã cắt giảm",
+     "role": "verb"
+    },
+    {
+     "en": "its expenses",
+     "vi": "chi phí của công ty",
+     "role": "object"
+    },
+    {
+     "en": "its financial situation",
+     "vi": "tình hình tài chính của công ty",
+     "role": "subject"
+    },
+    {
+     "en": "improved considerably",
+     "vi": "được cải thiện đáng kể",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "reduce",
+     "vi": "cắt giảm",
+     "pos": "verb"
+    },
+    {
+     "en": "considerably",
+     "vi": "đáng kể",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Had reduced nhấn mạnh doanh nghiệp đã cắt giảm chi phí trước khi tình hình cải thiện; dùng quá khứ đơn cũng đúng vì after đã cho biết thứ tự."
+  },
+  {
+   "en": "The museum had displayed the paintings for decades before it underwent renovation.",
+   "vi": "Bảo tàng đã trưng bày những bức tranh trong nhiều thập kỷ trước khi được cải tạo.",
+   "accepted": [
+    "The museum displayed the paintings for decades before it underwent renovation."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "displayed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "paintings",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "decades",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "underwent",
+     "verb"
+    ],
+    [
+     "renovation",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The museum",
+     "vi": "bảo tàng",
+     "role": "subject"
+    },
+    {
+     "en": "had displayed",
+     "vi": "đã trưng bày",
+     "role": "verb"
+    },
+    {
+     "en": "the paintings",
+     "vi": "những bức tranh",
+     "role": "object"
+    },
+    {
+     "en": "before it underwent renovation",
+     "vi": "trước khi nơi này được cải tạo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "decade",
+     "vi": "thập kỷ",
+     "pos": "noun"
+    },
+    {
+     "en": "renovation",
+     "vi": "sự cải tạo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had displayed diễn tả hoạt động trưng bày đã diễn ra trước khi bảo tàng được cải tạo; dùng quá khứ đơn cũng đúng vì before đã cho biết thứ tự."
+  },
+  {
+   "en": "By the time the electricity returned, the frozen food had begun to thaw.",
+   "vi": "Đến lúc có điện trở lại, thực phẩm đông lạnh đã bắt đầu rã đông.",
+   "accepted": [],
+   "tokens": [
+    [
+     "By",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "electricity",
+     "noun"
+    ],
+    [
+     "returned",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "frozen",
+     "adjective"
+    ],
+    [
+     "food",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "begun",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "thaw",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the electricity returned",
+     "vi": "điện trở lại",
+     "role": "verb"
+    },
+    {
+     "en": "the frozen food",
+     "vi": "thực phẩm đông lạnh",
+     "role": "subject"
+    },
+    {
+     "en": "had begun to thaw",
+     "vi": "đã bắt đầu rã đông",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "electricity",
+     "vi": "điện",
+     "pos": "noun"
+    },
+    {
+     "en": "thaw",
+     "vi": "rã đông",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had begun to thaw cho biết thực phẩm đã bắt đầu rã đông trước khi điện được khôi phục."
+  },
+  {
+   "en": "Our neighbours had moved abroad before we learned about their decision.",
+   "vi": "Những người hàng xóm của chúng tôi đã chuyển ra nước ngoài trước khi chúng tôi biết về quyết định của họ.",
+   "accepted": [
+    "Our neighbors had moved abroad before we learned about their decision.",
+    "Our neighbours moved abroad before we learned about their decision.",
+    "Our neighbors moved abroad before we learned about their decision."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "moved",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "learned",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "decision",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbours",
+     "vi": "những người hàng xóm của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "had moved abroad",
+     "vi": "đã chuyển ra nước ngoài",
+     "role": "verb"
+    },
+    {
+     "en": "before we learned",
+     "vi": "trước khi chúng tôi biết",
+     "role": "adverbial"
+    },
+    {
+     "en": "about their decision",
+     "vi": "về quyết định của họ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "decision",
+     "vi": "quyết định",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had moved abroad diễn tả việc chuyển ra nước ngoài đã xảy ra trước khi chúng tôi biết tin; dùng quá khứ đơn cũng đúng vì before đã cho biết thứ tự."
+  },
+  {
+   "en": "When the interview began, the candidates had already received detailed instructions.",
+   "vi": "Khi buổi phỏng vấn bắt đầu, các ứng viên đã nhận được hướng dẫn chi tiết rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "interview",
+     "noun"
+    ],
+    [
+     "began",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "candidates",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "detailed",
+     "adjective"
+    ],
+    [
+     "instructions",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the interview began",
+     "vi": "buổi phỏng vấn bắt đầu",
+     "role": "verb"
+    },
+    {
+     "en": "the candidates",
+     "vi": "các ứng viên",
+     "role": "subject"
+    },
+    {
+     "en": "had already received",
+     "vi": "đã nhận được rồi",
+     "role": "verb"
+    },
+    {
+     "en": "detailed instructions",
+     "vi": "hướng dẫn chi tiết",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "candidate",
+     "vi": "ứng viên",
+     "pos": "noun"
+    },
+    {
+     "en": "instruction",
+     "vi": "hướng dẫn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had already received nhấn mạnh các ứng viên đã nhận hướng dẫn trước khi buổi phỏng vấn bắt đầu."
+  },
+  {
+   "en": "After the engineers had tested the new system, they approved its installation.",
+   "vi": "Sau khi các kỹ sư đã kiểm tra hệ thống mới, họ phê duyệt việc lắp đặt nó.",
+   "accepted": [
+    "After the engineers tested the new system, they approved its installation."
+   ],
+   "tokens": [
+    [
+     "After",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "engineers",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "tested",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "approved",
+     "verb"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "installation",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "the engineers",
+     "vi": "các kỹ sư",
+     "role": "subject"
+    },
+    {
+     "en": "had tested",
+     "vi": "đã kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the new system",
+     "vi": "hệ thống mới",
+     "role": "object"
+    },
+    {
+     "en": "they approved its installation",
+     "vi": "họ phê duyệt việc lắp đặt nó",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "engineer",
+     "vi": "kỹ sư",
+     "pos": "noun"
+    },
+    {
+     "en": "installation",
+     "vi": "sự lắp đặt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had tested nêu việc kiểm tra đã xong trước khi phê duyệt; dùng quá khứ đơn cũng đúng vì after đã cho biết thứ tự."
+  }
+ ]
+}

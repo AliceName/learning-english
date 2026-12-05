@@ -1,0 +1,1355 @@
+{
+ "point": "a1-plural-nouns",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "There are two women and three boys on the bus.",
+   "vi": "Có hai người phụ nữ và ba cậu bé trên xe buýt.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "women",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "boys",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "two women and three boys",
+     "vi": "hai người phụ nữ và ba cậu bé",
+     "role": "subject"
+    },
+    {
+     "en": "on the bus",
+     "vi": "trên xe buýt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "woman",
+     "vi": "người phụ nữ",
+     "pos": "noun"
+    },
+    {
+     "en": "boy",
+     "vi": "cậu bé",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng there are với danh từ số nhiều; woman đổi thành women, còn boy thêm -s thành boys."
+  },
+  {
+   "en": "These children have new shoes.",
+   "vi": "Những đứa trẻ này có giày mới.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "shoes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These children",
+     "vi": "những đứa trẻ này",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "new shoes",
+     "vi": "giày mới",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "shoe",
+     "vi": "chiếc giày",
+     "pos": "noun"
+    }
+   ],
+   "note": "These đi với danh từ số nhiều children, chủ ngữ số nhiều dùng have và shoe thêm -s thành shoes."
+  },
+  {
+   "en": "Those men sell oranges at the market.",
+   "vi": "Những người đàn ông kia bán cam ở chợ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "men",
+     "noun"
+    ],
+    [
+     "sell",
+     "verb"
+    ],
+    [
+     "oranges",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those men",
+     "vi": "những người đàn ông kia",
+     "role": "subject"
+    },
+    {
+     "en": "sell",
+     "vi": "bán",
+     "role": "verb"
+    },
+    {
+     "en": "oranges",
+     "vi": "những quả cam",
+     "role": "object"
+    },
+    {
+     "en": "at the market",
+     "vi": "ở chợ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sell",
+     "vi": "bán",
+     "pos": "verb"
+    },
+    {
+     "en": "market",
+     "vi": "chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Man có dạng số nhiều là men; those men đi với động từ sell không thêm -s."
+  },
+  {
+   "en": "These boxes hold six watches.",
+   "vi": "Những chiếc hộp này đựng sáu chiếc đồng hồ đeo tay.",
+   "accepted": [
+    "There are six watches in these boxes."
+   ],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "boxes",
+     "noun"
+    ],
+    [
+     "hold",
+     "verb"
+    ],
+    [
+     "six",
+     "numeral"
+    ],
+    [
+     "watches",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These boxes",
+     "vi": "những chiếc hộp này",
+     "role": "subject"
+    },
+    {
+     "en": "hold",
+     "vi": "đựng",
+     "role": "verb"
+    },
+    {
+     "en": "six watches",
+     "vi": "sáu chiếc đồng hồ đeo tay",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "box",
+     "vi": "chiếc hộp",
+     "pos": "noun"
+    },
+    {
+     "en": "watch",
+     "vi": "đồng hồ đeo tay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Box và watch đều thêm -es ở số nhiều vì kết thúc bằng x và ch."
+  },
+  {
+   "en": "My teeth are white, but my gums are red.",
+   "vi": "Răng của tôi trắng, nhưng nướu của tôi đỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "teeth",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "white",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "gums",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "red",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My teeth are white",
+     "vi": "răng của tôi trắng",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "my gums",
+     "vi": "nướu của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are red",
+     "vi": "có màu đỏ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "tooth",
+     "vi": "chiếc răng",
+     "pos": "noun"
+    },
+    {
+     "en": "gum",
+     "vi": "nướu, lợi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tooth đổi thành teeth, gum thêm -s thành gums; cả hai danh từ số nhiều đều đi với are."
+  },
+  {
+   "en": "Mice have small ears and long tails.",
+   "vi": "Chuột có tai nhỏ và đuôi dài.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Mice",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "ears",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "tails",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Mice",
+     "vi": "loài chuột",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "small ears and long tails",
+     "vi": "tai nhỏ và đuôi dài",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "mouse",
+     "vi": "con chuột",
+     "pos": "noun"
+    },
+    {
+     "en": "tail",
+     "vi": "đuôi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mouse đổi thành mice, còn ear và tail thêm -s; chủ ngữ mice đi với have."
+  },
+  {
+   "en": "How many children are in these rooms?",
+   "vi": "Có bao nhiêu đứa trẻ trong những căn phòng này?",
+   "accepted": [
+    "How many children are there in these rooms?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "rooms",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many children",
+     "vi": "bao nhiêu đứa trẻ",
+     "role": "question"
+    },
+    {
+     "en": "are",
+     "vi": "có mặt",
+     "role": "verb"
+    },
+    {
+     "en": "in these rooms",
+     "vi": "trong những căn phòng này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "room",
+     "vi": "căn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many và these đều đi với danh từ số nhiều; children là dạng số nhiều của child."
+  },
+  {
+   "en": "These socks keep my feet warm.",
+   "vi": "Những đôi tất này giữ ấm chân tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "socks",
+     "noun"
+    ],
+    [
+     "keep",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "feet",
+     "noun"
+    ],
+    [
+     "warm",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These socks",
+     "vi": "những đôi tất này",
+     "role": "subject"
+    },
+    {
+     "en": "keep",
+     "vi": "giữ",
+     "role": "verb"
+    },
+    {
+     "en": "my feet",
+     "vi": "bàn chân của tôi",
+     "role": "object"
+    },
+    {
+     "en": "warm",
+     "vi": "ấm",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sock",
+     "vi": "chiếc tất, chiếc vớ",
+     "pos": "noun"
+    },
+    {
+     "en": "foot",
+     "vi": "bàn chân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sock thêm -s thành socks, còn foot đổi thành feet; these socks đi với keep không thêm -s."
+  },
+  {
+   "en": "The shops in those cities close early.",
+   "vi": "Các cửa hàng ở những thành phố kia đóng cửa sớm.",
+   "accepted": [
+    "The stores in those cities close early."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "shops",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "cities",
+     "noun"
+    ],
+    [
+     "close",
+     "verb"
+    ],
+    [
+     "early",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The shops in those cities",
+     "vi": "các cửa hàng ở những thành phố kia",
+     "role": "subject"
+    },
+    {
+     "en": "close early",
+     "vi": "đóng cửa sớm",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "city",
+     "vi": "thành phố",
+     "pos": "noun"
+    }
+   ],
+   "note": "Shop thêm -s, city đổi y thành -ies và chủ ngữ số nhiều đi với close."
+  },
+  {
+   "en": "Those fish have red spots.",
+   "vi": "Những con cá kia có các đốm đỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "fish",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "red",
+     "adjective"
+    ],
+    [
+     "spots",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those fish",
+     "vi": "những con cá kia",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "red spots",
+     "vi": "các đốm đỏ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "fish",
+     "vi": "con cá",
+     "pos": "noun"
+    },
+    {
+     "en": "spot",
+     "vi": "đốm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Fish thường giữ nguyên ở số nhiều; those fish đi với have, còn spot thêm -s thành spots."
+  },
+  {
+   "en": "There aren't enough chairs for all the people.",
+   "vi": "Không có đủ ghế cho tất cả mọi người.",
+   "accepted": [
+    "There are not enough chairs for all the people."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "chairs",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't",
+     "vi": "không có",
+     "role": "verb"
+    },
+    {
+     "en": "enough chairs",
+     "vi": "đủ ghế",
+     "role": "subject"
+    },
+    {
+     "en": "for all the people",
+     "vi": "cho tất cả mọi người",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enough",
+     "vi": "đủ",
+     "pos": "determiner"
+    },
+    {
+     "en": "chair",
+     "vi": "chiếc ghế",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng there aren't để phủ định với chairs số nhiều; people là dạng số nhiều bất quy tắc của person."
+  },
+  {
+   "en": "Do the men wear hats in the sun?",
+   "vi": "Những người đàn ông có đội mũ khi ở ngoài nắng không?",
+   "accepted": [
+    "Do the men wear hats in the sunshine?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "men",
+     "noun"
+    ],
+    [
+     "wear",
+     "verb"
+    ],
+    [
+     "hats",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sun",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do the men",
+     "vi": "những người đàn ông có",
+     "role": "question"
+    },
+    {
+     "en": "wear",
+     "vi": "đội",
+     "role": "verb"
+    },
+    {
+     "en": "hats",
+     "vi": "mũ",
+     "role": "object"
+    },
+    {
+     "en": "in the sun",
+     "vi": "khi ở ngoài nắng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wear",
+     "vi": "mặc, đội, đeo",
+     "pos": "verb"
+    },
+    {
+     "en": "hat",
+     "vi": "chiếc mũ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Men là danh từ số nhiều nên câu hỏi dùng Do, không dùng Does; hat thêm -s thành hats."
+  },
+  {
+   "en": "Both children brush their teeth before breakfast.",
+   "vi": "Cả hai đứa trẻ đều đánh răng trước bữa sáng.",
+   "accepted": [
+    "Both of the children brush their teeth before breakfast.",
+    "The two children brush their teeth before breakfast."
+   ],
+   "tokens": [
+    [
+     "Both",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "brush",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "teeth",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Both children",
+     "vi": "cả hai đứa trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "brush",
+     "vi": "chải",
+     "role": "verb"
+    },
+    {
+     "en": "their teeth",
+     "vi": "răng của mình",
+     "role": "object"
+    },
+    {
+     "en": "before breakfast",
+     "vi": "trước bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brush",
+     "vi": "chải, đánh răng",
+     "pos": "verb"
+    },
+    {
+     "en": "tooth",
+     "vi": "chiếc răng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Both đi với danh từ số nhiều; child đổi thành children, tooth đổi thành teeth và brush không thêm -es."
+  },
+  {
+   "en": "Those sheep are not afraid of dogs.",
+   "vi": "Những con cừu kia không sợ chó.",
+   "accepted": [
+    "Those sheep aren't afraid of dogs.",
+    "Those sheep are not scared of dogs.",
+    "Those sheep aren't scared of dogs."
+   ],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "sheep",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "afraid",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "dogs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those sheep",
+     "vi": "những con cừu kia",
+     "role": "subject"
+    },
+    {
+     "en": "are not",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "afraid of dogs",
+     "vi": "sợ chó",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "sheep",
+     "vi": "con cừu",
+     "pos": "noun"
+    },
+    {
+     "en": "afraid",
+     "vi": "sợ hãi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Sheep giữ nguyên ở số nhiều; those sheep đi với are not, còn dog thêm -s thành dogs."
+  },
+  {
+   "en": "The people in these photos look happy.",
+   "vi": "Những người trong các bức ảnh này trông vui vẻ.",
+   "accepted": [
+    "The people in these pictures look happy.",
+    "The people in these photographs look happy.",
+    "The people in these photos seem happy.",
+    "The people in these pictures seem happy.",
+    "The people in these photographs seem happy."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "photos",
+     "noun"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "happy",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The people in these photos",
+     "vi": "những người trong các bức ảnh này",
+     "role": "subject"
+    },
+    {
+     "en": "look",
+     "vi": "trông có vẻ",
+     "role": "verb"
+    },
+    {
+     "en": "happy",
+     "vi": "vui vẻ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "photo",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "look",
+     "vi": "trông có vẻ",
+     "pos": "verb"
+    }
+   ],
+   "note": "People là danh từ số nhiều nên dùng look; photo chỉ thêm -s thành photos, không thêm -es."
+  },
+  {
+   "en": "There are two knives beside those plates.",
+   "vi": "Có hai con dao cạnh những chiếc đĩa kia.",
+   "accepted": [
+    "There are two knives next to those plates."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "knives",
+     "noun"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "plates",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "two knives",
+     "vi": "hai con dao",
+     "role": "subject"
+    },
+    {
+     "en": "beside those plates",
+     "vi": "cạnh những chiếc đĩa kia",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "knife",
+     "vi": "con dao",
+     "pos": "noun"
+    },
+    {
+     "en": "plate",
+     "vi": "chiếc đĩa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng there are trước two knives, trong đó knife đổi -fe thành -ves."
+  },
+  {
+   "en": "There are no mice in the boxes.",
+   "vi": "Không có con chuột nào trong những chiếc hộp.",
+   "accepted": [
+    "There aren't any mice in the boxes.",
+    "There are not any mice in the boxes."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "no",
+     "determiner"
+    ],
+    [
+     "mice",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "boxes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "no mice",
+     "vi": "chẳng con chuột nào",
+     "role": "subject"
+    },
+    {
+     "en": "in the boxes",
+     "vi": "trong những chiếc hộp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mouse",
+     "vi": "con chuột",
+     "pos": "noun"
+    },
+    {
+     "en": "box",
+     "vi": "chiếc hộp",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are no diễn tả sự không tồn tại với danh từ số nhiều; mouse đổi thành mice, box thêm -es."
+  },
+  {
+   "en": "My feet don't fit in these boots.",
+   "vi": "Bàn chân của tôi không vừa với những đôi ủng này.",
+   "accepted": [
+    "My feet do not fit in these boots.",
+    "My feet don't fit into these boots.",
+    "My feet do not fit into these boots."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "feet",
+     "noun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "fit",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "boots",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My feet",
+     "vi": "bàn chân của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "don't fit",
+     "vi": "không vừa",
+     "role": "verb"
+    },
+    {
+     "en": "in these boots",
+     "vi": "với những đôi ủng này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fit",
+     "vi": "vừa, vừa vặn",
+     "pos": "verb"
+    },
+    {
+     "en": "boot",
+     "vi": "chiếc ủng, giày bốt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Feet là dạng số nhiều của foot nên dùng don't, không dùng doesn't; these đi với boots số nhiều."
+  },
+  {
+   "en": "Why are those women wearing coats?",
+   "vi": "Tại sao những người phụ nữ kia đang mặc áo khoác?",
+   "accepted": [
+    "Why are those women wearing jackets?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "women",
+     "noun"
+    ],
+    [
+     "wearing",
+     "verb"
+    ],
+    [
+     "coats",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why are",
+     "vi": "tại sao lại đang",
+     "role": "question"
+    },
+    {
+     "en": "those women",
+     "vi": "những người phụ nữ kia",
+     "role": "subject"
+    },
+    {
+     "en": "wearing",
+     "vi": "mặc",
+     "role": "verb"
+    },
+    {
+     "en": "coats",
+     "vi": "áo khoác",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "wear",
+     "vi": "mặc, đội, đeo",
+     "pos": "verb"
+    },
+    {
+     "en": "coat",
+     "vi": "áo khoác",
+     "pos": "noun"
+    }
+   ],
+   "note": "Those women là chủ ngữ số nhiều nên dùng are trong câu hỏi; coat thêm -s thành coats."
+  },
+  {
+   "en": "Those beaches have small cafes.",
+   "vi": "Những bãi biển kia có các quán cà phê nhỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "beaches",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "cafes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those beaches",
+     "vi": "những bãi biển kia",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "small cafes",
+     "vi": "các quán cà phê nhỏ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "beach",
+     "vi": "bãi biển",
+     "pos": "noun"
+    },
+    {
+     "en": "cafe",
+     "vi": "quán cà phê",
+     "pos": "noun"
+    }
+   ],
+   "note": "Beach thêm -es sau ch, cafe thêm -s và chủ ngữ those beaches đi với have."
+  }
+ ]
+}

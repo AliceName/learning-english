@@ -4,13 +4,15 @@
 >
 > **BẮT BUỘC:** Đọc cùng `DATABASE_RULES.md`. Không tự thêm/xóa/đổi tên bảng hoặc cột. Khi tài liệu không nói rõ, báo `CHƯA XÁC ĐỊNH` và hỏi người dùng trước khi quyết định.
 
-## 1. Danh sách bảng được phép (17 bảng)
+## 1. Danh sách bảng được phép (19 bảng)
 
 `Users`, `Courses`, `UserCourses`, `Lessons`, `SpeakingAttempts`, `WritingSubmissions`, `ExerciseResults`, `ErrorLogs`, `FlashcardDecks`, `Flashcards`, `Bookmarks`, `LearningProgress`, `UploadedDocuments`.
 
 Phản xạ dịch bổ sung `TranslationPrompts`, `TranslationAcceptedAnswers` và `UserTranslationPromptExposures` theo yêu cầu triển khai kế hoạch ngày 10/11/2026.
 
 Chuỗi ngày học bổ sung `UserLearningDays` theo phê duyệt ngày 17/11/2026.
+
+Chép chính tả bổ sung `DictationAttempts` và `DictationAudio` theo phê duyệt ngày 01/12/2026.
 
 **Cấm tự tạo thêm bảng**, kể cả `Roles`, `Permissions`, `Questions`, `Answers`, `Notifications`, `RefreshTokens`, `AuditLogs`, `Categories` hoặc bảng AI phụ trợ, nếu chưa được duyệt. Không suy luận từ chức năng, giao diện hay API rằng phải có bảng mới.
 
@@ -280,6 +282,31 @@ Mở rộng được người dùng phê duyệt ngày 14/11/2026: `CourseId INT
 | Kind | INT | PK ghép, NN, CHECK từ 1 đến 8 |
 
 Mỗi loại hoạt động được ghi một lần trên mỗi tài khoản và ngày. Giá trị `Kind` lần lượt là Nghe, Nói, Đọc, Viết, Ngữ pháp, Flashcards, Phiên dịch và Từ vựng. Áp dụng [script 006](backend/database/006_add_learning_activity.sql) tường minh. Script không nhập lại dữ liệu học cũ. API tính streak từ các ngày được ghi nhận trong bảng này.
+
+### 2.18. DictationAttempts
+
+| Cột | SQL Server type | Ràng buộc |
+|---|---|---|
+| AttemptId | INT | PK, IDENTITY(1,1), NN |
+| UserId | INT | NN, FK → Users.UserId, ON DELETE NO ACTION |
+| CefrLevel | NVARCHAR(10) | NN, CHECK A1/A2/B1/B2/C1 |
+| SentenceHash | BINARY(32) | NN, SHA-256 của câu hiển thị |
+| CorrectWords | INT | NN, CHECK 0 ≤ CorrectWords ≤ TotalWords |
+| TotalWords | INT | NN, CHECK từ 1 đến 100 |
+| SubmittedAtUtc | DATETIME2 | NN, ứng dụng ghi thời điểm UTC |
+
+Mỗi dòng là một câu chép chính tả đã bấm Kiểm tra. Câu nằm trong kho CEFR-SP (file, không phải bảng), nên được nhận diện bằng hash nội dung; API kiểm tra hash có trong kho và lấy cấp độ từ kho, không tin cấp do trình duyệt gửi. Áp dụng [script 007](backend/database/007_add_dictation.sql) tường minh.
+
+### 2.19. DictationAudio
+
+| Cột | SQL Server type | Ràng buộc |
+|---|---|---|
+| SentenceHash | BINARY(32) | PK ghép, NN |
+| Voice | NVARCHAR(10) | PK ghép, NN, CHECK us/gb |
+| AudioUrl | NVARCHAR(500) | NN, đường dẫn `/api/media/…` trong kho media |
+| CreatedAtUtc | DATETIME2 | NN, ứng dụng ghi thời điểm UTC |
+
+Giọng đọc tạo sẵn cho từng câu (Kokoro-82M, chạy offline trên máy quản trị) và tải lên kho media qua `admin/uploads`. Mỗi môi trường (dev, deploy) có kho media riêng nên ghi bảng này riêng bằng `backend/scripts/import_dictation_audio.py`. Câu chưa có audio thì trình duyệt tự đọc bằng `speechSynthesis`. Hai bảng 2.18–2.19 được người dùng duyệt ngày 01/12/2026 và áp dụng cùng [script 007](backend/database/007_add_dictation.sql).
 
 ## 3. Các ràng buộc Code First không được vi phạm
 

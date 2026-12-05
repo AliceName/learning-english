@@ -1,0 +1,1326 @@
+{
+ "point": "a2-countable",
+ "lesson": "some-any",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I bought some apples at the market.",
+   "vi": "Tôi đã mua vài quả táo ở chợ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "apples",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I bought",
+     "vi": "Tôi đã mua",
+     "role": "verb"
+    },
+    {
+     "en": "some apples",
+     "vi": "vài quả táo",
+     "role": "object"
+    },
+    {
+     "en": "at the market",
+     "vi": "ở chợ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "buy",
+     "vi": "mua",
+     "pos": "verb"
+    },
+    {
+     "en": "market",
+     "vi": "chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Some đứng trước danh từ đếm được số nhiều trong câu khẳng định."
+  },
+  {
+   "en": "There is some rice in the rice cooker.",
+   "vi": "Có một ít gạo trong nồi cơm điện.",
+   "accepted": [
+    "There's some rice in the rice cooker."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "rice",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rice",
+     "noun"
+    ],
+    [
+     "cooker",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is some rice",
+     "vi": "có một ít gạo",
+     "role": "verb"
+    },
+    {
+     "en": "in the rice cooker",
+     "vi": "trong nồi cơm điện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rice cooker",
+     "vi": "nồi cơm điện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Some dùng với danh từ không đếm được trong câu khẳng định."
+  },
+  {
+   "en": "We don't have any bread for breakfast.",
+   "vi": "Chúng tôi không có chút bánh mì nào cho bữa sáng.",
+   "accepted": [
+    "We do not have any bread for breakfast."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We don't have",
+     "vi": "Chúng tôi không có",
+     "role": "verb"
+    },
+    {
+     "en": "any bread",
+     "vi": "chút bánh mì nào",
+     "role": "object"
+    },
+    {
+     "en": "for breakfast",
+     "vi": "cho bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bread",
+     "vi": "bánh mì",
+     "pos": "noun"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng với danh từ không đếm được trong câu phủ định."
+  },
+  {
+   "en": "Is there any water in your bottle?",
+   "vi": "Có chút nước nào trong chai của bạn không?",
+   "accepted": [
+    "Do you have any water in your bottle?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "bottle",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there any water",
+     "vi": "Có chút nước nào không",
+     "role": "question"
+    },
+    {
+     "en": "in your bottle",
+     "vi": "trong chai của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "water",
+     "vi": "nước",
+     "pos": "noun"
+    },
+    {
+     "en": "bottle",
+     "vi": "chai",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng với danh từ không đếm được trong câu hỏi."
+  },
+  {
+   "en": "She needs an umbrella on her walk in the rain.",
+   "vi": "Cô ấy cần một chiếc ô để đi bộ dưới mưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "needs",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "umbrella",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "walk",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rain",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She needs an umbrella",
+     "vi": "cô ấy cần một chiếc ô",
+     "role": "verb"
+    },
+    {
+     "en": "on her walk in the rain",
+     "vi": "khi đi bộ dưới mưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "umbrella",
+     "vi": "ô, dù",
+     "pos": "noun"
+    }
+   ],
+   "note": "An đứng trước danh từ đếm được số ít bắt đầu bằng âm nguyên âm."
+  },
+  {
+   "en": "Can I get you some tea?",
+   "vi": "Tôi lấy cho bạn một ít trà nhé?",
+   "accepted": [
+    "Can I bring you some tea?",
+    "Could I get you some tea?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "tea",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can I get you",
+     "vi": "Tôi lấy cho bạn nhé",
+     "role": "question"
+    },
+    {
+     "en": "some tea",
+     "vi": "một ít trà",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "tea",
+     "vi": "trà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Some có thể dùng trong câu hỏi khi đưa ra lời đề nghị."
+  },
+  {
+   "en": "We need some furniture for the new office.",
+   "vi": "Chúng tôi cần một ít đồ nội thất cho văn phòng mới.",
+   "accepted": [
+    "We need some furniture for our new office."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "furniture",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "office",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We need some furniture",
+     "vi": "chúng tôi cần một ít đồ nội thất",
+     "role": "verb"
+    },
+    {
+     "en": "for the new office",
+     "vi": "cho văn phòng mới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "furniture",
+     "vi": "đồ nội thất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Furniture là danh từ không đếm được và có thể đứng sau some trong câu khẳng định."
+  },
+  {
+   "en": "I found some information about the train.",
+   "vi": "Tôi đã tìm được một số thông tin về chuyến tàu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "information",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I found",
+     "vi": "Tôi đã tìm được",
+     "role": "verb"
+    },
+    {
+     "en": "some information",
+     "vi": "một số thông tin",
+     "role": "object"
+    },
+    {
+     "en": "about the train",
+     "vi": "về chuyến tàu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "information",
+     "vi": "thông tin",
+     "pos": "noun"
+    },
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Information là danh từ không đếm được nên dùng some, không thêm -s."
+  },
+  {
+   "en": "They saved some money for the trip.",
+   "vi": "Họ đã tiết kiệm một ít tiền cho chuyến đi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "saved",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They saved",
+     "vi": "Họ đã tiết kiệm",
+     "role": "verb"
+    },
+    {
+     "en": "some money",
+     "vi": "một ít tiền",
+     "role": "object"
+    },
+    {
+     "en": "for the trip",
+     "vi": "cho chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "save",
+     "vi": "tiết kiệm",
+     "pos": "verb"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Money là danh từ không đếm được nên dùng some trong câu khẳng định."
+  },
+  {
+   "en": "We bought a loaf and some cheese.",
+   "vi": "Chúng tôi đã mua một ổ bánh mì và một ít phô mai.",
+   "accepted": [
+    "We bought a loaf of bread and some cheese."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "loaf",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "cheese",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We bought",
+     "vi": "chúng tôi đã mua",
+     "role": "verb"
+    },
+    {
+     "en": "a loaf",
+     "vi": "một ổ bánh mì",
+     "role": "object"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "some cheese",
+     "vi": "một ít phô mai",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "loaf",
+     "vi": "ổ bánh mì",
+     "pos": "noun"
+    },
+    {
+     "en": "cheese",
+     "vi": "phô mai",
+     "pos": "noun"
+    }
+   ],
+   "note": "A đứng trước loaf đếm được số ít, còn some đi với cheese không đếm được."
+  },
+  {
+   "en": "Do you have any clean cups?",
+   "vi": "Bạn có chiếc cốc nào sạch không?",
+   "accepted": [
+    "Have you got any clean cups?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "cups",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you have",
+     "vi": "Bạn có không",
+     "role": "question"
+    },
+    {
+     "en": "any clean cups",
+     "vi": "chiếc cốc sạch nào",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "clean",
+     "vi": "sạch",
+     "pos": "adjective"
+    },
+    {
+     "en": "cup",
+     "vi": "cốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng với danh từ đếm được số nhiều trong câu hỏi."
+  },
+  {
+   "en": "There aren't any eggs in the fridge.",
+   "vi": "Không có quả trứng nào trong tủ lạnh.",
+   "accepted": [
+    "There are not any eggs in the fridge.",
+    "There aren't any eggs in the refrigerator.",
+    "There are not any eggs in the refrigerator."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "eggs",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There aren't any eggs",
+     "vi": "Không có quả trứng nào",
+     "role": "verb"
+    },
+    {
+     "en": "in the fridge",
+     "vi": "trong tủ lạnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "egg",
+     "vi": "trứng",
+     "pos": "noun"
+    },
+    {
+     "en": "fridge",
+     "vi": "tủ lạnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any đứng trước danh từ đếm được số nhiều trong câu phủ định."
+  },
+  {
+   "en": "My sister made a sandwich and packed some fruit.",
+   "vi": "Chị gái tôi đã làm một chiếc bánh mì kẹp và gói theo ít trái cây.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "sandwich",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "packed",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "fruit",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister made a sandwich",
+     "vi": "Chị gái tôi đã làm một chiếc bánh mì kẹp",
+     "role": "verb"
+    },
+    {
+     "en": "and packed some fruit",
+     "vi": "và gói theo một ít trái cây",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "sandwich",
+     "vi": "bánh mì kẹp",
+     "pos": "noun"
+    },
+    {
+     "en": "fruit",
+     "vi": "trái cây",
+     "pos": "noun"
+    }
+   ],
+   "note": "A dùng với sandwich đếm được số ít; some dùng với fruit không đếm được."
+  },
+  {
+   "en": "Would you like some bread with your soup?",
+   "vi": "Bạn có muốn ăn thêm chút bánh mì cùng với súp không?",
+   "accepted": [
+    "Do you want some bread with your soup?"
+   ],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would you like",
+     "vi": "Bạn có muốn",
+     "role": "question"
+    },
+    {
+     "en": "some bread",
+     "vi": "một ít bánh mì",
+     "role": "object"
+    },
+    {
+     "en": "with your soup",
+     "vi": "ăn cùng phần súp của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bread",
+     "vi": "bánh mì",
+     "pos": "noun"
+    },
+    {
+     "en": "soup",
+     "vi": "súp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Some dùng trong câu hỏi khi mời ai đó dùng thức ăn hoặc đồ uống."
+  },
+  {
+   "en": "I need a new notebook and some paper for class.",
+   "vi": "Tôi cần một quyển vở mới và một ít giấy cho buổi học.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "notebook",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "paper",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I need a new notebook",
+     "vi": "Tôi cần một quyển vở mới",
+     "role": "verb"
+    },
+    {
+     "en": "and some paper",
+     "vi": "và một ít giấy",
+     "role": "object"
+    },
+    {
+     "en": "for class",
+     "vi": "cho buổi học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "notebook",
+     "vi": "quyển vở",
+     "pos": "noun"
+    },
+    {
+     "en": "paper",
+     "vi": "giấy",
+     "pos": "noun"
+    }
+   ],
+   "note": "A dùng với notebook đếm được số ít; some dùng với paper không đếm được."
+  },
+  {
+   "en": "The doctor gave Dad some medicine after lunch.",
+   "vi": "Bác sĩ đã cho bố một ít thuốc sau bữa trưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "gave",
+     "verb"
+    ],
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The doctor gave Dad",
+     "vi": "Bác sĩ đã cho bố",
+     "role": "verb"
+    },
+    {
+     "en": "some medicine",
+     "vi": "một ít thuốc",
+     "role": "object"
+    },
+    {
+     "en": "after lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "medicine",
+     "vi": "thuốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Medicine là danh từ không đếm được trong câu này nên dùng some."
+  },
+  {
+   "en": "We didn't receive any messages or useful information.",
+   "vi": "Chúng tôi chẳng nhận được tin nhắn hay thông tin hữu ích nào.",
+   "accepted": [
+    "We did not receive any messages or useful information."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "receive",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "messages",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "useful",
+     "adjective"
+    ],
+    [
+     "information",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We didn't receive",
+     "vi": "chúng tôi chẳng nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "any messages or useful information",
+     "vi": "tin nhắn hay thông tin hữu ích nào",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "receive",
+     "vi": "nhận",
+     "pos": "verb"
+    },
+    {
+     "en": "message",
+     "vi": "tin nhắn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng trong câu phủ định với cả danh từ đếm được số nhiều và không đếm được."
+  },
+  {
+   "en": "Is there any cheese left for the children?",
+   "vi": "Còn chút phô mai nào cho bọn trẻ không?",
+   "accepted": [
+    "Is there any cheese left for the kids?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "cheese",
+     "noun"
+    ],
+    [
+     "left",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there any cheese left",
+     "vi": "còn chút phô mai nào không",
+     "role": "question"
+    },
+    {
+     "en": "for the children",
+     "vi": "cho bọn trẻ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cheese",
+     "vi": "phô mai",
+     "pos": "noun"
+    },
+    {
+     "en": "child",
+     "vi": "trẻ em",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng với danh từ không đếm được trong câu hỏi."
+  },
+  {
+   "en": "Tom ordered a coffee and some toast.",
+   "vi": "Tom đã gọi một ly cà phê và một ít bánh mì nướng.",
+   "accepted": [
+    "Tom ordered a cup of coffee and some toast."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "ordered",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "coffee",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "toast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom ordered",
+     "vi": "Tom đã gọi",
+     "role": "verb"
+    },
+    {
+     "en": "a coffee",
+     "vi": "một ly cà phê",
+     "role": "object"
+    },
+    {
+     "en": "and some toast",
+     "vi": "và một ít bánh mì nướng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "order",
+     "vi": "gọi món",
+     "pos": "verb"
+    },
+    {
+     "en": "toast",
+     "vi": "bánh mì nướng",
+     "pos": "noun"
+    }
+   ],
+   "note": "A dùng với coffee khi nói về một ly; some dùng với toast không đếm được."
+  },
+  {
+   "en": "Our teacher gave us some homework for the weekend.",
+   "vi": "Giáo viên của chúng tôi giao một ít bài tập về nhà để làm cuối tuần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "gave",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher gave us",
+     "vi": "Giáo viên đã giao cho chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "some homework",
+     "vi": "một ít bài tập về nhà",
+     "role": "object"
+    },
+    {
+     "en": "for the weekend",
+     "vi": "để làm vào cuối tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    },
+    {
+     "en": "weekend",
+     "vi": "cuối tuần",
+     "pos": "noun"
+    }
+   ],
+   "note": "Homework là danh từ không đếm được nên dùng some và không thêm -s."
+  }
+ ]
+}

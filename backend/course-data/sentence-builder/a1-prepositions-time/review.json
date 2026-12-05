@@ -1,0 +1,1558 @@
+{
+ "point": "a1-prepositions-time",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "Every evening, I feed the cat at seven.",
+   "vi": "Mỗi buổi tối, tôi cho mèo ăn lúc bảy giờ.",
+   "accepted": [
+    "I feed the cat at seven every evening.",
+    "Every evening, I feed the cat at seven o'clock.",
+    "I feed the cat at seven o'clock every evening."
+   ],
+   "tokens": [
+    [
+     "Every",
+     "determiner"
+    ],
+    [
+     "evening",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "feed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cat",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "seven",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Every evening",
+     "vi": "mỗi buổi tối",
+     "role": "adverbial"
+    },
+    {
+     "en": "I feed",
+     "vi": "tôi cho ăn",
+     "role": "verb"
+    },
+    {
+     "en": "the cat",
+     "vi": "con mèo",
+     "role": "object"
+    },
+    {
+     "en": "at seven",
+     "vi": "lúc bảy giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "feed",
+     "vi": "cho ăn",
+     "pos": "verb"
+    },
+    {
+     "en": "evening",
+     "vi": "buổi tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Không dùng giới từ trước every evening; dùng at trước giờ cụ thể."
+  },
+  {
+   "en": "We're having a picnic on Sunday this week.",
+   "vi": "Chúng tôi sẽ đi dã ngoại vào Chủ nhật tuần này.",
+   "accepted": [
+    "We are having a picnic on Sunday this week.",
+    "This week, we're having a picnic on Sunday.",
+    "This week, we are having a picnic on Sunday."
+   ],
+   "tokens": [
+    [
+     "We're",
+     "auxiliary"
+    ],
+    [
+     "having",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "picnic",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We're having",
+     "vi": "chúng tôi có kế hoạch",
+     "role": "verb"
+    },
+    {
+     "en": "a picnic",
+     "vi": "một buổi dã ngoại",
+     "role": "object"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    },
+    {
+     "en": "this week",
+     "vi": "tuần này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "picnic",
+     "vi": "buổi dã ngoại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on trước Sunday nhưng không dùng giới từ trước this week."
+  },
+  {
+   "en": "Is the swimming pool open at nine tomorrow?",
+   "vi": "Bể bơi có mở cửa lúc chín giờ ngày mai không?",
+   "accepted": [
+    "Is the swimming pool open at nine o'clock tomorrow?",
+    "Is the pool open at nine tomorrow?",
+    "Is the pool open at nine o'clock tomorrow?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "swimming",
+     "noun"
+    ],
+    [
+     "pool",
+     "noun"
+    ],
+    [
+     "open",
+     "adjective"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "nine",
+     "numeral"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is the swimming pool",
+     "vi": "bể bơi có",
+     "role": "question"
+    },
+    {
+     "en": "open",
+     "vi": "mở cửa",
+     "role": "complement"
+    },
+    {
+     "en": "at nine",
+     "vi": "lúc chín giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "swimming pool",
+     "vi": "bể bơi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng at nine để chỉ giờ và không thêm giới từ trước tomorrow."
+  },
+  {
+   "en": "It's hot today, but it's usually cold in March.",
+   "vi": "Hôm nay trời nóng, nhưng trời thường lạnh vào tháng Ba.",
+   "accepted": [
+    "It is hot today, but it is usually cold in March.",
+    "It's hot today, but it is usually cold in March.",
+    "It is hot today, but it's usually cold in March."
+   ],
+   "tokens": [
+    [
+     "It's",
+     "verb"
+    ],
+    [
+     "hot",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "it's",
+     "verb"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "March",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It's hot today",
+     "vi": "hôm nay trời nóng",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "it's usually cold",
+     "vi": "trời thường lạnh",
+     "role": "complement"
+    },
+    {
+     "en": "in March",
+     "vi": "vào tháng Ba",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "usually",
+     "vi": "thường",
+     "pos": "adverb"
+    },
+    {
+     "en": "March",
+     "vi": "tháng Ba",
+     "pos": "noun"
+    }
+   ],
+   "note": "Today đứng trực tiếp trong câu, còn tên tháng March cần giới từ in."
+  },
+  {
+   "en": "The shop is closed on Tuesdays this month.",
+   "vi": "Tháng này, cửa hàng đóng cửa vào các ngày thứ Ba.",
+   "accepted": [
+    "The store is closed on Tuesdays this month.",
+    "This month, the shop is closed on Tuesdays.",
+    "This month, the store is closed on Tuesdays."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "closed",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Tuesdays",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The shop",
+     "vi": "cửa hàng",
+     "role": "subject"
+    },
+    {
+     "en": "is closed",
+     "vi": "đóng cửa",
+     "role": "verb"
+    },
+    {
+     "en": "on Tuesdays",
+     "vi": "vào các ngày thứ Ba",
+     "role": "adverbial"
+    },
+    {
+     "en": "this month",
+     "vi": "tháng này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "closed",
+     "vi": "đóng cửa",
+     "pos": "adjective"
+    },
+    {
+     "en": "month",
+     "vi": "tháng",
+     "pos": "noun"
+    }
+   ],
+   "note": "On Tuesdays chỉ các ngày thứ Ba lặp lại; this month không cần giới từ."
+  },
+  {
+   "en": "Next month, we'll move house on the tenth.",
+   "vi": "Tháng sau, chúng tôi sẽ chuyển nhà vào ngày mười.",
+   "accepted": [
+    "Next month, we will move house on the tenth.",
+    "Next month, we'll move on the tenth.",
+    "Next month, we will move on the tenth.",
+    "We'll move house on the tenth next month.",
+    "We will move house on the tenth next month."
+   ],
+   "tokens": [
+    [
+     "Next",
+     "determiner"
+    ],
+    [
+     "month",
+     "noun"
+    ],
+    [
+     "we'll",
+     "modal"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "house",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tenth",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Next month",
+     "vi": "tháng sau",
+     "role": "adverbial"
+    },
+    {
+     "en": "we'll move house",
+     "vi": "chúng tôi sẽ chuyển nhà",
+     "role": "verb"
+    },
+    {
+     "en": "on the tenth",
+     "vi": "vào ngày mười",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "move house",
+     "vi": "chuyển nhà",
+     "pos": "verb"
+    },
+    {
+     "en": "tenth",
+     "vi": "thứ mười",
+     "pos": "numeral"
+    }
+   ],
+   "note": "Không dùng giới từ trước next month; dùng on the tenth để chỉ ngày cụ thể."
+  },
+  {
+   "en": "Did you finish your homework at midnight last night?",
+   "vi": "Bạn có làm xong bài tập về nhà lúc nửa đêm qua không?",
+   "accepted": [
+    "Did you finish your homework last night at midnight?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "finish",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "midnight",
+     "noun"
+    ],
+    [
+     "last",
+     "determiner"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did you finish",
+     "vi": "bạn có làm xong không",
+     "role": "question"
+    },
+    {
+     "en": "your homework",
+     "vi": "bài tập về nhà của bạn",
+     "role": "object"
+    },
+    {
+     "en": "at midnight",
+     "vi": "lúc nửa đêm",
+     "role": "adverbial"
+    },
+    {
+     "en": "last night",
+     "vi": "tối qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "midnight",
+     "vi": "nửa đêm",
+     "pos": "noun"
+    },
+    {
+     "en": "finish",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    }
+   ],
+   "note": "At midnight là cụm chỉ thời điểm nửa đêm; last night không cần giới từ."
+  },
+  {
+   "en": "In winter, the sun sets early every day.",
+   "vi": "Vào mùa đông, mặt trời lặn sớm mỗi ngày.",
+   "accepted": [
+    "The sun sets early every day in winter.",
+    "In the winter, the sun sets early every day.",
+    "The sun sets early every day in the winter."
+   ],
+   "tokens": [
+    [
+     "In",
+     "preposition"
+    ],
+    [
+     "winter",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sun",
+     "noun"
+    ],
+    [
+     "sets",
+     "verb"
+    ],
+    [
+     "early",
+     "adverb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "In winter",
+     "vi": "vào mùa đông",
+     "role": "adverbial"
+    },
+    {
+     "en": "the sun",
+     "vi": "mặt trời",
+     "role": "subject"
+    },
+    {
+     "en": "sets early",
+     "vi": "lặn sớm",
+     "role": "verb"
+    },
+    {
+     "en": "every day",
+     "vi": "mỗi ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "set",
+     "vi": "lặn (mặt trời)",
+     "pos": "verb"
+    },
+    {
+     "en": "winter",
+     "vi": "mùa đông",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng in trước mùa winter và không dùng giới từ trước every day."
+  },
+  {
+   "en": "My phone rang at two this morning.",
+   "vi": "Điện thoại của tôi đã đổ chuông lúc hai giờ sáng nay.",
+   "accepted": [
+    "My phone rang at two o'clock this morning.",
+    "This morning, my phone rang at two.",
+    "This morning, my phone rang at two o'clock."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "rang",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My phone",
+     "vi": "điện thoại của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "rang",
+     "vi": "đã đổ chuông",
+     "role": "verb"
+    },
+    {
+     "en": "at two",
+     "vi": "lúc hai giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "this morning",
+     "vi": "sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ring",
+     "vi": "đổ chuông",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng at trước giờ cụ thể nhưng không dùng in trước this morning."
+  },
+  {
+   "en": "What are you doing at lunchtime today?",
+   "vi": "Hôm nay bạn định làm gì vào giờ ăn trưa?",
+   "accepted": [
+    "What are you doing at lunch today?",
+    "What are you doing today at lunchtime?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "doing",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "lunchtime",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What are you doing",
+     "vi": "bạn định làm gì",
+     "role": "question"
+    },
+    {
+     "en": "at lunchtime",
+     "vi": "vào giờ ăn trưa",
+     "role": "adverbial"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lunchtime",
+     "vi": "giờ ăn trưa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng at lunchtime để chỉ giờ ăn trưa; today không cần giới từ."
+  },
+  {
+   "en": "The market was busy on Monday, but it's quiet today.",
+   "vi": "Thứ Hai chợ đông, nhưng hôm nay lại vắng.",
+   "accepted": [
+    "The market was busy on Monday, but it is quiet today."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "busy",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Monday",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "it's",
+     "pronoun"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The market",
+     "vi": "chợ",
+     "role": "subject"
+    },
+    {
+     "en": "was busy",
+     "vi": "đã đông đúc",
+     "role": "complement"
+    },
+    {
+     "en": "on Monday",
+     "vi": "vào thứ Hai",
+     "role": "adverbial"
+    },
+    {
+     "en": "but it's quiet today",
+     "vi": "nhưng hôm nay lại vắng vẻ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "market",
+     "vi": "chợ",
+     "pos": "noun"
+    },
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh, vắng vẻ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng on Monday vì Monday là một ngày trong tuần; không dùng on trước today."
+  },
+  {
+   "en": "Every year, our school has a concert in December.",
+   "vi": "Mỗi năm, trường chúng tôi tổ chức một buổi hòa nhạc vào tháng Mười hai.",
+   "accepted": [
+    "Our school has a concert in December every year.",
+    "Every year, our school holds a concert in December.",
+    "Our school holds a concert in December every year."
+   ],
+   "tokens": [
+    [
+     "Every",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "concert",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "December",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Every year",
+     "vi": "mỗi năm",
+     "role": "adverbial"
+    },
+    {
+     "en": "our school",
+     "vi": "trường chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "has a concert",
+     "vi": "tổ chức một buổi hòa nhạc",
+     "role": "verb"
+    },
+    {
+     "en": "in December",
+     "vi": "vào tháng Mười hai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "concert",
+     "vi": "buổi hòa nhạc",
+     "pos": "noun"
+    },
+    {
+     "en": "December",
+     "vi": "tháng Mười hai",
+     "pos": "noun"
+    }
+   ],
+   "note": "Every year không cần giới từ, còn in December chỉ thời gian trong một tháng."
+  },
+  {
+   "en": "Can we talk on the phone at eight tonight?",
+   "vi": "Chúng ta có thể nói chuyện qua điện thoại lúc tám giờ tối nay không?",
+   "accepted": [
+    "Can we talk on the phone at eight o'clock tonight?",
+    "Can we speak on the phone at eight tonight?",
+    "Can we speak on the phone at eight o'clock tonight?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "talk",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "eight",
+     "numeral"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can we",
+     "vi": "chúng ta có thể ... không",
+     "role": "question"
+    },
+    {
+     "en": "talk on the phone",
+     "vi": "nói chuyện qua điện thoại",
+     "role": "verb"
+    },
+    {
+     "en": "at eight",
+     "vi": "lúc tám giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "tonight",
+     "vi": "tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "on the phone",
+     "vi": "qua điện thoại",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng at eight trước giờ cụ thể và không dùng giới từ trước tonight."
+  },
+  {
+   "en": "I'm taking a dance class on Thursdays this term.",
+   "vi": "Học kỳ này, tôi học nhảy vào các ngày thứ Năm.",
+   "accepted": [
+    "I am taking a dance class on Thursdays this term.",
+    "I'm taking a dance class on Thursdays this semester.",
+    "I am taking a dance class on Thursdays this semester.",
+    "This term, I'm taking a dance class on Thursdays.",
+    "This term, I am taking a dance class on Thursdays."
+   ],
+   "tokens": [
+    [
+     "I'm",
+     "auxiliary"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "dance",
+     "noun"
+    ],
+    [
+     "class",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Thursdays",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "term",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'm taking",
+     "vi": "tôi đang theo học",
+     "role": "verb"
+    },
+    {
+     "en": "a dance class",
+     "vi": "một lớp nhảy",
+     "role": "object"
+    },
+    {
+     "en": "on Thursdays",
+     "vi": "vào các ngày thứ Năm",
+     "role": "adverbial"
+    },
+    {
+     "en": "this term",
+     "vi": "học kỳ này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dance class",
+     "vi": "lớp học nhảy",
+     "pos": "noun"
+    },
+    {
+     "en": "term",
+     "vi": "học kỳ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on trước Thursdays để chỉ lịch học hằng tuần; bỏ giới từ trước this term."
+  },
+  {
+   "en": "Last year, we stayed in Paris in April.",
+   "vi": "Năm ngoái, chúng tôi đã ở lại Paris vào tháng Tư.",
+   "accepted": [
+    "We stayed in Paris in April last year."
+   ],
+   "tokens": [
+    [
+     "Last",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "stayed",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Paris",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "April",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Last year",
+     "vi": "năm ngoái",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "stayed in Paris",
+     "vi": "đã ở lại Paris",
+     "role": "verb"
+    },
+    {
+     "en": "in April",
+     "vi": "vào tháng Tư",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stay",
+     "vi": "ở lại, lưu trú",
+     "pos": "verb"
+    },
+    {
+     "en": "April",
+     "vi": "tháng Tư",
+     "pos": "noun"
+    }
+   ],
+   "note": "Last year không cần giới từ, nhưng April là tên tháng nên dùng in April."
+  },
+  {
+   "en": "Every day, the baby takes a nap in the afternoon.",
+   "vi": "Mỗi ngày, em bé ngủ một giấc ngắn vào buổi chiều.",
+   "accepted": [
+    "The baby takes a nap in the afternoon every day.",
+    "Every day, the baby has a nap in the afternoon.",
+    "The baby has a nap in the afternoon every day."
+   ],
+   "tokens": [
+    [
+     "Every",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "baby",
+     "noun"
+    ],
+    [
+     "takes",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "nap",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Every day",
+     "vi": "mỗi ngày",
+     "role": "adverbial"
+    },
+    {
+     "en": "the baby",
+     "vi": "em bé",
+     "role": "subject"
+    },
+    {
+     "en": "takes a nap",
+     "vi": "ngủ một giấc ngắn",
+     "role": "verb"
+    },
+    {
+     "en": "in the afternoon",
+     "vi": "vào buổi chiều",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take a nap",
+     "vi": "ngủ một giấc ngắn",
+     "pos": "verb"
+    },
+    {
+     "en": "afternoon",
+     "vi": "buổi chiều",
+     "pos": "noun"
+    }
+   ],
+   "note": "Không dùng giới từ trước every day; dùng in the afternoon để chỉ buổi chiều."
+  },
+  {
+   "en": "I have a day off on Wednesday next week.",
+   "vi": "Tôi được nghỉ một ngày vào thứ Tư tuần sau.",
+   "accepted": [
+    "I have Wednesday off next week.",
+    "Next week, I have a day off on Wednesday.",
+    "I have a day off next week on Wednesday."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "off",
+     "adverb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Wednesday",
+     "noun"
+    ],
+    [
+     "next",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "have a day off",
+     "vi": "có một ngày nghỉ",
+     "role": "verb"
+    },
+    {
+     "en": "on Wednesday",
+     "vi": "vào thứ Tư",
+     "role": "adverbial"
+    },
+    {
+     "en": "next week",
+     "vi": "tuần sau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "day off",
+     "vi": "ngày nghỉ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng on Wednesday để chỉ thứ Tư và không thêm giới từ trước next week."
+  },
+  {
+   "en": "Please don't call me at ten tomorrow.",
+   "vi": "Vui lòng đừng gọi cho tôi lúc mười giờ ngày mai.",
+   "accepted": [
+    "Please do not call me at ten tomorrow.",
+    "Please don't call me at ten o'clock tomorrow.",
+    "Please do not call me at ten o'clock tomorrow.",
+    "Please don't phone me at ten tomorrow.",
+    "Please do not phone me at ten tomorrow."
+   ],
+   "tokens": [
+    [
+     "Please",
+     "adverb"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "call",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "ten",
+     "numeral"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Please",
+     "vi": "vui lòng",
+     "role": "adverbial"
+    },
+    {
+     "en": "don't call me",
+     "vi": "đừng gọi cho tôi",
+     "role": "verb"
+    },
+    {
+     "en": "at ten",
+     "vi": "lúc mười giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "call",
+     "vi": "gọi điện",
+     "pos": "verb"
+    }
+   ],
+   "note": "Trong câu yêu cầu phủ định, vẫn dùng at trước giờ và không dùng giới từ trước tomorrow."
+  },
+  {
+   "en": "Our plane lands at eleven on Sunday next week.",
+   "vi": "Máy bay của chúng tôi hạ cánh lúc mười một giờ vào Chủ nhật tuần sau.",
+   "accepted": [
+    "Our plane lands at eleven o'clock on Sunday next week.",
+    "Our plane lands at eleven next Sunday.",
+    "Our plane lands at eleven o'clock next Sunday.",
+    "Our plane lands on Sunday next week at eleven."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "plane",
+     "noun"
+    ],
+    [
+     "lands",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "eleven",
+     "numeral"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "next",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our plane",
+     "vi": "máy bay của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "lands",
+     "vi": "hạ cánh",
+     "role": "verb"
+    },
+    {
+     "en": "at eleven",
+     "vi": "lúc mười một giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Sunday next week",
+     "vi": "vào Chủ nhật tuần sau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "land",
+     "vi": "hạ cánh",
+     "pos": "verb"
+    },
+    {
+     "en": "plane",
+     "vi": "máy bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Kết hợp at + giờ, on + thứ trong tuần và next week không có giới từ."
+  },
+  {
+   "en": "She checks her emails at noon every weekday.",
+   "vi": "Cô ấy kiểm tra email lúc giữa trưa mỗi ngày từ thứ Hai đến thứ Sáu.",
+   "accepted": [
+    "She checks her email at noon every weekday.",
+    "Every weekday, she checks her emails at noon.",
+    "Every weekday, she checks her email at noon.",
+    "She checks her emails at midday every weekday.",
+    "She checks her email at midday every weekday.",
+    "Every weekday, she checks her email at midday."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "checks",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "emails",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "noon",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "weekday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "checks her emails",
+     "vi": "kiểm tra email của cô ấy",
+     "role": "verb"
+    },
+    {
+     "en": "at noon",
+     "vi": "lúc giữa trưa",
+     "role": "adverbial"
+    },
+    {
+     "en": "every weekday",
+     "vi": "mỗi ngày trong tuần làm việc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "weekday",
+     "vi": "ngày trong tuần từ thứ Hai đến thứ Sáu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng cụm at noon để chỉ giữa trưa; every weekday không cần giới từ."
+  }
+ ]
+}

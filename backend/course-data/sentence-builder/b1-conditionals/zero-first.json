@@ -1,0 +1,1699 @@
+{
+ "point": "b1-conditionals",
+ "lesson": "zero-first",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "If you leave milk outside, it spoils.",
+   "vi": "Sữa cứ để ngoài là hỏng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "spoils",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you leave milk outside",
+     "vi": "Nếu bạn để sữa ở bên ngoài",
+     "role": "adverbial"
+    },
+    {
+     "en": "it spoils",
+     "vi": "nó bị hỏng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "spoil",
+     "vi": "bị hỏng",
+     "pos": "verb"
+    },
+    {
+     "en": "outside",
+     "vi": "bên ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Hai vế ở hiện tại đơn vì đây là kết quả thường gặp khi để sữa bên ngoài."
+  },
+  {
+   "en": "Plants grow faster if they get enough sunlight.",
+   "vi": "Cây cối phát triển nhanh hơn nếu chúng nhận đủ ánh sáng mặt trời.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Plants",
+     "noun"
+    ],
+    [
+     "grow",
+     "verb"
+    ],
+    [
+     "faster",
+     "adverb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "sunlight",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Plants grow faster",
+     "vi": "Cây cối phát triển nhanh hơn",
+     "role": "verb"
+    },
+    {
+     "en": "if they get enough sunlight",
+     "vi": "nếu chúng nhận đủ ánh sáng mặt trời",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "plant",
+     "vi": "cây cối",
+     "pos": "noun"
+    },
+    {
+     "en": "sunlight",
+     "vi": "ánh sáng mặt trời",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu điều kiện loại 0 dùng hiện tại đơn ở cả hai mệnh đề để nói về quy luật tự nhiên."
+  },
+  {
+   "en": "If iron gets wet, it rusts.",
+   "vi": "Sắt cứ bị ướt là gỉ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "iron",
+     "noun"
+    ],
+    [
+     "gets",
+     "verb"
+    ],
+    [
+     "wet",
+     "adjective"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "rusts",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If iron gets wet",
+     "vi": "nếu sắt bị ướt",
+     "role": "adverbial"
+    },
+    {
+     "en": "it rusts",
+     "vi": "sắt bị gỉ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "rust",
+     "vi": "bị gỉ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hai vế ở hiện tại đơn để diễn tả quy luật thường gặp."
+  },
+  {
+   "en": "If the temperature drops below zero, water freezes.",
+   "vi": "Nếu nhiệt độ giảm xuống dưới không độ, nước đóng băng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "temperature",
+     "noun"
+    ],
+    [
+     "drops",
+     "verb"
+    ],
+    [
+     "below",
+     "preposition"
+    ],
+    [
+     "zero",
+     "numeral"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "freezes",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the temperature drops",
+     "vi": "Nếu nhiệt độ giảm",
+     "role": "adverbial"
+    },
+    {
+     "en": "below zero",
+     "vi": "xuống dưới không độ",
+     "role": "adverbial"
+    },
+    {
+     "en": "water freezes",
+     "vi": "nước đóng băng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "temperature",
+     "vi": "nhiệt độ",
+     "pos": "noun"
+    },
+    {
+     "en": "freeze",
+     "vi": "đóng băng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu điều kiện loại 0 dùng hiện tại đơn trong cả hai mệnh đề để mô tả quy luật tự nhiên."
+  },
+  {
+   "en": "Unless you charge the tablet, its battery runs out.",
+   "vi": "Máy tính bảng cứ để không sạc là hết pin.",
+   "accepted": [
+    "If you don't charge the tablet, its battery runs out.",
+    "If you do not charge the tablet, its battery runs out."
+   ],
+   "tokens": [
+    [
+     "Unless",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "charge",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tablet",
+     "noun"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "battery",
+     "noun"
+    ],
+    [
+     "runs",
+     "verb"
+    ],
+    [
+     "out",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Unless you charge the tablet",
+     "vi": "Nếu bạn không sạc máy tính bảng",
+     "role": "adverbial"
+    },
+    {
+     "en": "its battery runs out",
+     "vi": "pin của nó hết",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "charge",
+     "vi": "sạc",
+     "pos": "verb"
+    },
+    {
+     "en": "battery",
+     "vi": "pin",
+     "pos": "noun"
+    }
+   ],
+   "note": "Unless nghĩa là nếu không; hai vế ở hiện tại đơn vì câu diễn tả kết quả thường gặp."
+  },
+  {
+   "en": "If my brother works late, he misses the last train.",
+   "vi": "Hễ làm muộn là anh trai tôi lỡ chuyến tàu cuối.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "works",
+     "verb"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "misses",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "train",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my brother works late",
+     "vi": "Nếu anh trai tôi làm việc muộn",
+     "role": "adverbial"
+    },
+    {
+     "en": "he misses the last train",
+     "vi": "anh ấy lỡ chuyến tàu cuối cùng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "miss",
+     "vi": "lỡ, bỏ lỡ",
+     "pos": "verb"
+    },
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hai vế dùng hiện tại đơn vì câu kể một tình huống thường lặp lại."
+  },
+  {
+   "en": "Do you feel tired if you drink coffee at night?",
+   "vi": "Bạn có thường thấy mệt mỗi khi uống cà phê vào ban đêm không?",
+   "accepted": [
+    "Do you usually feel tired if you drink coffee at night?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "tired",
+     "adjective"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "drink",
+     "verb"
+    ],
+    [
+     "coffee",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you feel tired",
+     "vi": "Bạn có cảm thấy mệt không",
+     "role": "question"
+    },
+    {
+     "en": "if you drink coffee",
+     "vi": "nếu bạn uống cà phê",
+     "role": "adverbial"
+    },
+    {
+     "en": "at night",
+     "vi": "vào ban đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "feel tired",
+     "vi": "thấy mệt",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi điều kiện loại 0 dùng hiện tại đơn ở cả câu hỏi và mệnh đề if để hỏi về một tình huống thường xảy ra."
+  },
+  {
+   "en": "If students don't revise, they forget new words.",
+   "vi": "Học sinh cứ không ôn bài là quên từ mới.",
+   "accepted": [
+    "If students do not revise, they forget new words."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "revise",
+     "verb"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "forget",
+     "verb"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "words",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If students don't revise",
+     "vi": "Nếu học sinh không ôn bài",
+     "role": "adverbial"
+    },
+    {
+     "en": "they forget new words",
+     "vi": "các em quên những từ mới",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "revise",
+     "vi": "ôn tập",
+     "pos": "verb"
+    },
+    {
+     "en": "forget",
+     "vi": "quên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu điều kiện loại 0 dùng hiện tại đơn phủ định trong mệnh đề if và hiện tại đơn trong mệnh đề chính."
+  },
+  {
+   "en": "If you mix yellow and blue, you get green.",
+   "vi": "Cứ pha màu vàng với màu xanh lam là được màu xanh lá cây.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "mix",
+     "verb"
+    ],
+    [
+     "yellow",
+     "adjective"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "blue",
+     "adjective"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "green",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you mix yellow and blue",
+     "vi": "Nếu bạn trộn màu vàng và xanh lam",
+     "role": "adverbial"
+    },
+    {
+     "en": "you get green",
+     "vi": "bạn được màu xanh lá cây",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "mix",
+     "vi": "trộn",
+     "pos": "verb"
+    },
+    {
+     "en": "green",
+     "vi": "màu xanh lá cây",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hai vế dùng hiện tại đơn để diễn tả kết quả thường gặp khi pha màu."
+  },
+  {
+   "en": "If you don't water these flowers, they die quickly.",
+   "vi": "Mấy bông hoa này cứ thiếu nước tưới là chết rất nhanh.",
+   "accepted": [
+    "If you do not water these flowers, they die quickly."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "water",
+     "verb"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "flowers",
+     "noun"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "die",
+     "verb"
+    ],
+    [
+     "quickly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you don't water these flowers",
+     "vi": "Nếu bạn không tưới nước cho những bông hoa này",
+     "role": "adverbial"
+    },
+    {
+     "en": "they die quickly",
+     "vi": "chúng nhanh chóng chết",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "water",
+     "vi": "tưới nước",
+     "pos": "verb"
+    },
+    {
+     "en": "quickly",
+     "vi": "nhanh chóng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Câu điều kiện loại 0 dùng hiện tại đơn phủ định sau if và hiện tại đơn ở mệnh đề chính."
+  },
+  {
+   "en": "If the meeting finishes early, we'll call you.",
+   "vi": "Nếu cuộc họp kết thúc sớm, chúng tôi sẽ gọi cho bạn.",
+   "accepted": [
+    "If the meeting finishes early, we will call you."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "finishes",
+     "verb"
+    ],
+    [
+     "early",
+     "adverb"
+    ],
+    [
+     "we'll",
+     "modal"
+    ],
+    [
+     "call",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the meeting finishes early",
+     "vi": "Nếu cuộc họp kết thúc sớm",
+     "role": "adverbial"
+    },
+    {
+     "en": "we'll call you",
+     "vi": "chúng tôi sẽ gọi cho bạn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    },
+    {
+     "en": "finish",
+     "vi": "kết thúc",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng hiện tại đơn sau if và will + động từ nguyên mẫu để nói về khả năng trong tương lai."
+  },
+  {
+   "en": "If Lan misses the bus, she will take a taxi.",
+   "vi": "Nếu Lan lỡ xe buýt, cô ấy sẽ đi taxi.",
+   "accepted": [
+    "If Lan misses the bus, she'll take a taxi."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "misses",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "taxi",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Lan misses the bus",
+     "vi": "Nếu Lan lỡ xe buýt",
+     "role": "adverbial"
+    },
+    {
+     "en": "she will take a taxi",
+     "vi": "cô ấy sẽ đi taxi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "miss",
+     "vi": "lỡ, bỏ lỡ",
+     "pos": "verb"
+    },
+    {
+     "en": "taxi",
+     "vi": "xe taxi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng hiện tại đơn trong mệnh đề if và will + động từ nguyên mẫu trong mệnh đề chính."
+  },
+  {
+   "en": "We won't start dinner if Dad isn't home by seven.",
+   "vi": "Chúng tôi sẽ chưa ăn tối nếu đến bảy giờ bố vẫn chưa về nhà.",
+   "accepted": [
+    "We will not start dinner if Dad is not home by seven.",
+    "We will not start dinner if Dad isn't home by seven.",
+    "We won't start dinner if Dad is not home by seven."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "won't",
+     "modal"
+    ],
+    [
+     "start",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "seven",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We won't start dinner",
+     "vi": "Chúng tôi sẽ không bắt đầu bữa tối",
+     "role": "verb"
+    },
+    {
+     "en": "if Dad isn't home",
+     "vi": "nếu bố chưa về nhà",
+     "role": "adverbial"
+    },
+    {
+     "en": "by seven",
+     "vi": "trước bảy giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "start",
+     "vi": "bắt đầu",
+     "pos": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng won't + động từ ở mệnh đề chính và hiện tại đơn phủ định sau if."
+  },
+  {
+   "en": "Unless you wear a coat, you'll feel cold outside.",
+   "vi": "Nếu bạn không mặc áo khoác, bạn sẽ cảm thấy lạnh ở bên ngoài.",
+   "accepted": [
+    "Unless you wear a coat, you will feel cold outside.",
+    "If you don't wear a coat, you'll feel cold outside.",
+    "If you do not wear a coat, you will feel cold outside.",
+    "If you do not wear a coat, you'll feel cold outside.",
+    "If you don't wear a coat, you will feel cold outside."
+   ],
+   "tokens": [
+    [
+     "Unless",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "wear",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "coat",
+     "noun"
+    ],
+    [
+     "you'll",
+     "modal"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "outside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Unless you wear a coat",
+     "vi": "Nếu bạn không mặc áo khoác",
+     "role": "adverbial"
+    },
+    {
+     "en": "you'll feel cold",
+     "vi": "bạn sẽ cảm thấy lạnh",
+     "role": "verb"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "coat",
+     "vi": "áo khoác",
+     "pos": "noun"
+    },
+    {
+     "en": "cold",
+     "vi": "lạnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Unless có nghĩa là if...not; trong câu điều kiện loại 1, mệnh đề unless dùng hiện tại đơn và mệnh đề chính dùng will."
+  },
+  {
+   "en": "If you find my keys, will you leave them on the kitchen table?",
+   "vi": "Nếu bạn tìm thấy chìa khóa của tôi, bạn sẽ để chúng trên bàn bếp chứ?",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "find",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you find my keys",
+     "vi": "nếu bạn tìm thấy chìa khóa của tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "will you leave them",
+     "vi": "bạn sẽ để chúng chứ",
+     "role": "question"
+    },
+    {
+     "en": "on the kitchen table",
+     "vi": "trên bàn bếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "kitchen table",
+     "vi": "bàn bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng hiện tại đơn trong vế if và will trong câu hỏi về kết quả có thể xảy ra."
+  },
+  {
+   "en": "Will the school close if the storm gets worse?",
+   "vi": "Trường học có đóng cửa nếu cơn bão trở nên nghiêm trọng hơn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Will",
+     "modal"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "close",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "storm",
+     "noun"
+    ],
+    [
+     "gets",
+     "verb"
+    ],
+    [
+     "worse",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Will the school close",
+     "vi": "Trường học có đóng cửa không",
+     "role": "question"
+    },
+    {
+     "en": "if the storm gets worse",
+     "vi": "nếu cơn bão trở nên nghiêm trọng hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "storm",
+     "vi": "cơn bão",
+     "pos": "noun"
+    },
+    {
+     "en": "get worse",
+     "vi": "trở nên nghiêm trọng hơn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi điều kiện loại 1 dùng will ở đầu câu hỏi và hiện tại đơn trong mệnh đề if."
+  },
+  {
+   "en": "If the printer doesn't work, I'll send the file by email.",
+   "vi": "Nếu máy in không hoạt động, tôi sẽ gửi tệp qua thư điện tử.",
+   "accepted": [
+    "If the printer does not work, I will send the file by email.",
+    "If the printer doesn't work, I will send the file by email.",
+    "If the printer does not work, I'll send the file by email."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "I'll",
+     "modal"
+    ],
+    [
+     "send",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "file",
+     "noun"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "email",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the printer doesn't work",
+     "vi": "Nếu máy in không hoạt động",
+     "role": "adverbial"
+    },
+    {
+     "en": "I'll send the file",
+     "vi": "tôi sẽ gửi tệp",
+     "role": "verb"
+    },
+    {
+     "en": "by email",
+     "vi": "qua thư điện tử",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "file",
+     "vi": "tệp, tập tin",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng hiện tại đơn phủ định sau if và will + động từ nguyên mẫu ở mệnh đề chính."
+  },
+  {
+   "en": "They will miss the flight if they don't leave now.",
+   "vi": "Họ sẽ lỡ chuyến bay nếu họ không rời đi ngay bây giờ.",
+   "accepted": [
+    "They'll miss the flight if they don't leave now.",
+    "They will miss the flight if they do not leave now.",
+    "They'll miss the flight if they do not leave now."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "miss",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They will miss the flight",
+     "vi": "Họ sẽ lỡ chuyến bay",
+     "role": "verb"
+    },
+    {
+     "en": "if they don't leave",
+     "vi": "nếu họ không rời đi",
+     "role": "adverbial"
+    },
+    {
+     "en": "now",
+     "vi": "ngay bây giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "flight",
+     "vi": "chuyến bay",
+     "pos": "noun"
+    },
+    {
+     "en": "leave",
+     "vi": "rời đi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng will ở mệnh đề chính và hiện tại đơn phủ định sau if, không dùng will sau if."
+  },
+  {
+   "en": "If the lift stops working, we will take the stairs.",
+   "vi": "Nếu thang máy ngừng hoạt động, chúng tôi sẽ đi cầu thang bộ.",
+   "accepted": [
+    "If the elevator stops working, we will take the stairs.",
+    "If the lift stops working, we'll take the stairs.",
+    "If the elevator stops working, we'll take the stairs."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lift",
+     "noun"
+    ],
+    [
+     "stops",
+     "verb"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the lift stops working",
+     "vi": "nếu thang máy ngừng hoạt động",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will take the stairs",
+     "vi": "sẽ đi cầu thang bộ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "lift",
+     "vi": "thang máy",
+     "pos": "noun"
+    },
+    {
+     "en": "stairs",
+     "vi": "cầu thang bộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng hiện tại đơn sau if và will + động từ nguyên mẫu cho cách xử lý có thể xảy ra."
+  },
+  {
+   "en": "Unless the road is clear, we won't drive to the coast.",
+   "vi": "Nếu đường vẫn còn bị cản trở, chúng tôi sẽ không lái xe ra bờ biển.",
+   "accepted": [
+    "Unless the road is clear, we will not drive to the coast.",
+    "If the road isn't clear, we won't drive to the coast.",
+    "If the road is not clear, we will not drive to the coast.",
+    "If the road isn't clear, we will not drive to the coast.",
+    "If the road is not clear, we won't drive to the coast."
+   ],
+   "tokens": [
+    [
+     "Unless",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "road",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "clear",
+     "adjective"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "won't",
+     "modal"
+    ],
+    [
+     "drive",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "coast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Unless the road is clear",
+     "vi": "Nếu đường không thông thoáng",
+     "role": "adverbial"
+    },
+    {
+     "en": "we won't drive",
+     "vi": "chúng tôi sẽ không lái xe",
+     "role": "verb"
+    },
+    {
+     "en": "to the coast",
+     "vi": "đến vùng ven biển",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "clear",
+     "vi": "thông thoáng",
+     "pos": "adjective"
+    },
+    {
+     "en": "coast",
+     "vi": "vùng ven biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Unless thay thế cho if...not; câu điều kiện loại 1 dùng hiện tại đơn sau unless và won't + động từ ở mệnh đề chính."
+  },
+  {
+   "en": "If Anna saves enough money, she will buy a new bicycle.",
+   "vi": "Nếu Anna tiết kiệm đủ tiền, cô ấy sẽ mua một chiếc xe đạp mới.",
+   "accepted": [
+    "If Anna saves enough money, she'll buy a new bicycle."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "saves",
+     "verb"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Anna saves enough money",
+     "vi": "Nếu Anna tiết kiệm đủ tiền",
+     "role": "adverbial"
+    },
+    {
+     "en": "she will buy a new bicycle",
+     "vi": "cô ấy sẽ mua một chiếc xe đạp mới",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "save",
+     "vi": "tiết kiệm",
+     "pos": "verb"
+    },
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng hiện tại đơn sau if và will + động từ nguyên mẫu để diễn tả kết quả có thể xảy ra."
+  },
+  {
+   "en": "If the internet goes down, our team will work offline.",
+   "vi": "Nếu mạng internet bị mất kết nối, nhóm chúng tôi sẽ làm việc ngoại tuyến.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "goes",
+     "verb"
+    ],
+    [
+     "down",
+     "adverb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "offline",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the internet goes down",
+     "vi": "Nếu mạng internet bị mất kết nối",
+     "role": "adverbial"
+    },
+    {
+     "en": "our team will work",
+     "vi": "nhóm chúng tôi sẽ làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "offline",
+     "vi": "ngoại tuyến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "internet",
+     "vi": "mạng internet",
+     "pos": "noun"
+    },
+    {
+     "en": "offline",
+     "vi": "ngoại tuyến",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng hiện tại đơn trong mệnh đề if và will + động từ nguyên mẫu trong mệnh đề chính."
+  },
+  {
+   "en": "If Minh doesn't hurry, he will be late for his interview.",
+   "vi": "Nếu Minh không nhanh lên, cậu ấy sẽ đến muộn buổi phỏng vấn.",
+   "accepted": [
+    "If Minh does not hurry, he will be late for his interview.",
+    "If Minh doesn't hurry, he'll be late for his interview.",
+    "If Minh does not hurry, he'll be late for his interview."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "hurry",
+     "verb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "late",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "interview",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Minh doesn't hurry",
+     "vi": "Nếu Minh không nhanh lên",
+     "role": "adverbial"
+    },
+    {
+     "en": "he will be late",
+     "vi": "cậu ấy sẽ đến muộn",
+     "role": "verb"
+    },
+    {
+     "en": "for his interview",
+     "vi": "cho buổi phỏng vấn của mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hurry",
+     "vi": "nhanh lên, vội vàng",
+     "pos": "verb"
+    },
+    {
+     "en": "interview",
+     "vi": "buổi phỏng vấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu điều kiện loại 1 dùng hiện tại đơn phủ định sau if và will + động từ nguyên mẫu ở mệnh đề chính."
+  }
+ ]
+}

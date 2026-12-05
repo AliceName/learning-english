@@ -1,0 +1,1308 @@
+{
+ "point": "a1-there-is",
+ "lesson": "there-is-are",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "There is a small park behind our school.",
+   "vi": "Có một công viên nhỏ phía sau trường học của chúng tôi.",
+   "accepted": [
+    "There's a small park behind our school."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "park",
+     "noun"
+    ],
+    [
+     "behind",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is a small park",
+     "vi": "Có một công viên nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "behind our school",
+     "vi": "phía sau trường học của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "park",
+     "vi": "công viên",
+     "pos": "noun"
+    },
+    {
+     "en": "behind",
+     "vi": "phía sau",
+     "pos": "preposition"
+    }
+   ],
+   "note": "There is đi với danh từ số ít để nói có một công viên ở đâu đó."
+  },
+  {
+   "en": "There are three lamps above the kitchen table.",
+   "vi": "Có ba chiếc đèn phía trên bàn ăn trong bếp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "lamps",
+     "noun"
+    ],
+    [
+     "above",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are three lamps",
+     "vi": "Có ba chiếc đèn",
+     "role": "verb"
+    },
+    {
+     "en": "above the kitchen table",
+     "vi": "phía trên bàn ăn trong bếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lamp",
+     "vi": "đèn",
+     "pos": "noun"
+    },
+    {
+     "en": "above",
+     "vi": "phía trên",
+     "pos": "preposition"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều, ở đây là three lamps."
+  },
+  {
+   "en": "There's some fresh bread on the counter.",
+   "vi": "Có một ít bánh mì tươi trên quầy bếp.",
+   "accepted": [
+    "There is some fresh bread on the counter.",
+    "There's some fresh bread on the kitchen counter.",
+    "There is some fresh bread on the kitchen counter."
+   ],
+   "tokens": [
+    [
+     "There's",
+     "pronoun"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "counter",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There's some fresh bread",
+     "vi": "Có một ít bánh mì tươi",
+     "role": "verb"
+    },
+    {
+     "en": "on the counter",
+     "vi": "trên quầy bếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    },
+    {
+     "en": "counter",
+     "vi": "quầy bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "There's là dạng rút gọn của there is, dùng với danh từ không đếm được bread."
+  },
+  {
+   "en": "There are many flowers near the bus stop.",
+   "vi": "Có nhiều bông hoa gần trạm xe buýt.",
+   "accepted": [
+    "There are a lot of flowers near the bus stop."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "flowers",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "stop",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are many flowers",
+     "vi": "Có nhiều bông hoa",
+     "role": "verb"
+    },
+    {
+     "en": "near the bus stop",
+     "vi": "gần trạm xe buýt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "flower",
+     "vi": "hoa",
+     "pos": "noun"
+    },
+    {
+     "en": "bus stop",
+     "vi": "trạm dừng xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are được dùng với danh từ số nhiều flowers."
+  },
+  {
+   "en": "There's a clean towel beside the bathroom sink.",
+   "vi": "Có một chiếc khăn sạch bên cạnh bồn rửa trong phòng tắm.",
+   "accepted": [
+    "There is a clean towel beside the bathroom sink.",
+    "There's a clean towel next to the bathroom sink.",
+    "There is a clean towel next to the bathroom sink."
+   ],
+   "tokens": [
+    [
+     "There's",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "towel",
+     "noun"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bathroom",
+     "noun"
+    ],
+    [
+     "sink",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There's a clean towel",
+     "vi": "Có một chiếc khăn sạch",
+     "role": "verb"
+    },
+    {
+     "en": "beside the bathroom sink",
+     "vi": "bên cạnh bồn rửa trong phòng tắm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "towel",
+     "vi": "khăn tắm",
+     "pos": "noun"
+    },
+    {
+     "en": "beside",
+     "vi": "bên cạnh",
+     "pos": "preposition"
+    }
+   ],
+   "note": "There's đi với danh từ đếm được số ít towel."
+  },
+  {
+   "en": "There are two empty seats near the window.",
+   "vi": "Có hai chỗ ngồi trống gần cửa sổ.",
+   "accepted": [
+    "There are two free seats near the window."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "empty",
+     "adjective"
+    ],
+    [
+     "seats",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "window",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are two empty seats",
+     "vi": "Có hai chỗ ngồi trống",
+     "role": "verb"
+    },
+    {
+     "en": "near the window",
+     "vi": "gần cửa sổ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "empty",
+     "vi": "trống",
+     "pos": "adjective"
+    },
+    {
+     "en": "seat",
+     "vi": "chỗ ngồi",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều seats."
+  },
+  {
+   "en": "There is a new computer in the office.",
+   "vi": "Có một chiếc máy tính mới trong văn phòng.",
+   "accepted": [
+    "There's a new computer in the office."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is a new computer",
+     "vi": "Có một chiếc máy tính mới",
+     "role": "verb"
+    },
+    {
+     "en": "in the office",
+     "vi": "trong văn phòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "There is được dùng trước danh từ số ít computer."
+  },
+  {
+   "en": "There are four students outside the library.",
+   "vi": "Có bốn học sinh ở bên ngoài thư viện.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "four",
+     "numeral"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "outside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are four students",
+     "vi": "Có bốn học sinh",
+     "role": "verb"
+    },
+    {
+     "en": "outside the library",
+     "vi": "ở bên ngoài thư viện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "outside",
+     "vi": "bên ngoài",
+     "pos": "preposition"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều students."
+  },
+  {
+   "en": "There's hot soup in the kitchen.",
+   "vi": "Có súp nóng trong bếp.",
+   "accepted": [
+    "There is hot soup in the kitchen."
+   ],
+   "tokens": [
+    [
+     "There's",
+     "pronoun"
+    ],
+    [
+     "hot",
+     "adjective"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There's hot soup",
+     "vi": "Có súp nóng",
+     "role": "verb"
+    },
+    {
+     "en": "in the kitchen",
+     "vi": "trong bếp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "soup",
+     "vi": "súp",
+     "pos": "noun"
+    },
+    {
+     "en": "kitchen",
+     "vi": "nhà bếp",
+     "pos": "noun"
+    }
+   ],
+   "note": "There's đi với danh từ không đếm được soup."
+  },
+  {
+   "en": "There are several shops along this street.",
+   "vi": "Có một vài cửa hàng dọc theo con phố này.",
+   "accepted": [
+    "There are a few shops along this street.",
+    "There are several stores along this street.",
+    "There are a few stores along this street."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "shops",
+     "noun"
+    ],
+    [
+     "along",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "street",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are several shops",
+     "vi": "Có một vài cửa hàng",
+     "role": "verb"
+    },
+    {
+     "en": "along this street",
+     "vi": "dọc theo con phố này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "several",
+     "vi": "một vài",
+     "pos": "determiner"
+    },
+    {
+     "en": "along",
+     "vi": "dọc theo",
+     "pos": "preposition"
+    }
+   ],
+   "note": "There are được dùng với danh từ số nhiều shops."
+  },
+  {
+   "en": "There is a pharmacy across from the hospital.",
+   "vi": "Có một hiệu thuốc đối diện bệnh viện.",
+   "accepted": [
+    "There's a pharmacy across from the hospital.",
+    "There is a pharmacy opposite the hospital.",
+    "There's a pharmacy opposite the hospital.",
+    "There is a drugstore across from the hospital.",
+    "There's a drugstore across from the hospital.",
+    "There is a drugstore opposite the hospital."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "pharmacy",
+     "noun"
+    ],
+    [
+     "across",
+     "preposition"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hospital",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is a pharmacy",
+     "vi": "Có một hiệu thuốc",
+     "role": "verb"
+    },
+    {
+     "en": "across from the hospital",
+     "vi": "đối diện bệnh viện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pharmacy",
+     "vi": "hiệu thuốc",
+     "pos": "noun"
+    },
+    {
+     "en": "hospital",
+     "vi": "bệnh viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "There is đi với danh từ số ít pharmacy."
+  },
+  {
+   "en": "There are five pictures on the bedroom wall.",
+   "vi": "Có năm bức tranh trên tường phòng ngủ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "five",
+     "numeral"
+    ],
+    [
+     "pictures",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bedroom",
+     "noun"
+    ],
+    [
+     "wall",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are five pictures",
+     "vi": "Có năm bức tranh",
+     "role": "verb"
+    },
+    {
+     "en": "on the bedroom wall",
+     "vi": "trên tường phòng ngủ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "picture",
+     "vi": "bức tranh",
+     "pos": "noun"
+    },
+    {
+     "en": "wall",
+     "vi": "bức tường",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều pictures."
+  },
+  {
+   "en": "There's enough water in the bottle.",
+   "vi": "Có đủ nước trong chai.",
+   "accepted": [
+    "There is enough water in the bottle."
+   ],
+   "tokens": [
+    [
+     "There's",
+     "pronoun"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bottle",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There's enough water",
+     "vi": "Có đủ nước",
+     "role": "verb"
+    },
+    {
+     "en": "in the bottle",
+     "vi": "trong chai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enough",
+     "vi": "đủ",
+     "pos": "determiner"
+    },
+    {
+     "en": "bottle",
+     "vi": "chai",
+     "pos": "noun"
+    }
+   ],
+   "note": "There's đi với danh từ không đếm được water."
+  },
+  {
+   "en": "There are two buses outside the train station.",
+   "vi": "Có hai chiếc xe buýt ở bên ngoài nhà ga.",
+   "accepted": [
+    "There are two buses outside the railway station."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "buses",
+     "noun"
+    ],
+    [
+     "outside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are two buses",
+     "vi": "Có hai chiếc xe buýt",
+     "role": "verb"
+    },
+    {
+     "en": "outside the train station",
+     "vi": "ở bên ngoài nhà ga",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    },
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều buses."
+  },
+  {
+   "en": "There is a quiet cafe near the beach.",
+   "vi": "Có một quán cà phê yên tĩnh gần bãi biển.",
+   "accepted": [
+    "There's a quiet cafe near the beach."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "cafe",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is a quiet cafe",
+     "vi": "Có một quán cà phê yên tĩnh",
+     "role": "verb"
+    },
+    {
+     "en": "near the beach",
+     "vi": "gần bãi biển",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh",
+     "pos": "adjective"
+    },
+    {
+     "en": "cafe",
+     "vi": "quán cà phê",
+     "pos": "noun"
+    }
+   ],
+   "note": "There is được dùng với danh từ số ít cafe."
+  },
+  {
+   "en": "There are some clean cups beside the sink.",
+   "vi": "Có vài chiếc cốc sạch bên cạnh bồn rửa.",
+   "accepted": [
+    "There are some clean cups next to the sink.",
+    "There are a few clean cups beside the sink.",
+    "There are a few clean cups next to the sink.",
+    "There are some clean cups by the sink.",
+    "There are a few clean cups by the sink."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "clean",
+     "adjective"
+    ],
+    [
+     "cups",
+     "noun"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sink",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are some clean cups",
+     "vi": "Có vài chiếc cốc sạch",
+     "role": "verb"
+    },
+    {
+     "en": "beside the sink",
+     "vi": "bên cạnh bồn rửa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cup",
+     "vi": "cốc",
+     "pos": "noun"
+    },
+    {
+     "en": "sink",
+     "vi": "bồn rửa",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều cups."
+  },
+  {
+   "en": "There's a little milk in the fridge.",
+   "vi": "Có một ít sữa trong tủ lạnh.",
+   "accepted": [
+    "There is a little milk in the fridge.",
+    "There's a little milk in the refrigerator.",
+    "There is a little milk in the refrigerator.",
+    "There's some milk in the fridge.",
+    "There is some milk in the fridge.",
+    "There's some milk in the refrigerator."
+   ],
+   "tokens": [
+    [
+     "There's",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "determiner"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There's a little milk",
+     "vi": "Có một ít sữa",
+     "role": "verb"
+    },
+    {
+     "en": "in the fridge",
+     "vi": "trong tủ lạnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "milk",
+     "vi": "sữa",
+     "pos": "noun"
+    },
+    {
+     "en": "fridge",
+     "vi": "tủ lạnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "There's đi với danh từ không đếm được milk."
+  },
+  {
+   "en": "There are eight desks in our classroom.",
+   "vi": "Có tám chiếc bàn học trong phòng học của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "eight",
+     "numeral"
+    ],
+    [
+     "desks",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "classroom",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are eight desks",
+     "vi": "Có tám chiếc bàn học",
+     "role": "verb"
+    },
+    {
+     "en": "in our classroom",
+     "vi": "trong phòng học của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "desk",
+     "vi": "bàn học",
+     "pos": "noun"
+    },
+    {
+     "en": "classroom",
+     "vi": "lớp học",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are được dùng với danh từ số nhiều desks."
+  },
+  {
+   "en": "There is a small garden in front of my house.",
+   "vi": "Có một khu vườn nhỏ ở phía trước nhà tôi.",
+   "accepted": [
+    "There's a small garden in front of my house."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "front",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There is a small garden",
+     "vi": "Có một khu vườn nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "in front of my house",
+     "vi": "ở phía trước nhà tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    },
+    {
+     "en": "front",
+     "vi": "phía trước",
+     "pos": "noun"
+    }
+   ],
+   "note": "There is đi với danh từ số ít garden."
+  },
+  {
+   "en": "There are many clouds above the mountains.",
+   "vi": "Có nhiều đám mây phía trên những ngọn núi.",
+   "accepted": [
+    "There are a lot of clouds above the mountains."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "clouds",
+     "noun"
+    ],
+    [
+     "above",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mountains",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are many clouds",
+     "vi": "Có nhiều đám mây",
+     "role": "verb"
+    },
+    {
+     "en": "above the mountains",
+     "vi": "phía trên những ngọn núi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cloud",
+     "vi": "đám mây",
+     "pos": "noun"
+    },
+    {
+     "en": "mountain",
+     "vi": "núi",
+     "pos": "noun"
+    }
+   ],
+   "note": "There are đi với danh từ số nhiều clouds."
+  }
+ ]
+}

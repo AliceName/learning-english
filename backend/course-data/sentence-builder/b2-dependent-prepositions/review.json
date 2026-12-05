@@ -1,0 +1,1908 @@
+{
+ "point": "b2-dependent-prepositions",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The residents are opposed to replacing the park with a car park.",
+   "vi": "Các cư dân phản đối việc thay thế công viên bằng một bãi đỗ xe.",
+   "accepted": [
+    "The residents are opposed to replacing the park with a parking lot."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "residents",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "opposed",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "replacing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "park",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "park",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The residents",
+     "vi": "các cư dân",
+     "role": "subject"
+    },
+    {
+     "en": "are opposed to replacing",
+     "vi": "phản đối việc thay thế",
+     "role": "verb"
+    },
+    {
+     "en": "the park",
+     "vi": "công viên",
+     "role": "object"
+    },
+    {
+     "en": "with a car park",
+     "vi": "bằng một bãi đỗ xe",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "resident",
+     "vi": "cư dân",
+     "pos": "noun"
+    },
+    {
+     "en": "opposed",
+     "vi": "phản đối, không tán thành",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Be opposed to + V-ing diễn tả sự phản đối một hành động; to ở đây là giới từ."
+  },
+  {
+   "en": "I believe in giving children more control over their own learning.",
+   "vi": "Tôi tin vào việc cho trẻ em tự quyết nhiều hơn về cách học của mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "believe",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "giving",
+     "verb"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "control",
+     "noun"
+    ],
+    [
+     "over",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "own",
+     "adjective"
+    ],
+    [
+     "learning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "believe in giving",
+     "vi": "tin vào việc trao",
+     "role": "verb"
+    },
+    {
+     "en": "children",
+     "vi": "trẻ em",
+     "role": "object"
+    },
+    {
+     "en": "more control over their own learning",
+     "vi": "nhiều quyền kiểm soát hơn đối với việc học của chính mình",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "believe in",
+     "vi": "tin tưởng vào",
+     "pos": "verb"
+    },
+    {
+     "en": "control",
+     "vi": "quyền kiểm soát",
+     "pos": "noun"
+    }
+   ],
+   "note": "Believe in + V-ing diễn tả niềm tin vào giá trị của một hành động; control đi với over."
+  },
+  {
+   "en": "Are you thinking of applying for a position in software development?",
+   "vi": "Bạn có đang cân nhắc việc ứng tuyển vào một vị trí trong lĩnh vực phát triển phần mềm không?",
+   "accepted": [
+    "Are you thinking of applying for a job in software development?",
+    "Are you thinking about applying for a position in software development?",
+    "Are you thinking about applying for a job in software development?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "thinking",
+     "verb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "applying",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "position",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "software",
+     "noun"
+    ],
+    [
+     "development",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you thinking of",
+     "vi": "bạn có đang cân nhắc",
+     "role": "question"
+    },
+    {
+     "en": "applying for",
+     "vi": "việc ứng tuyển vào",
+     "role": "complement"
+    },
+    {
+     "en": "a position",
+     "vi": "một vị trí",
+     "role": "object"
+    },
+    {
+     "en": "in software development",
+     "vi": "trong lĩnh vực phát triển phần mềm",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "apply for",
+     "vi": "ứng tuyển, nộp đơn xin",
+     "pos": "verb"
+    },
+    {
+     "en": "software development",
+     "vi": "phát triển phần mềm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Think of + V-ing diễn tả việc cân nhắc; apply for được dùng khi ứng tuyển một vị trí."
+  },
+  {
+   "en": "Her attitude towards failure is quite different from mine.",
+   "vi": "Thái độ của cô ấy đối với thất bại khá khác với thái độ của tôi.",
+   "accepted": [
+    "Her attitude toward failure is quite different from mine."
+   ],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "attitude",
+     "noun"
+    ],
+    [
+     "towards",
+     "preposition"
+    ],
+    [
+     "failure",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "quite",
+     "adverb"
+    ],
+    [
+     "different",
+     "adjective"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "mine",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her attitude towards failure",
+     "vi": "thái độ của cô ấy đối với thất bại",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "quite different from mine",
+     "vi": "khá khác với thái độ của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "attitude",
+     "vi": "thái độ",
+     "pos": "noun"
+    },
+    {
+     "en": "failure",
+     "vi": "sự thất bại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ attitude đi với towards hoặc toward; tính từ different đi với from."
+  },
+  {
+   "en": "Who is responsible for dealing with complaints from hotel guests?",
+   "vi": "Ai chịu trách nhiệm xử lý những lời phàn nàn từ khách lưu trú tại khách sạn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "responsible",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "dealing",
+     "verb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "complaints",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "guests",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who",
+     "vi": "ai",
+     "role": "subject"
+    },
+    {
+     "en": "is responsible for",
+     "vi": "chịu trách nhiệm về",
+     "role": "verb"
+    },
+    {
+     "en": "dealing with complaints",
+     "vi": "việc xử lý những lời phàn nàn",
+     "role": "complement"
+    },
+    {
+     "en": "from hotel guests",
+     "vi": "từ khách lưu trú tại khách sạn",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "deal with",
+     "vi": "xử lý, giải quyết",
+     "pos": "verb"
+    },
+    {
+     "en": "complaint",
+     "vi": "lời phàn nàn, khiếu nại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Responsible for + V-ing diễn tả trách nhiệm thực hiện một việc; deal with nghĩa là xử lý."
+  },
+  {
+   "en": "Although Tom is afraid of flying, he insists on travelling overseas every summer.",
+   "vi": "Dù sợ đi máy bay, mùa hè nào Tom cũng nhất quyết đi nước ngoài.",
+   "accepted": [
+    "Although Tom is afraid of flying, he insists on traveling overseas every summer.",
+    "Although Tom is afraid of flying, he insists on travelling abroad every summer.",
+    "Although Tom is afraid of flying, he insists on traveling abroad every summer."
+   ],
+   "tokens": [
+    [
+     "Although",
+     "conjunction"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "afraid",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "flying",
+     "verb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "insists",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "travelling",
+     "verb"
+    ],
+    [
+     "overseas",
+     "adverb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "summer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Although Tom is afraid of flying",
+     "vi": "mặc dù Tom sợ đi máy bay",
+     "role": "adverbial"
+    },
+    {
+     "en": "he",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "insists on travelling overseas",
+     "vi": "nhất quyết đi du lịch nước ngoài",
+     "role": "verb"
+    },
+    {
+     "en": "every summer",
+     "vi": "mỗi mùa hè",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "insist on",
+     "vi": "khăng khăng, nhất quyết",
+     "pos": "verb"
+    },
+    {
+     "en": "overseas",
+     "vi": "ở hoặc ra nước ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Afraid of và insist on đều đi với V-ing khi diễn tả một hành động."
+  },
+  {
+   "en": "She apologised for being late and explained the reason for the delay.",
+   "vi": "Cô ấy đã xin lỗi vì đến muộn và giải thích lý do mình đến trễ.",
+   "accepted": [
+    "She apologized for being late and explained the reason for the delay.",
+    "She apologised for arriving late and explained the reason for the delay.",
+    "She apologized for arriving late and explained the reason for the delay."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "apologised",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "being",
+     "verb"
+    ],
+    [
+     "late",
+     "adjective"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "explained",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "reason",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "delay",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "apologised for being late",
+     "vi": "đã xin lỗi vì đến muộn",
+     "role": "verb"
+    },
+    {
+     "en": "and explained",
+     "vi": "và giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "the reason for the delay",
+     "vi": "lý do của sự chậm trễ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "apologise",
+     "vi": "xin lỗi",
+     "pos": "verb"
+    },
+    {
+     "en": "delay",
+     "vi": "sự chậm trễ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Apologise for + V-ing dùng để xin lỗi về một hành động; danh từ reason cũng đi với for."
+  },
+  {
+   "en": "Our success in reducing waste depends on everyone following the new guidelines.",
+   "vi": "Thành công của chúng tôi trong việc giảm rác thải phụ thuộc vào việc mọi người tuân theo các hướng dẫn mới.",
+   "accepted": [
+    "Our success in reducing waste depends on everybody following the new guidelines."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "success",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "reducing",
+     "verb"
+    ],
+    [
+     "waste",
+     "noun"
+    ],
+    [
+     "depends",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "everyone",
+     "pronoun"
+    ],
+    [
+     "following",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "guidelines",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our success in reducing waste",
+     "vi": "thành công của chúng tôi trong việc giảm rác thải",
+     "role": "subject"
+    },
+    {
+     "en": "depends on",
+     "vi": "phụ thuộc vào",
+     "role": "verb"
+    },
+    {
+     "en": "everyone following the new guidelines",
+     "vi": "việc mọi người tuân theo các hướng dẫn mới",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "guideline",
+     "vi": "hướng dẫn, nguyên tắc chỉ dẫn",
+     "pos": "noun"
+    },
+    {
+     "en": "reduce",
+     "vi": "giảm bớt",
+     "pos": "verb"
+    }
+   ],
+   "note": "Success in + V-ing chỉ thành công trong một việc; depend on diễn tả sự phụ thuộc."
+  },
+  {
+   "en": "Instead of blaming each other, we should focus on finding a solution to the conflict.",
+   "vi": "Thay vì đổ lỗi cho nhau, chúng ta nên tập trung vào việc tìm giải pháp cho cuộc xung đột.",
+   "accepted": [
+    "Instead of blaming one another, we should focus on finding a solution to the conflict."
+   ],
+   "tokens": [
+    [
+     "Instead",
+     "adverb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "blaming",
+     "verb"
+    ],
+    [
+     "each",
+     "determiner"
+    ],
+    [
+     "other",
+     "pronoun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "focus",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "finding",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "solution",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "conflict",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Instead of blaming each other",
+     "vi": "thay vì đổ lỗi cho nhau",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "should focus on finding",
+     "vi": "nên tập trung vào việc tìm",
+     "role": "verb"
+    },
+    {
+     "en": "a solution to the conflict",
+     "vi": "một giải pháp cho cuộc xung đột",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "blame",
+     "vi": "đổ lỗi",
+     "pos": "verb"
+    },
+    {
+     "en": "conflict",
+     "vi": "cuộc xung đột, mâu thuẫn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Focus on + V-ing diễn tả sự tập trung vào một việc; solution đi với giới từ to."
+  },
+  {
+   "en": "When we arrived at the hostel, we were surprised by the lack of heating.",
+   "vi": "Khi chúng tôi đến nhà nghỉ tập thể, chúng tôi đã ngạc nhiên vì nơi đó thiếu hệ thống sưởi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hostel",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "surprised",
+     "adjective"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lack",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "heating",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When we arrived at the hostel",
+     "vi": "khi chúng tôi đến nhà nghỉ tập thể",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "were surprised by",
+     "vi": "đã ngạc nhiên vì",
+     "role": "verb"
+    },
+    {
+     "en": "the lack of heating",
+     "vi": "sự thiếu hụt hệ thống sưởi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "hostel",
+     "vi": "nhà nghỉ tập thể, nhà trọ giá rẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "lack",
+     "vi": "sự thiếu hụt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Arrive at dùng với địa điểm cụ thể; surprised đi với by và danh từ lack đi với of."
+  },
+  {
+   "en": "The sudden increase in food prices has led to changes in our spending habits.",
+   "vi": "Sự tăng giá thực phẩm đột ngột đã dẫn đến những thay đổi trong thói quen chi tiêu của chúng tôi.",
+   "accepted": [
+    "The sudden rise in food prices has led to changes in our spending habits."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "sudden",
+     "adjective"
+    ],
+    [
+     "increase",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "food",
+     "noun"
+    ],
+    [
+     "prices",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "led",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "changes",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "spending",
+     "noun"
+    ],
+    [
+     "habits",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The sudden increase in food prices",
+     "vi": "sự tăng giá thực phẩm đột ngột",
+     "role": "subject"
+    },
+    {
+     "en": "has led to",
+     "vi": "đã dẫn đến",
+     "role": "verb"
+    },
+    {
+     "en": "changes in our spending habits",
+     "vi": "những thay đổi trong thói quen chi tiêu của chúng tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "lead to",
+     "vi": "dẫn đến",
+     "pos": "verb"
+    },
+    {
+     "en": "spending habit",
+     "vi": "thói quen chi tiêu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Increase in chỉ sự gia tăng của một yếu tố; lead to diễn tả kết quả và changes đi với in."
+  },
+  {
+   "en": "One advantage of cycling to work is that you don't have to rely on public transport.",
+   "vi": "Một lợi ích của việc đạp xe đi làm là bạn không phải phụ thuộc vào phương tiện giao thông công cộng.",
+   "accepted": [
+    "One advantage of cycling to work is that you do not have to rely on public transport.",
+    "One advantage of cycling to work is that you don't have to rely on public transportation.",
+    "One advantage of cycling to work is that you do not have to rely on public transportation."
+   ],
+   "tokens": [
+    [
+     "One",
+     "numeral"
+    ],
+    [
+     "advantage",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "cycling",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "rely",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "public",
+     "adjective"
+    ],
+    [
+     "transport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "One advantage of cycling to work",
+     "vi": "một lợi ích của việc đạp xe đi làm",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "that you don't have to rely on public transport",
+     "vi": "bạn không phải phụ thuộc vào phương tiện giao thông công cộng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "advantage",
+     "vi": "lợi ích, ưu điểm",
+     "pos": "noun"
+    },
+    {
+     "en": "rely on",
+     "vi": "dựa vào, phụ thuộc vào",
+     "pos": "verb"
+    }
+   ],
+   "note": "Advantage of + V-ing chỉ lợi ích của một hành động; rely on diễn tả sự phụ thuộc."
+  },
+  {
+   "en": "Would your parents object to you sharing a flat with someone you barely know?",
+   "vi": "Liệu bố mẹ bạn có phản đối việc bạn ở chung căn hộ với một người mà bạn hầu như không quen biết không?",
+   "accepted": [
+    "Would your parents object to you sharing an apartment with someone you barely know?",
+    "Would your parents object to your sharing a flat with someone you barely know?",
+    "Would your parents object to your sharing an apartment with someone you barely know?"
+   ],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "object",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "sharing",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "flat",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "barely",
+     "adverb"
+    ],
+    [
+     "know",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would your parents object to",
+     "vi": "liệu bố mẹ bạn có phản đối",
+     "role": "question"
+    },
+    {
+     "en": "you sharing a flat",
+     "vi": "việc bạn ở chung căn hộ",
+     "role": "complement"
+    },
+    {
+     "en": "with someone you barely know",
+     "vi": "với một người mà bạn hầu như không quen biết",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "object to",
+     "vi": "phản đối",
+     "pos": "verb"
+    },
+    {
+     "en": "barely",
+     "vi": "hầu như không",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Object to + người + V-ing diễn tả sự phản đối việc người đó làm; to là giới từ."
+  },
+  {
+   "en": "Researchers are interested in the effect of screen time on teenagers' ability to concentrate.",
+   "vi": "Các nhà nghiên cứu quan tâm đến ảnh hưởng của thời gian sử dụng màn hình đối với khả năng tập trung của thanh thiếu niên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Researchers",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "interested",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "effect",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "screen",
+     "noun"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "teenagers",
+     "noun"
+    ],
+    [
+     "ability",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "concentrate",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Researchers",
+     "vi": "các nhà nghiên cứu",
+     "role": "subject"
+    },
+    {
+     "en": "are interested in",
+     "vi": "quan tâm đến",
+     "role": "verb"
+    },
+    {
+     "en": "the effect of screen time",
+     "vi": "ảnh hưởng của thời gian sử dụng màn hình",
+     "role": "complement"
+    },
+    {
+     "en": "on teenagers' ability to concentrate",
+     "vi": "đối với khả năng tập trung của thanh thiếu niên",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "screen time",
+     "vi": "thời gian sử dụng thiết bị có màn hình",
+     "pos": "noun"
+    },
+    {
+     "en": "concentrate",
+     "vi": "tập trung",
+     "pos": "verb"
+    }
+   ],
+   "note": "Interested đi với in; effect of A on B diễn tả ảnh hưởng của A đối với B."
+  },
+  {
+   "en": "The workshop consists of practical activities that focus on developing leadership skills.",
+   "vi": "Buổi hội thảo bao gồm các hoạt động thực hành tập trung vào việc phát triển kỹ năng lãnh đạo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "workshop",
+     "noun"
+    ],
+    [
+     "consists",
+     "verb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "practical",
+     "adjective"
+    ],
+    [
+     "activities",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "focus",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "developing",
+     "verb"
+    ],
+    [
+     "leadership",
+     "noun"
+    ],
+    [
+     "skills",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The workshop",
+     "vi": "buổi hội thảo",
+     "role": "subject"
+    },
+    {
+     "en": "consists of",
+     "vi": "bao gồm",
+     "role": "verb"
+    },
+    {
+     "en": "practical activities",
+     "vi": "các hoạt động thực hành",
+     "role": "complement"
+    },
+    {
+     "en": "that focus on developing leadership skills",
+     "vi": "tập trung vào việc phát triển kỹ năng lãnh đạo",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "workshop",
+     "vi": "buổi hội thảo thực hành",
+     "pos": "noun"
+    },
+    {
+     "en": "leadership",
+     "vi": "khả năng lãnh đạo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Consist of + danh từ diễn tả thành phần cấu tạo; focus on + V-ing chỉ hoạt động được tập trung vào."
+  },
+  {
+   "en": "Lan is planning to apply to a company that specialises in developing educational software.",
+   "vi": "Lan đang lên kế hoạch nộp đơn ứng tuyển vào một công ty chuyên phát triển phần mềm giáo dục.",
+   "accepted": [
+    "Lan is planning to apply to a company that specializes in developing educational software.",
+    "Lan's planning to apply to a company that specialises in developing educational software.",
+    "Lan's planning to apply to a company that specializes in developing educational software."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "planning",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "apply",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "specialises",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "developing",
+     "verb"
+    ],
+    [
+     "educational",
+     "adjective"
+    ],
+    [
+     "software",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "is planning to apply to",
+     "vi": "đang lên kế hoạch nộp đơn ứng tuyển vào",
+     "role": "verb"
+    },
+    {
+     "en": "a company",
+     "vi": "một công ty",
+     "role": "complement"
+    },
+    {
+     "en": "that specialises in developing educational software",
+     "vi": "chuyên phát triển phần mềm giáo dục",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "specialise in",
+     "vi": "chuyên về",
+     "pos": "verb"
+    },
+    {
+     "en": "educational software",
+     "vi": "phần mềm giáo dục",
+     "pos": "noun"
+    }
+   ],
+   "note": "Apply to dùng với tổ chức nhận đơn ứng tuyển; specialise in + V-ing diễn tả lĩnh vực chuyên môn."
+  },
+  {
+   "en": "We haven't discussed the reasons for introducing stricter safety regulations yet.",
+   "vi": "Chúng tôi vẫn chưa bàn về lý do đưa ra các quy định an toàn nghiêm ngặt hơn.",
+   "accepted": [
+    "We have not discussed the reasons for introducing stricter safety regulations yet.",
+    "We haven't discussed the reasons for introducing stricter safety rules yet.",
+    "We have not discussed the reasons for introducing stricter safety rules yet."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "discussed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "reasons",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "introducing",
+     "verb"
+    ],
+    [
+     "stricter",
+     "adjective"
+    ],
+    [
+     "safety",
+     "noun"
+    ],
+    [
+     "regulations",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "haven't discussed",
+     "vi": "chưa thảo luận về",
+     "role": "verb"
+    },
+    {
+     "en": "the reasons for introducing stricter safety regulations",
+     "vi": "những lý do đưa ra các quy định an toàn nghiêm ngặt hơn",
+     "role": "object"
+    },
+    {
+     "en": "yet",
+     "vi": "cho đến nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "regulation",
+     "vi": "quy định",
+     "pos": "noun"
+    },
+    {
+     "en": "strict",
+     "vi": "nghiêm ngặt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Discuss nhận tân ngữ trực tiếp, không thêm about; reason for + V-ing diễn tả lý do thực hiện một việc."
+  },
+  {
+   "en": "Despite having a design similar to older models, this device is capable of processing much larger amounts of data.",
+   "vi": "Mặc dù có thiết kế tương tự các mẫu cũ hơn, thiết bị này có khả năng xử lý lượng dữ liệu lớn hơn nhiều.",
+   "accepted": [
+    "Despite having a design similar to older models, this device is capable of processing far larger amounts of data."
+   ],
+   "tokens": [
+    [
+     "Despite",
+     "preposition"
+    ],
+    [
+     "having",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "design",
+     "noun"
+    ],
+    [
+     "similar",
+     "adjective"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "older",
+     "adjective"
+    ],
+    [
+     "models",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "device",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "capable",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "processing",
+     "verb"
+    ],
+    [
+     "much",
+     "adverb"
+    ],
+    [
+     "larger",
+     "adjective"
+    ],
+    [
+     "amounts",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "data",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Despite having a design similar to older models",
+     "vi": "mặc dù có thiết kế tương tự các mẫu cũ hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "this device",
+     "vi": "thiết bị này",
+     "role": "subject"
+    },
+    {
+     "en": "is capable of processing",
+     "vi": "có khả năng xử lý",
+     "role": "verb"
+    },
+    {
+     "en": "much larger amounts of data",
+     "vi": "lượng dữ liệu lớn hơn nhiều",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "capable",
+     "vi": "có khả năng",
+     "pos": "adjective"
+    },
+    {
+     "en": "process",
+     "vi": "xử lý",
+     "pos": "verb"
+    }
+   ],
+   "note": "Despite + V-ing chỉ sự nhượng bộ; similar đi với to và capable of đi với V-ing."
+  },
+  {
+   "en": "Wearing protective gloves can prevent you from injuring your hands and reduce the risk of infection.",
+   "vi": "Việc đeo găng tay bảo hộ có thể giúp bạn tránh làm tay mình bị thương và giảm nguy cơ nhiễm trùng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Wearing",
+     "verb"
+    ],
+    [
+     "protective",
+     "adjective"
+    ],
+    [
+     "gloves",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "prevent",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "injuring",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "hands",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "reduce",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "risk",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "infection",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Wearing protective gloves",
+     "vi": "việc đeo găng tay bảo hộ",
+     "role": "subject"
+    },
+    {
+     "en": "can prevent you from injuring your hands",
+     "vi": "có thể giúp bạn tránh làm tay mình bị thương",
+     "role": "verb"
+    },
+    {
+     "en": "and reduce",
+     "vi": "và giảm",
+     "role": "verb"
+    },
+    {
+     "en": "the risk of infection",
+     "vi": "nguy cơ nhiễm trùng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "protective glove",
+     "vi": "găng tay bảo hộ",
+     "pos": "noun"
+    },
+    {
+     "en": "infection",
+     "vi": "sự nhiễm trùng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Prevent + người + from + V-ing diễn tả sự ngăn ngừa một hành động; risk đi với of."
+  },
+  {
+   "en": "Giving employees more flexibility can contribute to improving their satisfaction with their jobs.",
+   "vi": "Việc cho nhân viên nhiều sự linh hoạt hơn có thể góp phần cải thiện mức độ hài lòng của họ với công việc.",
+   "accepted": [
+    "Giving employees more flexibility can contribute to improving their satisfaction with their work."
+   ],
+   "tokens": [
+    [
+     "Giving",
+     "verb"
+    ],
+    [
+     "employees",
+     "noun"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "flexibility",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "contribute",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "improving",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "satisfaction",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "jobs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Giving employees more flexibility",
+     "vi": "việc cho nhân viên nhiều sự linh hoạt hơn",
+     "role": "subject"
+    },
+    {
+     "en": "can contribute to improving",
+     "vi": "có thể góp phần cải thiện",
+     "role": "verb"
+    },
+    {
+     "en": "their satisfaction with their jobs",
+     "vi": "mức độ hài lòng của họ với công việc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "flexibility",
+     "vi": "sự linh hoạt",
+     "pos": "noun"
+    },
+    {
+     "en": "satisfaction",
+     "vi": "sự hài lòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Contribute to + V-ing nghĩa là góp phần thực hiện một việc; danh từ satisfaction đi với with."
+  }
+ ]
+}

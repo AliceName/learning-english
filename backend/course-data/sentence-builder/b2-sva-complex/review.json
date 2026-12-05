@@ -1,0 +1,1618 @@
+{
+ "point": "b2-sva-complex",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "A shortage of trained nurses is putting pressure on the emergency department.",
+   "vi": "Tình trạng thiếu điều dưỡng đã qua đào tạo đang gây áp lực lên khoa cấp cứu.",
+   "accepted": [
+    "A shortage of trained nurses is putting pressure on the emergency ward."
+   ],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "shortage",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "trained",
+     "adjective"
+    ],
+    [
+     "nurses",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "putting",
+     "verb"
+    ],
+    [
+     "pressure",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "emergency",
+     "noun"
+    ],
+    [
+     "department",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A shortage of trained nurses",
+     "vi": "tình trạng thiếu điều dưỡng đã qua đào tạo",
+     "role": "subject"
+    },
+    {
+     "en": "is putting pressure",
+     "vi": "đang gây áp lực",
+     "role": "verb"
+    },
+    {
+     "en": "on the emergency department",
+     "vi": "lên khoa cấp cứu",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "shortage",
+     "vi": "tình trạng thiếu hụt",
+     "pos": "noun"
+    },
+    {
+     "en": "emergency department",
+     "vi": "khoa cấp cứu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ chính shortage ở số ít nên dùng is, mặc dù nurses đứng gần động từ hơn."
+  },
+  {
+   "en": "The passwords for our shared accounts expire at the end of this week.",
+   "vi": "Mật khẩu của các tài khoản dùng chung của chúng tôi hết hạn vào cuối tuần này.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "passwords",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "shared",
+     "adjective"
+    ],
+    [
+     "accounts",
+     "noun"
+    ],
+    [
+     "expire",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "end",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The passwords for our shared accounts",
+     "vi": "mật khẩu của các tài khoản dùng chung của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "expire",
+     "vi": "hết hạn",
+     "role": "verb"
+    },
+    {
+     "en": "at the end of this week",
+     "vi": "vào cuối tuần này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "expire",
+     "vi": "hết hạn",
+     "pos": "verb"
+    },
+    {
+     "en": "shared account",
+     "vi": "tài khoản dùng chung",
+     "pos": "noun"
+    }
+   ],
+   "note": "Danh từ chính passwords ở số nhiều nên động từ expire không thêm -s."
+  },
+  {
+   "en": "One of the drawers in this cabinet doesn't close properly.",
+   "vi": "Một trong những ngăn kéo của chiếc tủ này đóng không khít.",
+   "accepted": [
+    "One of the drawers in this cabinet does not close properly.",
+    "One of the drawers in this cabinet doesn't shut properly.",
+    "One of the drawers in this cabinet does not shut properly."
+   ],
+   "tokens": [
+    [
+     "One",
+     "numeral"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "drawers",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "cabinet",
+     "noun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "close",
+     "verb"
+    ],
+    [
+     "properly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "One of the drawers in this cabinet",
+     "vi": "một trong những ngăn kéo của chiếc tủ này",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't close",
+     "vi": "không đóng lại được",
+     "role": "verb"
+    },
+    {
+     "en": "properly",
+     "vi": "một cách bình thường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cabinet",
+     "vi": "tủ đựng đồ",
+     "pos": "noun"
+    },
+    {
+     "en": "drawer",
+     "vi": "ngăn kéo",
+     "pos": "noun"
+    }
+   ],
+   "note": "One of + danh từ số nhiều vẫn là chủ ngữ số ít, vì vậy dùng doesn't + động từ nguyên mẫu."
+  },
+  {
+   "en": "Each of the shortlisted candidates gets fifteen minutes to present their proposal.",
+   "vi": "Mỗi ứng viên lọt vào vòng cuối có mười lăm phút để trình bày đề xuất của mình.",
+   "accepted": [
+    "Each of the shortlisted candidates has fifteen minutes to present their proposal.",
+    "Each of the shortlisted candidates is given fifteen minutes to present their proposal."
+   ],
+   "tokens": [
+    [
+     "Each",
+     "pronoun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shortlisted",
+     "adjective"
+    ],
+    [
+     "candidates",
+     "noun"
+    ],
+    [
+     "gets",
+     "verb"
+    ],
+    [
+     "fifteen",
+     "numeral"
+    ],
+    [
+     "minutes",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "present",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "proposal",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Each of the shortlisted candidates",
+     "vi": "mỗi ứng viên lọt vào danh sách tuyển chọn cuối cùng",
+     "role": "subject"
+    },
+    {
+     "en": "gets",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "fifteen minutes",
+     "vi": "mười lăm phút",
+     "role": "object"
+    },
+    {
+     "en": "to present their proposal",
+     "vi": "để trình bày đề xuất của mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shortlist",
+     "vi": "đưa vào danh sách tuyển chọn cuối cùng",
+     "pos": "verb"
+    },
+    {
+     "en": "proposal",
+     "vi": "đề xuất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Each of + danh từ số nhiều đi với động từ số ít, nên get được chia thành gets."
+  },
+  {
+   "en": "Every window and door in the building has a security sensor.",
+   "vi": "Mỗi cửa sổ và cửa ra vào trong tòa nhà đều có một cảm biến an ninh.",
+   "accepted": [
+    "Every window and every door in the building has a security sensor."
+   ],
+   "tokens": [
+    [
+     "Every",
+     "determiner"
+    ],
+    [
+     "window",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "door",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "building",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "security",
+     "noun"
+    ],
+    [
+     "sensor",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Every window and door in the building",
+     "vi": "mỗi cửa sổ và cửa ra vào trong tòa nhà",
+     "role": "subject"
+    },
+    {
+     "en": "has",
+     "vi": "đều có",
+     "role": "verb"
+    },
+    {
+     "en": "a security sensor",
+     "vi": "một cảm biến an ninh",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "security sensor",
+     "vi": "cảm biến an ninh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Every đứng trước các danh từ số ít nối bằng and nên động từ vẫn chia ở số ít: has."
+  },
+  {
+   "en": "Neither explanation makes sense to me.",
+   "vi": "Tôi thấy cả hai lời giải thích đều không có lý.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Neither",
+     "determiner"
+    ],
+    [
+     "explanation",
+     "noun"
+    ],
+    [
+     "makes",
+     "verb"
+    ],
+    [
+     "sense",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Neither explanation",
+     "vi": "cả hai lời giải thích đều không",
+     "role": "subject"
+    },
+    {
+     "en": "makes sense to me",
+     "vi": "có lý với tôi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "explanation",
+     "vi": "lời giải thích",
+     "pos": "noun"
+    },
+    {
+     "en": "make sense",
+     "vi": "có lý",
+     "pos": "verb"
+    }
+   ],
+   "note": "Neither đứng trước danh từ số ít explanation nên động từ makes hòa hợp ở số ít."
+  },
+  {
+   "en": "Neither the original receipt nor the bank statements show the full amount.",
+   "vi": "Cả biên lai gốc lẫn các bản sao kê ngân hàng đều không thể hiện toàn bộ số tiền.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Neither",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "original",
+     "adjective"
+    ],
+    [
+     "receipt",
+     "noun"
+    ],
+    [
+     "nor",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bank",
+     "noun"
+    ],
+    [
+     "statements",
+     "noun"
+    ],
+    [
+     "show",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "full",
+     "adjective"
+    ],
+    [
+     "amount",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Neither the original receipt nor the bank statements",
+     "vi": "cả biên lai gốc lẫn các bản sao kê ngân hàng đều không",
+     "role": "subject"
+    },
+    {
+     "en": "show",
+     "vi": "thể hiện",
+     "role": "verb"
+    },
+    {
+     "en": "the full amount",
+     "vi": "toàn bộ số tiền",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "receipt",
+     "vi": "biên lai",
+     "pos": "noun"
+    },
+    {
+     "en": "bank statement",
+     "vi": "bản sao kê ngân hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với neither...nor, động từ hòa hợp với chủ ngữ gần nhất là bank statements, nên dùng show."
+  },
+  {
+   "en": "Either the spare keys or the access card is required to open this gate.",
+   "vi": "Cần có chìa khóa dự phòng hoặc thẻ ra vào để mở cánh cổng này.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Either",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "spare",
+     "adjective"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "access",
+     "noun"
+    ],
+    [
+     "card",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "required",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "open",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "gate",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Either the spare keys or the access card",
+     "vi": "chìa khóa dự phòng hoặc thẻ ra vào",
+     "role": "subject"
+    },
+    {
+     "en": "is required",
+     "vi": "là thứ cần có",
+     "role": "verb"
+    },
+    {
+     "en": "to open this gate",
+     "vi": "để mở cánh cổng này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "spare key",
+     "vi": "chìa khóa dự phòng",
+     "pos": "noun"
+    },
+    {
+     "en": "access card",
+     "vi": "thẻ ra vào",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với either...or, access card là chủ ngữ gần động từ nhất và ở số ít nên dùng is required."
+  },
+  {
+   "en": "Has the number of available beds dropped below ten?",
+   "vi": "Số giường còn trống đã giảm xuống dưới mười chưa?",
+   "accepted": [
+    "Has the number of available beds fallen below ten?"
+   ],
+   "tokens": [
+    [
+     "Has",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "available",
+     "adjective"
+    ],
+    [
+     "beds",
+     "noun"
+    ],
+    [
+     "dropped",
+     "verb"
+    ],
+    [
+     "below",
+     "preposition"
+    ],
+    [
+     "ten",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Has",
+     "vi": "đã... rồi phải không",
+     "role": "question"
+    },
+    {
+     "en": "the number of available beds",
+     "vi": "số giường còn trống",
+     "role": "subject"
+    },
+    {
+     "en": "dropped",
+     "vi": "giảm xuống",
+     "role": "verb"
+    },
+    {
+     "en": "below ten",
+     "vi": "dưới mười",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "available",
+     "vi": "còn trống, có sẵn",
+     "pos": "adjective"
+    },
+    {
+     "en": "drop below",
+     "vi": "giảm xuống dưới",
+     "pos": "verb"
+    }
+   ],
+   "note": "The number of + danh từ số nhiều là chủ ngữ số ít, nên câu hỏi hiện tại hoàn thành bắt đầu bằng Has."
+  },
+  {
+   "en": "A number of small businesses are struggling to afford insurance.",
+   "vi": "Một số doanh nghiệp nhỏ đang gặp khó khăn trong việc chi trả tiền bảo hiểm.",
+   "accepted": [
+    "A number of small businesses are struggling to pay for insurance."
+   ],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "number",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "businesses",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "struggling",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "afford",
+     "verb"
+    ],
+    [
+     "insurance",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A number of small businesses",
+     "vi": "một số doanh nghiệp nhỏ",
+     "role": "subject"
+    },
+    {
+     "en": "are struggling",
+     "vi": "đang gặp khó khăn",
+     "role": "verb"
+    },
+    {
+     "en": "to afford insurance",
+     "vi": "trong việc chi trả tiền bảo hiểm",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "struggle",
+     "vi": "gặp khó khăn, chật vật",
+     "pos": "verb"
+    },
+    {
+     "en": "insurance",
+     "vi": "bảo hiểm",
+     "pos": "noun"
+    }
+   ],
+   "note": "A number of mang nghĩa một số hoặc nhiều, nên đi với động từ số nhiều are struggling."
+  },
+  {
+   "en": "All the equipment in the photography studio belongs to the college.",
+   "vi": "Toàn bộ thiết bị trong phòng chụp ảnh đều thuộc sở hữu của trường cao đẳng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "All",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "equipment",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "photography",
+     "noun"
+    ],
+    [
+     "studio",
+     "noun"
+    ],
+    [
+     "belongs",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "college",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "All the equipment in the photography studio",
+     "vi": "toàn bộ thiết bị trong phòng chụp ảnh",
+     "role": "subject"
+    },
+    {
+     "en": "belongs",
+     "vi": "thuộc sở hữu",
+     "role": "verb"
+    },
+    {
+     "en": "to the college",
+     "vi": "của trường cao đẳng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "equipment",
+     "vi": "thiết bị, trang thiết bị",
+     "pos": "noun"
+    },
+    {
+     "en": "photography studio",
+     "vi": "phòng chụp ảnh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Equipment là danh từ không đếm được nên dùng động từ số ít belongs, kể cả khi có all đứng trước."
+  },
+  {
+   "en": "Keeping several browser tabs open slows down my computer.",
+   "vi": "Việc để mở nhiều tab trình duyệt làm chậm máy tính của tôi.",
+   "accepted": [
+    "Keeping several browser tabs open slows my computer down."
+   ],
+   "tokens": [
+    [
+     "Keeping",
+     "verb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "browser",
+     "noun"
+    ],
+    [
+     "tabs",
+     "noun"
+    ],
+    [
+     "open",
+     "adjective"
+    ],
+    [
+     "slows",
+     "verb"
+    ],
+    [
+     "down",
+     "particle"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Keeping several browser tabs open",
+     "vi": "việc để mở nhiều tab trình duyệt",
+     "role": "subject"
+    },
+    {
+     "en": "slows down",
+     "vi": "làm chậm",
+     "role": "verb"
+    },
+    {
+     "en": "my computer",
+     "vi": "máy tính của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "browser tab",
+     "vi": "tab trình duyệt",
+     "pos": "noun"
+    },
+    {
+     "en": "slow down",
+     "vi": "làm chậm",
+     "pos": "verb"
+    }
+   ],
+   "note": "Cụm danh động từ Keeping several browser tabs open làm chủ ngữ số ít nên dùng slows down."
+  },
+  {
+   "en": "There are still a few vacancies in the evening course.",
+   "vi": "Khóa học buổi tối vẫn còn vài chỗ trống.",
+   "accepted": [
+    "There are still a few places available in the evening course.",
+    "There are still a few openings in the evening course."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "vacancies",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "evening",
+     "noun"
+    ],
+    [
+     "course",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There are still",
+     "vi": "vẫn còn",
+     "role": "verb"
+    },
+    {
+     "en": "a few vacancies",
+     "vi": "một vài chỗ trống",
+     "role": "subject"
+    },
+    {
+     "en": "in the evening course",
+     "vi": "trong khóa học buổi tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "vacancy",
+     "vi": "chỗ trống, vị trí còn trống",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong cấu trúc there is/are, vacancies là danh từ số nhiều nên dùng there are."
+  },
+  {
+   "en": "Is there enough evidence to support that claim?",
+   "vi": "Có đủ bằng chứng để chứng minh nhận định đó không?",
+   "accepted": [
+    "Is there sufficient evidence to support that claim?",
+    "Is there enough evidence to back up that claim?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "enough",
+     "determiner"
+    ],
+    [
+     "evidence",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "support",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "claim",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there",
+     "vi": "có... không",
+     "role": "question"
+    },
+    {
+     "en": "enough evidence",
+     "vi": "đủ bằng chứng",
+     "role": "subject"
+    },
+    {
+     "en": "to support that claim",
+     "vi": "để chứng minh nhận định đó",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "evidence",
+     "vi": "bằng chứng",
+     "pos": "noun"
+    },
+    {
+     "en": "claim",
+     "vi": "nhận định, lời khẳng định",
+     "pos": "noun"
+    }
+   ],
+   "note": "Evidence là danh từ không đếm được nên câu hỏi dùng Is there thay vì Are there."
+  },
+  {
+   "en": "The committee has published its final report on the survey.",
+   "vi": "Ủy ban đã công bố báo cáo cuối cùng của mình về cuộc khảo sát.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "committee",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "published",
+     "verb"
+    ],
+    [
+     "its",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "survey",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The committee",
+     "vi": "ủy ban",
+     "role": "subject"
+    },
+    {
+     "en": "has published its final report",
+     "vi": "đã công bố báo cáo cuối cùng của mình",
+     "role": "verb"
+    },
+    {
+     "en": "on the survey",
+     "vi": "về cuộc khảo sát",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "publish",
+     "vi": "công bố",
+     "pos": "verb"
+    },
+    {
+     "en": "survey",
+     "vi": "cuộc khảo sát",
+     "pos": "noun"
+    }
+   ],
+   "note": "Committee được xem là một đơn vị nên dùng has cho số ít và its để chỉ báo cáo của ủy ban."
+  },
+  {
+   "en": "The jury are still arguing among themselves.",
+   "vi": "Các thành viên bồi thẩm đoàn vẫn đang tranh cãi với nhau.",
+   "accepted": [
+    "The jury are still arguing with one another.",
+    "The jury are still arguing with each other."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "jury",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "arguing",
+     "verb"
+    ],
+    [
+     "among",
+     "preposition"
+    ],
+    [
+     "themselves",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The jury",
+     "vi": "các thành viên bồi thẩm đoàn",
+     "role": "subject"
+    },
+    {
+     "en": "are still arguing",
+     "vi": "vẫn đang tranh cãi",
+     "role": "verb"
+    },
+    {
+     "en": "among themselves",
+     "vi": "với nhau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "jury",
+     "vi": "bồi thẩm đoàn",
+     "pos": "noun"
+    },
+    {
+     "en": "argue",
+     "vi": "tranh cãi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Trong tiếng Anh Anh, jury có thể đi với are khi nhấn mạnh các thành viên có ý kiến khác nhau."
+  },
+  {
+   "en": "The rent, as well as the utility bills, is due on Friday.",
+   "vi": "Tiền thuê nhà cũng như các hóa đơn điện nước đều đến hạn thanh toán vào thứ Sáu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "rent",
+     "noun"
+    ],
+    [
+     "as",
+     "adverb"
+    ],
+    [
+     "well",
+     "adverb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "utility",
+     "noun"
+    ],
+    [
+     "bills",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "due",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The rent",
+     "vi": "tiền thuê nhà",
+     "role": "subject"
+    },
+    {
+     "en": "as well as the utility bills",
+     "vi": "cũng như các hóa đơn điện nước",
+     "role": "complement"
+    },
+    {
+     "en": "is due",
+     "vi": "đến hạn thanh toán",
+     "role": "verb"
+    },
+    {
+     "en": "on Friday",
+     "vi": "vào thứ Sáu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "utility bill",
+     "vi": "hóa đơn điện nước và các dịch vụ thiết yếu",
+     "pos": "noun"
+    },
+    {
+     "en": "due",
+     "vi": "đến hạn",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Cụm as well as không làm thay đổi số của chủ ngữ chính rent, vì vậy dùng is."
+  },
+  {
+   "en": "Several sections of the contract, including the final clause, need clarification.",
+   "vi": "Một số phần của hợp đồng, bao gồm điều khoản cuối cùng, cần được làm rõ.",
+   "accepted": [
+    "Several sections of the contract, including the final clause, require clarification."
+   ],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "sections",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "contract",
+     "noun"
+    ],
+    [
+     "including",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "clause",
+     "noun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "clarification",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several sections of the contract",
+     "vi": "một số phần của hợp đồng",
+     "role": "subject"
+    },
+    {
+     "en": "including the final clause",
+     "vi": "bao gồm điều khoản cuối cùng",
+     "role": "complement"
+    },
+    {
+     "en": "need",
+     "vi": "cần",
+     "role": "verb"
+    },
+    {
+     "en": "clarification",
+     "vi": "được làm rõ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "clause",
+     "vi": "điều khoản",
+     "pos": "noun"
+    },
+    {
+     "en": "clarification",
+     "vi": "sự làm rõ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ need hòa hợp với sections ở số nhiều, không hòa hợp với clause ở số ít trong cụm chen giữa."
+  },
+  {
+   "en": "Nobody apart from the two technicians knows the administrator password.",
+   "vi": "Không ai ngoài hai kỹ thuật viên biết mật khẩu quản trị viên.",
+   "accepted": [
+    "Nobody except the two technicians knows the administrator password.",
+    "No one apart from the two technicians knows the administrator password.",
+    "No one except the two technicians knows the administrator password.",
+    "Nobody apart from the two technicians knows the admin password.",
+    "Nobody except the two technicians knows the admin password."
+   ],
+   "tokens": [
+    [
+     "Nobody",
+     "pronoun"
+    ],
+    [
+     "apart",
+     "adverb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "technicians",
+     "noun"
+    ],
+    [
+     "knows",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "administrator",
+     "noun"
+    ],
+    [
+     "password",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Nobody",
+     "vi": "không ai",
+     "role": "subject"
+    },
+    {
+     "en": "apart from the two technicians",
+     "vi": "ngoài hai kỹ thuật viên",
+     "role": "complement"
+    },
+    {
+     "en": "knows",
+     "vi": "biết",
+     "role": "verb"
+    },
+    {
+     "en": "the administrator password",
+     "vi": "mật khẩu quản trị viên",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "administrator",
+     "vi": "quản trị viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Nobody luôn đi với động từ số ít, nên dùng knows dù technicians ở số nhiều."
+  },
+  {
+   "en": "Why do the wheels on this suitcase keep getting stuck?",
+   "vi": "Tại sao các bánh xe của chiếc vali này cứ bị kẹt vậy?",
+   "accepted": [
+    "Why do the wheels on this suitcase keep jamming?",
+    "Why do the wheels of this suitcase keep getting stuck?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wheels",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "suitcase",
+     "noun"
+    ],
+    [
+     "keep",
+     "verb"
+    ],
+    [
+     "getting",
+     "verb"
+    ],
+    [
+     "stuck",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why do",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "the wheels on this suitcase",
+     "vi": "các bánh xe của chiếc vali này",
+     "role": "subject"
+    },
+    {
+     "en": "keep getting stuck",
+     "vi": "cứ bị kẹt",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "get stuck",
+     "vi": "bị mắc kẹt",
+     "pos": "verb"
+    }
+   ],
+   "note": "Chủ ngữ chính wheels ở số nhiều nên câu hỏi dùng do, không dùng does dù suitcase ở số ít."
+  }
+ ]
+}

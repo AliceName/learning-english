@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import Icon, { type SiteIconName } from "@/components/site-icon";
-import type { Deck } from "@/lib/flashcards";
+import { splitCefrDecks, type Deck } from "@/lib/flashcards";
 import styles from "./flashcards.module.css";
 
 const pageSize = 8;
@@ -65,7 +65,9 @@ export default function FlashcardLibrary({ decks, favorites, favoriteReady, busy
   const [sort, setSort] = useState<Sort>("recent");
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [page, setPage] = useState(1);
-  const list = decks ?? [];
+  const { levels: cefrLevels, others: list } = splitCefrDecks(decks ?? []);
+  const [cefrLevel, setCefrLevel] = useState<string | null>(null);
+  const shownLevel = cefrLevels.find(([level]) => level === cefrLevel) ?? cefrLevels[0];
   const favoriteIds = new Set(favorites);
   const owned = list.filter(deck => deck.canEdit && deck.cardCount > 0);
   const due = owned.filter(deck => deck.dueCount > 0);
@@ -99,6 +101,22 @@ export default function FlashcardLibrary({ decks, favorites, favoriteReady, busy
       <p>Ôn tối đa 10 thẻ từ các bộ của bạn, ưu tiên thẻ quá hạn.</p>
       <button type="button" className={styles.primary} disabled={busy || !decks} onClick={onStartToday}><Icon name="play" /> Ôn hôm nay</button>
     </div>
+
+    {shownLevel && <section className={styles.cefrDecks} aria-labelledby="cefr-decks-heading">
+      <div className={styles.cefrHeading}>
+        <h2 id="cefr-decks-heading">Bộ từ theo trình độ</h2>
+        <p>Từ vựng CEFR-J từ A1 đến B2, nghĩa tiếng Việt do AI dịch. Mở một phần rồi bấm “Tạo bản sao để ôn” để có lịch ôn riêng.</p>
+      </div>
+      <div className={styles.tabs} role="group" aria-label="Chọn trình độ">{cefrLevels.map(([level, parts]) =>
+        <button type="button" key={level} aria-pressed={shownLevel[0] === level} onClick={() => setCefrLevel(level)}>
+          {level} ({parts.reduce((total, item) => total + item.deck.cardCount, 0)} từ)</button>)}</div>
+      <ul className={styles.cefrParts}>{shownLevel[1].map(({ deck, part, parts, copied }) => <li key={deck.deckId}>
+        <button type="button" disabled={busy} onClick={() => onOpen(deck)}>
+          <strong>{shownLevel[0]} · phần {part}/{parts}</strong>
+          <span>{deck.cardCount} từ{copied ? " · Đã có bản sao" : ""}</span>
+        </button>
+      </li>)}</ul>
+    </section>}
 
     <section className={styles.library} aria-label="Thư viện bộ thẻ">
       <div className={styles.toolbar}>

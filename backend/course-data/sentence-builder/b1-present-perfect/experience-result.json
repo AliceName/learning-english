@@ -1,0 +1,1460 @@
+{
+ "point": "b1-present-perfect",
+ "lesson": "experience-result",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "Have you ever tried making your own bread?",
+   "vi": "Bạn đã bao giờ thử tự làm bánh mì chưa?",
+   "accepted": [
+    "Have you ever tried making bread yourself?"
+   ],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "ever",
+     "adverb"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "own",
+     "adjective"
+    ],
+    [
+     "bread",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you ever tried",
+     "vi": "bạn đã bao giờ thử",
+     "role": "question"
+    },
+    {
+     "en": "making your own bread",
+     "vi": "tự làm bánh mì",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "try",
+     "vi": "thử",
+     "pos": "verb"
+    },
+    {
+     "en": "bread",
+     "vi": "bánh mì",
+     "pos": "noun"
+    }
+   ],
+   "note": "Have you ever + V3 dùng để hỏi về trải nghiệm một người đã từng có."
+  },
+  {
+   "en": "I have never travelled abroad without my family.",
+   "vi": "Tôi chưa từng đi nước ngoài mà không có người nhà đi cùng.",
+   "accepted": [
+    "I've never travelled abroad without my family.",
+    "I have never traveled abroad without my family.",
+    "I've never traveled abroad without my family."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "travelled",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I have never travelled abroad",
+     "vi": "tôi chưa từng đi nước ngoài",
+     "role": "verb"
+    },
+    {
+     "en": "without my family",
+     "vi": "mà không có người nhà đi cùng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "travel",
+     "vi": "đi du lịch",
+     "pos": "verb"
+    }
+   ],
+   "note": "Never đi với hiện tại hoàn thành để diễn tả một trải nghiệm chưa từng xảy ra."
+  },
+  {
+   "en": "Anna has already submitted her application for the course.",
+   "vi": "Anna đã nộp đơn đăng ký khóa học rồi.",
+   "accepted": [
+    "Anna's already submitted her application for the course.",
+    "Anna has submitted her application for the course already.",
+    "Anna's submitted her application for the course already."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "submitted",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "application",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "course",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna has already submitted",
+     "vi": "Anna đã nộp rồi",
+     "role": "verb"
+    },
+    {
+     "en": "her application",
+     "vi": "đơn đăng ký của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "for the course",
+     "vi": "cho khóa học",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "submit",
+     "vi": "nộp",
+     "pos": "verb"
+    },
+    {
+     "en": "application",
+     "vi": "đơn đăng ký",
+     "pos": "noun"
+    }
+   ],
+   "note": "Already thường đứng giữa have/has và V3 để nhấn mạnh việc đã hoàn thành."
+  },
+  {
+   "en": "Have the children finished their homework yet?",
+   "vi": "Bọn trẻ đã làm xong bài tập về nhà chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have the children finished",
+     "vi": "bọn trẻ đã làm xong chưa",
+     "role": "question"
+    },
+    {
+     "en": "their homework",
+     "vi": "bài tập về nhà của chúng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "finish",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Yet thường đứng cuối câu hỏi hiện tại hoàn thành để hỏi việc gì đã hoàn tất chưa."
+  },
+  {
+   "en": "My brother has just repaired the broken kitchen window.",
+   "vi": "Anh trai tôi vừa sửa xong cửa sổ nhà bếp bị vỡ.",
+   "accepted": [
+    "My brother's just repaired the broken kitchen window.",
+    "My older brother has just repaired the broken kitchen window.",
+    "My older brother's just repaired the broken kitchen window.",
+    "My brother has just fixed the broken kitchen window.",
+    "My brother's just fixed the broken kitchen window."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "broken",
+     "adjective"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "window",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "Anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "has just repaired",
+     "vi": "vừa sửa xong",
+     "role": "verb"
+    },
+    {
+     "en": "the broken kitchen window",
+     "vi": "cửa sổ nhà bếp bị vỡ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "broken",
+     "vi": "bị vỡ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Just đứng giữa has và V3 để diễn tả một hành động vừa mới hoàn thành."
+  },
+  {
+   "en": "We have never seen such beautiful mountains before.",
+   "vi": "Chúng tôi chưa từng thấy những ngọn núi đẹp như thế này.",
+   "accepted": [
+    "We've never seen such beautiful mountains before.",
+    "We have never seen such beautiful mountains.",
+    "We've never seen such beautiful mountains."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "seen",
+     "verb"
+    ],
+    [
+     "such",
+     "determiner"
+    ],
+    [
+     "beautiful",
+     "adjective"
+    ],
+    [
+     "mountains",
+     "noun"
+    ],
+    [
+     "before",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We have never seen",
+     "vi": "Chúng tôi chưa bao giờ nhìn thấy",
+     "role": "verb"
+    },
+    {
+     "en": "such beautiful mountains",
+     "vi": "những ngọn núi đẹp như thế này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "mountain",
+     "vi": "ngọn núi",
+     "pos": "noun"
+    },
+    {
+     "en": "beautiful",
+     "vi": "đẹp",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Never + hiện tại hoàn thành diễn tả trải nghiệm chưa từng có tính đến hiện tại."
+  },
+  {
+   "en": "Tom has gone to the supermarket to buy some vegetables.",
+   "vi": "Tom đã đi siêu thị mua một ít rau.",
+   "accepted": [
+    "Tom's gone to the supermarket to buy some vegetables."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "gone",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "supermarket",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom has gone to the supermarket",
+     "vi": "Tom đã đi siêu thị",
+     "role": "verb"
+    },
+    {
+     "en": "to buy some vegetables",
+     "vi": "để mua một ít rau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "supermarket",
+     "vi": "siêu thị",
+     "pos": "noun"
+    },
+    {
+     "en": "vegetable",
+     "vi": "rau củ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Has gone diễn tả người đã đi đến nơi khác và hiện vẫn chưa trở về."
+  },
+  {
+   "en": "My parents have been to Japan twice.",
+   "vi": "Bố mẹ tôi đã từng đến Nhật Bản hai lần.",
+   "accepted": [
+    "My parents have been to Japan two times."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "Japan",
+     "noun"
+    ],
+    [
+     "twice",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "Bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "have been to Japan twice",
+     "vi": "đã từng đến Nhật Bản hai lần",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "twice",
+     "vi": "hai lần",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Have been to diễn tả trải nghiệm đã đến một nơi và thường ngụ ý đã trở về."
+  },
+  {
+   "en": "I have just received an email from my university.",
+   "vi": "Tôi vừa nhận được một email từ trường đại học của mình.",
+   "accepted": [
+    "I've just received an email from my university.",
+    "I have just got an email from my university.",
+    "I've just got an email from my university."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "email",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "university",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I have just received",
+     "vi": "Tôi vừa nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "an email",
+     "vi": "một email",
+     "role": "object"
+    },
+    {
+     "en": "from my university",
+     "vi": "từ trường đại học của tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receive",
+     "vi": "nhận được",
+     "pos": "verb"
+    },
+    {
+     "en": "university",
+     "vi": "trường đại học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Just đứng giữa have/has và V3 để nói về một việc vừa mới xảy ra."
+  },
+  {
+   "en": "Sarah hasn't booked her flight tickets yet.",
+   "vi": "Sarah vẫn chưa đặt vé máy bay.",
+   "accepted": [
+    "Sarah has not booked her flight tickets yet.",
+    "Sarah hasn't booked her plane tickets yet.",
+    "Sarah has not booked her plane tickets yet.",
+    "Sarah has not yet booked her flight tickets."
+   ],
+   "tokens": [
+    [
+     "Sarah",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "tickets",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Sarah hasn't booked",
+     "vi": "Sarah vẫn chưa đặt",
+     "role": "verb"
+    },
+    {
+     "en": "her flight tickets",
+     "vi": "vé máy bay của cô ấy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    },
+    {
+     "en": "flight",
+     "vi": "chuyến bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Yet đứng cuối câu phủ định hiện tại hoàn thành để diễn tả việc chưa xảy ra."
+  },
+  {
+   "en": "Have you ever forgotten an important password?",
+   "vi": "Bạn đã bao giờ quên một mật khẩu quan trọng chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "ever",
+     "adverb"
+    ],
+    [
+     "forgotten",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "password",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you ever forgotten",
+     "vi": "Bạn đã bao giờ quên",
+     "role": "question"
+    },
+    {
+     "en": "an important password",
+     "vi": "một mật khẩu quan trọng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "forget",
+     "vi": "quên",
+     "pos": "verb"
+    },
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Ever trong câu hỏi hiện tại hoàn thành dùng để hỏi về trải nghiệm trong đời."
+  },
+  {
+   "en": "The doctor has already checked my blood pressure.",
+   "vi": "Bác sĩ đã kiểm tra huyết áp của tôi rồi.",
+   "accepted": [
+    "The doctor's already checked my blood pressure.",
+    "The doctor has already taken my blood pressure.",
+    "The doctor's already taken my blood pressure."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "blood",
+     "noun"
+    ],
+    [
+     "pressure",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The doctor",
+     "vi": "Bác sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "has already checked",
+     "vi": "đã kiểm tra rồi",
+     "role": "verb"
+    },
+    {
+     "en": "my blood pressure",
+     "vi": "huyết áp của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "pressure",
+     "vi": "áp lực, áp suất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Already nhấn mạnh rằng việc kiểm tra đã hoàn thành trước thời điểm hiện tại."
+  },
+  {
+   "en": "Our teacher has never given us such a difficult test.",
+   "vi": "Giáo viên của chúng tôi chưa bao giờ cho chúng tôi một bài kiểm tra khó như vậy.",
+   "accepted": [
+    "Our teacher's never given us such a difficult test.",
+    "Our teacher has never given us such a hard test."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "given",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "such",
+     "determiner"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "test",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "has never given us",
+     "vi": "chưa bao giờ cho chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "such a difficult test",
+     "vi": "một bài kiểm tra khó như vậy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "difficult",
+     "vi": "khó khăn",
+     "pos": "adjective"
+    },
+    {
+     "en": "test",
+     "vi": "bài kiểm tra",
+     "pos": "noun"
+    }
+   ],
+   "note": "Never thường đứng sau have/has và trước V3 để nói về điều chưa từng xảy ra."
+  },
+  {
+   "en": "Have the guests arrived at the hotel already?",
+   "vi": "Các vị khách đã đến khách sạn rồi à?",
+   "accepted": [
+    "Have the guests already arrived at the hotel?"
+   ],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "already",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have the guests arrived",
+     "vi": "các vị khách đã đến",
+     "role": "question"
+    },
+    {
+     "en": "at the hotel already",
+     "vi": "ở khách sạn rồi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "guest",
+     "vi": "khách",
+     "pos": "noun"
+    },
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Already có thể đứng cuối câu hỏi để diễn tả sự ngạc nhiên vì việc xảy ra sớm hơn dự kiến."
+  },
+  {
+   "en": "Minh has just installed a new learning app on his phone.",
+   "vi": "Minh vừa cài một ứng dụng học tập mới trên điện thoại của mình.",
+   "accepted": [
+    "Minh's just installed a new learning app on his phone.",
+    "Minh has just installed a new educational app on his phone."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "installed",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "learning",
+     "noun"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh has just installed",
+     "vi": "Minh vừa cài đặt",
+     "role": "verb"
+    },
+    {
+     "en": "a new learning app",
+     "vi": "một ứng dụng học tập mới",
+     "role": "object"
+    },
+    {
+     "en": "on his phone",
+     "vi": "trên điện thoại của cậu ấy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "install",
+     "vi": "cài đặt",
+     "pos": "verb"
+    },
+    {
+     "en": "app",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Just + hiện tại hoàn thành diễn tả việc cài đặt vừa hoàn tất và có kết quả hiện tại."
+  },
+  {
+   "en": "We have been to several small villages during our travels.",
+   "vi": "Chúng tôi đã từng đến một vài ngôi làng nhỏ trong những chuyến đi.",
+   "accepted": [
+    "We've been to several small villages during our travels.",
+    "We have been to a few small villages during our travels.",
+    "We've been to a few small villages during our travels."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "villages",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "travels",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We have been to",
+     "vi": "Chúng tôi đã từng đến",
+     "role": "verb"
+    },
+    {
+     "en": "several small villages",
+     "vi": "một vài ngôi làng nhỏ",
+     "role": "object"
+    },
+    {
+     "en": "during our travels",
+     "vi": "trong những chuyến đi của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "several",
+     "vi": "một vài",
+     "pos": "determiner"
+    },
+    {
+     "en": "village",
+     "vi": "ngôi làng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Have been to nói về trải nghiệm đã đến một nơi, thường ngụ ý người đó đã rời nơi ấy."
+  },
+  {
+   "en": "The manager hasn't made a final decision about the new project yet.",
+   "vi": "Người quản lý vẫn chưa đưa ra quyết định cuối cùng về dự án mới.",
+   "accepted": [
+    "The manager has not made a final decision about the new project yet.",
+    "The manager has not yet made a final decision about the new project."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "decision",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "project",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The manager",
+     "vi": "người quản lý",
+     "role": "subject"
+    },
+    {
+     "en": "hasn't made",
+     "vi": "vẫn chưa đưa ra",
+     "role": "verb"
+    },
+    {
+     "en": "a final decision",
+     "vi": "quyết định cuối cùng",
+     "role": "object"
+    },
+    {
+     "en": "about the new project",
+     "vi": "về dự án mới",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "decision",
+     "vi": "quyết định",
+     "pos": "noun"
+    },
+    {
+     "en": "project",
+     "vi": "dự án",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hasn't + V3 + yet diễn tả một việc vẫn chưa hoàn thành tính đến hiện tại."
+  },
+  {
+   "en": "Have your friends ever stayed in a traditional village house?",
+   "vi": "Bạn bè của bạn đã bao giờ ở trong một ngôi nhà kiểu truyền thống ở làng quê chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "friends",
+     "noun"
+    ],
+    [
+     "ever",
+     "adverb"
+    ],
+    [
+     "stayed",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "traditional",
+     "adjective"
+    ],
+    [
+     "village",
+     "noun"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have your friends ever stayed",
+     "vi": "Bạn bè của bạn đã bao giờ ở",
+     "role": "question"
+    },
+    {
+     "en": "in a traditional village house",
+     "vi": "trong một ngôi nhà truyền thống ở làng quê",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "traditional",
+     "vi": "truyền thống",
+     "pos": "adjective"
+    },
+    {
+     "en": "village",
+     "vi": "làng quê",
+     "pos": "noun"
+    }
+   ],
+   "note": "Ever + hiện tại hoàn thành dùng để hỏi liệu một người đã từng có trải nghiệm nào đó chưa."
+  },
+  {
+   "en": "Dad has already taken the rubbish outside.",
+   "vi": "Bố đã mang rác ra ngoài rồi.",
+   "accepted": [
+    "Dad's already taken the rubbish outside.",
+    "Dad has already taken the trash outside.",
+    "Dad's already taken the trash outside.",
+    "Dad has already taken the garbage outside.",
+    "Dad's already taken the garbage outside."
+   ],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rubbish",
+     "noun"
+    ],
+    [
+     "outside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad has already taken",
+     "vi": "Bố đã mang đi rồi",
+     "role": "verb"
+    },
+    {
+     "en": "the rubbish",
+     "vi": "rác",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "rubbish",
+     "vi": "rác",
+     "pos": "noun"
+    },
+    {
+     "en": "outside",
+     "vi": "bên ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Already cho biết hành động mang rác ra ngoài đã hoàn tất trước thời điểm nói."
+  },
+  {
+   "en": "Lan has gone to the pharmacy to pick up her medicine.",
+   "vi": "Lan đã đi nhà thuốc để lấy thuốc của mình.",
+   "accepted": [
+    "Lan's gone to the pharmacy to pick up her medicine.",
+    "Lan has gone to the pharmacy to collect her medicine.",
+    "Lan's gone to the pharmacy to collect her medicine.",
+    "Lan has gone to the drugstore to pick up her medicine."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "gone",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "pharmacy",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "pick",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan has gone to the pharmacy",
+     "vi": "Lan đã đi đến nhà thuốc",
+     "role": "verb"
+    },
+    {
+     "en": "to pick up her medicine",
+     "vi": "để lấy thuốc của mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pharmacy",
+     "vi": "nhà thuốc",
+     "pos": "noun"
+    },
+    {
+     "en": "medicine",
+     "vi": "thuốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Has gone to diễn tả việc Lan đã đi đến nhà thuốc và hiện chưa quay về."
+  }
+ ]
+}

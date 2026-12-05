@@ -43,3 +43,63 @@ Checkpoint nằm trong `reports/course-import/`, gắn với package và địa 
 - Chỉnh các lỗi định dạng nhỏ: thêm ô trống bị thiếu trong câu “ambulance driver”, diễn đạt a/an theo âm đầu, đổi “In the beach” thành “On the beach”, bỏ dấu `-` biểu thị zero article trong câu mẫu A2. Không thêm kỹ năng mới hoặc bảng/cột database.
 
 Chi tiết nguồn và các ghi chú nằm trong `sourceFiles`, `reviewNotes`, `skippedSources`, `notes` và `pendingQuestions` của manifest. Các trường này chỉ phục vụ quá trình nhập/rà soát, không được gửi vào request tạo bài học.
+
+## Thư viện ngữ pháp LEWA (`grammar-library-*.json`)
+
+Bốn tệp `grammar-library-a.json` … `grammar-library-d.json` chứa 24 điểm ngữ pháp A1–B2 (6 điểm mỗi cấp, 10 câu mỗi điểm). Lời giải thích, lỗi hay gặp và câu hỏi do nhóm LEWA tự biên soạn; danh sách điểm chọn theo các mục ngữ pháp phổ biến của từng cấp CEFR, không sao chép từ nguồn khác. `tags` là mã lỗi ERRANT (`VERB:SVA`, `ARTICLE`, `PREP`…), được ghi vào `tag` của từng câu để trang Writing gợi ý đúng điểm ngữ pháp. Ở dạng `error_correction`, các lựa chọn là các phần của câu, đáp án là phần chứa lỗi và `correction` là phần đã sửa.
+
+Nhập trên máy mới (API đang chạy ở `localhost:5000`, đã khởi tạo admin bằng User Secrets):
+
+```powershell
+python backend/scripts/import_grammar_library.py
+python backend/scripts/import_grammar_library.py --apply
+```
+
+Lệnh đầu chỉ kiểm tra tệp. `--apply` tạo khóa hệ thống “Thư viện ngữ pháp LEWA”, tải ảnh bìa, thêm 24 bài và xuất bản. Chạy lại an toàn: tiếp tục lượt dở dang, hoặc báo đã nhập. Sau khi sửa nội dung trong các tệp JSON, chạy `--apply --update` để ghi đè các bài của khóa đã xuất bản (chỉ khi tên bài không đổi). Trang học viên: `/grammar`; mức thành thạo tính từ kết quả bài ngữ pháp sẵn có (`GET api/v1/grammar-library`), không thêm bảng mới.
+
+## Bộ từ vựng theo trình độ (CEFR-J)
+
+Nguồn từ: CEFR-J Wordlist v1.5 (Yukio Tono, Tokyo University of Foreign Studies), tệp `cefrj-vocabulary-profile-1.5.csv` trong <https://github.com/openlanguageprofiles/olp-en-cefrj>. Dùng miễn phí khi ghi nguồn; trang cefr-j.org đề nghị liên hệ nhóm CEFR-J (tonolab.tufs at gmail.com) để xin phép, nên nhóm cần làm việc này trước khi công bố rộng. Tệp CSV không nằm trong repo: tải về `data/cefr-j/` (thư mục không commit) bằng lệnh bên dưới.
+
+Nghĩa tiếng Việt do Gemini dịch (chỉ gửi danh sách từ + từ loại, không có dữ liệu người học), lưu ở `backend/course-data/cefr-j-meanings-vi.json` (có trong repo) để mọi máy nhập ra cùng một nội dung và để rà soát, sửa tay khi cần. Mô tả mỗi bộ thẻ ghi rõ nguồn và việc nghĩa do AI dịch.
+
+Máy mới trong team chỉ cần tải CSV rồi nhập; không cần dịch lại:
+
+```powershell
+New-Item -ItemType Directory -Force data/cefr-j
+Invoke-WebRequest https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/master/cefrj-vocabulary-profile-1.5.csv -OutFile data/cefr-j/cefrj-vocabulary-profile-1.5.csv
+python backend/scripts/import_cefr_decks.py apply
+python backend/scripts/import_cefr_decks.py apply --apply
+```
+
+Chỉ chạy `python backend/scripts/import_cefr_decks.py translate` khi cần dịch các từ còn thiếu nghĩa (ví dụ khi đổi phiên bản wordlist): lệnh này giữ nguyên nghĩa đã có. `translate` dùng khóa Gemini trong User Secrets (`CourseGenerationAi:ApiKey`) và chạy tiếp được nếu bị ngắt. `apply` chỉ in kế hoạch; `--apply` tạo các bộ thẻ thuộc tài khoản admin (tối đa 500 thẻ mỗi bộ, tên dạng “Từ vựng A1 · CEFR-J · phần 1/3”), được chia sẻ chỉ-đọc cho mọi học viên ở mục “Bộ từ theo trình độ” của trang Flashcards. Học viên bấm “Tạo bản sao để ôn” để có lịch ôn riêng. Chạy lại an toàn: bộ đã có thì chỉ thêm thẻ còn thiếu.
+
+## Giọng đọc Chép chính tả (Kokoro-82M → kho media)
+
+Câu chép chính tả lấy từ `backend/speaking-ai/cefr-practice/courses.json` (CEFR-SP). Giọng đọc được tạo sẵn một lần bằng mô hình mở Kokoro-82M (Apache-2.0, qua `kokoro-onnx`, MIT), rồi tải lên kho media (Cloudinary khi bật). Server khi deploy **không** cần Kokoro.
+
+1. Áp dụng `backend/database/007_add_dictation.sql` và khởi động API.
+2. Chỉ máy tạo audio mới cần cài Kokoro, trong một môi trường Python riêng có `kokoro-onnx==0.6.1`. Tải `kokoro-v1.0.onnx` và `voices-v1.0.bin` từ <https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0> vào `%LOCALAPPDATA%\lewa-tts\models`. Máy cần có `ffmpeg` trên PATH.
+3. Tạo mp3 vào `data/dictation-audio/` (ngoài git; chạy lại sẽ tiếp tục):
+   `<python có kokoro> backend/scripts/import_dictation_audio.py generate`
+4. Tải lên và gắn vào câu cho **từng môi trường** (chạy thử trước, thêm `--apply` để ghi):
+   `python backend/scripts/import_dictation_audio.py upload --apply`
+   Với môi trường deploy: `--base-url https://<api>`, kèm biến môi trường `LEWA_ADMIN_EMAIL` / `LEWA_ADMIN_PASSWORD`.
+
+Giọng `us` = `af_heart`, `gb` = `bf_emma`. Câu chưa có audio thì trình duyệt tự đọc bằng `speechSynthesis`.
+
+## Gõ câu theo ngữ pháp (`sentence-builder/`)
+
+- `plan.json`: 24 điểm ngữ pháp của thư viện được chia thành 75 bài nhỏ, có bài ôn tập. Mỗi bài có tiêu đề, tóm tắt hiển thị cho học viên, và trọng tâm dùng để viết prompt.
+- `<point>/<lesson>.json`: câu của từng bài, gồm câu tiếng Anh, nghĩa, đáp án chấp nhận, từ loại, cụm và vai trò, từ khóa, ghi chú. Nội dung do ChatGPT viết theo prompt, script kiểm tra, sau đó **người duyệt** bằng lệnh `approve`.
+- **Chỉ bài `approved` hiện cho học viên.** Riêng môi trường Development hiện cả bản nháp; cấu hình qua `SentenceBuilder:IncludeDrafts`.
+
+Quy trình cho một bài:
+
+1. `python backend/scripts/sentence_builder.py prompt b1-present-perfect for-since --copy`: in prompt vào `data/sentence-builder-prompts/` và chép vào clipboard.
+2. Dán prompt vào ChatGPT, lưu câu trả lời thành tệp, ví dụ `data/replies/for-since.txt`.
+3. `python backend/scripts/sentence_builder.py add data/replies/for-since.txt`: kiểm tra rồi lưu thành bản nháp. Script báo lỗi theo từng câu, ví dụ cụm không nằm trong câu, sai từ loại, hoặc nghĩa tiếng Việt thiếu dấu.
+4. Đọc lại từng câu. Khi đã đạt: `python backend/scripts/sentence_builder.py approve b1-present-perfect for-since --by "<tên người duyệt>"`.
+5. Tạo audio cho từ, cụm và câu mới bằng chính quy trình giọng đọc Chép chính tả (`import_dictation_audio.py generate`, rồi `upload --apply`).
+
+Lệnh `status` liệt kê bài nào còn thiếu, bài nào là nháp, bài nào đã duyệt. Tiến độ học viên lưu chung bảng `DictationAttempts`. Hoàn thành một bài ở độ khó Nâng cao thì ghi thêm một `ExerciseResult` vào bài tương ứng của Thư viện ngữ pháp, để tính mức thành thạo.

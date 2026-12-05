@@ -1,0 +1,1706 @@
+{
+ "point": "a1-articles",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Claude (AI review)",
+ "sentences": [
+  {
+   "en": "Lan has an egg, but the egg is for her dad.",
+   "vi": "Lan có một quả trứng, nhưng quả trứng đó dành cho bố cô ấy.",
+   "accepted": [
+    "Lan has an egg, but the egg is for her father."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "egg",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "egg",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "dad",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan has an egg",
+     "vi": "Lan có một quả trứng",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the egg",
+     "vi": "quả trứng đó",
+     "role": "subject"
+    },
+    {
+     "en": "is for her dad",
+     "vi": "dành cho bố cô ấy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "egg",
+     "vi": "quả trứng",
+     "pos": "noun"
+    },
+    {
+     "en": "dad",
+     "vi": "bố",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước egg khi nhắc lần đầu và the egg khi nhắc lại cùng một quả trứng."
+  },
+  {
+   "en": "Is there a lift, or do we take the stairs?",
+   "vi": "Có thang máy không, hay chúng ta đi cầu thang bộ?",
+   "accepted": [
+    "Is there an elevator, or do we take the stairs?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lift",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is there a lift",
+     "vi": "có thang máy không",
+     "role": "question"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "do we take",
+     "vi": "chúng ta đi",
+     "role": "question"
+    },
+    {
+     "en": "the stairs",
+     "vi": "cầu thang bộ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "lift",
+     "vi": "thang máy",
+     "pos": "noun"
+    },
+    {
+     "en": "stair",
+     "vi": "bậc thang",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a lift khi hỏi có thang máy không và the stairs khi nói đến cầu thang bộ tại nơi đang ở."
+  },
+  {
+   "en": "I often buy rice, and the rice in this shop is cheap.",
+   "vi": "Tôi hay mua gạo, và gạo ở cửa hàng này rẻ.",
+   "accepted": [
+    "I often buy rice, and the rice at this shop is cheap.",
+    "I often buy rice, and the rice in this store is cheap.",
+    "I often buy rice, and the rice at this store is cheap."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "rice",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rice",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "cheap",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I often buy rice",
+     "vi": "tôi hay mua gạo",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "the rice in this shop",
+     "vi": "gạo ở cửa hàng này",
+     "role": "subject"
+    },
+    {
+     "en": "is cheap",
+     "vi": "rẻ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "rice",
+     "vi": "gạo, cơm",
+     "pos": "noun"
+    },
+    {
+     "en": "cheap",
+     "vi": "rẻ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Rice không có mạo từ khi nói chung; the rice in this shop là gạo cụ thể của cửa hàng này nên dùng the."
+  },
+  {
+   "en": "I need a pen because the one on my desk is broken.",
+   "vi": "Tôi cần một cây bút vì cây bút trên bàn tôi bị hỏng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "pen",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "one",
+     "pronoun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "desk",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "broken",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "need a pen",
+     "vi": "cần một cây bút",
+     "role": "verb"
+    },
+    {
+     "en": "because",
+     "vi": "vì",
+     "role": "connector"
+    },
+    {
+     "en": "the one on my desk is broken",
+     "vi": "cây bút trên bàn tôi bị hỏng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "desk",
+     "vi": "bàn học, bàn làm việc",
+     "pos": "noun"
+    },
+    {
+     "en": "broken",
+     "vi": "bị hỏng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "A pen chỉ một cây bút bất kỳ, còn the one chỉ cây bút cụ thể trên bàn."
+  },
+  {
+   "en": "Would you like an orange, or do you prefer grapes?",
+   "vi": "Bạn muốn một quả cam hay bạn thích nho hơn?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "orange",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "prefer",
+     "verb"
+    ],
+    [
+     "grapes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would you like",
+     "vi": "bạn có muốn",
+     "role": "question"
+    },
+    {
+     "en": "an orange",
+     "vi": "một quả cam",
+     "role": "object"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "do you prefer grapes",
+     "vi": "bạn thích nho hơn",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "prefer",
+     "vi": "thích hơn",
+     "pos": "verb"
+    },
+    {
+     "en": "grape",
+     "vi": "quả nho",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước orange vì bắt đầu bằng âm nguyên âm; không dùng mạo từ trước grapes khi nói chung."
+  },
+  {
+   "en": "My sister is a cook, and she makes soup every day.",
+   "vi": "Chị gái tôi làm đầu bếp và nấu súp mỗi ngày.",
+   "accepted": [
+    "My sister's a cook, and she makes soup every day.",
+    "My sister is a cook, and she cooks soup every day.",
+    "My sister's a cook, and she cooks soup every day."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cook",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "makes",
+     "verb"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is a cook",
+     "vi": "là một đầu bếp",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "she makes soup every day",
+     "vi": "chị ấy nấu súp mỗi ngày",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "cook",
+     "vi": "đầu bếp",
+     "pos": "noun"
+    },
+    {
+     "en": "soup",
+     "vi": "món súp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng a trước nghề nghiệp cook và không dùng mạo từ trước danh từ không đếm được soup khi nói chung."
+  },
+  {
+   "en": "The sky is dark, so take a flashlight.",
+   "vi": "Bầu trời tối rồi, vì vậy hãy mang theo một chiếc đèn pin.",
+   "accepted": [
+    "The sky is dark, so take a torch.",
+    "The sky's dark, so take a flashlight.",
+    "The sky's dark, so take a torch.",
+    "The sky is dark, so bring a flashlight.",
+    "The sky is dark, so bring a torch."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "sky",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "dark",
+     "adjective"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "flashlight",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The sky",
+     "vi": "bầu trời",
+     "role": "subject"
+    },
+    {
+     "en": "is dark",
+     "vi": "tối rồi",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "vì vậy",
+     "role": "connector"
+    },
+    {
+     "en": "take a flashlight",
+     "vi": "hãy mang theo một chiếc đèn pin",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "sky",
+     "vi": "bầu trời",
+     "pos": "noun"
+    },
+    {
+     "en": "flashlight",
+     "vi": "đèn pin",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the với sky vì bầu trời là đối tượng duy nhất trong ngữ cảnh và a với một chiếc đèn pin bất kỳ."
+  },
+  {
+   "en": "I wear glasses, but the glasses on the table aren't mine.",
+   "vi": "Tôi đeo kính, nhưng cặp kính trên bàn không phải của tôi.",
+   "accepted": [
+    "I wear glasses, but the glasses on the table are not mine."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wear",
+     "verb"
+    ],
+    [
+     "glasses",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "glasses",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "mine",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I wear glasses",
+     "vi": "tôi đeo kính",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the glasses on the table",
+     "vi": "chiếc kính trên bàn",
+     "role": "subject"
+    },
+    {
+     "en": "aren't mine",
+     "vi": "không phải của tôi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "wear",
+     "vi": "mặc, đeo",
+     "pos": "verb"
+    },
+    {
+     "en": "glasses",
+     "vi": "kính mắt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Glasses không có mạo từ khi nói chung; the glasses chỉ chiếc kính cụ thể trên bàn."
+  },
+  {
+   "en": "Milk is cheap, but a glass of juice costs more.",
+   "vi": "Sữa thì rẻ, nhưng một ly nước ép có giá cao hơn.",
+   "accepted": [
+    "Milk's cheap, but a glass of juice costs more."
+   ],
+   "tokens": [
+    [
+     "Milk",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "cheap",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "glass",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "juice",
+     "noun"
+    ],
+    [
+     "costs",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Milk is cheap",
+     "vi": "sữa thì rẻ",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "a glass of juice",
+     "vi": "một ly nước ép",
+     "role": "subject"
+    },
+    {
+     "en": "costs more",
+     "vi": "có giá cao hơn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "juice",
+     "vi": "nước ép",
+     "pos": "noun"
+    },
+    {
+     "en": "cost",
+     "vi": "có giá",
+     "pos": "verb"
+    }
+   ],
+   "note": "Milk và juice là danh từ không đếm được; dùng a trước glass vì glass là danh từ đếm được số ít."
+  },
+  {
+   "en": "He doesn't eat meat, but he wants a cheese sandwich.",
+   "vi": "Anh ấy không ăn thịt, nhưng anh ấy muốn một chiếc bánh mì kẹp phô mai.",
+   "accepted": [
+    "He does not eat meat, but he wants a cheese sandwich."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "doesn't",
+     "auxiliary"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "meat",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "wants",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cheese",
+     "noun"
+    ],
+    [
+     "sandwich",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "doesn't eat meat",
+     "vi": "không ăn thịt",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "he wants a cheese sandwich",
+     "vi": "anh ấy muốn một chiếc bánh mì kẹp phô mai",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "meat",
+     "vi": "thịt",
+     "pos": "noun"
+    },
+    {
+     "en": "cheese sandwich",
+     "vi": "bánh mì kẹp phô mai",
+     "pos": "noun"
+    }
+   ],
+   "note": "Không dùng mạo từ trước meat khi nói chung; dùng a trước cheese sandwich để chỉ một chiếc bánh."
+  },
+  {
+   "en": "I got an email, but I don't know the sender.",
+   "vi": "Tôi đã nhận được một email, nhưng tôi không biết người gửi.",
+   "accepted": [
+    "I got an email, but I do not know the sender.",
+    "I received an email, but I don't know the sender.",
+    "I received an email, but I do not know the sender."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "got",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "email",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sender",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I got an email",
+     "vi": "tôi đã nhận được một email",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I don't know",
+     "vi": "tôi không biết",
+     "role": "verb"
+    },
+    {
+     "en": "the sender",
+     "vi": "người gửi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "email",
+     "vi": "thư điện tử",
+     "pos": "noun"
+    },
+    {
+     "en": "sender",
+     "vi": "người gửi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước email khi nhắc lần đầu và the sender để chỉ người gửi email cụ thể đó."
+  },
+  {
+   "en": "Is the printer busy, or can I print a photo?",
+   "vi": "Máy in đang có người dùng hay tôi có thể in một bức ảnh?",
+   "accepted": [
+    "Is the printer busy, or can I print a picture?",
+    "Is the printer busy, or can I print a photograph?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "busy",
+     "adjective"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "print",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "photo",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is the printer busy",
+     "vi": "máy in đang có người dùng",
+     "role": "question"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "can I print",
+     "vi": "tôi có thể in",
+     "role": "question"
+    },
+    {
+     "en": "a photo",
+     "vi": "một bức ảnh",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "print",
+     "vi": "in",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng the printer khi cả hai biết máy in nào và a photo khi nhắc đến một bức ảnh chưa xác định."
+  },
+  {
+   "en": "She opened a box, and there was a ring inside.",
+   "vi": "Cô ấy đã mở một chiếc hộp, và bên trong có một chiếc nhẫn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "opened",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "box",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "ring",
+     "noun"
+    ],
+    [
+     "inside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "opened a box",
+     "vi": "đã mở một chiếc hộp",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "there was a ring inside",
+     "vi": "bên trong có một chiếc nhẫn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "ring",
+     "vi": "chiếc nhẫn",
+     "pos": "noun"
+    },
+    {
+     "en": "inside",
+     "vi": "bên trong",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng a trước box và ring vì cả hai đều là danh từ đếm được số ít được nhắc đến lần đầu."
+  },
+  {
+   "en": "We need chairs, but there is only a bench here.",
+   "vi": "Chúng ta cần ghế, nhưng ở đây chỉ có một chiếc ghế dài.",
+   "accepted": [
+    "We need chairs, but there's only a bench here.",
+    "We need chairs, but there is only one bench here.",
+    "We need chairs, but there's only one bench here."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "chairs",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "only",
+     "adverb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bench",
+     "noun"
+    ],
+    [
+     "here",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "need chairs",
+     "vi": "cần ghế",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "there is only a bench here",
+     "vi": "ở đây chỉ có một chiếc ghế dài",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "bench",
+     "vi": "ghế dài",
+     "pos": "noun"
+    },
+    {
+     "en": "only",
+     "vi": "chỉ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Không dùng mạo từ trước chairs vì là danh từ số nhiều chưa xác định; dùng a trước bench số ít."
+  },
+  {
+   "en": "Is that an onion, or is it a potato?",
+   "vi": "Đó là củ hành tây hay củ khoai tây?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "onion",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "potato",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is that",
+     "vi": "đó có phải là",
+     "role": "question"
+    },
+    {
+     "en": "an onion",
+     "vi": "một củ hành tây",
+     "role": "complement"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "is it a potato",
+     "vi": "đó là một củ khoai tây",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "onion",
+     "vi": "củ hành tây",
+     "pos": "noun"
+    },
+    {
+     "en": "potato",
+     "vi": "củ khoai tây",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước onion vì bắt đầu bằng âm nguyên âm và a trước potato vì bắt đầu bằng âm phụ âm."
+  },
+  {
+   "en": "The film starts soon, but we don't have tickets.",
+   "vi": "Bộ phim sắp bắt đầu, nhưng chúng ta không có vé.",
+   "accepted": [
+    "The movie starts soon, but we don't have tickets.",
+    "The film starts soon, but we do not have tickets.",
+    "The movie starts soon, but we do not have tickets."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "film",
+     "noun"
+    ],
+    [
+     "starts",
+     "verb"
+    ],
+    [
+     "soon",
+     "adverb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "tickets",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The film",
+     "vi": "bộ phim",
+     "role": "subject"
+    },
+    {
+     "en": "starts soon",
+     "vi": "sắp bắt đầu",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "we don't have tickets",
+     "vi": "chúng ta không có vé",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "film",
+     "vi": "bộ phim",
+     "pos": "noun"
+    },
+    {
+     "en": "ticket",
+     "vi": "vé",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng the film vì bộ phim đã xác định; không dùng mạo từ trước tickets vì chưa nói đến những chiếc vé cụ thể."
+  },
+  {
+   "en": "I like music, and my dad plays the guitar.",
+   "vi": "Tôi thích âm nhạc, và bố tôi chơi đàn ghi-ta.",
+   "accepted": [
+    "I like music, and my father plays the guitar.",
+    "I like music, and my dad plays guitar.",
+    "I like music, and my father plays guitar."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "music",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "dad",
+     "noun"
+    ],
+    [
+     "plays",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guitar",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "like music",
+     "vi": "thích âm nhạc",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "my dad plays the guitar",
+     "vi": "bố tôi chơi đàn ghi-ta",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "music",
+     "vi": "âm nhạc",
+     "pos": "noun"
+    },
+    {
+     "en": "guitar",
+     "vi": "đàn ghi-ta",
+     "pos": "noun"
+    }
+   ],
+   "note": "Không dùng mạo từ trước music khi nói chung; the thường được dùng trước tên nhạc cụ trong cụm play the guitar."
+  },
+  {
+   "en": "We have an hour, and the museum is nearby.",
+   "vi": "Chúng ta có một giờ, và bảo tàng ở gần đây.",
+   "accepted": [
+    "We have an hour, and the museum's near here.",
+    "We have an hour, and the museum is near here.",
+    "We have an hour, and the museum's nearby.",
+    "We've got an hour, and the museum is nearby.",
+    "We've got an hour, and the museum is near here.",
+    "We've got an hour, and the museum's nearby."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "hour",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "nearby",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We have an hour",
+     "vi": "chúng ta có một giờ",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "the museum",
+     "vi": "bảo tàng",
+     "role": "subject"
+    },
+    {
+     "en": "is nearby",
+     "vi": "ở gần đây",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "museum",
+     "vi": "bảo tàng",
+     "pos": "noun"
+    },
+    {
+     "en": "nearby",
+     "vi": "ở gần đây",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Dùng an trước hour vì âm h không được phát âm; dùng the museum khi nói về bảo tàng đã xác định."
+  },
+  {
+   "en": "She is an English teacher, and her students are adults.",
+   "vi": "Cô ấy là một giáo viên tiếng Anh, và học viên của cô ấy là người lớn.",
+   "accepted": [
+    "She's an English teacher, and her students are adults.",
+    "She's an English teacher, and her pupils are adults.",
+    "She is an English teacher, and her pupils are adults."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "adults",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She is an English teacher",
+     "vi": "cô ấy là giáo viên tiếng Anh",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "her students",
+     "vi": "học viên của cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "are adults",
+     "vi": "là người lớn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "adult",
+     "vi": "người lớn",
+     "pos": "noun"
+    },
+    {
+     "en": "teacher",
+     "vi": "giáo viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng an trước English teacher vì English bắt đầu bằng âm nguyên âm; không dùng mạo từ trước adults khi phân loại."
+  },
+  {
+   "en": "An elephant is big, but a mouse is small.",
+   "vi": "Một con voi thì to, nhưng một con chuột thì nhỏ.",
+   "accepted": [
+    "An elephant is large, but a mouse is small.",
+    "Elephants are big, but mice are small.",
+    "Elephants are large, but mice are small."
+   ],
+   "tokens": [
+    [
+     "An",
+     "determiner"
+    ],
+    [
+     "elephant",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "big",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "mouse",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "small",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "An elephant is big",
+     "vi": "một con voi thì to",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "a mouse",
+     "vi": "một con chuột",
+     "role": "subject"
+    },
+    {
+     "en": "is small",
+     "vi": "thì nhỏ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "elephant",
+     "vi": "con voi",
+     "pos": "noun"
+    },
+    {
+     "en": "mouse",
+     "vi": "con chuột",
+     "pos": "noun"
+    }
+   ],
+   "note": "Có thể dùng a/an với danh từ số ít để đại diện cho một loài; chọn an elephant và a mouse theo âm đầu."
+  }
+ ]
+}

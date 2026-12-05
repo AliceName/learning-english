@@ -1,0 +1,1398 @@
+{
+ "point": "a1-plural-nouns",
+ "lesson": "irregular",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The children are playing in the garden.",
+   "vi": "Bọn trẻ đang chơi trong vườn.",
+   "accepted": [
+    "The children are playing in the yard."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "playing",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "Những đứa trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "are playing",
+     "vi": "đang chơi",
+     "role": "verb"
+    },
+    {
+     "en": "in the garden",
+     "vi": "trong vườn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Child chuyển thành children ở số nhiều, nên dùng are với chủ ngữ này."
+  },
+  {
+   "en": "Many people take the bus to work.",
+   "vi": "Nhiều người đi xe buýt đến chỗ làm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Many",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Many people",
+     "vi": "Nhiều người",
+     "role": "subject"
+    },
+    {
+     "en": "take the bus",
+     "vi": "đi xe buýt",
+     "role": "verb"
+    },
+    {
+     "en": "to work",
+     "vi": "đến chỗ làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "person",
+     "vi": "người",
+     "pos": "noun"
+    },
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Person chuyển thành people; people là danh từ số nhiều nên dùng động từ take."
+  },
+  {
+   "en": "The men are waiting outside the office.",
+   "vi": "Những người đàn ông đang đợi bên ngoài văn phòng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "men",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "outside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The men",
+     "vi": "Những người đàn ông",
+     "role": "subject"
+    },
+    {
+     "en": "are waiting",
+     "vi": "đang đợi",
+     "role": "verb"
+    },
+    {
+     "en": "outside the office",
+     "vi": "bên ngoài văn phòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "man",
+     "vi": "người đàn ông",
+     "pos": "noun"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Man chuyển thành men ở số nhiều, nên động từ to be đi kèm là are."
+  },
+  {
+   "en": "Three women work at this hospital.",
+   "vi": "Ba người phụ nữ làm việc tại bệnh viện này.",
+   "accepted": [
+    "Three women work in this hospital."
+   ],
+   "tokens": [
+    [
+     "Three",
+     "numeral"
+    ],
+    [
+     "women",
+     "noun"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "hospital",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Three women",
+     "vi": "Ba người phụ nữ",
+     "role": "subject"
+    },
+    {
+     "en": "work",
+     "vi": "làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "at this hospital",
+     "vi": "tại bệnh viện này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "woman",
+     "vi": "người phụ nữ",
+     "pos": "noun"
+    },
+    {
+     "en": "hospital",
+     "vi": "bệnh viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Woman chuyển thành women; danh từ số nhiều đi với động từ work, không thêm -s."
+  },
+  {
+   "en": "My feet are cold after the long walk.",
+   "vi": "Chân tôi bị lạnh sau khi đi bộ một quãng dài.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "feet",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "walk",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My feet",
+     "vi": "Hai bàn chân tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are cold",
+     "vi": "lạnh",
+     "role": "complement"
+    },
+    {
+     "en": "after the long walk",
+     "vi": "sau khi đi bộ một quãng dài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "foot",
+     "vi": "bàn chân",
+     "pos": "noun"
+    },
+    {
+     "en": "cold",
+     "vi": "lạnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Foot chuyển thành feet ở số nhiều; chủ ngữ feet đi với are."
+  },
+  {
+   "en": "The dentist checks my teeth every year.",
+   "vi": "Nha sĩ kiểm tra răng của tôi mỗi năm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dentist",
+     "noun"
+    ],
+    [
+     "checks",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "teeth",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dentist",
+     "vi": "Nha sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "checks my teeth",
+     "vi": "kiểm tra răng của tôi",
+     "role": "verb"
+    },
+    {
+     "en": "every year",
+     "vi": "mỗi năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dentist",
+     "vi": "nha sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "tooth",
+     "vi": "răng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tooth chuyển thành teeth ở số nhiều; checks chia theo chủ ngữ số ít dentist."
+  },
+  {
+   "en": "Two mice live behind our kitchen cupboard.",
+   "vi": "Hai con chuột sống phía sau tủ bếp nhà chúng tôi.",
+   "accepted": [
+    "Two mice live behind our kitchen cabinet."
+   ],
+   "tokens": [
+    [
+     "Two",
+     "numeral"
+    ],
+    [
+     "mice",
+     "noun"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "behind",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "cupboard",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Two mice",
+     "vi": "Hai con chuột",
+     "role": "subject"
+    },
+    {
+     "en": "live",
+     "vi": "sống",
+     "role": "verb"
+    },
+    {
+     "en": "behind our kitchen cupboard",
+     "vi": "phía sau tủ bếp nhà chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mouse",
+     "vi": "con chuột",
+     "pos": "noun"
+    },
+    {
+     "en": "cupboard",
+     "vi": "tủ đựng bát đĩa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mouse chuyển thành mice; chủ ngữ số nhiều dùng live, không dùng lives."
+  },
+  {
+   "en": "These fish swim near the rocks.",
+   "vi": "Những con cá này bơi gần các tảng đá.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "fish",
+     "noun"
+    ],
+    [
+     "swim",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rocks",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These fish",
+     "vi": "Những con cá này",
+     "role": "subject"
+    },
+    {
+     "en": "swim",
+     "vi": "bơi",
+     "role": "verb"
+    },
+    {
+     "en": "near the rocks",
+     "vi": "gần các tảng đá",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fish",
+     "vi": "cá",
+     "pos": "noun"
+    },
+    {
+     "en": "rock",
+     "vi": "tảng đá",
+     "pos": "noun"
+    }
+   ],
+   "note": "Fish có cùng hình thức ở số ít và số nhiều; these cho biết đây là danh từ số nhiều."
+  },
+  {
+   "en": "The children don't eat meat at school.",
+   "vi": "Những đứa trẻ không ăn thịt ở trường.",
+   "accepted": [
+    "The children do not eat meat at school."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "meat",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "những đứa trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "don't eat",
+     "vi": "không ăn",
+     "role": "verb"
+    },
+    {
+     "en": "meat",
+     "vi": "thịt",
+     "role": "object"
+    },
+    {
+     "en": "at school",
+     "vi": "ở trường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "meat",
+     "vi": "thịt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Children là chủ ngữ số nhiều nên dùng don't, không dùng doesn't."
+  },
+  {
+   "en": "Are the women ready for the trip?",
+   "vi": "Những người phụ nữ đã sẵn sàng cho chuyến đi chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "women",
+     "noun"
+    ],
+    [
+     "ready",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are",
+     "vi": "Có phải ... không",
+     "role": "question"
+    },
+    {
+     "en": "the women",
+     "vi": "những người phụ nữ",
+     "role": "subject"
+    },
+    {
+     "en": "ready",
+     "vi": "sẵn sàng",
+     "role": "complement"
+    },
+    {
+     "en": "for the trip",
+     "vi": "cho chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "woman",
+     "vi": "người phụ nữ",
+     "pos": "noun"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Women là số nhiều của woman nên câu hỏi dùng Are ở đầu câu."
+  },
+  {
+   "en": "Several people are using the new computers.",
+   "vi": "Một vài người đang sử dụng những chiếc máy tính mới.",
+   "accepted": [
+    "A few people are using the new computers."
+   ],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "computers",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several people",
+     "vi": "Một vài người",
+     "role": "subject"
+    },
+    {
+     "en": "are using",
+     "vi": "đang sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "the new computers",
+     "vi": "những chiếc máy tính mới",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "person",
+     "vi": "người",
+     "pos": "noun"
+    },
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    }
+   ],
+   "note": "People là số nhiều bất quy tắc của person nên dùng are trong thì hiện tại tiếp diễn."
+  },
+  {
+   "en": "My two brothers have big feet.",
+   "vi": "Hai anh em trai của tôi có bàn chân to.",
+   "accepted": [
+    "My two brothers have large feet."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "brothers",
+     "noun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "big",
+     "adjective"
+    ],
+    [
+     "feet",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My two brothers",
+     "vi": "Hai anh em trai của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "big feet",
+     "vi": "bàn chân to",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "foot",
+     "vi": "bàn chân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Foot chuyển thành feet; chủ ngữ two brothers là số nhiều nên dùng have."
+  },
+  {
+   "en": "Those men don't drive to work.",
+   "vi": "Những người đàn ông đó không lái xe đi làm.",
+   "accepted": [
+    "Those men do not drive to work.",
+    "Those men don't go to work by car.",
+    "Those men do not go to work by car."
+   ],
+   "tokens": [
+    [
+     "Those",
+     "determiner"
+    ],
+    [
+     "men",
+     "noun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "drive",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Those men",
+     "vi": "Những người đàn ông đó",
+     "role": "subject"
+    },
+    {
+     "en": "don't drive",
+     "vi": "không lái xe",
+     "role": "verb"
+    },
+    {
+     "en": "to work",
+     "vi": "đi làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "man",
+     "vi": "người đàn ông",
+     "pos": "noun"
+    },
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    }
+   ],
+   "note": "Men là số nhiều của man nên câu phủ định dùng don't drive."
+  },
+  {
+   "en": "Why are the children crying?",
+   "vi": "Tại sao những đứa trẻ đang khóc?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "crying",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "Tại sao",
+     "role": "question"
+    },
+    {
+     "en": "are the children",
+     "vi": "những đứa trẻ đang",
+     "role": "question"
+    },
+    {
+     "en": "crying",
+     "vi": "khóc",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "cry",
+     "vi": "khóc",
+     "pos": "verb"
+    }
+   ],
+   "note": "Children là số nhiều của child nên dùng are trong câu hỏi hiện tại tiếp diễn."
+  },
+  {
+   "en": "The mice ate all the cheese last night.",
+   "vi": "Những con chuột đã ăn hết phô mai tối qua.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "mice",
+     "noun"
+    ],
+    [
+     "ate",
+     "verb"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cheese",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The mice",
+     "vi": "Những con chuột",
+     "role": "subject"
+    },
+    {
+     "en": "ate all the cheese",
+     "vi": "đã ăn hết phô mai",
+     "role": "verb"
+    },
+    {
+     "en": "last night",
+     "vi": "tối qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mouse",
+     "vi": "con chuột",
+     "pos": "noun"
+    },
+    {
+     "en": "cheese",
+     "vi": "phô mai",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mice là số nhiều của mouse; động từ ate là quá khứ của eat và không đổi theo chủ ngữ."
+  },
+  {
+   "en": "Do these people live near your house?",
+   "vi": "Những người này có sống gần nhà bạn không?",
+   "accepted": [
+    "Do these people live close to your house?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do",
+     "vi": "Có ... không",
+     "role": "question"
+    },
+    {
+     "en": "these people",
+     "vi": "những người này",
+     "role": "subject"
+    },
+    {
+     "en": "live",
+     "vi": "sống",
+     "role": "verb"
+    },
+    {
+     "en": "near your house",
+     "vi": "gần nhà bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "person",
+     "vi": "người",
+     "pos": "noun"
+    },
+    {
+     "en": "near",
+     "vi": "gần",
+     "pos": "preposition"
+    }
+   ],
+   "note": "People là danh từ số nhiều nên câu hỏi hiện tại đơn dùng Do, không dùng Does."
+  },
+  {
+   "en": "The fish are fresh at this market.",
+   "vi": "Những con cá ở khu chợ này còn tươi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "fish",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The fish",
+     "vi": "Những con cá",
+     "role": "subject"
+    },
+    {
+     "en": "are fresh",
+     "vi": "còn tươi",
+     "role": "complement"
+    },
+    {
+     "en": "at this market",
+     "vi": "ở khu chợ này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fish",
+     "vi": "cá",
+     "pos": "noun"
+    },
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Fish có hình thức giống nhau ở số ít và số nhiều; are cho biết chủ ngữ ở đây là số nhiều."
+  },
+  {
+   "en": "Anna's children go to bed at eight.",
+   "vi": "Những đứa con của Anna đi ngủ lúc tám giờ.",
+   "accepted": [
+    "Anna's children go to bed at eight o'clock."
+   ],
+   "tokens": [
+    [
+     "Anna's",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "go",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "bed",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "eight",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna's children",
+     "vi": "Những đứa con của Anna",
+     "role": "subject"
+    },
+    {
+     "en": "go to bed",
+     "vi": "đi ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "at eight",
+     "vi": "lúc tám giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "bed",
+     "vi": "giường",
+     "pos": "noun"
+    }
+   ],
+   "note": "Children là số nhiều của child nên dùng go, không dùng goes."
+  },
+  {
+   "en": "The women in our family wear glasses.",
+   "vi": "Những người phụ nữ trong gia đình chúng tôi đeo kính.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "women",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "wear",
+     "verb"
+    ],
+    [
+     "glasses",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The women in our family",
+     "vi": "những người phụ nữ trong gia đình chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wear glasses",
+     "vi": "đeo kính",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "woman",
+     "vi": "người phụ nữ",
+     "pos": "noun"
+    },
+    {
+     "en": "glasses",
+     "vi": "kính mắt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Women là số nhiều của woman nên động từ hiện tại đơn dùng wear, không thêm -s."
+  },
+  {
+   "en": "Do your teeth hurt after eating sweets?",
+   "vi": "Răng của bạn có đau sau khi ăn đồ ngọt không?",
+   "accepted": [
+    "Do your teeth hurt after you eat sweets?",
+    "Do your teeth hurt after eating candy?",
+    "Do your teeth hurt after you eat candy?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "teeth",
+     "noun"
+    ],
+    [
+     "hurt",
+     "verb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "eating",
+     "verb"
+    ],
+    [
+     "sweets",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do",
+     "vi": "Có ... không",
+     "role": "question"
+    },
+    {
+     "en": "your teeth",
+     "vi": "răng của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "hurt",
+     "vi": "đau",
+     "role": "verb"
+    },
+    {
+     "en": "after eating sweets",
+     "vi": "sau khi ăn đồ ngọt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tooth",
+     "vi": "răng",
+     "pos": "noun"
+    },
+    {
+     "en": "sweet",
+     "vi": "viên kẹo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Teeth là số nhiều của tooth nên câu hỏi hiện tại đơn dùng Do và động từ hurt."
+  },
+  {
+   "en": "Five men are fixing the broken door.",
+   "vi": "Năm người đàn ông đang sửa cánh cửa bị hỏng.",
+   "accepted": [
+    "Five men are repairing the broken door."
+   ],
+   "tokens": [
+    [
+     "Five",
+     "numeral"
+    ],
+    [
+     "men",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "fixing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "broken",
+     "adjective"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Five men",
+     "vi": "Năm người đàn ông",
+     "role": "subject"
+    },
+    {
+     "en": "are fixing",
+     "vi": "đang sửa",
+     "role": "verb"
+    },
+    {
+     "en": "the broken door",
+     "vi": "cánh cửa bị hỏng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "man",
+     "vi": "người đàn ông",
+     "pos": "noun"
+    },
+    {
+     "en": "fix",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Man chuyển thành men sau số đếm five; chủ ngữ số nhiều dùng are fixing."
+  }
+ ]
+}

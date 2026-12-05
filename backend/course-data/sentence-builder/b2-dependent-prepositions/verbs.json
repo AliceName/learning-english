@@ -1,0 +1,1753 @@
+{
+ "point": "b2-dependent-prepositions",
+ "lesson": "verbs",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The clinic relies on volunteers to deliver meals to elderly patients.",
+   "vi": "Phòng khám dựa vào các tình nguyện viên để giao bữa ăn cho những bệnh nhân cao tuổi.",
+   "accepted": [
+    "The clinic depends on volunteers to deliver meals to elderly patients."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "clinic",
+     "noun"
+    ],
+    [
+     "relies",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "volunteers",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "deliver",
+     "verb"
+    ],
+    [
+     "meals",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "elderly",
+     "adjective"
+    ],
+    [
+     "patients",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The clinic",
+     "vi": "phòng khám",
+     "role": "subject"
+    },
+    {
+     "en": "relies on volunteers",
+     "vi": "dựa vào các tình nguyện viên",
+     "role": "verb"
+    },
+    {
+     "en": "to deliver meals",
+     "vi": "để giao các bữa ăn",
+     "role": "adverbial"
+    },
+    {
+     "en": "elderly patients",
+     "vi": "bệnh nhân cao tuổi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "clinic",
+     "vi": "phòng khám",
+     "pos": "noun"
+    },
+    {
+     "en": "volunteer",
+     "vi": "tình nguyện viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Rely luôn đi với giới từ on khi diễn tả việc dựa vào hoặc trông cậy vào ai đó."
+  },
+  {
+   "en": "How much does your travel plan depend on the weather?",
+   "vi": "Kế hoạch chuyến đi của bạn phụ thuộc vào thời tiết đến mức nào?",
+   "accepted": [
+    "How much do your travel plans depend on the weather?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "adverb"
+    ],
+    [
+     "does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "travel",
+     "noun"
+    ],
+    [
+     "plan",
+     "noun"
+    ],
+    [
+     "depend",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much",
+     "vi": "ở mức độ nào",
+     "role": "question"
+    },
+    {
+     "en": "your travel plan",
+     "vi": "kế hoạch du lịch của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "depend on the weather",
+     "vi": "phụ thuộc vào thời tiết",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "depend",
+     "vi": "phụ thuộc",
+     "pos": "verb"
+    },
+    {
+     "en": "weather",
+     "vi": "thời tiết",
+     "pos": "noun"
+    }
+   ],
+   "note": "Depend luôn đi với on khi diễn tả sự phụ thuộc vào một yếu tố hoặc điều kiện."
+  },
+  {
+   "en": "Mia apologised for interrupting the meeting, although she had been under pressure.",
+   "vi": "Mia đã xin lỗi vì làm gián đoạn cuộc họp, dù trước đó cô ấy chịu nhiều áp lực.",
+   "accepted": [
+    "Mia apologized for interrupting the meeting, although she had been under pressure.",
+    "Mia apologised for interrupting the meeting, although she'd been under pressure.",
+    "Mia apologized for interrupting the meeting, although she'd been under pressure."
+   ],
+   "tokens": [
+    [
+     "Mia",
+     "noun"
+    ],
+    [
+     "apologised",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "interrupting",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "although",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "under",
+     "preposition"
+    ],
+    [
+     "pressure",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Mia",
+     "vi": "Mia",
+     "role": "subject"
+    },
+    {
+     "en": "apologised for interrupting",
+     "vi": "xin lỗi vì đã ngắt lời",
+     "role": "verb"
+    },
+    {
+     "en": "the meeting",
+     "vi": "cuộc họp",
+     "role": "object"
+    },
+    {
+     "en": "under pressure",
+     "vi": "chịu áp lực",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "interrupt",
+     "vi": "ngắt lời",
+     "pos": "verb"
+    },
+    {
+     "en": "pressure",
+     "vi": "áp lực",
+     "pos": "noun"
+    }
+   ],
+   "note": "Apologise đi với for; khi theo sau là một hành động, động từ phải ở dạng V-ing."
+  },
+  {
+   "en": "Each training session consists of a short presentation and a practical exercise.",
+   "vi": "Mỗi buổi đào tạo bao gồm một bài thuyết trình ngắn và một bài tập thực hành.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Each",
+     "determiner"
+    ],
+    [
+     "training",
+     "noun"
+    ],
+    [
+     "session",
+     "noun"
+    ],
+    [
+     "consists",
+     "verb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "presentation",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "practical",
+     "adjective"
+    ],
+    [
+     "exercise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Each training session",
+     "vi": "mỗi buổi đào tạo",
+     "role": "subject"
+    },
+    {
+     "en": "consists of",
+     "vi": "bao gồm",
+     "role": "verb"
+    },
+    {
+     "en": "a short presentation",
+     "vi": "một bài thuyết trình ngắn",
+     "role": "object"
+    },
+    {
+     "en": "a practical exercise",
+     "vi": "một bài tập thực hành",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "presentation",
+     "vi": "bài thuyết trình",
+     "pos": "noun"
+    },
+    {
+     "en": "practical",
+     "vi": "mang tính thực hành",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Consist luôn đi với of để giới thiệu những thành phần cấu tạo nên một tổng thể."
+  },
+  {
+   "en": "He succeeded in persuading his manager to extend the deadline.",
+   "vi": "Anh ấy đã thành công trong việc thuyết phục người quản lý gia hạn thời hạn nộp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "succeeded",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "persuading",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "extend",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "deadline",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "succeeded in persuading",
+     "vi": "đã thành công trong việc thuyết phục",
+     "role": "verb"
+    },
+    {
+     "en": "his manager",
+     "vi": "người quản lý của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "to extend the deadline",
+     "vi": "gia hạn thời hạn hoàn thành",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "persuade",
+     "vi": "thuyết phục",
+     "pos": "verb"
+    },
+    {
+     "en": "deadline",
+     "vi": "thời hạn hoàn thành",
+     "pos": "noun"
+    }
+   ],
+   "note": "Succeed đi với in; khi theo sau là một hành động, động từ phải ở dạng V-ing."
+  },
+  {
+   "en": "Our neighbours insist on keeping the shared garden free of rubbish.",
+   "vi": "Những người hàng xóm của chúng tôi nhất quyết giữ cho khu vườn chung không có rác.",
+   "accepted": [
+    "Our neighbors insist on keeping the shared garden free of rubbish."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "insist",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "keeping",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shared",
+     "adjective"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "rubbish",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbours",
+     "vi": "những người hàng xóm của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "insist on keeping",
+     "vi": "nhất quyết giữ",
+     "role": "verb"
+    },
+    {
+     "en": "the shared garden",
+     "vi": "khu vườn chung",
+     "role": "object"
+    },
+    {
+     "en": "free of rubbish",
+     "vi": "không có rác",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "insist",
+     "vi": "khăng khăng, nhất quyết",
+     "pos": "verb"
+    },
+    {
+     "en": "rubbish",
+     "vi": "rác",
+     "pos": "noun"
+    }
+   ],
+   "note": "Insist đi với on; khi theo sau là một hành động, động từ phải ở dạng V-ing."
+  },
+  {
+   "en": "Does this charger belong to anyone in your team?",
+   "vi": "Bộ sạc này có thuộc về bất kỳ ai trong nhóm của bạn không?",
+   "accepted": [
+    "Does this charger belong to anyone on your team?"
+   ],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "charger",
+     "noun"
+    ],
+    [
+     "belong",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "anyone",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does this charger",
+     "vi": "bộ sạc này có",
+     "role": "question"
+    },
+    {
+     "en": "belong to",
+     "vi": "thuộc về",
+     "role": "verb"
+    },
+    {
+     "en": "anyone",
+     "vi": "bất kỳ ai",
+     "role": "object"
+    },
+    {
+     "en": "in your team",
+     "vi": "trong nhóm của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "charger",
+     "vi": "bộ sạc",
+     "pos": "noun"
+    },
+    {
+     "en": "belong",
+     "vi": "thuộc về",
+     "pos": "verb"
+    }
+   ],
+   "note": "Belong luôn đi với to khi diễn tả quyền sở hữu hoặc mối quan hệ thuộc về."
+  },
+  {
+   "en": "Her parents don't approve of spending money on unnecessary upgrades.",
+   "vi": "Bố mẹ cô ấy không tán thành việc chi tiền cho những nâng cấp không cần thiết.",
+   "accepted": [
+    "Her parents do not approve of spending money on unnecessary upgrades."
+   ],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "approve",
+     "verb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "spending",
+     "verb"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "unnecessary",
+     "adjective"
+    ],
+    [
+     "upgrades",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her parents",
+     "vi": "bố mẹ cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "don't approve of",
+     "vi": "không tán thành",
+     "role": "verb"
+    },
+    {
+     "en": "spending money",
+     "vi": "việc chi tiền",
+     "role": "object"
+    },
+    {
+     "en": "unnecessary upgrades",
+     "vi": "những nâng cấp không cần thiết",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "approve",
+     "vi": "tán thành",
+     "pos": "verb"
+    },
+    {
+     "en": "unnecessary",
+     "vi": "không cần thiết",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Approve đi với of; khi theo sau là một hành động, động từ phải ở dạng V-ing."
+  },
+  {
+   "en": "Several passengers complained about the lack of clear information during the delay.",
+   "vi": "Một số hành khách đã phàn nàn về việc thiếu thông tin rõ ràng trong thời gian chuyến đi bị trì hoãn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "passengers",
+     "noun"
+    ],
+    [
+     "complained",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lack",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "clear",
+     "adjective"
+    ],
+    [
+     "information",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "delay",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several passengers",
+     "vi": "một số hành khách",
+     "role": "subject"
+    },
+    {
+     "en": "complained about",
+     "vi": "đã phàn nàn về",
+     "role": "verb"
+    },
+    {
+     "en": "the lack of clear information",
+     "vi": "việc thiếu thông tin rõ ràng",
+     "role": "object"
+    },
+    {
+     "en": "during the delay",
+     "vi": "trong thời gian trì hoãn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "passenger",
+     "vi": "hành khách",
+     "pos": "noun"
+    },
+    {
+     "en": "delay",
+     "vi": "sự trì hoãn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Complain đi với about khi giới thiệu vấn đề hoặc sự việc mà ai đó phàn nàn."
+  },
+  {
+   "en": "I find it difficult to concentrate on reading when the television is on.",
+   "vi": "Tôi thấy khó tập trung vào việc đọc khi tivi đang bật.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "find",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "concentrate",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "reading",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "television",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "on",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I find it difficult",
+     "vi": "tôi thấy điều đó thật khó",
+     "role": "complement"
+    },
+    {
+     "en": "to concentrate on reading",
+     "vi": "tập trung vào việc đọc",
+     "role": "verb"
+    },
+    {
+     "en": "the television is on",
+     "vi": "tivi đang bật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "concentrate",
+     "vi": "tập trung",
+     "pos": "verb"
+    },
+    {
+     "en": "television",
+     "vi": "tivi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Concentrate đi với on; khi theo sau là một hành động, động từ phải ở dạng V-ing."
+  },
+  {
+   "en": "Small businesses often depend on regular customers during quiet months.",
+   "vi": "Các doanh nghiệp nhỏ thường phụ thuộc vào những khách hàng quen trong những tháng kinh doanh trầm lắng.",
+   "accepted": [
+    "Small businesses often rely on regular customers during quiet months."
+   ],
+   "tokens": [
+    [
+     "Small",
+     "adjective"
+    ],
+    [
+     "businesses",
+     "noun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "depend",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "regular",
+     "adjective"
+    ],
+    [
+     "customers",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "months",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Small businesses",
+     "vi": "các doanh nghiệp nhỏ",
+     "role": "subject"
+    },
+    {
+     "en": "often depend on",
+     "vi": "thường phụ thuộc vào",
+     "role": "verb"
+    },
+    {
+     "en": "regular customers",
+     "vi": "những khách hàng quen",
+     "role": "object"
+    },
+    {
+     "en": "during quiet months",
+     "vi": "trong những tháng trầm lắng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "regular",
+     "vi": "thường xuyên, quen thuộc",
+     "pos": "adjective"
+    },
+    {
+     "en": "customer",
+     "vi": "khách hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Depend on diễn tả sự phụ thuộc vào ai hoặc điều gì để duy trì hoạt động."
+  },
+  {
+   "en": "Can we rely on the figures in this report when making our decision?",
+   "vi": "Chúng ta có thể tin cậy vào những số liệu trong báo cáo này khi đưa ra quyết định không?",
+   "accepted": [
+    "Can we depend on the figures in this report when making our decision?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "rely",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "figures",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "decision",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can we",
+     "vi": "chúng ta có thể",
+     "role": "question"
+    },
+    {
+     "en": "rely on",
+     "vi": "tin cậy vào",
+     "role": "verb"
+    },
+    {
+     "en": "the figures in this report",
+     "vi": "những số liệu trong báo cáo này",
+     "role": "object"
+    },
+    {
+     "en": "making our decision",
+     "vi": "đưa ra quyết định",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "figure",
+     "vi": "số liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "decision",
+     "vi": "quyết định",
+     "pos": "noun"
+    }
+   ],
+   "note": "Rely on diễn tả việc tin tưởng hoặc dựa vào thông tin, con người hay nguồn lực."
+  },
+  {
+   "en": "The airline apologised for cancelling the flight at such short notice.",
+   "vi": "Hãng hàng không đã xin lỗi vì thông báo hủy chuyến bay quá gấp.",
+   "accepted": [
+    "The airline apologized for cancelling the flight at such short notice.",
+    "The airline apologised for canceling the flight at such short notice.",
+    "The airline apologized for canceling the flight at such short notice."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "airline",
+     "noun"
+    ],
+    [
+     "apologised",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "cancelling",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "such",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "notice",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The airline",
+     "vi": "hãng hàng không",
+     "role": "subject"
+    },
+    {
+     "en": "apologised for cancelling",
+     "vi": "đã xin lỗi vì hủy",
+     "role": "verb"
+    },
+    {
+     "en": "the flight",
+     "vi": "chuyến bay",
+     "role": "object"
+    },
+    {
+     "en": "at such short notice",
+     "vi": "với thông báo quá gấp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "airline",
+     "vi": "hãng hàng không",
+     "pos": "noun"
+    },
+    {
+     "en": "cancel",
+     "vi": "hủy bỏ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Apologise for được dùng để xin lỗi về một hành động; động từ theo sau giới từ ở dạng V-ing."
+  },
+  {
+   "en": "The committee's final report consists of three sections and a list of recommendations.",
+   "vi": "Bản báo cáo cuối cùng của ủy ban bao gồm ba phần và một danh sách các khuyến nghị.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "committee's",
+     "noun"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "consists",
+     "verb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "sections",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "list",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "recommendations",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The committee's final report",
+     "vi": "bản báo cáo cuối cùng của ủy ban",
+     "role": "subject"
+    },
+    {
+     "en": "consists of",
+     "vi": "bao gồm",
+     "role": "verb"
+    },
+    {
+     "en": "three sections",
+     "vi": "ba phần",
+     "role": "object"
+    },
+    {
+     "en": "a list of recommendations",
+     "vi": "một danh sách các khuyến nghị",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "committee",
+     "vi": "ủy ban",
+     "pos": "noun"
+    },
+    {
+     "en": "recommendation",
+     "vi": "khuyến nghị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Consist of giới thiệu các bộ phận hoặc thành phần tạo nên một sự vật hay hệ thống."
+  },
+  {
+   "en": "You won't succeed in improving your writing without regular feedback.",
+   "vi": "Bạn sẽ không thành công trong việc cải thiện kỹ năng viết nếu không nhận phản hồi thường xuyên.",
+   "accepted": [
+    "You will not succeed in improving your writing without regular feedback."
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "won't",
+     "modal"
+    ],
+    [
+     "succeed",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "improving",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "writing",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "regular",
+     "adjective"
+    ],
+    [
+     "feedback",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You won't succeed",
+     "vi": "bạn sẽ không thành công",
+     "role": "verb"
+    },
+    {
+     "en": "in improving your writing",
+     "vi": "trong việc cải thiện kỹ năng viết",
+     "role": "complement"
+    },
+    {
+     "en": "regular feedback",
+     "vi": "phản hồi thường xuyên",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "improve",
+     "vi": "cải thiện",
+     "pos": "verb"
+    },
+    {
+     "en": "feedback",
+     "vi": "phản hồi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Succeed in được theo sau bởi danh từ hoặc động từ dạng V-ing để chỉ lĩnh vực đạt thành công."
+  },
+  {
+   "en": "The technician insisted on checking every connection before restarting the system.",
+   "vi": "Kỹ thuật viên nhất quyết kiểm tra mọi kết nối trước khi khởi động lại hệ thống.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "insisted",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "checking",
+     "verb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "connection",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "restarting",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "system",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The technician",
+     "vi": "kỹ thuật viên",
+     "role": "subject"
+    },
+    {
+     "en": "insisted on checking",
+     "vi": "nhất quyết kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "every connection",
+     "vi": "mọi kết nối",
+     "role": "object"
+    },
+    {
+     "en": "before restarting the system",
+     "vi": "trước khi khởi động lại hệ thống",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "connection",
+     "vi": "kết nối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Insist on diễn tả sự kiên quyết làm điều gì; động từ theo sau on phải ở dạng V-ing."
+  },
+  {
+   "en": "These documents belong to the finance department, not the sales team.",
+   "vi": "Những tài liệu này thuộc về phòng tài chính, chứ không phải nhóm bán hàng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "documents",
+     "noun"
+    ],
+    [
+     "belong",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "finance",
+     "noun"
+    ],
+    [
+     "department",
+     "noun"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sales",
+     "noun"
+    ],
+    [
+     "team",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These documents",
+     "vi": "những tài liệu này",
+     "role": "subject"
+    },
+    {
+     "en": "belong to",
+     "vi": "thuộc về",
+     "role": "verb"
+    },
+    {
+     "en": "the finance department",
+     "vi": "phòng tài chính",
+     "role": "complement"
+    },
+    {
+     "en": "not the sales team",
+     "vi": "chứ không phải nhóm bán hàng",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "document",
+     "vi": "tài liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "department",
+     "vi": "phòng ban",
+     "pos": "noun"
+    }
+   ],
+   "note": "Belong to kết hợp với danh từ chỉ người hoặc tổ chức sở hữu một vật."
+  },
+  {
+   "en": "The school board approved of moving the library to a quieter building.",
+   "vi": "Hội đồng nhà trường đã tán thành việc chuyển thư viện đến một tòa nhà yên tĩnh hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "board",
+     "noun"
+    ],
+    [
+     "approved",
+     "verb"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "moving",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "quieter",
+     "adjective"
+    ],
+    [
+     "building",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The school board",
+     "vi": "hội đồng nhà trường",
+     "role": "subject"
+    },
+    {
+     "en": "approved of moving",
+     "vi": "đã tán thành việc chuyển",
+     "role": "verb"
+    },
+    {
+     "en": "the library",
+     "vi": "thư viện",
+     "role": "object"
+    },
+    {
+     "en": "to a quieter building",
+     "vi": "đến một tòa nhà yên tĩnh hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "approve of",
+     "vi": "tán thành",
+     "pos": "verb"
+    },
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Approve of diễn tả sự đồng tình; khi theo sau là một hành động, động từ dùng dạng V-ing."
+  },
+  {
+   "en": "Why are residents complaining about the noise from the construction site?",
+   "vi": "Tại sao cư dân đang phàn nàn về tiếng ồn từ công trường xây dựng?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "residents",
+     "noun"
+    ],
+    [
+     "complaining",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "construction",
+     "noun"
+    ],
+    [
+     "site",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why are",
+     "vi": "tại sao lại đang",
+     "role": "question"
+    },
+    {
+     "en": "residents",
+     "vi": "cư dân",
+     "role": "subject"
+    },
+    {
+     "en": "complaining about",
+     "vi": "đang phàn nàn về",
+     "role": "verb"
+    },
+    {
+     "en": "the noise from the construction site",
+     "vi": "tiếng ồn từ công trường xây dựng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "resident",
+     "vi": "cư dân",
+     "pos": "noun"
+    },
+    {
+     "en": "construction",
+     "vi": "sự xây dựng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Complain about giới thiệu vấn đề gây bất mãn; hiện tại tiếp diễn diễn tả lời phàn nàn đang diễn ra."
+  },
+  {
+   "en": "After lunch, the children concentrated on solving the puzzle in small groups.",
+   "vi": "Sau bữa trưa, bọn trẻ đã tập trung giải câu đố theo từng nhóm nhỏ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "After",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "concentrated",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "solving",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "puzzle",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "groups",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "After lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    },
+    {
+     "en": "the children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "concentrated on solving",
+     "vi": "đã tập trung giải",
+     "role": "verb"
+    },
+    {
+     "en": "the puzzle",
+     "vi": "câu đố",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "concentrate",
+     "vi": "tập trung",
+     "pos": "verb"
+    },
+    {
+     "en": "puzzle",
+     "vi": "câu đố",
+     "pos": "noun"
+    }
+   ],
+   "note": "Concentrate on đi với danh từ hoặc V-ing để chỉ đối tượng hay hoạt động cần tập trung."
+  }
+ ]
+}

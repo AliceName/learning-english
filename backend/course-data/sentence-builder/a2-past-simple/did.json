@@ -1,0 +1,1496 @@
+{
+ "point": "a2-past-simple",
+ "lesson": "did",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I didn't finish my homework before dinner.",
+   "vi": "Tôi đã không hoàn thành bài tập về nhà trước bữa tối.",
+   "accepted": [
+    "I did not finish my homework before dinner."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "finish",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't finish",
+     "vi": "đã không hoàn thành",
+     "role": "verb"
+    },
+    {
+     "en": "my homework",
+     "vi": "bài tập về nhà của tôi",
+     "role": "object"
+    },
+    {
+     "en": "before dinner",
+     "vi": "trước bữa tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "finish",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau didn't, động từ finish giữ nguyên mẫu, không thêm -ed."
+  },
+  {
+   "en": "Did Lan call her mother after work?",
+   "vi": "Lan có gọi cho mẹ sau giờ làm không?",
+   "accepted": [
+    "Did Lan phone her mother after work?",
+    "Did Lan phone her mum after work?",
+    "Did Lan phone her mom after work?",
+    "Did Lan call her mom after work?",
+    "Did Lan call her mum after work?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "Lan",
+     "pronoun"
+    ],
+    [
+     "call",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "mother",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did Lan call her mother",
+     "vi": "Lan có gọi cho mẹ mình không",
+     "role": "question"
+    },
+    {
+     "en": "after work",
+     "vi": "sau giờ làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "call",
+     "vi": "gọi điện",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi quá khứ dùng Did đứng trước chủ ngữ, sau đó là động từ nguyên mẫu call."
+  },
+  {
+   "en": "Where did you put my blue jacket?",
+   "vi": "Bạn đã để chiếc áo khoác xanh dương của tôi ở đâu?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Where",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "put",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "blue",
+     "adjective"
+    ],
+    [
+     "jacket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Where did you put",
+     "vi": "Bạn đã để ở đâu",
+     "role": "question"
+    },
+    {
+     "en": "my blue jacket",
+     "vi": "chiếc áo khoác xanh dương của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "put",
+     "vi": "đặt, để",
+     "pos": "verb"
+    },
+    {
+     "en": "jacket",
+     "vi": "áo khoác",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi với Where đặt Did sau từ hỏi và dùng put ở dạng nguyên mẫu."
+  },
+  {
+   "en": "We didn't take the bus to school yesterday.",
+   "vi": "Hôm qua chúng tôi đã không đi xe buýt đến trường.",
+   "accepted": [
+    "We did not take the bus to school yesterday."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't take",
+     "vi": "đã không đi",
+     "role": "verb"
+    },
+    {
+     "en": "the bus",
+     "vi": "xe buýt",
+     "role": "object"
+    },
+    {
+     "en": "to school yesterday",
+     "vi": "đến trường hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take",
+     "vi": "đi, bắt (xe)",
+     "pos": "verb"
+    },
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau didn't, take dùng ở dạng nguyên mẫu dù câu nói về hôm qua."
+  },
+  {
+   "en": "Did your sister enjoy the school trip?",
+   "vi": "Chị gái bạn có thích chuyến đi của trường không?",
+   "accepted": [
+    "Did your sister like the school trip?",
+    "Did your older sister enjoy the school trip?",
+    "Did your older sister like the school trip?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "enjoy",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did your sister enjoy",
+     "vi": "chị gái bạn có thích không",
+     "role": "question"
+    },
+    {
+     "en": "the school trip",
+     "vi": "chuyến đi của trường",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "sister",
+     "vi": "chị gái hoặc em gái",
+     "pos": "noun"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi quá khứ dùng Did trước chủ ngữ và enjoy ở dạng nguyên mẫu."
+  },
+  {
+   "en": "Tom didn't bring his laptop to the meeting.",
+   "vi": "Tom đã không mang máy tính xách tay đến cuộc họp.",
+   "accepted": [
+    "Tom did not bring his laptop to the meeting."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "bring",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "didn't bring",
+     "vi": "đã không mang",
+     "role": "verb"
+    },
+    {
+     "en": "his laptop",
+     "vi": "máy tính xách tay của cậu ấy",
+     "role": "object"
+    },
+    {
+     "en": "to the meeting",
+     "vi": "đến cuộc họp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bring",
+     "vi": "mang theo",
+     "pos": "verb"
+    },
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Didn't đi với động từ nguyên mẫu bring, không dùng brought trong câu phủ định."
+  },
+  {
+   "en": "Why did Anna leave the office early?",
+   "vi": "Sao Anna lại rời văn phòng sớm vậy?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "Anna",
+     "pronoun"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "early",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why did Anna leave",
+     "vi": "Tại sao Anna đã rời đi",
+     "role": "question"
+    },
+    {
+     "en": "the office",
+     "vi": "văn phòng",
+     "role": "object"
+    },
+    {
+     "en": "early",
+     "vi": "sớm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "leave",
+     "vi": "rời khỏi",
+     "pos": "verb"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Why dùng did và động từ leave ở dạng nguyên mẫu."
+  },
+  {
+   "en": "My parents didn't buy any food at the market.",
+   "vi": "Bố mẹ tôi đã không mua chút thức ăn nào ở chợ.",
+   "accepted": [
+    "My parents did not buy any food at the market."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "food",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't buy",
+     "vi": "đã không mua",
+     "role": "verb"
+    },
+    {
+     "en": "any food",
+     "vi": "bất kỳ thức ăn nào",
+     "role": "object"
+    },
+    {
+     "en": "at the market",
+     "vi": "ở chợ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "market",
+     "vi": "chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau didn't, buy giữ nguyên mẫu thay vì dùng bought."
+  },
+  {
+   "en": "When did your family move to this town?",
+   "vi": "Gia đình bạn đã chuyển đến thị trấn này khi nào?",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "town",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When did your family move",
+     "vi": "Gia đình bạn đã chuyển nhà khi nào",
+     "role": "question"
+    },
+    {
+     "en": "to this town",
+     "vi": "đến thị trấn này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "family",
+     "vi": "gia đình",
+     "pos": "noun"
+    },
+    {
+     "en": "town",
+     "vi": "thị trấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi When dùng did trước chủ ngữ và move ở dạng nguyên mẫu."
+  },
+  {
+   "en": "He didn't sleep well because of the noise.",
+   "vi": "Anh ấy đã không ngủ ngon vì tiếng ồn.",
+   "accepted": [
+    "He did not sleep well because of the noise."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "sleep",
+     "verb"
+    ],
+    [
+     "well",
+     "adverb"
+    ],
+    [
+     "because",
+     "preposition"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "didn't sleep",
+     "vi": "đã không ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "well",
+     "vi": "ngon, tốt",
+     "role": "adverbial"
+    },
+    {
+     "en": "because of the noise",
+     "vi": "vì tiếng ồn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sleep",
+     "vi": "ngủ",
+     "pos": "verb"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng ồn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Didn't kết hợp với sleep ở dạng nguyên mẫu để tạo câu phủ định quá khứ."
+  },
+  {
+   "en": "Did you remember to lock the front door?",
+   "vi": "Bạn có nhớ khóa cửa trước lại không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "lock",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "front",
+     "adjective"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did you remember",
+     "vi": "bạn có nhớ không",
+     "role": "question"
+    },
+    {
+     "en": "to lock the front door",
+     "vi": "khóa cửa trước lại",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "remember",
+     "vi": "nhớ",
+     "pos": "verb"
+    },
+    {
+     "en": "lock",
+     "vi": "khóa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi quá khứ dùng Did và remember ở dạng nguyên mẫu."
+  },
+  {
+   "en": "The children didn't feed the chickens this morning.",
+   "vi": "Sáng nay bọn trẻ đã không cho đàn gà ăn.",
+   "accepted": [
+    "The kids didn't feed the chickens this morning.",
+    "The children did not feed the chickens this morning.",
+    "The kids did not feed the chickens this morning."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "feed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "chickens",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "didn't feed",
+     "vi": "đã không cho ăn",
+     "role": "verb"
+    },
+    {
+     "en": "the chickens",
+     "vi": "đàn gà",
+     "role": "object"
+    },
+    {
+     "en": "this morning",
+     "vi": "sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "trẻ em",
+     "pos": "noun"
+    },
+    {
+     "en": "feed",
+     "vi": "cho ăn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Sau didn't, feed dùng ở dạng nguyên mẫu, không dùng fed."
+  },
+  {
+   "en": "How did Minh fix the broken computer?",
+   "vi": "Minh đã sửa chiếc máy tính bị hỏng bằng cách nào?",
+   "accepted": [
+    "How did Minh repair the broken computer?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "Minh",
+     "pronoun"
+    ],
+    [
+     "fix",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "broken",
+     "adjective"
+    ],
+    [
+     "computer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How did Minh fix",
+     "vi": "Minh đã sửa bằng cách nào",
+     "role": "question"
+    },
+    {
+     "en": "the broken computer",
+     "vi": "chiếc máy tính bị hỏng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "fix",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi How dùng did trước chủ ngữ và fix ở dạng nguyên mẫu."
+  },
+  {
+   "en": "I didn't feel hungry after the long journey.",
+   "vi": "Tôi đã không cảm thấy đói sau chuyến đi dài.",
+   "accepted": [
+    "I didn't feel hungry after the long trip.",
+    "I did not feel hungry after the long trip.",
+    "I did not feel hungry after the long journey."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "hungry",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "journey",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't feel",
+     "vi": "đã không cảm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "hungry",
+     "vi": "đói",
+     "role": "complement"
+    },
+    {
+     "en": "after the long journey",
+     "vi": "sau chuyến đi dài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hungry",
+     "vi": "đói",
+     "pos": "adjective"
+    },
+    {
+     "en": "journey",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau didn't, feel giữ nguyên mẫu dù đây là hành động trong quá khứ."
+  },
+  {
+   "en": "Did the doctor give you any medicine?",
+   "vi": "Bác sĩ có cho bạn chút thuốc nào không?",
+   "accepted": [
+    "Did the doctor give you any medication?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "give",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did the doctor give",
+     "vi": "bác sĩ có cho không",
+     "role": "question"
+    },
+    {
+     "en": "you",
+     "vi": "bạn",
+     "role": "object"
+    },
+    {
+     "en": "any medicine",
+     "vi": "chút thuốc nào",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "medicine",
+     "vi": "thuốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau Did, động từ give ở dạng nguyên mẫu thay vì gave."
+  },
+  {
+   "en": "Sarah didn't send the email to her manager.",
+   "vi": "Sarah đã không gửi email cho người quản lý của cô ấy.",
+   "accepted": [
+    "Sarah did not send the email to her manager."
+   ],
+   "tokens": [
+    [
+     "Sarah",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "send",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "email",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Sarah",
+     "vi": "Sarah",
+     "role": "subject"
+    },
+    {
+     "en": "didn't send",
+     "vi": "đã không gửi",
+     "role": "verb"
+    },
+    {
+     "en": "the email",
+     "vi": "email",
+     "role": "object"
+    },
+    {
+     "en": "to her manager",
+     "vi": "cho người quản lý của cô ấy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "send",
+     "vi": "gửi",
+     "pos": "verb"
+    },
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Didn't đi với send ở dạng nguyên mẫu, không dùng sent."
+  },
+  {
+   "en": "Who did you meet at the train station?",
+   "vi": "Bạn đã gặp ai ở nhà ga?",
+   "accepted": [
+    "Whom did you meet at the train station?",
+    "Who did you meet at the railway station?"
+   ],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "meet",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who did you meet",
+     "vi": "Bạn đã gặp ai",
+     "role": "question"
+    },
+    {
+     "en": "at the train station",
+     "vi": "ở nhà ga",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "meet",
+     "vi": "gặp",
+     "pos": "verb"
+    },
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Who dùng did và meet ở dạng nguyên mẫu."
+  },
+  {
+   "en": "Our teacher didn't explain the difficult question clearly.",
+   "vi": "Giáo viên của chúng tôi đã không giải thích câu hỏi khó một cách rõ ràng.",
+   "accepted": [
+    "Our teacher did not explain the difficult question clearly."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "explain",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "question",
+     "noun"
+    ],
+    [
+     "clearly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't explain",
+     "vi": "đã không giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "the difficult question",
+     "vi": "câu hỏi khó",
+     "role": "object"
+    },
+    {
+     "en": "clearly",
+     "vi": "một cách rõ ràng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "explain",
+     "vi": "giải thích",
+     "pos": "verb"
+    },
+    {
+     "en": "difficult",
+     "vi": "khó",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Sau didn't, explain giữ nguyên mẫu và không thêm đuôi -ed."
+  },
+  {
+   "en": "Which train did they catch to the airport?",
+   "vi": "Họ đã đi chuyến tàu nào đến sân bay?",
+   "accepted": [
+    "Which train did they take to the airport?"
+   ],
+   "tokens": [
+    [
+     "Which",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "catch",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Which train",
+     "vi": "chuyến tàu nào",
+     "role": "question"
+    },
+    {
+     "en": "did they catch",
+     "vi": "họ đã bắt chuyến",
+     "role": "verb"
+    },
+    {
+     "en": "to the airport",
+     "vi": "đến sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "catch",
+     "vi": "bắt (tàu, xe)",
+     "pos": "verb"
+    },
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Which train dùng did trước chủ ngữ và catch ở dạng nguyên mẫu."
+  },
+  {
+   "en": "We didn't spend much money on our holiday.",
+   "vi": "Chúng tôi đã không tiêu nhiều tiền trong kỳ nghỉ của mình.",
+   "accepted": [
+    "We didn't spend much money on our vacation.",
+    "We did not spend much money on our vacation.",
+    "We did not spend much money on our holiday."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "spend",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't spend",
+     "vi": "đã không tiêu",
+     "role": "verb"
+    },
+    {
+     "en": "much money",
+     "vi": "nhiều tiền",
+     "role": "object"
+    },
+    {
+     "en": "on our holiday",
+     "vi": "trong kỳ nghỉ của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "spend",
+     "vi": "tiêu (tiền)",
+     "pos": "verb"
+    },
+    {
+     "en": "holiday",
+     "vi": "kỳ nghỉ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau didn't, spend dùng dạng nguyên mẫu thay vì spent."
+  },
+  {
+   "en": "Did your brother write a message about the problem?",
+   "vi": "Anh trai bạn có viết tin nhắn về vấn đề đó không?",
+   "accepted": [
+    "Did your brother write a text about the problem?",
+    "Did your older brother write a message about the problem?",
+    "Did your older brother write a text about the problem?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "write",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "message",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "problem",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did your brother write",
+     "vi": "anh trai bạn có viết không",
+     "role": "question"
+    },
+    {
+     "en": "a message",
+     "vi": "một tin nhắn",
+     "role": "object"
+    },
+    {
+     "en": "about the problem",
+     "vi": "về vấn đề đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh trai hoặc em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "message",
+     "vi": "tin nhắn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi quá khứ dùng Did và write ở dạng nguyên mẫu, không dùng wrote."
+  }
+ ]
+}

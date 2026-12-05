@@ -1,0 +1,1497 @@
+{
+ "point": "b1-passive",
+ "lesson": "other-tenses",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The kitchen has already been cleaned for the inspection.",
+   "vi": "Nhà bếp đã được dọn sạch để chuẩn bị cho buổi kiểm tra rồi.",
+   "accepted": [
+    "The kitchen has been cleaned for the inspection already."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "cleaned",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "inspection",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The kitchen",
+     "vi": "nhà bếp",
+     "role": "subject"
+    },
+    {
+     "en": "has already been cleaned",
+     "vi": "đã được dọn sạch rồi",
+     "role": "verb"
+    },
+    {
+     "en": "for the inspection",
+     "vi": "để chuẩn bị cho buổi kiểm tra",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "inspection",
+     "vi": "buổi kiểm tra",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bị động hiện tại hoàn thành dùng has been + V3 để nêu việc đã xong và còn liên quan đến hiện tại."
+  },
+  {
+   "en": "Your package will be sent to the office tomorrow.",
+   "vi": "Gói hàng của bạn sẽ được gửi đến văn phòng vào ngày mai.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Your",
+     "determiner"
+    ],
+    [
+     "package",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "sent",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Your package",
+     "vi": "gói hàng của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "will be sent",
+     "vi": "sẽ được gửi",
+     "role": "verb"
+    },
+    {
+     "en": "to the office",
+     "vi": "đến văn phòng",
+     "role": "adverbial"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "vào ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "package",
+     "vi": "gói hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tương lai bị động có dạng will be + V3, dùng để nói một việc sẽ được thực hiện."
+  },
+  {
+   "en": "The main road is being repaired near our school.",
+   "vi": "Con đường chính đang được sửa chữa gần trường chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "main",
+     "adjective"
+    ],
+    [
+     "road",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The main road",
+     "vi": "con đường chính",
+     "role": "subject"
+    },
+    {
+     "en": "is being repaired",
+     "vi": "đang được sửa chữa",
+     "role": "verb"
+    },
+    {
+     "en": "near our school",
+     "vi": "gần trường chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "main",
+     "vi": "chính",
+     "pos": "adjective"
+    },
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại tiếp diễn bị động có dạng am/is/are being + V3, diễn tả hành động đang xảy ra."
+  },
+  {
+   "en": "The online form can be completed on a phone.",
+   "vi": "Biểu mẫu trực tuyến có thể được điền trên điện thoại.",
+   "accepted": [
+    "The online form can be filled in on a phone.",
+    "The online form can be filled out on a phone."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "form",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "completed",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The online form",
+     "vi": "biểu mẫu trực tuyến",
+     "role": "subject"
+    },
+    {
+     "en": "can be completed",
+     "vi": "có thể được điền",
+     "role": "verb"
+    },
+    {
+     "en": "on a phone",
+     "vi": "trên điện thoại",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "complete",
+     "vi": "điền đầy đủ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng can be + V3 để nói một việc có thể được thực hiện."
+  },
+  {
+   "en": "Has the payment been received by the bank yet?",
+   "vi": "Khoản thanh toán đã được ngân hàng tiếp nhận chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Has",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "payment",
+     "noun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bank",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Has the payment",
+     "vi": "khoản thanh toán đã",
+     "role": "question"
+    },
+    {
+     "en": "been received",
+     "vi": "được nhận",
+     "role": "verb"
+    },
+    {
+     "en": "by the bank",
+     "vi": "bởi ngân hàng",
+     "role": "adverbial"
+    },
+    {
+     "en": "yet",
+     "vi": "chưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "payment",
+     "vi": "khoản thanh toán",
+     "pos": "noun"
+    },
+    {
+     "en": "receive",
+     "vi": "nhận",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi hiện tại hoàn thành bị động đảo has lên trước chủ ngữ, theo sau là been + V3."
+  },
+  {
+   "en": "The final report will not be published this week.",
+   "vi": "Báo cáo cuối cùng sẽ không được công bố trong tuần này.",
+   "accepted": [
+    "The final report won't be published this week."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "published",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The final report",
+     "vi": "báo cáo cuối cùng",
+     "role": "subject"
+    },
+    {
+     "en": "will not be published",
+     "vi": "sẽ không được công bố",
+     "role": "verb"
+    },
+    {
+     "en": "this week",
+     "vi": "trong tuần này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "final",
+     "vi": "cuối cùng",
+     "pos": "adjective"
+    },
+    {
+     "en": "publish",
+     "vi": "công bố",
+     "pos": "verb"
+    }
+   ],
+   "note": "Phủ định tương lai bị động dùng will not be + V3."
+  },
+  {
+   "en": "Dinner is being prepared while the children do their homework.",
+   "vi": "Bữa tối đang được chuẩn bị trong khi bọn trẻ làm bài tập.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dinner",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "prepared",
+     "verb"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "do",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "homework",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dinner",
+     "vi": "bữa tối",
+     "role": "subject"
+    },
+    {
+     "en": "is being prepared",
+     "vi": "đang được chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "while",
+     "vi": "trong khi",
+     "role": "connector"
+    },
+    {
+     "en": "the children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    },
+    {
+     "en": "prepare",
+     "vi": "chuẩn bị",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại tiếp diễn bị động dùng is being + V3 để nhấn mạnh bữa tối đang được chuẩn bị."
+  },
+  {
+   "en": "All library books must be returned before Friday.",
+   "vi": "Tất cả sách thư viện phải được trả lại trước thứ Sáu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "All",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "returned",
+     "verb"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "All library books",
+     "vi": "tất cả sách thư viện",
+     "role": "subject"
+    },
+    {
+     "en": "must be returned",
+     "vi": "phải được trả lại",
+     "role": "verb"
+    },
+    {
+     "en": "before Friday",
+     "vi": "trước thứ Sáu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    },
+    {
+     "en": "return",
+     "vi": "trả lại",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must be + V3 diễn tả nghĩa vụ hoặc yêu cầu bắt buộc trong câu bị động."
+  },
+  {
+   "en": "Several changes have been made to the school timetable.",
+   "vi": "Một số thay đổi đã được thực hiện đối với thời khóa biểu của trường.",
+   "accepted": [
+    "Several changes have been made to the school schedule."
+   ],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "changes",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "timetable",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several changes",
+     "vi": "một số thay đổi",
+     "role": "subject"
+    },
+    {
+     "en": "have been made",
+     "vi": "đã được thực hiện",
+     "role": "verb"
+    },
+    {
+     "en": "to the school timetable",
+     "vi": "đối với thời khóa biểu của trường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "several",
+     "vi": "một vài",
+     "pos": "determiner"
+    },
+    {
+     "en": "timetable",
+     "vi": "thời khóa biểu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành bị động dùng have been + V3 với chủ ngữ số nhiều."
+  },
+  {
+   "en": "Can this medicine be taken after breakfast?",
+   "vi": "Loại thuốc này có thể được uống sau bữa sáng không?",
+   "accepted": [
+    "Can this medicine be taken after having breakfast?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can this medicine",
+     "vi": "loại thuốc này có thể",
+     "role": "question"
+    },
+    {
+     "en": "be taken",
+     "vi": "được uống",
+     "role": "verb"
+    },
+    {
+     "en": "after breakfast",
+     "vi": "sau bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take medicine",
+     "vi": "uống thuốc",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi bị động với can đặt can trước chủ ngữ, sau đó dùng be + V3."
+  },
+  {
+   "en": "The old computers have not been replaced yet.",
+   "vi": "Những chiếc máy tính cũ vẫn chưa được thay thế.",
+   "accepted": [
+    "The old computers haven't been replaced yet."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "computers",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "replaced",
+     "verb"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The old computers",
+     "vi": "những chiếc máy tính cũ",
+     "role": "subject"
+    },
+    {
+     "en": "have not been replaced",
+     "vi": "vẫn chưa được thay thế",
+     "role": "verb"
+    },
+    {
+     "en": "yet",
+     "vi": "cho đến giờ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    },
+    {
+     "en": "replace",
+     "vi": "thay thế",
+     "pos": "verb"
+    }
+   ],
+   "note": "Phủ định hiện tại hoàn thành bị động dùng have not been + V3 với chủ ngữ số nhiều."
+  },
+  {
+   "en": "A new swimming pool will be opened near the station.",
+   "vi": "Một hồ bơi mới sẽ được mở gần nhà ga.",
+   "accepted": [],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "swimming",
+     "noun"
+    ],
+    [
+     "pool",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "opened",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A new swimming pool",
+     "vi": "một hồ bơi mới",
+     "role": "subject"
+    },
+    {
+     "en": "will be opened",
+     "vi": "sẽ được mở",
+     "role": "verb"
+    },
+    {
+     "en": "near the station",
+     "vi": "gần nhà ga",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "swimming",
+     "vi": "bơi lội",
+     "pos": "noun"
+    },
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    }
+   ],
+   "note": "Tương lai bị động dùng will be + V3 để diễn tả một địa điểm sẽ được đưa vào sử dụng."
+  },
+  {
+   "en": "Why is the roof being painted during the rainy season?",
+   "vi": "Tại sao mái nhà lại đang được sơn vào mùa mưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "roof",
+     "noun"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "painted",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rainy",
+     "adjective"
+    ],
+    [
+     "season",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "is the roof",
+     "vi": "mái nhà đang",
+     "role": "question"
+    },
+    {
+     "en": "being painted",
+     "vi": "được sơn",
+     "role": "verb"
+    },
+    {
+     "en": "during the rainy season",
+     "vi": "vào mùa mưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "roof",
+     "vi": "mái nhà",
+     "pos": "noun"
+    },
+    {
+     "en": "season",
+     "vi": "mùa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi hiện tại tiếp diễn bị động dùng từ hỏi + is + chủ ngữ + being + V3."
+  },
+  {
+   "en": "The meeting room has been booked for the entire afternoon.",
+   "vi": "Phòng họp đã được đặt cho cả buổi chiều nay.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "entire",
+     "adjective"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The meeting room",
+     "vi": "phòng họp",
+     "role": "subject"
+    },
+    {
+     "en": "has been booked",
+     "vi": "đã được đặt",
+     "role": "verb"
+    },
+    {
+     "en": "for the entire afternoon",
+     "vi": "cho cả buổi chiều",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    },
+    {
+     "en": "entire",
+     "vi": "toàn bộ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hiện tại hoàn thành bị động dùng has been + V3 với chủ ngữ số ít."
+  },
+  {
+   "en": "Passengers will be informed about any delays by email.",
+   "vi": "Hành khách sẽ được thông báo về mọi sự chậm trễ qua email.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Passengers",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "informed",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "delays",
+     "noun"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "email",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Passengers",
+     "vi": "hành khách",
+     "role": "subject"
+    },
+    {
+     "en": "will be informed",
+     "vi": "sẽ được thông báo",
+     "role": "verb"
+    },
+    {
+     "en": "about any delays",
+     "vi": "về mọi sự chậm trễ",
+     "role": "object"
+    },
+    {
+     "en": "by email",
+     "vi": "qua email",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "passenger",
+     "vi": "hành khách",
+     "pos": "noun"
+    },
+    {
+     "en": "inform",
+     "vi": "thông báo",
+     "pos": "verb"
+    }
+   ],
+   "note": "Will be informed là dạng tương lai bị động, nhấn mạnh người nhận thông tin."
+  },
+  {
+   "en": "The washing machine is being checked by a technician now.",
+   "vi": "Máy giặt đang được một kỹ thuật viên kiểm tra ngay lúc này.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "washing",
+     "noun"
+    ],
+    [
+     "machine",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The washing machine",
+     "vi": "máy giặt",
+     "role": "subject"
+    },
+    {
+     "en": "is being checked",
+     "vi": "đang được kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "by a technician",
+     "vi": "bởi một kỹ thuật viên",
+     "role": "adverbial"
+    },
+    {
+     "en": "now",
+     "vi": "ngay lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "washing machine",
+     "vi": "máy giặt",
+     "pos": "noun"
+    },
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại tiếp diễn bị động có dạng is being + V3, dùng cho hành động đang diễn ra."
+  },
+  {
+   "en": "The safety rules must be explained before the trip.",
+   "vi": "Các quy tắc an toàn phải được giải thích trước chuyến đi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "safety",
+     "noun"
+    ],
+    [
+     "rules",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "explained",
+     "verb"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The safety rules",
+     "vi": "các quy tắc an toàn",
+     "role": "subject"
+    },
+    {
+     "en": "must be explained",
+     "vi": "phải được giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "before the trip",
+     "vi": "trước chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "safety",
+     "vi": "sự an toàn",
+     "pos": "noun"
+    },
+    {
+     "en": "explain",
+     "vi": "giải thích",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must be + V3 diễn tả một yêu cầu bắt buộc đối với chủ ngữ trong câu bị động."
+  },
+  {
+   "en": "Has the broken window been fixed yet?",
+   "vi": "Cửa sổ bị vỡ đã được sửa xong chưa?",
+   "accepted": [
+    "Has the broken window been repaired yet?"
+   ],
+   "tokens": [
+    [
+     "Has",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "broken",
+     "adjective"
+    ],
+    [
+     "window",
+     "noun"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "fixed",
+     "verb"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Has the broken window been fixed",
+     "vi": "cửa sổ bị vỡ đã được sửa xong",
+     "role": "question"
+    },
+    {
+     "en": "yet",
+     "vi": "chưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fix",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Đặt has trước chủ ngữ trong câu hỏi bị động hiện tại hoàn thành và dùng yet để hỏi việc đã xong chưa."
+  },
+  {
+   "en": "Fresh vegetables can be stored in the fridge for days.",
+   "vi": "Rau tươi có thể được bảo quản trong tủ lạnh nhiều ngày.",
+   "accepted": [
+    "Fresh vegetables can be kept in the fridge for days.",
+    "Fresh vegetables can be stored in the refrigerator for days.",
+    "Fresh vegetables can be kept in the refrigerator for days."
+   ],
+   "tokens": [
+    [
+     "Fresh",
+     "adjective"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "stored",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "days",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Fresh vegetables",
+     "vi": "rau tươi",
+     "role": "subject"
+    },
+    {
+     "en": "can be stored",
+     "vi": "có thể được bảo quản",
+     "role": "verb"
+    },
+    {
+     "en": "in the fridge",
+     "vi": "trong tủ lạnh",
+     "role": "adverbial"
+    },
+    {
+     "en": "for days",
+     "vi": "trong nhiều ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "vegetable",
+     "vi": "rau củ",
+     "pos": "noun"
+    },
+    {
+     "en": "store",
+     "vi": "bảo quản",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can be + V3 diễn tả khả năng hoặc tính phù hợp của một đối tượng trong câu bị động."
+  },
+  {
+   "en": "The winners have already been chosen by the judges.",
+   "vi": "Những người chiến thắng đã được ban giám khảo chọn rồi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "winners",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "chosen",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "judges",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The winners",
+     "vi": "những người chiến thắng",
+     "role": "subject"
+    },
+    {
+     "en": "have already been chosen",
+     "vi": "đã được chọn rồi",
+     "role": "verb"
+    },
+    {
+     "en": "by the judges",
+     "vi": "bởi ban giám khảo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "winner",
+     "vi": "người chiến thắng",
+     "pos": "noun"
+    },
+    {
+     "en": "judge",
+     "vi": "giám khảo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành bị động dùng have been + V3 với chủ ngữ số nhiều; already nhấn mạnh việc đã hoàn tất."
+  }
+ ]
+}

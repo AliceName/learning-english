@@ -9,6 +9,7 @@ import Icon from "@/components/site-icon";
 import { SESSION_CHANGED } from "@/lib/session-events";
 import { grammarAnswered, grammarDraftKey, grammarHref, grammarLoginHref, grammarTime, parseGrammarDraft,
   submitGrammar, GrammarRequestError, type GrammarAnswer, type GrammarLesson, type GrammarResult } from "@/lib/grammar";
+import { tagLabel } from "@/lib/grammar-library";
 import styles from "./grammar.module.css";
 
 const questionLabels = {
@@ -185,7 +186,7 @@ export default function GrammarPractice({ lesson, userId }: { lesson: GrammarLes
             {lesson.difficultyLevel && <span className={styles.level}><Icon name="trend" />CEFR {lesson.difficultyLevel}</span>}
             <span className={styles.accuracy}>Độ chính xác: <strong>{result ? `${result.result.score}%` : "Chưa chấm"}</strong></span>
           </div>
-          {question.tag && <span className={styles.topicTag}><Icon name="bookmark" />{question.tag}</span>}
+          {question.tag && <span className={styles.topicTag}><Icon name="bookmark" />{tagLabel(question.tag)}</span>}
           <div className={styles.promptCard}><p>{instructions[question.type]}</p>
             <h2 id="grammar-question-heading" tabIndex={-1} ref={questionHeading} className={styles.prompt}>{question.prompt.split("[blank]").map((part, index) => <span key={index}>{index > 0 && <span className={styles.blank}>{blankValue || "…"}</span>}{part}</span>)}</h2>
           </div>

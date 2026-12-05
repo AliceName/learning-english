@@ -1,0 +1,1338 @@
+{
+ "point": "a1-present-simple",
+ "lesson": "third-person-s",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I check the bus times every morning.",
+   "vi": "Tôi xem giờ xe buýt mỗi sáng.",
+   "accepted": [
+    "I check the bus schedule every morning.",
+    "I check the bus timetable every morning.",
+    "Every morning, I check the bus times.",
+    "Every morning, I check the bus schedule.",
+    "Every morning, I check the bus timetable."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "times",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I check",
+     "vi": "tôi kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the bus times",
+     "vi": "giờ xe buýt",
+     "role": "object"
+    },
+    {
+     "en": "every morning",
+     "vi": "mỗi buổi sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với I, dùng động từ nguyên mẫu check, không thêm -s."
+  },
+  {
+   "en": "She watches cartoons after school.",
+   "vi": "Cô ấy xem phim hoạt hình sau giờ học.",
+   "accepted": [
+    "She watches animated shows after school."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "watches",
+     "verb"
+    ],
+    [
+     "cartoons",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She watches",
+     "vi": "cô ấy xem",
+     "role": "verb"
+    },
+    {
+     "en": "cartoons",
+     "vi": "phim hoạt hình",
+     "role": "object"
+    },
+    {
+     "en": "after school",
+     "vi": "sau giờ học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "watch",
+     "vi": "xem",
+     "pos": "verb"
+    },
+    {
+     "en": "cartoon",
+     "vi": "phim hoạt hình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với she, watch thêm -es thành watches."
+  },
+  {
+   "en": "My father fixes bicycles on weekends.",
+   "vi": "Bố tôi sửa xe đạp vào những ngày cuối tuần.",
+   "accepted": [
+    "My dad fixes bikes on weekends.",
+    "My father fixes bikes on weekends.",
+    "My dad fixes bicycles at weekends.",
+    "My father repairs bicycles on weekends.",
+    "My dad repairs bikes on weekends.",
+    "My father fixes bicycles at weekends."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "fixes",
+     "verb"
+    ],
+    [
+     "bicycles",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "weekends",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My father",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "fixes bicycles",
+     "vi": "sửa xe đạp",
+     "role": "verb"
+    },
+    {
+     "en": "on weekends",
+     "vi": "vào những ngày cuối tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "father",
+     "vi": "bố",
+     "pos": "noun"
+    },
+    {
+     "en": "fix",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Chủ ngữ my father là ngôi thứ ba số ít nên fix thêm -es."
+  },
+  {
+   "en": "We eat lunch together at work.",
+   "vi": "Chúng tôi ăn trưa cùng nhau tại nơi làm việc.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "eat",
+     "verb"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "together",
+     "adverb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "eat lunch",
+     "vi": "ăn trưa",
+     "role": "verb"
+    },
+    {
+     "en": "together",
+     "vi": "cùng nhau",
+     "role": "adverbial"
+    },
+    {
+     "en": "at work",
+     "vi": "tại nơi làm việc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lunch",
+     "vi": "bữa trưa",
+     "pos": "noun"
+    },
+    {
+     "en": "together",
+     "vi": "cùng nhau",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Với we, dùng động từ nguyên mẫu eat, không thêm -s."
+  },
+  {
+   "en": "He studies English before breakfast.",
+   "vi": "Anh ấy học tiếng Anh trước bữa sáng.",
+   "accepted": [
+    "He studies English before he has breakfast."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "studies",
+     "verb"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He studies",
+     "vi": "anh ấy học",
+     "role": "verb"
+    },
+    {
+     "en": "English",
+     "vi": "tiếng Anh",
+     "role": "object"
+    },
+    {
+     "en": "before breakfast",
+     "vi": "trước bữa sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "study",
+     "vi": "học",
+     "pos": "verb"
+    },
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Động từ study đổi y thành ies với he: studies."
+  },
+  {
+   "en": "They travel by train every summer.",
+   "vi": "Họ đi du lịch bằng tàu hỏa mỗi mùa hè.",
+   "accepted": [],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "travel",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "summer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They travel",
+     "vi": "họ đi du lịch",
+     "role": "verb"
+    },
+    {
+     "en": "by train",
+     "vi": "bằng tàu hỏa",
+     "role": "adverbial"
+    },
+    {
+     "en": "every summer",
+     "vi": "mỗi mùa hè",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "travel",
+     "vi": "đi du lịch",
+     "pos": "verb"
+    },
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với they, dùng travel ở dạng nguyên mẫu, không thêm -s."
+  },
+  {
+   "en": "The baby cries when she feels hungry.",
+   "vi": "Em bé khóc khi thấy đói.",
+   "accepted": [
+    "The baby cries when she is hungry.",
+    "The baby cries when she's hungry."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "baby",
+     "noun"
+    ],
+    [
+     "cries",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "feels",
+     "verb"
+    ],
+    [
+     "hungry",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The baby",
+     "vi": "em bé",
+     "role": "subject"
+    },
+    {
+     "en": "cries",
+     "vi": "khóc",
+     "role": "verb"
+    },
+    {
+     "en": "when she feels hungry",
+     "vi": "khi bé cảm thấy đói",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "baby",
+     "vi": "em bé",
+     "pos": "noun"
+    },
+    {
+     "en": "hungry",
+     "vi": "đói",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Baby là chủ ngữ số ít nên cry đổi y thành ies: cries."
+  },
+  {
+   "en": "You drink enough water during the day.",
+   "vi": "Bạn uống đủ nước trong suốt cả ngày.",
+   "accepted": [],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "drink",
+     "verb"
+    ],
+    [
+     "enough",
+     "adjective"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You drink",
+     "vi": "bạn uống",
+     "role": "verb"
+    },
+    {
+     "en": "enough water",
+     "vi": "đủ nước",
+     "role": "object"
+    },
+    {
+     "en": "during the day",
+     "vi": "trong suốt cả ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enough",
+     "vi": "đủ",
+     "pos": "adjective"
+    },
+    {
+     "en": "during",
+     "vi": "trong suốt",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Với you, động từ drink giữ nguyên dạng nguyên mẫu."
+  },
+  {
+   "en": "Her brother has a small garden behind the house.",
+   "vi": "Anh trai cô ấy có một khu vườn nhỏ phía sau nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "has",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "behind",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her brother",
+     "vi": "anh trai cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "has a small garden",
+     "vi": "có một khu vườn nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "behind the house",
+     "vi": "phía sau nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Have đổi thành has khi chủ ngữ là her brother."
+  },
+  {
+   "en": "Our teachers give us homework every Friday.",
+   "vi": "Các thầy cô giao bài tập về nhà cho chúng tôi vào mỗi thứ Sáu.",
+   "accepted": [
+    "Our teachers give us homework on Fridays."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teachers",
+     "noun"
+    ],
+    [
+     "give",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "homework",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "Friday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teachers",
+     "vi": "các giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "give us homework",
+     "vi": "giao bài tập về nhà cho chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "every Friday",
+     "vi": "mỗi thứ Sáu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teacher",
+     "vi": "giáo viên",
+     "pos": "noun"
+    },
+    {
+     "en": "homework",
+     "vi": "bài tập về nhà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Our teachers là chủ ngữ số nhiều nên dùng give, không thêm -s."
+  },
+  {
+   "en": "It rains a lot in this area.",
+   "vi": "Trời mưa nhiều ở khu vực này.",
+   "accepted": [
+    "It rains a lot around here."
+   ],
+   "tokens": [
+    [
+     "It",
+     "pronoun"
+    ],
+    [
+     "rains",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "area",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It rains",
+     "vi": "trời mưa",
+     "role": "verb"
+    },
+    {
+     "en": "a lot",
+     "vi": "nhiều",
+     "role": "adverbial"
+    },
+    {
+     "en": "in this area",
+     "vi": "ở khu vực này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rain",
+     "vi": "mưa",
+     "pos": "verb"
+    },
+    {
+     "en": "area",
+     "vi": "khu vực",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với it, rain thêm -s thành rains."
+  },
+  {
+   "en": "My mother goes shopping on Tuesday afternoons.",
+   "vi": "Mẹ tôi đi mua sắm vào các buổi chiều thứ Ba.",
+   "accepted": [
+    "My mom goes shopping on Tuesday afternoons.",
+    "My mum goes shopping on Tuesday afternoons.",
+    "My mother goes shopping every Tuesday afternoon."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "mother",
+     "noun"
+    ],
+    [
+     "goes",
+     "verb"
+    ],
+    [
+     "shopping",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Tuesday",
+     "noun"
+    ],
+    [
+     "afternoons",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My mother",
+     "vi": "mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "goes shopping",
+     "vi": "đi mua sắm",
+     "role": "verb"
+    },
+    {
+     "en": "on Tuesday afternoons",
+     "vi": "vào các buổi chiều thứ Ba",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mother",
+     "vi": "mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "shopping",
+     "vi": "việc mua sắm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với chủ ngữ my mother, go thêm -es thành goes."
+  },
+  {
+   "en": "I usually carry an umbrella in winter.",
+   "vi": "Tôi thường mang theo ô vào mùa đông.",
+   "accepted": [
+    "I usually carry an umbrella in the winter.",
+    "I usually take an umbrella in winter.",
+    "I usually take an umbrella in the winter."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "carry",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "umbrella",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "winter",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I usually carry",
+     "vi": "tôi thường mang theo",
+     "role": "verb"
+    },
+    {
+     "en": "an umbrella",
+     "vi": "một chiếc ô",
+     "role": "object"
+    },
+    {
+     "en": "in winter",
+     "vi": "vào mùa đông",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "carry",
+     "vi": "mang theo",
+     "pos": "verb"
+    },
+    {
+     "en": "umbrella",
+     "vi": "ô",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với I, carry giữ nguyên dạng nguyên mẫu, không thêm -s."
+  },
+  {
+   "en": "Anna teaches music at a local school.",
+   "vi": "Anna dạy nhạc tại một trường ở địa phương.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "teaches",
+     "verb"
+    ],
+    [
+     "music",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna teaches",
+     "vi": "Anna dạy",
+     "role": "verb"
+    },
+    {
+     "en": "music",
+     "vi": "âm nhạc",
+     "role": "object"
+    },
+    {
+     "en": "at a local school",
+     "vi": "tại một trường học ở địa phương",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teach",
+     "vi": "dạy",
+     "pos": "verb"
+    },
+    {
+     "en": "local",
+     "vi": "địa phương",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Với Anna, teach thêm -es thành teaches."
+  },
+  {
+   "en": "We share a computer at home.",
+   "vi": "Chúng tôi dùng chung một chiếc máy tính ở nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "share",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "home",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We share",
+     "vi": "chúng tôi dùng chung",
+     "role": "verb"
+    },
+    {
+     "en": "a computer",
+     "vi": "một chiếc máy tính",
+     "role": "object"
+    },
+    {
+     "en": "at home",
+     "vi": "ở nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "share",
+     "vi": "dùng chung",
+     "pos": "verb"
+    },
+    {
+     "en": "computer",
+     "vi": "máy tính",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với we, dùng share ở dạng nguyên mẫu, không thêm -s."
+  },
+  {
+   "en": "The train leaves the station at noon.",
+   "vi": "Chuyến tàu rời ga lúc giữa trưa.",
+   "accepted": [
+    "The train leaves the station at midday."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "leaves",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "noon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The train",
+     "vi": "chuyến tàu",
+     "role": "subject"
+    },
+    {
+     "en": "leaves the station",
+     "vi": "rời nhà ga",
+     "role": "verb"
+    },
+    {
+     "en": "at noon",
+     "vi": "lúc giữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "leave",
+     "vi": "rời khỏi",
+     "pos": "verb"
+    },
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    }
+   ],
+   "note": "The train là chủ ngữ số ít nên leave đổi thành leaves."
+  },
+  {
+   "en": "They play badminton in the park after work.",
+   "vi": "Họ chơi cầu lông trong công viên sau giờ làm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "badminton",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "park",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They play",
+     "vi": "họ chơi",
+     "role": "verb"
+    },
+    {
+     "en": "badminton",
+     "vi": "cầu lông",
+     "role": "object"
+    },
+    {
+     "en": "in the park",
+     "vi": "trong công viên",
+     "role": "adverbial"
+    },
+    {
+     "en": "after work",
+     "vi": "sau giờ làm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "badminton",
+     "vi": "cầu lông",
+     "pos": "noun"
+    },
+    {
+     "en": "park",
+     "vi": "công viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với they, play giữ nguyên dạng nguyên mẫu, không thêm -s."
+  },
+  {
+   "en": "His sister washes her hands before meals.",
+   "vi": "Chị hoặc em gái của anh ấy rửa tay trước các bữa ăn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "His",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "washes",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "hands",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "meals",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "His sister",
+     "vi": "chị hoặc em gái của anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "washes her hands",
+     "vi": "rửa tay",
+     "role": "verb"
+    },
+    {
+     "en": "before meals",
+     "vi": "trước các bữa ăn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sister",
+     "vi": "chị/em gái",
+     "pos": "noun"
+    },
+    {
+     "en": "wash",
+     "vi": "rửa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Với his sister, wash thêm -es thành washes."
+  },
+  {
+   "en": "You need a warm jacket in the mountains.",
+   "vi": "Bạn cần một chiếc áo khoác ấm khi ở vùng núi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "warm",
+     "adjective"
+    ],
+    [
+     "jacket",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mountains",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You need",
+     "vi": "bạn cần",
+     "role": "verb"
+    },
+    {
+     "en": "a warm jacket",
+     "vi": "một chiếc áo khoác ấm",
+     "role": "object"
+    },
+    {
+     "en": "in the mountains",
+     "vi": "ở vùng núi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "jacket",
+     "vi": "áo khoác",
+     "pos": "noun"
+    },
+    {
+     "en": "mountain",
+     "vi": "núi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với you, need giữ nguyên dạng nguyên mẫu, không thêm -s."
+  },
+  {
+   "en": "Tom brushes his teeth twice every day.",
+   "vi": "Tom đánh răng hai lần mỗi ngày.",
+   "accepted": [
+    "Tom brushes his teeth twice a day."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "brushes",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "teeth",
+     "noun"
+    ],
+    [
+     "twice",
+     "adverb"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "day",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "brushes his teeth",
+     "vi": "đánh răng",
+     "role": "verb"
+    },
+    {
+     "en": "twice every day",
+     "vi": "hai lần mỗi ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brush teeth",
+     "vi": "đánh răng",
+     "pos": "verb"
+    },
+    {
+     "en": "twice",
+     "vi": "hai lần",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Với Tom, brush thêm -es thành brushes."
+  }
+ ]
+}

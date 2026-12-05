@@ -214,6 +214,7 @@ test("saved feedback renders evidence as text without auto-requesting or changin
     "./writing-upgrades": { default: () => null },
     "./writing-task-vocabulary": { default: () => null },
     "@/lib/writing-vocabulary": loadTs("lib/writing-vocabulary.ts"),
+    "@/lib/grammar-library": loadTs("lib/grammar-library.ts"),
     "react-dom": require("react-dom"),
     "./writing-task-library": { default: () => null, taskLevels: { Beginner: "A1–A2", Intermediate: "B1–B2", Advanced: "C1–C2" } },
     "./writing-comparison": comparison,
