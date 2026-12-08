@@ -23,7 +23,7 @@ function load(file, imports, fetch) {
   vm.runInNewContext(compiled, { exports, require(name) {
     assert.ok(Object.hasOwn(imports, name), `Unexpected module: ${name}`);
     return imports[name];
-  }, fetch, Request, Response, Headers, URL, Buffer, AbortSignal, Date,
+  }, fetch, Request, Response, Headers, URL, Buffer, TextDecoder, AbortSignal, Date,
   process: { env: { NODE_ENV: "production" } } }, { filename: file });
   return exports;
 }
@@ -49,6 +49,27 @@ function setup(reply) {
 
 const issued = () => ({ accessToken: token(now() + 1800), refreshToken: replacement,
   expiresIn: 1800, expiresAt: new Date(Date.now() + 1800000).toISOString(), user: { userId: 42 } });
+
+test("login and registration reject oversized requests before contacting the API", async () => {
+  let calls = 0;
+  const fetch = async () => { calls++; return Response.json({ title: "Fixture" }, { status: 401 }); };
+  const imports = {
+    "next/server": { NextResponse },
+    "@/lib/server-auth": { backendUrl: path => new URL(path, "http://backend.test"), isSameOrigin: () => true },
+    "@/lib/server-session": { REFRESH_COOKIE: "refresh", isRefreshToken: () => false },
+    "@/lib/backend-request": { backendRequestSignal: signal => signal },
+    "@/lib/read-json-body": load("src/lib/read-json-body.ts", {}, fetch),
+  };
+  for (const route of ["login", "register"]) {
+    const { POST } = load(`src/app/api/auth/${route}/route.ts`, imports, fetch);
+    const response = await POST(new NextRequest(`http://frontend.test/api/auth/${route}`, {
+      method: "POST", body: JSON.stringify({ email: "user@example.test", password: "x".repeat(16 * 1024) }),
+    }));
+    assert.equal(response.status, 413, route);
+    assert.equal(response.headers.get("cache-control"), "no-store", route);
+  }
+  assert.equal(calls, 0);
+});
 
 test("Writing Studio and its API renew an expired access token", async () => {
   const session = issued();
