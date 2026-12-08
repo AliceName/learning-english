@@ -296,6 +296,7 @@ builder.Services.AddHttpClient("MinhqndDictionary", client =>
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddHttpClient("DefinitionAudio", client => client.Timeout = Timeout.InfiniteTimeSpan)
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddSingleton<OfflineBilingualDictionary>();
 builder.Services.AddSingleton<BilingualVocabularyService>();
 builder.Services.AddSingleton<IBilingualVocabularyService>(services => services.GetRequiredService<BilingualVocabularyService>());
 builder.Services.AddSingleton<DefinitionAudioService>();
@@ -434,7 +435,12 @@ if (builder.Configuration.GetValue<bool>("bootstrap-admin"))
     return;
 }
 
-app.UseExceptionHandler();
+app.UseExceptionHandler(new ExceptionHandlerOptions
+{
+    StatusCodeSelector = error => error is BadHttpRequestException requestError
+        ? requestError.StatusCode
+        : StatusCodes.Status500InternalServerError
+});
 
 if (app.Environment.IsDevelopment())
 {

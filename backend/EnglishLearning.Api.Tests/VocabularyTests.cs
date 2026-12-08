@@ -352,7 +352,14 @@ public sealed partial class RegistrationSqlServerTests
         response = await http.GetAsync("/api/v1/vocabulary?word=another");
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal("7", response.Headers.GetValues("Retry-After").Single());
-        for (var i = 0; i < 5; i++) response = await http.GetAsync("/api/v1/vocabulary?word=hello");
+        // Five earlier authenticated requests used permits. The 401 never
+        // reaches the limiter. Request ten is allowed and eleven is limited.
+        for (var i = 0; i < 5; i++)
+        {
+            using var allowed = await http.GetAsync("/api/v1/vocabulary?word=hello");
+            Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        }
+        response = await http.GetAsync("/api/v1/vocabulary?word=hello");
         Assert.Equal(HttpStatusCode.TooManyRequests, response.StatusCode);
         Assert.True(response.Headers.Contains("Retry-After"));
     }

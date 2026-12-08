@@ -62,6 +62,8 @@ public sealed class WikimediaAudioResolver(IHttpClientFactory factory, IOptions<
         deadline.CancelAfter(TimeSpan.FromSeconds(Math.Min(5, options.Value.SourceTimeoutSeconds)));
         using var client = factory.CreateClient("DictionaryAudio");
         using var response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, deadline.Token);
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+            throw new VocabularyException(503, "audio_source_busy", "Nguồn âm thanh đang bận. Vui lòng thử lại sau.", DictionaryRetryAfter.Seconds(response));
         if (!response.IsSuccessStatusCode) throw Unavailable();
         var bytes = await DictionaryAudioDownload.ReadLimitedAsync(response.Content, 256 * 1024, deadline.Token);
         using var json = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });

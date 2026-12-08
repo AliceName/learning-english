@@ -96,7 +96,7 @@ public sealed partial class RegistrationSqlServerTests
     }
 
     [SqlServerFact]
-    public async Task Unknown_wrong_password_and_disabled_users_have_the_same_login_failure()
+    public async Task Locked_account_is_only_disclosed_after_the_correct_password()
     {
         var email = await RegisterLoginUser();
         async Task<string> Failure(string address, string password)
@@ -114,7 +114,12 @@ public sealed partial class RegistrationSqlServerTests
         var user = await context.Users.SingleAsync(item => item.Email == email);
         user.IsActive = false;
         await context.SaveChangesAsync();
-        Assert.Equal(wrong, await Failure(email, "Learning@2026"));
+        Assert.Equal(wrong, await Failure(email, "WrongPassword123"));
+        var locked = await client.PostAsJsonAsync("/api/v1/auth/login", new { email, password = "Learning@2026" });
+        Assert.Equal(HttpStatusCode.Forbidden, locked.StatusCode);
+        using var error = JsonDocument.Parse(await locked.Content.ReadAsStringAsync());
+        Assert.Equal("Tài khoản đã bị khóa.", error.RootElement.GetProperty("title").GetString());
+        Assert.False(error.RootElement.TryGetProperty("accessToken", out _));
     }
 
     [SqlServerFact]

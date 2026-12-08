@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { DictionaryDefinition, VocabularyResponse } from "@/lib/vocabulary";
 import { audioBlob } from "./dictionary-audio";
+import DictionaryBrowserSpeech from "./dictionary-browser-speech";
 import styles from "./dictionary.module.css";
 
 export function useDefinitionAudio(result: VocabularyResponse, onUnauthorized: () => void) {
@@ -93,7 +94,10 @@ export function useDefinitionAudio(result: VocabularyResponse, onUnauthorized: (
 }
 
 export function DefinitionAudioButton({ definition, player }: { definition: DictionaryDefinition; player: ReturnType<typeof useDefinitionAudio> }) {
-  if (!definition.definitionId || !definition.definitionAudio?.canPrepare) return null;
+  const browserAudio = definition.definitionLanguage === "vi" && definition.definition.length <= 500
+    ? <DictionaryBrowserSpeech text={definition.definition} language="vi-VN" label="Nghe nghĩa bằng giọng trình duyệt" />
+    : null;
+  if (!definition.definitionId || !definition.definitionAudio?.canPrepare) return browserAudio;
   const selected = player.state.id === definition.definitionId;
   const loading = selected && player.state.status === "loading";
   const playing = selected && player.state.status === "playing";
@@ -101,6 +105,6 @@ export function DefinitionAudioButton({ definition, player }: { definition: Dict
     <button type="button" disabled={loading} aria-pressed={playing} aria-label={`${playing ? "Dừng" : "Nghe"} nghĩa ${definition.definition}`}
       onClick={() => void player.play(definition)}>{loading ? "Đang tạo giọng đọc…" : playing ? "■ Dừng" : "▶ Nghe nghĩa"}</button>
     <small>Giọng tổng hợp tiếng Việt</small>
-    {selected && player.state.status === "error" && <p role="status">{player.state.message}</p>}
+    {selected && player.state.status === "error" && <><p role="status">{player.state.message}</p>{browserAudio}</>}
   </div>;
 }

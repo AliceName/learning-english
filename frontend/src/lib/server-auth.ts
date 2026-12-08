@@ -27,7 +27,20 @@ export type PublicUser = {
 
 export function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  return !origin || origin === new URL(request.url).origin;
+  if (origin === null) return true;
+
+  const url = new URL(request.url);
+  const port = url.port ? `:${url.port}` : "";
+  // Next.js can normalize 127.0.0.1 to localhost in development. Compare against
+  // the browser's actual Host only for the two supported loopback hosts.
+  if (process.env.NODE_ENV === "development" && url.protocol === "http:" &&
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {
+    const host = request.headers.get("host")?.toLowerCase();
+    if (host === `localhost${port}` || host === `127.0.0.1${port}`) {
+      return origin === `http://${host}`;
+    }
+  }
+  return origin === url.origin;
 }
 
 export function backendUrl(path: string) {

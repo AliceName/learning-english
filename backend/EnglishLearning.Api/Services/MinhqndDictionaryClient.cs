@@ -8,10 +8,12 @@ using MongoDB.Bson;
 namespace EnglishLearning.Api.Services;
 
 public sealed class MinhqndDictionaryClient(IHttpClientFactory factory, IOptions<MinhqndDictionarySettings> configured,
-    string direction) : IDictionaryApiClient
+    string direction, OfflineBilingualDictionary? offline = null) : IDictionaryApiClient
 {
     public async Task<VocabularyPayload> LookupAsync(string normalizedWord, CancellationToken cancellationToken)
     {
+        if (offline is not null && await offline.FindAsync(normalizedWord, direction, cancellationToken) is { } cached)
+            return cached;
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         deadline.CancelAfter(TimeSpan.FromSeconds(configured.Value.TimeoutSeconds));
         try
@@ -20,7 +22,10 @@ public sealed class MinhqndDictionaryClient(IHttpClientFactory factory, IOptions
             var query = $"api/v1/lookup?word={Uri.EscapeDataString(normalizedWord)}&lang={VocabularyWord.Language(direction)}&def_lang={VocabularyWord.DefinitionLanguage(direction)}";
             using var response = await client.GetAsync(query, HttpCompletionOption.ResponseHeadersRead, deadline.Token);
             if (response.StatusCode == HttpStatusCode.NotFound) throw new VocabularyException(404, "word_not_found", "Chưa tìm thấy từ này.");
-            if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new VocabularyException(503, "dictionary_busy", "Nguồn từ điển đang bận. Hãy thử lại sau.", 10);
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                throw new VocabularyException(503, "dictionary_busy", "Nguồn từ điển đang bận. Hãy thử lại sau.", DictionaryRetryAfter.Seconds(response));
+            if (response.StatusCode == HttpStatusCode.PaymentRequired)
+                throw new VocabularyException(503, "dictionary_source_unavailable", "Nguồn từ điển song ngữ đang tạm ngưng. Bạn có thể tra từ tiếng Anh ở mục Anh – Anh.");
             if (!response.IsSuccessStatusCode) throw new VocabularyException(503, "dictionary_busy", "Nguồn từ điển tạm thời chưa sẵn sàng.");
             if (response.Content.Headers.ContentType?.MediaType != "application/json") throw Invalid();
             byte[] bytes;
@@ -36,7 +41,7 @@ public sealed class MinhqndDictionaryClient(IHttpClientFactory factory, IOptions
         { throw Invalid(); }
     }
 
-    public static VocabularyPayload Map(ReadOnlyMemory<byte> bytes, string direction)
+    public static VocabularyPayload Map(ReadOnlyMemory<byte> bytes, string direction, bool fromOfflineSnapshot = false)
     {
         using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 64 });
         var root = document.RootElement;
@@ -81,7 +86,7 @@ public sealed class MinhqndDictionaryClient(IHttpClientFactory factory, IOptions
                 foreach (var translation in sourceTranslations.EnumerateArray())
                     if (Text(translation, "lang_code") == VocabularyWord.DefinitionLanguage(direction))
                         translations.Add(BsonDocument.Parse(translation.GetRawText()));
-            entries.Add(new BsonDocument
+            var entry = new BsonDocument
             {
                 { "word", Text(root, "word") is { Length: > 0 } word ? word : throw Invalid() },
                 { "phonetic", phonetics.Count > 0 ? phonetics[0]["text"] : BsonNull.Value },
@@ -94,7 +99,13 @@ public sealed class MinhqndDictionaryClient(IHttpClientFactory factory, IOptions
                             ? MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonArray>(relations.GetRawText()) : new BsonArray() }
                     }
                 }
-            });
+            };
+            if (fromOfflineSnapshot)
+            {
+                entry["license"] = new BsonDocument { { "name", "CC BY-SA 4.0" }, { "url", "https://creativecommons.org/licenses/by-sa/4.0/" } };
+                entry["sourceUrls"].AsBsonArray.Add("https://github.com/minhqnd/dictionary/releases/tag/v2.0.0");
+            }
+            entries.Add(entry);
         }
         if (entries.Count == 0) throw new VocabularyException(404, "definition_language_unavailable", "Mục từ chưa có nghĩa ở hướng tra đã chọn.");
         return VocabularyPayload.FromBson(entries);

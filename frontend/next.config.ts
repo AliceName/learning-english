@@ -4,6 +4,15 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   /* config options here */
   allowedDevOrigins: ["127.0.0.1"],
+  async headers() {
+    return [{
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      ],
+    }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
