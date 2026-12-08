@@ -1,0 +1,1249 @@
+{
+ "point": "a1-be",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I am the last person in line.",
+   "vi": "Tôi là người cuối cùng trong hàng.",
+   "accepted": [
+    "I'm the last person in line.",
+    "I am the last person in the queue.",
+    "I'm the last person in the queue.",
+    "I am the last person in the line.",
+    "I'm the last person in the line."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "person",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "line",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "the last person in line",
+     "vi": "người cuối cùng trong hàng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "last",
+     "vi": "cuối cùng",
+     "pos": "adjective"
+    },
+    {
+     "en": "in line",
+     "vi": "trong hàng đang xếp",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Chủ ngữ I đi với am; cụm danh từ phía sau cho biết người nói là ai."
+  },
+  {
+   "en": "Where is the nearest bank?",
+   "vi": "Ngân hàng gần nhất ở đâu?",
+   "accepted": [
+    "Where's the nearest bank?",
+    "Where is the closest bank?",
+    "Where's the closest bank?"
+   ],
+   "tokens": [
+    [
+     "Where",
+     "adverb"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "nearest",
+     "adjective"
+    ],
+    [
+     "bank",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Where",
+     "vi": "ở đâu",
+     "role": "question"
+    },
+    {
+     "en": "is",
+     "vi": "ở",
+     "role": "verb"
+    },
+    {
+     "en": "the nearest bank",
+     "vi": "ngân hàng gần nhất",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "near",
+     "vi": "gần",
+     "pos": "adjective"
+    },
+    {
+     "en": "bank",
+     "vi": "ngân hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hỏi vị trí bằng Where + is + chủ ngữ số ít."
+  },
+  {
+   "en": "I am not afraid of dogs.",
+   "vi": "Tôi không sợ chó.",
+   "accepted": [
+    "I'm not afraid of dogs.",
+    "I am not scared of dogs.",
+    "I'm not scared of dogs."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "afraid",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "dogs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am not",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "afraid of dogs",
+     "vi": "sợ chó",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "afraid",
+     "vi": "sợ hãi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Phủ định với I dùng am not hoặc I'm not, theo sau là tính từ."
+  },
+  {
+   "en": "The bathroom is upstairs.",
+   "vi": "Phòng tắm ở tầng trên.",
+   "accepted": [
+    "The bathroom's upstairs."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "bathroom",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "upstairs",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The bathroom",
+     "vi": "phòng tắm",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "ở",
+     "role": "verb"
+    },
+    {
+     "en": "upstairs",
+     "vi": "tầng trên",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "bathroom",
+     "vi": "phòng tắm",
+     "pos": "noun"
+    },
+    {
+     "en": "upstairs",
+     "vi": "ở tầng trên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Danh từ số ít the bathroom đi với is để diễn tả vị trí."
+  },
+  {
+   "en": "How old is your son?",
+   "vi": "Con trai của bạn bao nhiêu tuổi?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "son",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How old",
+     "vi": "bao nhiêu tuổi",
+     "role": "question"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "your son",
+     "vi": "con trai của bạn",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "son",
+     "vi": "con trai",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hỏi tuổi bằng How old + to be + chủ ngữ; your son là số ít nên dùng is."
+  },
+  {
+   "en": "This seat is not free.",
+   "vi": "Chỗ ngồi này không trống.",
+   "accepted": [
+    "This seat isn't free.",
+    "This seat's not free.",
+    "This seat is not available.",
+    "This seat isn't available.",
+    "This seat's not available."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "seat",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "free",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This seat",
+     "vi": "chỗ ngồi này",
+     "role": "subject"
+    },
+    {
+     "en": "is not",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "free",
+     "vi": "còn trống",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "seat",
+     "vi": "chỗ ngồi",
+     "pos": "noun"
+    },
+    {
+     "en": "free",
+     "vi": "còn trống",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Phủ định với chủ ngữ số ít this seat dùng is not hoặc isn't."
+  },
+  {
+   "en": "Are these towels for the guests?",
+   "vi": "Những chiếc khăn này dành cho khách phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "towels",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are",
+     "vi": "có phải",
+     "role": "verb"
+    },
+    {
+     "en": "these towels",
+     "vi": "những chiếc khăn này",
+     "role": "subject"
+    },
+    {
+     "en": "for the guests",
+     "vi": "dành cho khách",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "towel",
+     "vi": "khăn lau",
+     "pos": "noun"
+    },
+    {
+     "en": "guest",
+     "vi": "khách",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đưa are lên trước chủ ngữ số nhiều these towels để tạo câu hỏi Có/Không."
+  },
+  {
+   "en": "We are on the same team.",
+   "vi": "Chúng tôi ở cùng một đội.",
+   "accepted": [
+    "We're on the same team.",
+    "We are in the same team.",
+    "We're in the same team."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "same",
+     "adjective"
+    ],
+    [
+     "team",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "ở",
+     "role": "verb"
+    },
+    {
+     "en": "on the same team",
+     "vi": "cùng một đội",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "same",
+     "vi": "cùng một",
+     "pos": "adjective"
+    },
+    {
+     "en": "team",
+     "vi": "đội",
+     "pos": "noun"
+    }
+   ],
+   "note": "Chủ ngữ we đi với are trong câu khẳng định; dạng rút gọn là we're."
+  },
+  {
+   "en": "My keys are not in my coat pocket.",
+   "vi": "Chìa khóa của tôi không nằm trong túi áo khoác của tôi.",
+   "accepted": [
+    "My keys aren't in my coat pocket.",
+    "My keys are not in the pocket of my coat.",
+    "My keys aren't in the pocket of my coat.",
+    "My keys are not in my jacket pocket.",
+    "My keys aren't in my jacket pocket."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "coat",
+     "noun"
+    ],
+    [
+     "pocket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My keys",
+     "vi": "chìa khóa của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are not",
+     "vi": "không nằm",
+     "role": "verb"
+    },
+    {
+     "en": "in my coat pocket",
+     "vi": "trong túi áo khoác của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "coat",
+     "vi": "áo khoác",
+     "pos": "noun"
+    },
+    {
+     "en": "pocket",
+     "vi": "túi áo hoặc túi quần",
+     "pos": "noun"
+    }
+   ],
+   "note": "My keys là chủ ngữ số nhiều nên dạng phủ định là are not hoặc aren't."
+  },
+  {
+   "en": "Why are your eyes red?",
+   "vi": "Tại sao mắt bạn lại đỏ?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "eyes",
+     "noun"
+    ],
+    [
+     "red",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "are",
+     "vi": "lại",
+     "role": "verb"
+    },
+    {
+     "en": "your eyes",
+     "vi": "mắt của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "red",
+     "vi": "đỏ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "eye",
+     "vi": "mắt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hỏi lý do bằng Why + are + chủ ngữ số nhiều + tính từ."
+  },
+  {
+   "en": "The woman in this photo is my aunt.",
+   "vi": "Người phụ nữ trong bức ảnh này là dì của tôi.",
+   "accepted": [
+    "The woman in this picture is my aunt.",
+    "The woman in this photograph is my aunt.",
+    "The woman in this photo's my aunt.",
+    "The woman in this picture's my aunt."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "woman",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "photo",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The woman in this photo",
+     "vi": "người phụ nữ trong bức ảnh này",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "my aunt",
+     "vi": "dì của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "photo",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "aunt",
+     "vi": "cô, dì hoặc bác gái",
+     "pos": "noun"
+    }
+   ],
+   "note": "Chủ ngữ có danh từ chính woman ở số ít nên dùng is."
+  },
+  {
+   "en": "Am I in the right room?",
+   "vi": "Tôi có ở đúng phòng không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Am",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "right",
+     "adjective"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Am",
+     "vi": "có phải",
+     "role": "verb"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "in the right room",
+     "vi": "ở đúng phòng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "right",
+     "vi": "đúng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Câu hỏi Có/Không với chủ ngữ I bắt đầu bằng Am I."
+  },
+  {
+   "en": "It is not safe here at night.",
+   "vi": "Ở đây không an toàn vào ban đêm.",
+   "accepted": [
+    "It isn't safe here at night.",
+    "It's not safe here at night.",
+    "It is not safe here during the night.",
+    "It isn't safe here during the night.",
+    "It's not safe here during the night."
+   ],
+   "tokens": [
+    [
+     "It",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "safe",
+     "adjective"
+    ],
+    [
+     "here",
+     "adverb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It",
+     "vi": "chủ ngữ giả khi nhận xét về nơi chốn",
+     "role": "subject"
+    },
+    {
+     "en": "is not safe",
+     "vi": "không an toàn",
+     "role": "verb"
+    },
+    {
+     "en": "here",
+     "vi": "ở đây",
+     "role": "adverbial"
+    },
+    {
+     "en": "at night",
+     "vi": "vào ban đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "safe",
+     "vi": "an toàn",
+     "pos": "adjective"
+    },
+    {
+     "en": "night",
+     "vi": "ban đêm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng chủ ngữ it với is not và tính từ safe để phủ định tình trạng an toàn."
+  },
+  {
+   "en": "What color is your bike?",
+   "vi": "Xe đạp của bạn có màu gì?",
+   "accepted": [
+    "What colour is your bike?",
+    "What color is your bicycle?",
+    "What colour is your bicycle?",
+    "What color's your bike?",
+    "What colour's your bike?",
+    "What color's your bicycle?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "determiner"
+    ],
+    [
+     "color",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "bike",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What color",
+     "vi": "màu gì",
+     "role": "question"
+    },
+    {
+     "en": "is",
+     "vi": "có màu",
+     "role": "verb"
+    },
+    {
+     "en": "your bike",
+     "vi": "xe đạp của bạn",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "color",
+     "vi": "màu sắc",
+     "pos": "noun"
+    },
+    {
+     "en": "bike",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hỏi màu sắc bằng What color + is + chủ ngữ số ít."
+  },
+  {
+   "en": "Your hands are wet.",
+   "vi": "Hai tay bạn đều ướt.",
+   "accepted": [
+    "Both your hands are wet.",
+    "Both of your hands are wet."
+   ],
+   "tokens": [
+    [
+     "Your",
+     "determiner"
+    ],
+    [
+     "hands",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "wet",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Your hands",
+     "vi": "hai bàn tay của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "đang",
+     "role": "verb"
+    },
+    {
+     "en": "wet",
+     "vi": "ướt",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "wet",
+     "vi": "ướt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Danh từ số nhiều hands đi với are; tính từ wet mô tả trạng thái hiện tại."
+  },
+  {
+   "en": "Is this your first visit?",
+   "vi": "Đây có phải là chuyến thăm đầu tiên của bạn không?",
+   "accepted": [
+    "Is this your first trip here?",
+    "Is this your first visit here?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "this",
+     "pronoun"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "first",
+     "adjective"
+    ],
+    [
+     "visit",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is",
+     "vi": "có phải là",
+     "role": "verb"
+    },
+    {
+     "en": "this",
+     "vi": "đây",
+     "role": "subject"
+    },
+    {
+     "en": "your first visit",
+     "vi": "chuyến thăm đầu tiên của bạn",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "first",
+     "vi": "đầu tiên",
+     "pos": "adjective"
+    },
+    {
+     "en": "visit",
+     "vi": "chuyến thăm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đảo is lên trước đại từ this để tạo câu hỏi Có/Không."
+  },
+  {
+   "en": "You are not alone.",
+   "vi": "Bạn không ở một mình.",
+   "accepted": [
+    "You're not alone.",
+    "You aren't alone.",
+    "You are not on your own.",
+    "You're not on your own.",
+    "You aren't on your own."
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "alone",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "are not",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "alone",
+     "vi": "đơn độc",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "alone",
+     "vi": "một mình, đơn độc",
+     "pos": "adjective"
+    }
+   ],
+   "note": "You luôn đi với are; có thể phủ định bằng are not, aren't hoặc you're not."
+  },
+  {
+   "en": "Who is that man by the door?",
+   "vi": "Người đàn ông kia ở cạnh cửa ra vào là ai?",
+   "accepted": [
+    "Who's that man by the door?",
+    "Who is that man next to the door?",
+    "Who's that man next to the door?",
+    "Who is that man beside the door?",
+    "Who's that man beside the door?"
+   ],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "man",
+     "noun"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who",
+     "vi": "ai",
+     "role": "question"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "that man by the door",
+     "vi": "người đàn ông kia ở cạnh cửa",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "man",
+     "vi": "người đàn ông",
+     "pos": "noun"
+    },
+    {
+     "en": "by",
+     "vi": "ở cạnh",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Hỏi danh tính bằng Who + is + chủ ngữ số ít; Who is có thể viết thành Who's."
+  },
+  {
+   "en": "The tickets are in my bag.",
+   "vi": "Những chiếc vé nằm trong túi của tôi.",
+   "accepted": [
+    "The tickets are inside my bag."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "tickets",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "bag",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The tickets",
+     "vi": "những chiếc vé",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "nằm",
+     "role": "verb"
+    },
+    {
+     "en": "in my bag",
+     "vi": "trong túi của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "ticket",
+     "vi": "vé",
+     "pos": "noun"
+    },
+    {
+     "en": "bag",
+     "vi": "túi xách",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng are với danh từ số nhiều tickets để diễn tả vị trí của đồ vật."
+  },
+  {
+   "en": "How much are these apples?",
+   "vi": "Những quả táo này giá bao nhiêu?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "adverb"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "apples",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much",
+     "vi": "giá bao nhiêu",
+     "role": "question"
+    },
+    {
+     "en": "are",
+     "vi": "có giá",
+     "role": "verb"
+    },
+    {
+     "en": "these apples",
+     "vi": "những quả táo này",
+     "role": "subject"
+    }
+   ],
+   "words": [
+    {
+     "en": "how much",
+     "vi": "bao nhiêu tiền",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Hỏi giá bằng How much + to be + chủ ngữ; these apples ở số nhiều nên dùng are."
+  }
+ ]
+}

@@ -86,7 +86,7 @@ User Secrets nằm ngoài repository, dùng cho cấu hình local. Không lưu m
 
 ## 4. Tạo database và áp dụng schema SQL
 
-Chạy **5 script theo thứ tự**, chỉ chuyển sang lệnh tiếp theo khi lệnh trước thành công. Nếu mở terminal mới, khai báo lại `$sqlServerInstance` với instance ở bước 3.
+Chạy **7 script theo thứ tự**, chỉ chuyển sang lệnh tiếp theo khi lệnh trước thành công. Nếu mở terminal mới, khai báo lại `$sqlServerInstance` với instance ở bước 3.
 
 ```powershell
 $sqlServerInstance = '.\SQLEXPRESS'
@@ -96,6 +96,8 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/003_add_grammar_lesson_type.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/007_add_dictation.sql
 ```
 
 | Script | Mục đích |
@@ -105,8 +107,10 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `003_add_grammar_lesson_type.sql` | Cho phép bài học Grammar |
 | `004_add_translation_practice.sql` | Tạo kho câu, kho đáp án và lịch sử phát đề cho Luyện phiên dịch |
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
+| `006_add_learning_activity.sql` | Lưu hoạt động học tập theo tài khoản |
+| `007_add_dictation.sql` | Lưu tiến độ Chép chính tả, Gõ câu theo ngữ pháp và liên kết giọng đọc |
 
-Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 005. Script 005 cần cả `Courses` và `FlashcardDecks` đã được tạo bởi baseline 001.
+Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007. Script 005 cần cả `Courses` và `FlashcardDecks` đã được tạo bởi baseline 001.
 
 Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Không dùng `dotnet ef database update` hoặc `EnsureCreated` thay cho các script này. Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
 
@@ -310,6 +314,8 @@ Nếu clone cũ chưa có nhánh `nga`, sau `git fetch origin`, dùng `git switc
 ```powershell
 $sqlServerInstance = '.\SQLEXPRESS'
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/007_add_dictation.sql
 ```
 
 Sau đó khởi động lại backend và frontend. API không tự chạy SQL; không xóa/tạo lại database chỉ để lấy giao diện hoặc tính năng mới. Giữ `.env.local`, User Secrets và các thư mục dữ liệu local. Ngoài SQL, tiến trình tạo khóa AI được lưu tại `backend/EnglishLearning.Api/App_Data/ai-courses/` (hoặc `CourseGeneration:DataRoot` đã cấu hình); cần giữ thư mục này nếu muốn tiếp tục các lượt cũ sau khi đổi máy/triển khai lại. Git không mang theo dữ liệu đó.

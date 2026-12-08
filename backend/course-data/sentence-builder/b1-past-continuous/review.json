@@ -1,0 +1,1921 @@
+{
+ "point": "b1-past-continuous",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "While I was packing my suitcase, my brother was printing our tickets.",
+   "vi": "Trong khi tôi đang xếp đồ vào vali, anh trai tôi đang in vé của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "packing",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "suitcase",
+     "noun"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "printing",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "tickets",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While I was packing my suitcase",
+     "vi": "trong khi tôi đang xếp đồ vào vali",
+     "role": "adverbial"
+    },
+    {
+     "en": "my brother",
+     "vi": "anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was printing",
+     "vi": "đang in",
+     "role": "verb"
+    },
+    {
+     "en": "our tickets",
+     "vi": "vé của chúng tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "pack",
+     "vi": "xếp đồ, đóng gói",
+     "pos": "verb"
+    },
+    {
+     "en": "suitcase",
+     "vi": "vali",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng while và quá khứ tiếp diễn ở cả hai mệnh đề để diễn tả hai hành động đang xảy ra song song."
+  },
+  {
+   "en": "The receptionist was updating the schedule when a visitor arrived unexpectedly.",
+   "vi": "Nhân viên lễ tân đang cập nhật lịch trình thì một vị khách bất ngờ đến.",
+   "accepted": [
+    "The receptionist was updating the schedule when a visitor unexpectedly arrived."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "receptionist",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "updating",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "schedule",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "visitor",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "unexpectedly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The receptionist",
+     "vi": "nhân viên lễ tân",
+     "role": "subject"
+    },
+    {
+     "en": "was updating",
+     "vi": "đang cập nhật",
+     "role": "verb"
+    },
+    {
+     "en": "the schedule",
+     "vi": "lịch trình",
+     "role": "object"
+    },
+    {
+     "en": "when a visitor arrived unexpectedly",
+     "vi": "thì một vị khách bất ngờ đến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receptionist",
+     "vi": "nhân viên lễ tân",
+     "pos": "noun"
+    },
+    {
+     "en": "unexpectedly",
+     "vi": "một cách bất ngờ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Was updating diễn tả việc đang diễn ra; arrived là sự việc xen vào được giới thiệu bằng when."
+  },
+  {
+   "en": "While we were exploring the museum, our guide was explaining the history of each painting.",
+   "vi": "Trong khi chúng tôi đang khám phá bảo tàng, hướng dẫn viên của chúng tôi đang giải thích lịch sử của từng bức tranh.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "exploring",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "guide",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "explaining",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "history",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "each",
+     "determiner"
+    ],
+    [
+     "painting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While we were exploring the museum",
+     "vi": "trong khi chúng tôi đang khám phá bảo tàng",
+     "role": "adverbial"
+    },
+    {
+     "en": "our guide",
+     "vi": "hướng dẫn viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was explaining",
+     "vi": "đang giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "the history of each painting",
+     "vi": "lịch sử của từng bức tranh",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "explore",
+     "vi": "khám phá",
+     "pos": "verb"
+    },
+    {
+     "en": "guide",
+     "vi": "hướng dẫn viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hai hoạt động đồng thời trong quá khứ dùng were exploring và was explaining, liên kết bằng while."
+  },
+  {
+   "en": "I wasn't wearing my glasses when I mistook a stranger for my uncle.",
+   "vi": "Lúc đó tôi không đeo kính nên nhìn nhầm một người lạ thành chú mình.",
+   "accepted": [
+    "I was not wearing my glasses when I mistook a stranger for my uncle."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wasn't",
+     "auxiliary"
+    ],
+    [
+     "wearing",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "glasses",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "mistook",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "stranger",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "uncle",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wasn't wearing",
+     "vi": "đang không đeo",
+     "role": "verb"
+    },
+    {
+     "en": "my glasses",
+     "vi": "kính của tôi",
+     "role": "object"
+    },
+    {
+     "en": "when I mistook a stranger for my uncle",
+     "vi": "khi tôi nhầm một người lạ là chú mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mistake",
+     "vi": "nhầm lẫn",
+     "pos": "verb"
+    },
+    {
+     "en": "stranger",
+     "vi": "người lạ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wasn't wearing là quá khứ tiếp diễn phủ định, còn mistook diễn tả sự việc xảy ra tại thời điểm đó."
+  },
+  {
+   "en": "Did you notice the rainbow while you were jogging along the river?",
+   "vi": "Bạn có nhìn thấy cầu vồng trong khi đang chạy bộ dọc theo con sông không?",
+   "accepted": [
+    "Did you see the rainbow while you were jogging along the river?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "notice",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "rainbow",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "jogging",
+     "verb"
+    ],
+    [
+     "along",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "river",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did you notice",
+     "vi": "bạn có nhìn thấy không",
+     "role": "question"
+    },
+    {
+     "en": "the rainbow",
+     "vi": "cầu vồng",
+     "role": "object"
+    },
+    {
+     "en": "while you were jogging along the river",
+     "vi": "trong khi bạn đang chạy bộ dọc theo con sông",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "notice",
+     "vi": "nhận thấy, để ý thấy",
+     "pos": "verb"
+    },
+    {
+     "en": "jog",
+     "vi": "chạy bộ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Did + chủ ngữ + động từ nguyên mẫu hỏi về sự việc xảy ra trong lúc một hành động khác đang diễn ra."
+  },
+  {
+   "en": "Lan was measuring the ingredients while Minh was heating the oven, but they forgot the butter.",
+   "vi": "Lan đang đong nguyên liệu trong khi Minh đang làm nóng lò nướng, nhưng họ đã quên bơ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "measuring",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "ingredients",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "heating",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "oven",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "forgot",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "butter",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "was measuring the ingredients",
+     "vi": "đang đong nguyên liệu",
+     "role": "verb"
+    },
+    {
+     "en": "while Minh was heating the oven",
+     "vi": "trong khi Minh đang làm nóng lò nướng",
+     "role": "adverbial"
+    },
+    {
+     "en": "but they forgot the butter",
+     "vi": "nhưng họ đã quên bơ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "ingredient",
+     "vi": "nguyên liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "measure",
+     "vi": "đo, đong",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hai việc đang diễn ra dùng quá khứ tiếp diễn, còn forgot dùng quá khứ đơn để kể một sự việc đã xảy ra."
+  },
+  {
+   "en": "When the ambulance arrived, several people were trying to calm the injured man.",
+   "vi": "Khi xe cấp cứu đến, một vài người đang cố trấn an người đàn ông bị thương.",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "ambulance",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "people",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "trying",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "calm",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "injured",
+     "adjective"
+    ],
+    [
+     "man",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When the ambulance arrived",
+     "vi": "khi xe cấp cứu đến",
+     "role": "adverbial"
+    },
+    {
+     "en": "several people",
+     "vi": "một vài người",
+     "role": "subject"
+    },
+    {
+     "en": "were trying to calm",
+     "vi": "đang cố trấn an",
+     "role": "verb"
+    },
+    {
+     "en": "the injured man",
+     "vi": "người đàn ông bị thương",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "ambulance",
+     "vi": "xe cấp cứu",
+     "pos": "noun"
+    },
+    {
+     "en": "injured",
+     "vi": "bị thương",
+     "pos": "adjective"
+    }
+   ],
+   "note": "When + quá khứ đơn xác định thời điểm mà hành động were trying đang diễn ra."
+  },
+  {
+   "en": "While the technicians were installing new software, the employees were attending a training session.",
+   "vi": "Trong khi các kỹ thuật viên đang cài đặt phần mềm mới, các nhân viên đang tham gia một buổi đào tạo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "technicians",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "installing",
+     "verb"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "software",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "employees",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "attending",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "training",
+     "noun"
+    ],
+    [
+     "session",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While the technicians were installing new software",
+     "vi": "trong khi các kỹ thuật viên đang cài đặt phần mềm mới",
+     "role": "adverbial"
+    },
+    {
+     "en": "the employees",
+     "vi": "các nhân viên",
+     "role": "subject"
+    },
+    {
+     "en": "were attending",
+     "vi": "đang tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "a training session",
+     "vi": "một buổi đào tạo",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "training session",
+     "vi": "buổi đào tạo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Cả hai chủ ngữ đều ở số nhiều nên dùng were + V-ing để diễn tả hai hoạt động đồng thời với while."
+  },
+  {
+   "en": "We missed our stop because we were chatting when the bus reached the station.",
+   "vi": "Chúng tôi lỡ điểm xuống xe vì vẫn đang mải trò chuyện lúc xe buýt tới bến.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "stop",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "chatting",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "reached",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "missed our stop",
+     "vi": "đã bỏ lỡ điểm xuống xe của chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "because we were chatting",
+     "vi": "vì chúng tôi đang trò chuyện",
+     "role": "adverbial"
+    },
+    {
+     "en": "when the bus reached the station",
+     "vi": "khi xe buýt đến nhà ga",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "miss",
+     "vi": "bỏ lỡ",
+     "pos": "verb"
+    },
+    {
+     "en": "reach",
+     "vi": "đến, tới nơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Were chatting diễn tả hành động đang diễn ra, còn missed và reached kể những sự việc đã xảy ra."
+  },
+  {
+   "en": "Were you taking notes while the professor was explaining the experiment?",
+   "vi": "Bạn có đang ghi chép trong khi giáo sư đang giải thích thí nghiệm không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Were",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "notes",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "professor",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "explaining",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "experiment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were you taking notes",
+     "vi": "bạn có đang ghi chép không",
+     "role": "question"
+    },
+    {
+     "en": "while the professor was explaining the experiment",
+     "vi": "trong khi giáo sư đang giải thích thí nghiệm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "take notes",
+     "vi": "ghi chép",
+     "pos": "verb"
+    },
+    {
+     "en": "experiment",
+     "vi": "thí nghiệm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đảo were lên trước chủ ngữ you để tạo câu hỏi về một trong hai hành động đang diễn ra song song."
+  },
+  {
+   "en": "While my cousins were setting up the tent, I collected some wood and started a fire.",
+   "vi": "Trong khi các anh chị em họ của tôi đang dựng lều, tôi đã nhặt một ít củi rồi nhóm lửa.",
+   "accepted": [
+    "While my cousins were putting up the tent, I collected some wood and started a fire.",
+    "While my cousins were setting up the tent, I gathered some wood and started a fire.",
+    "While my cousins were putting up the tent, I gathered some wood and started a fire.",
+    "While my cousins were setting up the tent, I collected some wood and lit a fire.",
+    "While my cousins were setting up the tent, I gathered some wood and lit a fire.",
+    "While my cousins were putting up the tent, I gathered some wood and lit a fire."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "cousins",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "setting",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tent",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "collected",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "wood",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "started",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "fire",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While my cousins were setting up the tent",
+     "vi": "trong khi các anh chị em họ của tôi đang dựng lều",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "collected some wood",
+     "vi": "đã nhặt một ít củi",
+     "role": "verb"
+    },
+    {
+     "en": "and started a fire",
+     "vi": "rồi nhóm lửa",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "set up",
+     "vi": "dựng, lắp đặt",
+     "pos": "verb"
+    },
+    {
+     "en": "start a fire",
+     "vi": "nhóm lửa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Were setting up tạo bối cảnh đang diễn ra; collected và started dùng quá khứ đơn để kể hai việc nối tiếp."
+  },
+  {
+   "en": "The printer ran out of paper while Anna was printing the final report.",
+   "vi": "Máy in hết giấy trong khi Anna đang in bản báo cáo cuối cùng.",
+   "accepted": [
+    "The printer ran out of paper while Anna was printing the final version of the report."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "ran",
+     "verb"
+    ],
+    [
+     "out",
+     "particle"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "paper",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "printing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The printer",
+     "vi": "máy in",
+     "role": "subject"
+    },
+    {
+     "en": "ran out of paper",
+     "vi": "đã hết giấy",
+     "role": "verb"
+    },
+    {
+     "en": "while Anna was printing the final report",
+     "vi": "trong khi Anna đang in bản báo cáo cuối cùng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "run out of",
+     "vi": "hết, cạn kiệt",
+     "pos": "verb"
+    },
+    {
+     "en": "final report",
+     "vi": "báo cáo cuối cùng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Ran out of là sự việc xảy ra trong lúc Anna đang in báo cáo, được diễn tả bằng was printing."
+  },
+  {
+   "en": "While everyone else was celebrating, Tom was quietly cleaning up the mess.",
+   "vi": "Trong khi tất cả những người khác đang ăn mừng, Tom đang lặng lẽ dọn dẹp đống bừa bộn.",
+   "accepted": [
+    "While everybody else was celebrating, Tom was quietly cleaning up the mess.",
+    "While everyone else was celebrating, Tom was cleaning up the mess quietly."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "everyone",
+     "pronoun"
+    ],
+    [
+     "else",
+     "adverb"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "celebrating",
+     "verb"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "quietly",
+     "adverb"
+    ],
+    [
+     "cleaning",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mess",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While everyone else was celebrating",
+     "vi": "trong khi tất cả những người khác đang ăn mừng",
+     "role": "adverbial"
+    },
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "was quietly cleaning up",
+     "vi": "đang lặng lẽ dọn dẹp",
+     "role": "verb"
+    },
+    {
+     "en": "the mess",
+     "vi": "đống bừa bộn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "clean up",
+     "vi": "dọn dẹp",
+     "pos": "verb"
+    },
+    {
+     "en": "mess",
+     "vi": "tình trạng bừa bộn, đống bừa bộn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Everyone là đại từ số ít nên dùng was; hai mệnh đề quá khứ tiếp diễn diễn tả các việc xảy ra đồng thời."
+  },
+  {
+   "en": "Why weren't the passengers wearing their seat belts when the driver braked suddenly?",
+   "vi": "Lúc tài xế đột ngột phanh xe, tại sao hành khách lại đang không thắt dây an toàn?",
+   "accepted": [
+    "Why were the passengers not wearing their seat belts when the driver braked suddenly?",
+    "Why weren't the passengers wearing their seat belts when the driver suddenly braked?",
+    "Why were the passengers not wearing their seat belts when the driver suddenly braked?",
+    "Why weren't the passengers wearing their seatbelts when the driver braked suddenly?",
+    "Why were the passengers not wearing their seatbelts when the driver braked suddenly?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "weren't",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "passengers",
+     "noun"
+    ],
+    [
+     "wearing",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "seat",
+     "noun"
+    ],
+    [
+     "belts",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "driver",
+     "noun"
+    ],
+    [
+     "braked",
+     "verb"
+    ],
+    [
+     "suddenly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why weren't the passengers wearing",
+     "vi": "tại sao các hành khách lại không thắt",
+     "role": "question"
+    },
+    {
+     "en": "their seat belts",
+     "vi": "dây an toàn của họ",
+     "role": "object"
+    },
+    {
+     "en": "when the driver braked suddenly",
+     "vi": "khi tài xế đột ngột phanh xe",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "seat belt",
+     "vi": "dây an toàn",
+     "pos": "noun"
+    },
+    {
+     "en": "brake",
+     "vi": "phanh xe",
+     "pos": "verb"
+    }
+   ],
+   "note": "Why + weren't + chủ ngữ + V-ing hỏi lý do một hành động không diễn ra khi sự việc khác xảy ra."
+  },
+  {
+   "en": "While I was recovering from surgery, my aunt was taking care of my children.",
+   "vi": "Trong khi tôi đang hồi phục sau ca phẫu thuật, dì tôi đang chăm sóc các con của tôi.",
+   "accepted": [
+    "While I was recovering from surgery, my aunt was looking after my children."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "recovering",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "surgery",
+     "noun"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "care",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While I was recovering from surgery",
+     "vi": "trong khi tôi đang hồi phục sau ca phẫu thuật",
+     "role": "adverbial"
+    },
+    {
+     "en": "my aunt",
+     "vi": "dì tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was taking care of",
+     "vi": "đang chăm sóc",
+     "role": "verb"
+    },
+    {
+     "en": "my children",
+     "vi": "các con của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "recover from",
+     "vi": "hồi phục sau",
+     "pos": "verb"
+    },
+    {
+     "en": "surgery",
+     "vi": "ca phẫu thuật",
+     "pos": "noun"
+    }
+   ],
+   "note": "While nối hai hành động kéo dài trong cùng một khoảng thời gian ở quá khứ, không nhất thiết chỉ vài phút."
+  },
+  {
+   "en": "When the coach announced the results, two players were still changing their clothes.",
+   "vi": "Khi huấn luyện viên công bố kết quả, hai cầu thủ vẫn đang thay quần áo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ],
+    [
+     "announced",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "results",
+     "noun"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "players",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "changing",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "clothes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When the coach announced the results",
+     "vi": "khi huấn luyện viên công bố kết quả",
+     "role": "adverbial"
+    },
+    {
+     "en": "two players",
+     "vi": "hai cầu thủ",
+     "role": "subject"
+    },
+    {
+     "en": "were still changing",
+     "vi": "vẫn đang thay",
+     "role": "verb"
+    },
+    {
+     "en": "their clothes",
+     "vi": "quần áo của họ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "announce",
+     "vi": "công bố, thông báo",
+     "pos": "verb"
+    },
+    {
+     "en": "coach",
+     "vi": "huấn luyện viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Still đứng giữa were và V-ing để nhấn mạnh hành động vẫn đang diễn ra khi sự việc khác xảy ra."
+  },
+  {
+   "en": "What did you discover while you were looking through those old photographs?",
+   "vi": "Bạn đã phát hiện ra điều gì trong khi đang xem qua những bức ảnh cũ đó?",
+   "accepted": [
+    "What did you discover while you were looking through those old photos?",
+    "What did you find while you were looking through those old photographs?",
+    "What did you find while you were looking through those old photos?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "discover",
+     "verb"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "looking",
+     "verb"
+    ],
+    [
+     "through",
+     "preposition"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "photographs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What did you discover",
+     "vi": "bạn đã phát hiện ra điều gì",
+     "role": "question"
+    },
+    {
+     "en": "while you were looking through those old photographs",
+     "vi": "trong khi bạn đang xem qua những bức ảnh cũ đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "discover",
+     "vi": "phát hiện, khám phá",
+     "pos": "verb"
+    },
+    {
+     "en": "look through",
+     "vi": "xem qua, xem lần lượt",
+     "pos": "verb"
+    }
+   ],
+   "note": "What did you discover hỏi về sự việc đã xảy ra trong lúc hành động were looking through đang diễn ra."
+  },
+  {
+   "en": "The children were collecting shells while their parents were resting in the shade.",
+   "vi": "Bọn trẻ đang nhặt vỏ sò trong khi bố mẹ chúng đang nghỉ ngơi trong bóng râm.",
+   "accepted": [
+    "The kids were collecting shells while their parents were resting in the shade.",
+    "The children were collecting seashells while their parents were resting in the shade.",
+    "The kids were collecting seashells while their parents were resting in the shade."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "collecting",
+     "verb"
+    ],
+    [
+     "shells",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "resting",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shade",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "were collecting",
+     "vi": "đang nhặt",
+     "role": "verb"
+    },
+    {
+     "en": "shells",
+     "vi": "vỏ sò",
+     "role": "object"
+    },
+    {
+     "en": "while their parents were resting in the shade",
+     "vi": "trong khi bố mẹ chúng đang nghỉ ngơi trong bóng râm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shell",
+     "vi": "vỏ sò, vỏ ốc",
+     "pos": "noun"
+    },
+    {
+     "en": "shade",
+     "vi": "bóng râm",
+     "pos": "noun"
+    }
+   ],
+   "note": "While có thể đứng giữa câu để nối hai hành động cùng đang diễn ra, đều dùng were + V-ing."
+  },
+  {
+   "en": "While I was downloading the file, my internet connection failed, so I restarted the router.",
+   "vi": "Trong khi tôi đang tải tệp xuống, kết nối Internet của tôi bị lỗi, nên tôi đã khởi động lại bộ định tuyến.",
+   "accepted": [
+    "While I was downloading the file, my internet connection failed, so I rebooted the router."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "downloading",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "file",
+     "noun"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "connection",
+     "noun"
+    ],
+    [
+     "failed",
+     "verb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "restarted",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "router",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While I was downloading the file",
+     "vi": "trong khi tôi đang tải tệp xuống",
+     "role": "adverbial"
+    },
+    {
+     "en": "my internet connection",
+     "vi": "kết nối Internet của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "failed",
+     "vi": "bị lỗi",
+     "role": "verb"
+    },
+    {
+     "en": "so I restarted the router",
+     "vi": "nên tôi đã khởi động lại bộ định tuyến",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "internet connection",
+     "vi": "kết nối Internet",
+     "pos": "noun"
+    },
+    {
+     "en": "router",
+     "vi": "bộ định tuyến",
+     "pos": "noun"
+    }
+   ],
+   "note": "Was downloading là hành động nền, failed là sự việc xen vào và restarted là hành động tiếp theo."
+  },
+  {
+   "en": "When the guests arrived, Mum was decorating the cake while Dad was arranging the chairs.",
+   "vi": "Khi các vị khách đến, mẹ đang trang trí bánh kem trong khi bố đang sắp xếp ghế.",
+   "accepted": [
+    "When the guests arrived, Mom was decorating the cake while Dad was arranging the chairs.",
+    "When the guests arrived, Mum was decorating the cake while Dad was setting up the chairs.",
+    "When the guests arrived, Mom was decorating the cake while Dad was setting up the chairs."
+   ],
+   "tokens": [
+    [
+     "When",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "Mum",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "decorating",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cake",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "arranging",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "chairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "When the guests arrived",
+     "vi": "khi các vị khách đến",
+     "role": "adverbial"
+    },
+    {
+     "en": "Mum",
+     "vi": "mẹ",
+     "role": "subject"
+    },
+    {
+     "en": "was decorating the cake",
+     "vi": "đang trang trí bánh kem",
+     "role": "verb"
+    },
+    {
+     "en": "while Dad was arranging the chairs",
+     "vi": "trong khi bố đang sắp xếp ghế",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "decorate",
+     "vi": "trang trí",
+     "pos": "verb"
+    },
+    {
+     "en": "arrange",
+     "vi": "sắp xếp, bố trí",
+     "pos": "verb"
+    }
+   ],
+   "note": "When giới thiệu sự việc ở quá khứ đơn, còn while nối hai hành động quá khứ tiếp diễn đang xảy ra song song."
+  }
+ ]
+}

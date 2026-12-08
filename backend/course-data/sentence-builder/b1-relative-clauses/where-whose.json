@@ -1,0 +1,1714 @@
+{
+ "point": "b1-relative-clauses",
+ "lesson": "where-whose",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The clinic where my aunt sees patients is closed today.",
+   "vi": "Hôm nay phòng khám nơi dì tôi khám bệnh cho bệnh nhân đóng cửa.",
+   "accepted": [
+    "The clinic where my aunt treats patients is closed today.",
+    "The clinic in which my aunt sees patients is closed today.",
+    "The clinic in which my aunt treats patients is closed today.",
+    "The clinic where my aunt sees patients isn't open today."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "clinic",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ],
+    [
+     "sees",
+     "verb"
+    ],
+    [
+     "patients",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "closed",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The clinic",
+     "vi": "phòng khám",
+     "role": "subject"
+    },
+    {
+     "en": "where my aunt sees patients",
+     "vi": "nơi dì tôi khám bệnh cho bệnh nhân",
+     "role": "complement"
+    },
+    {
+     "en": "is closed today",
+     "vi": "hôm nay đóng cửa",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "clinic",
+     "vi": "phòng khám",
+     "pos": "noun"
+    },
+    {
+     "en": "patient",
+     "vi": "bệnh nhân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where mở mệnh đề quan hệ chỉ nơi dì khám bệnh, bổ nghĩa cho the clinic."
+  },
+  {
+   "en": "I helped a student whose laptop had just stopped working.",
+   "vi": "Tôi đã giúp đỡ một sinh viên có máy tính xách tay vừa ngừng hoạt động.",
+   "accepted": [
+    "I helped a student whose laptop had stopped working.",
+    "I helped a student whose laptop had just broken down.",
+    "I helped a student whose laptop had broken down.",
+    "I helped a student whose laptop just stopped working."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "helped",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "student",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "working",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I helped",
+     "vi": "tôi đã giúp đỡ",
+     "role": "verb"
+    },
+    {
+     "en": "a student",
+     "vi": "một sinh viên",
+     "role": "object"
+    },
+    {
+     "en": "whose laptop had just stopped working",
+     "vi": "có máy tính xách tay vừa ngừng hoạt động",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose đứng trước laptop để cho biết chiếc máy tính thuộc về sinh viên đó."
+  },
+  {
+   "en": "Our school library, where students can study quietly, closes at six.",
+   "vi": "Thư viện trường chúng tôi, nơi học sinh có thể học tập yên tĩnh, đóng cửa lúc sáu giờ.",
+   "accepted": [
+    "Our school library, in which students can study quietly, closes at six."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "study",
+     "verb"
+    ],
+    [
+     "quietly",
+     "adverb"
+    ],
+    [
+     "closes",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "six",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our school library",
+     "vi": "Thư viện trường chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "where students can study quietly",
+     "vi": "nơi học sinh có thể học tập yên tĩnh",
+     "role": "complement"
+    },
+    {
+     "en": "closes at six",
+     "vi": "đóng cửa lúc sáu giờ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    },
+    {
+     "en": "quietly",
+     "vi": "một cách yên tĩnh",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Where chỉ nơi chốn; mệnh đề không xác định được đặt giữa hai dấu phẩy và thêm thông tin về thư viện."
+  },
+  {
+   "en": "Mr Lee, whose daughter studies abroad, often visits the town where he grew up.",
+   "vi": "Ông Lee, người có con gái đang học ở nước ngoài, thường đến thăm thị trấn nơi ông lớn lên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Mr",
+     "noun"
+    ],
+    [
+     "Lee",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "daughter",
+     "noun"
+    ],
+    [
+     "studies",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "visits",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "town",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "grew",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Mr Lee",
+     "vi": "Ông Lee",
+     "role": "subject"
+    },
+    {
+     "en": "whose daughter studies abroad",
+     "vi": "người có con gái đang học ở nước ngoài",
+     "role": "complement"
+    },
+    {
+     "en": "often visits the town",
+     "vi": "thường đến thăm thị trấn",
+     "role": "verb"
+    },
+    {
+     "en": "where he grew up",
+     "vi": "nơi ông lớn lên",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "town",
+     "vi": "thị trấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose diễn tả sở hữu; where chỉ nơi chốn. Mệnh đề whose có dấu phẩy nên không được thay bằng that."
+  },
+  {
+   "en": "The park, where we usually walk after dinner, is closed for repairs.",
+   "vi": "Công viên, nơi chúng tôi thường đi dạo sau bữa tối, đang đóng cửa để sửa chữa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "park",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "usually",
+     "adverb"
+    ],
+    [
+     "walk",
+     "verb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "closed",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "repairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The park",
+     "vi": "công viên",
+     "role": "subject"
+    },
+    {
+     "en": "where we usually walk after dinner",
+     "vi": "nơi chúng tôi thường đi dạo sau bữa tối",
+     "role": "complement"
+    },
+    {
+     "en": "is closed for repairs",
+     "vi": "đang đóng cửa để sửa chữa",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "việc sửa chữa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where mở đầu mệnh đề bổ sung thông tin về địa điểm, được ngăn bằng hai dấu phẩy."
+  },
+  {
+   "en": "Do you remember the cafe where we celebrated your birthday?",
+   "vi": "Bạn có nhớ quán cà phê nơi chúng ta đã tổ chức sinh nhật cho bạn không?",
+   "accepted": [
+    "Do you remember the cafe at which we celebrated your birthday?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cafe",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "celebrated",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "birthday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you remember",
+     "vi": "Bạn có nhớ",
+     "role": "verb"
+    },
+    {
+     "en": "the cafe",
+     "vi": "quán cà phê",
+     "role": "object"
+    },
+    {
+     "en": "where we celebrated",
+     "vi": "nơi chúng ta đã tổ chức",
+     "role": "adverbial"
+    },
+    {
+     "en": "your birthday",
+     "vi": "sinh nhật của bạn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "remember",
+     "vi": "nhớ",
+     "pos": "verb"
+    },
+    {
+     "en": "celebrate",
+     "vi": "tổ chức kỷ niệm",
+     "pos": "verb"
+    }
+   ],
+   "note": "Where dùng để chỉ địa điểm diễn ra hành động, thay cho in which."
+  },
+  {
+   "en": "Anna spoke to a guest whose room had a balcony.",
+   "vi": "Anna nói chuyện với một vị khách mà phòng của người đó có ban công.",
+   "accepted": [
+    "Anna talked to a guest whose room had a balcony.",
+    "Anna spoke with a guest whose room had a balcony.",
+    "Anna talked with a guest whose room had a balcony."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "spoke",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "guest",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "balcony",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna spoke",
+     "vi": "Anna nói chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "to a guest",
+     "vi": "với một vị khách",
+     "role": "complement"
+    },
+    {
+     "en": "whose room had a balcony",
+     "vi": "mà phòng của người đó có ban công",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "balcony",
+     "vi": "ban công",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose room cho biết phòng có ban công là phòng của vị khách."
+  },
+  {
+   "en": "The office where my father works belongs to an international company.",
+   "vi": "Văn phòng nơi bố tôi làm việc thuộc về một công ty quốc tế.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "works",
+     "verb"
+    ],
+    [
+     "belongs",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "international",
+     "adjective"
+    ],
+    [
+     "company",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The office",
+     "vi": "Văn phòng",
+     "role": "subject"
+    },
+    {
+     "en": "where my father works",
+     "vi": "nơi bố tôi làm việc",
+     "role": "complement"
+    },
+    {
+     "en": "belongs to",
+     "vi": "thuộc về",
+     "role": "verb"
+    },
+    {
+     "en": "an international company",
+     "vi": "một công ty quốc tế",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    },
+    {
+     "en": "international",
+     "vi": "quốc tế",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Where thay cho in which để nói về nơi bố làm việc."
+  },
+  {
+   "en": "My neighbour, whose dog barks at dawn, sleeps through the noise.",
+   "vi": "Hàng xóm của tôi, người có con chó hay sủa lúc rạng sáng, vẫn ngủ bất chấp tiếng ồn.",
+   "accepted": [
+    "My neighbor, whose dog barks at dawn, sleeps through the noise."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "neighbour",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "barks",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "dawn",
+     "noun"
+    ],
+    [
+     "sleeps",
+     "verb"
+    ],
+    [
+     "through",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My neighbour",
+     "vi": "hàng xóm của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "whose dog barks at dawn",
+     "vi": "người có con chó hay sủa lúc rạng sáng",
+     "role": "complement"
+    },
+    {
+     "en": "sleeps through the noise",
+     "vi": "vẫn ngủ bất chấp tiếng ồn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "bark",
+     "vi": "sủa",
+     "pos": "verb"
+    },
+    {
+     "en": "dawn",
+     "vi": "rạng sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mệnh đề whose dog barks at dawn nằm giữa hai dấu phẩy và bổ sung thông tin về người hàng xóm."
+  },
+  {
+   "en": "This is the village where my grandparents first met.",
+   "vi": "Đây là ngôi làng nơi ông bà tôi lần đầu gặp nhau.",
+   "accepted": [
+    "This is the village in which my grandparents first met."
+   ],
+   "tokens": [
+    [
+     "This",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "village",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "first",
+     "adverb"
+    ],
+    [
+     "met",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This is the village",
+     "vi": "Đây là ngôi làng",
+     "role": "subject"
+    },
+    {
+     "en": "where my grandparents",
+     "vi": "nơi ông bà tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "first met",
+     "vi": "lần đầu gặp nhau",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "village",
+     "vi": "ngôi làng",
+     "pos": "noun"
+    },
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where dùng để chỉ địa điểm ông bà gặp nhau, thay cho in which."
+  },
+  {
+   "en": "Our new science teacher, who studied in Canada, explains difficult ideas clearly.",
+   "vi": "Giáo viên khoa học mới của chúng tôi, người từng học ở Canada, giải thích những ý tưởng khó một cách rõ ràng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "science",
+     "noun"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "studied",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Canada",
+     "noun"
+    ],
+    [
+     "explains",
+     "verb"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "ideas",
+     "noun"
+    ],
+    [
+     "clearly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our new science teacher",
+     "vi": "Giáo viên khoa học mới của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "who studied in Canada",
+     "vi": "người từng học ở Canada",
+     "role": "complement"
+    },
+    {
+     "en": "explains difficult ideas",
+     "vi": "giải thích những ý tưởng khó",
+     "role": "verb"
+    },
+    {
+     "en": "clearly",
+     "vi": "một cách rõ ràng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "science",
+     "vi": "khoa học",
+     "pos": "noun"
+    },
+    {
+     "en": "clearly",
+     "vi": "một cách rõ ràng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Who dùng cho người; mệnh đề có dấu phẩy chỉ bổ sung thông tin nên không thể dùng that."
+  },
+  {
+   "en": "I avoid websites whose pages contain too many advertisements.",
+   "vi": "Tôi tránh những trang web có quá nhiều quảng cáo trên các trang của chúng.",
+   "accepted": [
+    "I avoid websites whose pages contain too many ads.",
+    "I avoid websites whose pages have too many advertisements.",
+    "I avoid websites whose pages have too many ads."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "avoid",
+     "verb"
+    ],
+    [
+     "websites",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "pages",
+     "noun"
+    ],
+    [
+     "contain",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "advertisements",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I avoid",
+     "vi": "Tôi tránh",
+     "role": "verb"
+    },
+    {
+     "en": "websites",
+     "vi": "những trang web",
+     "role": "object"
+    },
+    {
+     "en": "whose pages contain",
+     "vi": "có các trang chứa",
+     "role": "complement"
+    },
+    {
+     "en": "too many advertisements",
+     "vi": "quá nhiều quảng cáo",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "avoid",
+     "vi": "tránh",
+     "pos": "verb"
+    },
+    {
+     "en": "advertisement",
+     "vi": "quảng cáo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose chỉ sự sở hữu hoặc mối quan hệ giữa trang web và các trang bên trong nó."
+  },
+  {
+   "en": "The hospital, where my sister trained as a nurse, recently opened a new ward.",
+   "vi": "Bệnh viện, nơi chị tôi từng được đào tạo làm y tá, gần đây đã mở một khu điều trị mới.",
+   "accepted": [
+    "The hospital, at which my sister trained as a nurse, recently opened a new ward."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "hospital",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "trained",
+     "verb"
+    ],
+    [
+     "as",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "recently",
+     "adverb"
+    ],
+    [
+     "opened",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "ward",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The hospital",
+     "vi": "Bệnh viện",
+     "role": "subject"
+    },
+    {
+     "en": "where my sister trained as a nurse",
+     "vi": "nơi chị tôi từng được đào tạo làm y tá",
+     "role": "complement"
+    },
+    {
+     "en": "recently opened",
+     "vi": "gần đây đã mở",
+     "role": "verb"
+    },
+    {
+     "en": "a new ward",
+     "vi": "một khu điều trị mới",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "train",
+     "vi": "đào tạo",
+     "pos": "verb"
+    },
+    {
+     "en": "ward",
+     "vi": "khu điều trị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where chỉ nơi chị học nghề; mệnh đề không xác định được ngăn cách bằng dấu phẩy và không dùng that."
+  },
+  {
+   "en": "Lan showed me the apartment where she grew up.",
+   "vi": "Lan cho tôi xem căn hộ nơi cô ấy lớn lên.",
+   "accepted": [
+    "Lan showed me the flat where she grew up.",
+    "Lan showed me the apartment in which she grew up.",
+    "Lan showed me the flat in which she grew up."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "showed",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "apartment",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "grew",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan showed me",
+     "vi": "Lan cho tôi xem",
+     "role": "verb"
+    },
+    {
+     "en": "the apartment",
+     "vi": "căn hộ",
+     "role": "object"
+    },
+    {
+     "en": "where she grew up",
+     "vi": "nơi cô ấy lớn lên",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "apartment",
+     "vi": "căn hộ",
+     "pos": "noun"
+    },
+    {
+     "en": "grow up",
+     "vi": "lớn lên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Where bổ nghĩa cho the apartment và có thể thay bằng in which trong câu này."
+  },
+  {
+   "en": "Is this the room where the meeting will take place tomorrow?",
+   "vi": "Đây có phải là căn phòng nơi cuộc họp sẽ diễn ra vào ngày mai không?",
+   "accepted": [
+    "Is this the room where the meeting will be held tomorrow?",
+    "Is this the room in which the meeting will take place tomorrow?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "this",
+     "pronoun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "place",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is this the room",
+     "vi": "Đây có phải là căn phòng",
+     "role": "question"
+    },
+    {
+     "en": "where the meeting",
+     "vi": "nơi cuộc họp",
+     "role": "adverbial"
+    },
+    {
+     "en": "will take place",
+     "vi": "sẽ diễn ra",
+     "role": "verb"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "vào ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    },
+    {
+     "en": "take place",
+     "vi": "diễn ra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Where dùng để chỉ địa điểm cuộc họp diễn ra, thay cho in which."
+  },
+  {
+   "en": "The bus station, where several routes meet, gets crowded during rush hour.",
+   "vi": "Bến xe buýt, nơi nhiều tuyến xe giao nhau, trở nên đông đúc vào giờ cao điểm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "station",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "routes",
+     "noun"
+    ],
+    [
+     "meet",
+     "verb"
+    ],
+    [
+     "gets",
+     "verb"
+    ],
+    [
+     "crowded",
+     "adjective"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "rush",
+     "noun"
+    ],
+    [
+     "hour",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The bus station",
+     "vi": "Bến xe buýt",
+     "role": "subject"
+    },
+    {
+     "en": "where several routes meet",
+     "vi": "nơi một số tuyến đường gặp nhau",
+     "role": "complement"
+    },
+    {
+     "en": "gets crowded",
+     "vi": "trở nên đông đúc",
+     "role": "verb"
+    },
+    {
+     "en": "during rush hour",
+     "vi": "vào giờ cao điểm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "station",
+     "vi": "nhà ga hoặc bến xe",
+     "pos": "noun"
+    },
+    {
+     "en": "crowded",
+     "vi": "đông đúc",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Where chỉ địa điểm; mệnh đề thêm thông tin được đặt giữa hai dấu phẩy và không dùng that."
+  },
+  {
+   "en": "We interviewed a designer whose app had just won an award.",
+   "vi": "Chúng tôi đã phỏng vấn một nhà thiết kế có ứng dụng vừa đoạt giải thưởng.",
+   "accepted": [
+    "We interviewed a designer whose app had just won a prize.",
+    "We interviewed a designer whose app just won an award.",
+    "We interviewed a designer whose app just won a prize."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "interviewed",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "designer",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "won",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "award",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We interviewed",
+     "vi": "chúng tôi đã phỏng vấn",
+     "role": "verb"
+    },
+    {
+     "en": "a designer",
+     "vi": "một nhà thiết kế",
+     "role": "object"
+    },
+    {
+     "en": "whose app had just won an award",
+     "vi": "có ứng dụng vừa đoạt giải thưởng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "designer",
+     "vi": "nhà thiết kế",
+     "pos": "noun"
+    },
+    {
+     "en": "award",
+     "vi": "giải thưởng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose app mở mệnh đề quan hệ và cho biết ứng dụng là của nhà thiết kế được phỏng vấn."
+  },
+  {
+   "en": "We found a quiet beach where local families often have picnics.",
+   "vi": "Chúng tôi đã tìm thấy một bãi biển yên tĩnh nơi các gia đình địa phương thường đi dã ngoại.",
+   "accepted": [
+    "We found a quiet beach where local families often go for picnics."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "beach",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "families",
+     "noun"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "picnics",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We found",
+     "vi": "Chúng tôi đã tìm thấy",
+     "role": "verb"
+    },
+    {
+     "en": "a quiet beach",
+     "vi": "một bãi biển yên tĩnh",
+     "role": "object"
+    },
+    {
+     "en": "where local families",
+     "vi": "nơi các gia đình địa phương",
+     "role": "adverbial"
+    },
+    {
+     "en": "often have picnics",
+     "vi": "thường đi dã ngoại",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "local",
+     "vi": "địa phương",
+     "pos": "adjective"
+    },
+    {
+     "en": "picnic",
+     "vi": "buổi dã ngoại",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where thay cho at which để chỉ nơi các gia đình thường tổ chức dã ngoại."
+  },
+  {
+   "en": "Tom, whose parents live nearby, returned to the village where he spent his childhood.",
+   "vi": "Tom, người có bố mẹ sống gần đó, đã trở về ngôi làng nơi anh ấy trải qua thời thơ ấu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "whose",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "live",
+     "verb"
+    ],
+    [
+     "nearby",
+     "adverb"
+    ],
+    [
+     "returned",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "village",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "spent",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "childhood",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "whose parents live nearby",
+     "vi": "người có bố mẹ sống gần đó",
+     "role": "complement"
+    },
+    {
+     "en": "returned to the village",
+     "vi": "đã trở về ngôi làng",
+     "role": "verb"
+    },
+    {
+     "en": "where he spent his childhood",
+     "vi": "nơi anh ấy trải qua thời thơ ấu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nearby",
+     "vi": "ở gần đó",
+     "pos": "adverb"
+    },
+    {
+     "en": "childhood",
+     "vi": "thời thơ ấu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Whose chỉ mối quan hệ sở hữu giữa Tom và bố mẹ; where chỉ địa điểm. Mệnh đề whose có dấu phẩy nên không dùng that."
+  },
+  {
+   "en": "The restaurant, where my parents celebrated their anniversary, serves excellent seafood.",
+   "vi": "Nhà hàng, nơi bố mẹ tôi từng kỷ niệm ngày cưới, phục vụ hải sản rất ngon.",
+   "accepted": [
+    "The restaurant, where my parents celebrated their wedding anniversary, serves excellent seafood."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "restaurant",
+     "noun"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "celebrated",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "anniversary",
+     "noun"
+    ],
+    [
+     "serves",
+     "verb"
+    ],
+    [
+     "excellent",
+     "adjective"
+    ],
+    [
+     "seafood",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The restaurant",
+     "vi": "Nhà hàng",
+     "role": "subject"
+    },
+    {
+     "en": "where my parents celebrated their anniversary",
+     "vi": "nơi bố mẹ tôi đã tổ chức kỷ niệm ngày cưới",
+     "role": "complement"
+    },
+    {
+     "en": "serves excellent seafood",
+     "vi": "phục vụ hải sản rất ngon",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "anniversary",
+     "vi": "ngày kỷ niệm",
+     "pos": "noun"
+    },
+    {
+     "en": "seafood",
+     "vi": "hải sản",
+     "pos": "noun"
+    }
+   ],
+   "note": "Where chỉ địa điểm tổ chức kỷ niệm; mệnh đề không xác định được đặt giữa hai dấu phẩy và không dùng that."
+  }
+ ]
+}

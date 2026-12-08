@@ -1,0 +1,1705 @@
+{
+ "point": "a2-countable",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "We need just a few carrots and a little cream.",
+   "vi": "Chúng ta chỉ cần vài củ cà rốt và chút kem sữa thôi.",
+   "accepted": [
+    "We only need a few carrots and a little cream.",
+    "We need only a few carrots and a little cream.",
+    "We just need a few carrots and a little cream.",
+    "We need just a few carrots and just a little cream.",
+    "We need just a few carrots and a little bit of cream.",
+    "We only need a few carrots and a little bit of cream."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "carrots",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "adjective"
+    ],
+    [
+     "cream",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We need",
+     "vi": "chúng ta cần",
+     "role": "verb"
+    },
+    {
+     "en": "just a few carrots",
+     "vi": "chỉ vài củ cà rốt",
+     "role": "object"
+    },
+    {
+     "en": "a little cream",
+     "vi": "chút kem sữa",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "carrot",
+     "vi": "cà rốt",
+     "pos": "noun"
+    },
+    {
+     "en": "cream",
+     "vi": "kem sữa",
+     "pos": "noun"
+    }
+   ],
+   "note": "A few đi với danh từ đếm được số nhiều carrots, còn a little đi với danh từ không đếm được cream."
+  },
+  {
+   "en": "Do you have any flour or should I buy some?",
+   "vi": "Bạn có bột mì không hay tôi nên mua một ít?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "flour",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "some",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you have any flour",
+     "vi": "bạn có bột mì không",
+     "role": "question"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "should I buy some",
+     "vi": "tôi nên mua một ít",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "flour",
+     "vi": "bột mì",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng trong câu hỏi về số lượng chưa xác định; some thay cho some flour để tránh lặp danh từ."
+  },
+  {
+   "en": "I didn't buy any onions because we still have a few.",
+   "vi": "Tôi đã không mua củ hành tây nào vì chúng ta vẫn còn vài củ.",
+   "accepted": [
+    "I did not buy any onions because we still have a few."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "buy",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "onions",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't buy",
+     "vi": "đã không mua",
+     "role": "verb"
+    },
+    {
+     "en": "any onions",
+     "vi": "củ hành tây nào",
+     "role": "object"
+    },
+    {
+     "en": "because we still have a few",
+     "vi": "vì chúng ta vẫn còn vài củ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "onion",
+     "vi": "hành tây",
+     "pos": "noun"
+    },
+    {
+     "en": "still",
+     "vi": "vẫn còn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Any dùng trong câu phủ định; a few thay cho a few onions, chỉ số lượng ít nhưng vẫn còn."
+  },
+  {
+   "en": "How many lemons do we need to make some lemonade?",
+   "vi": "Chúng ta cần bao nhiêu quả chanh vàng để pha một ít nước chanh?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "lemons",
+     "noun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "make",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "lemonade",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How many lemons",
+     "vi": "bao nhiêu quả chanh vàng",
+     "role": "question"
+    },
+    {
+     "en": "do we need",
+     "vi": "chúng ta cần",
+     "role": "question"
+    },
+    {
+     "en": "to make some lemonade",
+     "vi": "để pha một ít nước chanh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lemon",
+     "vi": "chanh vàng",
+     "pos": "noun"
+    },
+    {
+     "en": "lemonade",
+     "vi": "nước chanh",
+     "pos": "noun"
+    }
+   ],
+   "note": "How many hỏi số lượng lemons đếm được; some đi với lemonade không đếm được."
+  },
+  {
+   "en": "There isn't much butter, so use a little oil instead.",
+   "vi": "Không có nhiều bơ, vì vậy hãy dùng một ít dầu để thay thế.",
+   "accepted": [
+    "There is not much butter, so use a little oil instead.",
+    "There's not much butter, so use a little oil instead."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "butter",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "determiner"
+    ],
+    [
+     "oil",
+     "noun"
+    ],
+    [
+     "instead",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There isn't much butter",
+     "vi": "không có nhiều bơ",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "vì vậy",
+     "role": "connector"
+    },
+    {
+     "en": "use a little oil",
+     "vi": "hãy dùng một ít dầu",
+     "role": "verb"
+    },
+    {
+     "en": "instead",
+     "vi": "để thay thế",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "butter",
+     "vi": "bơ",
+     "pos": "noun"
+    },
+    {
+     "en": "instead",
+     "vi": "thay thế",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Much butter diễn tả lượng bơ không nhiều; a little oil chỉ một lượng dầu nhỏ."
+  },
+  {
+   "en": "Can you pick up some pasta and a few tomatoes?",
+   "vi": "Bạn có thể mua một ít mì Ý và vài quả cà chua được không?",
+   "accepted": [
+    "Can you buy some pasta and a few tomatoes?",
+    "Could you pick up some pasta and a few tomatoes?",
+    "Could you buy some pasta and a few tomatoes?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "pick",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "pasta",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "tomatoes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can you",
+     "vi": "bạn có thể không",
+     "role": "question"
+    },
+    {
+     "en": "pick up",
+     "vi": "mua",
+     "role": "verb"
+    },
+    {
+     "en": "some pasta and a few tomatoes",
+     "vi": "một ít mì Ý và vài quả cà chua",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "pick up",
+     "vi": "ghé mua",
+     "pos": "verb"
+    },
+    {
+     "en": "pasta",
+     "vi": "mì Ý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Some dùng trong lời nhờ vả; a few đi với tomatoes là danh từ đếm được số nhiều."
+  },
+  {
+   "en": "We have a lot of potatoes but not much cheese.",
+   "vi": "Chúng ta có nhiều khoai tây nhưng không có nhiều phô mai.",
+   "accepted": [
+    "We have lots of potatoes but not much cheese."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "potatoes",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "cheese",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "have",
+     "vi": "có",
+     "role": "verb"
+    },
+    {
+     "en": "a lot of potatoes",
+     "vi": "nhiều khoai tây",
+     "role": "object"
+    },
+    {
+     "en": "not much cheese",
+     "vi": "không nhiều phô mai",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "potato",
+     "vi": "khoai tây",
+     "pos": "noun"
+    },
+    {
+     "en": "cheese",
+     "vi": "phô mai",
+     "pos": "noun"
+    }
+   ],
+   "note": "A lot of dùng được với danh từ đếm được; much dùng với cheese không đếm được trong ý phủ định."
+  },
+  {
+   "en": "Don't add any sugar if you use a lot of honey.",
+   "vi": "Đừng thêm chút đường nào nếu bạn dùng nhiều mật ong.",
+   "accepted": [
+    "Do not add any sugar if you use a lot of honey.",
+    "Don't add any sugar if you use lots of honey.",
+    "Do not add any sugar if you use lots of honey."
+   ],
+   "tokens": [
+    [
+     "Don't",
+     "auxiliary"
+    ],
+    [
+     "add",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "sugar",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "honey",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Don't add",
+     "vi": "đừng thêm",
+     "role": "verb"
+    },
+    {
+     "en": "any sugar",
+     "vi": "chút đường nào",
+     "role": "object"
+    },
+    {
+     "en": "if you use a lot of honey",
+     "vi": "nếu bạn dùng nhiều mật ong",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "add",
+     "vi": "thêm vào",
+     "pos": "verb"
+    },
+    {
+     "en": "honey",
+     "vi": "mật ong",
+     "pos": "noun"
+    }
+   ],
+   "note": "Any dùng trong câu mệnh lệnh phủ định; a lot of chỉ lượng lớn mật ong không đếm được."
+  },
+  {
+   "en": "How much yogurt and how many bananas should I buy?",
+   "vi": "Tôi nên mua bao nhiêu sữa chua và bao nhiêu quả chuối?",
+   "accepted": [
+    "How much yoghurt and how many bananas should I buy?",
+    "How much yoghurt and how many bananas should I get?",
+    "How much yogurt and how many bananas should I get?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "yogurt",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "bananas",
+     "noun"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "buy",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much yogurt",
+     "vi": "bao nhiêu sữa chua",
+     "role": "question"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "how many bananas",
+     "vi": "bao nhiêu quả chuối",
+     "role": "question"
+    },
+    {
+     "en": "should I buy",
+     "vi": "tôi nên mua",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "yogurt",
+     "vi": "sữa chua",
+     "pos": "noun"
+    }
+   ],
+   "note": "How much hỏi lượng sữa chua không đếm được; how many hỏi số quả chuối đếm được."
+  },
+  {
+   "en": "The shop didn't have many pears, but I found some peaches.",
+   "vi": "Cửa hàng không có nhiều lê, nhưng tôi tìm được vài quả đào.",
+   "accepted": [
+    "The shop did not have many pears, but I found some peaches.",
+    "The store didn't have many pears, but I found some peaches.",
+    "The store did not have many pears, but I found some peaches."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "pears",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "peaches",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The shop didn't have many pears",
+     "vi": "cửa hàng không có nhiều lê",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "I found some peaches",
+     "vi": "tôi tìm được một số quả đào",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "pear",
+     "vi": "quả lê",
+     "pos": "noun"
+    },
+    {
+     "en": "peach",
+     "vi": "quả đào",
+     "pos": "noun"
+    }
+   ],
+   "note": "Many đi với pears số nhiều trong câu phủ định; some đi với peaches trong câu khẳng định."
+  },
+  {
+   "en": "I'd like a little milk and a few slices of cake.",
+   "vi": "Tôi muốn một ít sữa và vài lát bánh ngọt.",
+   "accepted": [
+    "I would like a little milk and a few slices of cake."
+   ],
+   "tokens": [
+    [
+     "I'd",
+     "pronoun"
+    ],
+    [
+     "like",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "determiner"
+    ],
+    [
+     "milk",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "slices",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "cake",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'd like",
+     "vi": "tôi muốn",
+     "role": "verb"
+    },
+    {
+     "en": "a little milk",
+     "vi": "một ít sữa",
+     "role": "object"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "a few slices of cake",
+     "vi": "vài lát bánh ngọt",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "slice",
+     "vi": "lát, miếng mỏng",
+     "pos": "noun"
+    },
+    {
+     "en": "cake",
+     "vi": "bánh ngọt",
+     "pos": "noun"
+    }
+   ],
+   "note": "A little chỉ lượng sữa nhỏ; a few đi với slices, đơn vị đếm các lát bánh."
+  },
+  {
+   "en": "Are there any noodles left, or should I cook some more?",
+   "vi": "Còn chút mì nào không, hay tôi nên nấu thêm một ít?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "there",
+     "pronoun"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "noodles",
+     "noun"
+    ],
+    [
+     "left",
+     "adjective"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "cook",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "more",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are there any noodles left",
+     "vi": "còn chút mì nào không",
+     "role": "question"
+    },
+    {
+     "en": "or",
+     "vi": "hay",
+     "role": "connector"
+    },
+    {
+     "en": "should I cook some more",
+     "vi": "tôi nên nấu thêm một ít",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "noodle",
+     "vi": "sợi mì",
+     "pos": "noun"
+    },
+    {
+     "en": "left",
+     "vi": "còn lại",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Any dùng để hỏi còn mì hay không; some more diễn tả một lượng mì bổ sung mà không lặp danh từ."
+  },
+  {
+   "en": "You can make a lot of soup with a few carrots.",
+   "vi": "Bạn có thể nấu nhiều súp với vài củ cà rốt.",
+   "accepted": [
+    "You can make lots of soup with a few carrots.",
+    "You can cook a lot of soup with a few carrots.",
+    "You can cook lots of soup with a few carrots."
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "make",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "lot",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "carrots",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "can make",
+     "vi": "có thể nấu",
+     "role": "verb"
+    },
+    {
+     "en": "a lot of soup",
+     "vi": "nhiều súp",
+     "role": "object"
+    },
+    {
+     "en": "with a few carrots",
+     "vi": "với vài củ cà rốt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "carrot",
+     "vi": "cà rốt",
+     "pos": "noun"
+    },
+    {
+     "en": "soup",
+     "vi": "súp",
+     "pos": "noun"
+    }
+   ],
+   "note": "A lot of đi với soup không đếm được, còn a few đi với carrots đếm được số nhiều."
+  },
+  {
+   "en": "My dad uses a little pepper but never adds much salt.",
+   "vi": "Bố tôi dùng một ít tiêu nhưng không bao giờ thêm nhiều muối.",
+   "accepted": [
+    "My father uses a little pepper but never adds much salt."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "dad",
+     "noun"
+    ],
+    [
+     "uses",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "determiner"
+    ],
+    [
+     "pepper",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "adds",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "salt",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My dad",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "uses a little pepper",
+     "vi": "dùng một ít tiêu",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "never adds much salt",
+     "vi": "không bao giờ thêm nhiều muối",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "pepper",
+     "vi": "hạt tiêu",
+     "pos": "noun"
+    },
+    {
+     "en": "salt",
+     "vi": "muối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Pepper và salt đều không đếm được, nên dùng a little và much thay vì a few và many."
+  },
+  {
+   "en": "We only bought a few rolls because we didn't need much bread.",
+   "vi": "Chúng tôi chỉ mua vài ổ bánh mì nhỏ vì không cần nhiều bánh mì.",
+   "accepted": [
+    "We only bought a few rolls because we did not need much bread.",
+    "We bought only a few rolls because we didn't need much bread.",
+    "We only bought a few bread rolls because we didn't need much bread.",
+    "We bought only a few rolls because we did not need much bread.",
+    "We only bought a few bread rolls because we did not need much bread."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "only",
+     "adverb"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "rolls",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "bread",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "only bought",
+     "vi": "chỉ mua",
+     "role": "verb"
+    },
+    {
+     "en": "a few rolls",
+     "vi": "vài ổ bánh mì nhỏ",
+     "role": "object"
+    },
+    {
+     "en": "because we didn't need much bread",
+     "vi": "vì chúng tôi không cần nhiều bánh mì",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "roll",
+     "vi": "ổ bánh mì nhỏ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Rolls là danh từ đếm được nên dùng a few; bread không đếm được nên dùng much."
+  },
+  {
+   "en": "Could I have some olives and a little extra sauce, please?",
+   "vi": "Cho tôi một ít quả ô liu và thêm một chút nước sốt được không?",
+   "accepted": [
+    "Can I have some olives and a little extra sauce, please?",
+    "May I have some olives and a little extra sauce, please?",
+    "Could I get some olives and a little extra sauce, please?",
+    "Can I get some olives and a little extra sauce, please?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "have",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "olives",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "determiner"
+    ],
+    [
+     "extra",
+     "adjective"
+    ],
+    [
+     "sauce",
+     "noun"
+    ],
+    [
+     "please",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could I have",
+     "vi": "cho tôi xin được không",
+     "role": "question"
+    },
+    {
+     "en": "some olives",
+     "vi": "một ít quả ô liu",
+     "role": "object"
+    },
+    {
+     "en": "and a little extra sauce",
+     "vi": "và thêm một chút nước sốt",
+     "role": "object"
+    },
+    {
+     "en": "please",
+     "vi": "vui lòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "olive",
+     "vi": "quả ô liu",
+     "pos": "noun"
+    },
+    {
+     "en": "sauce",
+     "vi": "nước sốt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Some phù hợp với lời yêu cầu lịch sự; a little dùng để xin thêm một lượng nước sốt nhỏ."
+  },
+  {
+   "en": "She packed some crackers but didn't take any fruit.",
+   "vi": "Cô ấy đã gói một ít bánh quy giòn nhưng không mang theo chút trái cây nào.",
+   "accepted": [
+    "She packed some crackers but did not take any fruit.",
+    "She packed some crackers but didn't bring any fruit.",
+    "She packed some crackers but did not bring any fruit."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "packed",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "crackers",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "fruit",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "packed some crackers",
+     "vi": "đã gói một ít bánh quy giòn",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "didn't take any fruit",
+     "vi": "không mang theo chút trái cây nào",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "cracker",
+     "vi": "bánh quy giòn",
+     "pos": "noun"
+    },
+    {
+     "en": "pack",
+     "vi": "đóng gói",
+     "pos": "verb"
+    }
+   ],
+   "note": "Some dùng trong mệnh đề khẳng định với crackers; any dùng trong mệnh đề phủ định với fruit."
+  },
+  {
+   "en": "There weren't many customers, so I had a little time to shop.",
+   "vi": "Lúc đó không có nhiều khách hàng, nên tôi đã có một chút thời gian để mua sắm.",
+   "accepted": [
+    "There were not many customers, so I had a little time to shop.",
+    "There weren't many customers, so I had a little time to go shopping.",
+    "There were not many customers, so I had a little time to go shopping."
+   ],
+   "tokens": [
+    [
+     "There",
+     "pronoun"
+    ],
+    [
+     "weren't",
+     "verb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "customers",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "little",
+     "determiner"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "shop",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "There weren't many customers",
+     "vi": "lúc đó không có nhiều khách hàng",
+     "role": "verb"
+    },
+    {
+     "en": "so",
+     "vi": "nên",
+     "role": "connector"
+    },
+    {
+     "en": "I had a little time",
+     "vi": "tôi có một chút thời gian",
+     "role": "verb"
+    },
+    {
+     "en": "to shop",
+     "vi": "để mua sắm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "customer",
+     "vi": "khách hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "shop",
+     "vi": "mua sắm",
+     "pos": "verb"
+    }
+   ],
+   "note": "Many đi với customers đếm được số nhiều; a little đi với time không đếm được."
+  },
+  {
+   "en": "How much flour is enough for a few small pancakes?",
+   "vi": "Bao nhiêu bột mì là đủ để làm vài chiếc bánh kếp nhỏ?",
+   "accepted": [
+    "How much flour is enough to make a few small pancakes?",
+    "How much flour's enough for a few small pancakes?",
+    "How much flour's enough to make a few small pancakes?"
+   ],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "flour",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "enough",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "pancakes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How much flour",
+     "vi": "bao nhiêu bột mì",
+     "role": "question"
+    },
+    {
+     "en": "is enough",
+     "vi": "là đủ",
+     "role": "complement"
+    },
+    {
+     "en": "for a few small pancakes",
+     "vi": "để làm vài chiếc bánh kếp nhỏ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "pancake",
+     "vi": "bánh kếp",
+     "pos": "noun"
+    },
+    {
+     "en": "enough",
+     "vi": "đủ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "How much hỏi lượng bột mì; a few chỉ một số ít bánh kếp đếm được."
+  },
+  {
+   "en": "I'll get a few eggs while you look for some fresh fish.",
+   "vi": "Tôi sẽ mua vài quả trứng trong khi bạn tìm một ít cá tươi.",
+   "accepted": [
+    "I will get a few eggs while you look for some fresh fish.",
+    "I'll buy a few eggs while you look for some fresh fish.",
+    "I will buy a few eggs while you look for some fresh fish."
+   ],
+   "tokens": [
+    [
+     "I'll",
+     "pronoun"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "eggs",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "fish",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'll get",
+     "vi": "tôi sẽ mua",
+     "role": "verb"
+    },
+    {
+     "en": "a few eggs",
+     "vi": "vài quả trứng",
+     "role": "object"
+    },
+    {
+     "en": "while you look for some fresh fish",
+     "vi": "trong khi bạn tìm một ít cá tươi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "look for",
+     "vi": "tìm kiếm",
+     "pos": "verb"
+    },
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "A few dùng với eggs đếm được số nhiều; some dùng với fish khi nói về cá làm thực phẩm."
+  }
+ ]
+}

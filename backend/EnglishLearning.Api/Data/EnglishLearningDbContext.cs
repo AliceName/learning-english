@@ -24,6 +24,8 @@ public sealed class EnglishLearningDbContext(
     public DbSet<TranslationPrompt> TranslationPrompts => Set<TranslationPrompt>();
     public DbSet<TranslationAcceptedAnswer> TranslationAcceptedAnswers => Set<TranslationAcceptedAnswer>();
     public DbSet<UserTranslationPromptExposure> UserTranslationPromptExposures => Set<UserTranslationPromptExposure>();
+    public DbSet<DictationAttempt> DictationAttempts => Set<DictationAttempt>();
+    public DbSet<DictationAudio> DictationAudio => Set<DictationAudio>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -35,6 +37,7 @@ public sealed class EnglishLearningDbContext(
     {
         EnglishLearningModel.Configure(modelBuilder);
         TranslationPracticeModel.Configure(modelBuilder);
+        DictationModel.Configure(modelBuilder);
         var activity = modelBuilder.Entity<UserLearningDay>();
         activity.ToTable("UserLearningDays", "dbo", table =>
             table.HasCheckConstraint("CK_UserLearningDays_Kind", "[Kind] BETWEEN 1 AND 8"));

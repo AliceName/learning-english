@@ -1,0 +1,1424 @@
+{
+ "point": "a1-be",
+ "lesson": "affirmative",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I'm a new student in this class.",
+   "vi": "Tôi là học sinh mới trong lớp này.",
+   "accepted": [
+    "I am a new student in this class.",
+    "I am a new pupil in this class.",
+    "I'm a new pupil in this class."
+   ],
+   "tokens": [
+    [
+     "I'm",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "student",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'm",
+     "vi": "tôi là",
+     "role": "verb"
+    },
+    {
+     "en": "a new student",
+     "vi": "một học sinh mới",
+     "role": "complement"
+    },
+    {
+     "en": "in this class",
+     "vi": "trong lớp học này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "class",
+     "vi": "lớp học",
+     "pos": "noun"
+    }
+   ],
+   "note": "I'm là dạng rút gọn của I am, dùng để giới thiệu bản thân."
+  },
+  {
+   "en": "You're very good at drawing.",
+   "vi": "Bạn rất giỏi vẽ.",
+   "accepted": [
+    "You are very good at drawing."
+   ],
+   "tokens": [
+    [
+     "You're",
+     "verb"
+    ],
+    [
+     "very",
+     "adverb"
+    ],
+    [
+     "good",
+     "adjective"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "drawing",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You're",
+     "vi": "bạn",
+     "role": "verb"
+    },
+    {
+     "en": "very good",
+     "vi": "rất giỏi",
+     "role": "complement"
+    },
+    {
+     "en": "at drawing",
+     "vi": "về việc vẽ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "drawing",
+     "vi": "việc vẽ",
+     "pos": "noun"
+    },
+    {
+     "en": "good",
+     "vi": "giỏi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "You're là dạng rút gọn của you are, đứng trước tính từ good."
+  },
+  {
+   "en": "He's a nurse at the local hospital.",
+   "vi": "Anh ấy là y tá ở bệnh viện địa phương.",
+   "accepted": [
+    "He is a nurse at the local hospital."
+   ],
+   "tokens": [
+    [
+     "He's",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "hospital",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He's",
+     "vi": "anh ấy là",
+     "role": "verb"
+    },
+    {
+     "en": "a nurse",
+     "vi": "một y tá",
+     "role": "complement"
+    },
+    {
+     "en": "at the local hospital",
+     "vi": "tại bệnh viện địa phương",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "hospital",
+     "vi": "bệnh viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "He's là dạng rút gọn của he is, dùng is với chủ ngữ he."
+  },
+  {
+   "en": "She's from a small town near the sea.",
+   "vi": "Cô ấy đến từ một thị trấn nhỏ gần biển.",
+   "accepted": [
+    "She is from a small town near the sea."
+   ],
+   "tokens": [
+    [
+     "She's",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "town",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sea",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She's",
+     "vi": "cô ấy",
+     "role": "verb"
+    },
+    {
+     "en": "from a small town",
+     "vi": "đến từ một thị trấn nhỏ",
+     "role": "complement"
+    },
+    {
+     "en": "near the sea",
+     "vi": "gần biển",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "town",
+     "vi": "thị trấn",
+     "pos": "noun"
+    },
+    {
+     "en": "sea",
+     "vi": "biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "She's là dạng rút gọn của she is, dùng is để nói về quê quán."
+  },
+  {
+   "en": "It's quite cold in the mountains today.",
+   "vi": "Hôm nay trời khá lạnh ở vùng núi.",
+   "accepted": [
+    "It is quite cold in the mountains today."
+   ],
+   "tokens": [
+    [
+     "It's",
+     "verb"
+    ],
+    [
+     "quite",
+     "adverb"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mountains",
+     "noun"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It's",
+     "vi": "trời",
+     "role": "verb"
+    },
+    {
+     "en": "quite cold",
+     "vi": "khá lạnh",
+     "role": "complement"
+    },
+    {
+     "en": "in the mountains",
+     "vi": "ở vùng núi",
+     "role": "adverbial"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "quite",
+     "vi": "khá",
+     "pos": "adverb"
+    },
+    {
+     "en": "mountain",
+     "vi": "núi",
+     "pos": "noun"
+    }
+   ],
+   "note": "It's là dạng rút gọn của it is, dùng it is với tính từ chỉ thời tiết."
+  },
+  {
+   "en": "We're ready for our English test.",
+   "vi": "Chúng tôi đã sẵn sàng cho bài kiểm tra tiếng Anh.",
+   "accepted": [
+    "We are ready for our English test."
+   ],
+   "tokens": [
+    [
+     "We're",
+     "verb"
+    ],
+    [
+     "ready",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "test",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We're",
+     "vi": "chúng tôi",
+     "role": "verb"
+    },
+    {
+     "en": "ready",
+     "vi": "sẵn sàng",
+     "role": "complement"
+    },
+    {
+     "en": "for our English test",
+     "vi": "cho bài kiểm tra tiếng Anh của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ready",
+     "vi": "sẵn sàng",
+     "pos": "adjective"
+    },
+    {
+     "en": "test",
+     "vi": "bài kiểm tra",
+     "pos": "noun"
+    }
+   ],
+   "note": "We're là dạng rút gọn của we are, dùng are với chủ ngữ we."
+  },
+  {
+   "en": "They're happy with their new apartment.",
+   "vi": "Họ hài lòng với căn hộ mới của mình.",
+   "accepted": [
+    "They are happy with their new apartment.",
+    "They're happy with their new flat.",
+    "They are happy with their new flat."
+   ],
+   "tokens": [
+    [
+     "They're",
+     "verb"
+    ],
+    [
+     "happy",
+     "adjective"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "apartment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They're",
+     "vi": "họ",
+     "role": "verb"
+    },
+    {
+     "en": "happy",
+     "vi": "hài lòng",
+     "role": "complement"
+    },
+    {
+     "en": "with their new apartment",
+     "vi": "với căn hộ mới của họ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "happy",
+     "vi": "hài lòng",
+     "pos": "adjective"
+    },
+    {
+     "en": "apartment",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "They're là dạng rút gọn của they are, dùng are với chủ ngữ số nhiều they."
+  },
+  {
+   "en": "My older brother is a bus driver.",
+   "vi": "Anh trai tôi là tài xế xe buýt.",
+   "accepted": [
+    "My older brother's a bus driver.",
+    "My elder brother is a bus driver.",
+    "My elder brother's a bus driver."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "older",
+     "adjective"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "driver",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My older brother",
+     "vi": "anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "a bus driver",
+     "vi": "một tài xế xe buýt",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "older",
+     "vi": "lớn tuổi hơn",
+     "pos": "adjective"
+    },
+    {
+     "en": "driver",
+     "vi": "tài xế",
+     "pos": "noun"
+    }
+   ],
+   "note": "Chủ ngữ my older brother là danh từ số ít nên dùng is."
+  },
+  {
+   "en": "My parents are both teachers.",
+   "vi": "Bố mẹ tôi đều là giáo viên.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "both",
+     "adverb"
+    ],
+    [
+     "teachers",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "both teachers",
+     "vi": "đều là giáo viên",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "bố hoặc mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "both",
+     "vi": "cả hai",
+     "pos": "adverb"
+    }
+   ],
+   "note": "My parents là chủ ngữ số nhiều nên dùng are."
+  },
+  {
+   "en": "The coffee in this cup is still hot.",
+   "vi": "Cà phê trong chiếc cốc này vẫn còn nóng.",
+   "accepted": [
+    "The coffee in this cup's still hot."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "coffee",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "cup",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "hot",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The coffee in this cup",
+     "vi": "cà phê trong chiếc cốc này",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "still hot",
+     "vi": "vẫn còn nóng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "coffee",
+     "vi": "cà phê",
+     "pos": "noun"
+    },
+    {
+     "en": "cup",
+     "vi": "cốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Coffee là danh từ không đếm được, được xem là số ít nên dùng is."
+  },
+  {
+   "en": "Our classroom is on the second floor.",
+   "vi": "Phòng học của chúng tôi ở tầng hai.",
+   "accepted": [
+    "Our classroom's on the second floor."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "classroom",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "second",
+     "adjective"
+    ],
+    [
+     "floor",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our classroom",
+     "vi": "phòng học của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "ở",
+     "role": "verb"
+    },
+    {
+     "en": "on the second floor",
+     "vi": "ở tầng hai",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "classroom",
+     "vi": "phòng học",
+     "pos": "noun"
+    },
+    {
+     "en": "floor",
+     "vi": "tầng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Our classroom là danh từ số ít nên dùng is để nói về vị trí."
+  },
+  {
+   "en": "The children are outside with their grandmother.",
+   "vi": "Những đứa trẻ đang ở bên ngoài cùng bà của chúng.",
+   "accepted": [
+    "The kids are outside with their grandmother.",
+    "The children are outside with their grandma.",
+    "The kids are outside with their grandma."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "những đứa trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "đang ở",
+     "role": "verb"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "role": "complement"
+    },
+    {
+     "en": "with their grandmother",
+     "vi": "cùng bà của chúng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "child",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    },
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Children là dạng số nhiều của child nên động từ to be đi kèm là are."
+  },
+  {
+   "en": "Anna is twenty years old this year.",
+   "vi": "Năm nay Anna hai mươi tuổi.",
+   "accepted": [
+    "Anna is twenty this year.",
+    "Anna's twenty years old this year.",
+    "Anna's twenty this year."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "twenty",
+     "numeral"
+    ],
+    [
+     "years",
+     "noun"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "is twenty years old",
+     "vi": "hai mươi tuổi",
+     "role": "complement"
+    },
+    {
+     "en": "this year",
+     "vi": "năm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "year",
+     "vi": "năm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Khi nói về tuổi, dùng is trước số tuổi với chủ ngữ số ít như Anna."
+  },
+  {
+   "en": "These shoes are too small for me.",
+   "vi": "Đôi giày này chật quá đối với tôi.",
+   "accepted": [
+    "These shoes are too tight for me."
+   ],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "shoes",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These shoes",
+     "vi": "đôi giày này",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "too small",
+     "vi": "chật quá",
+     "role": "complement"
+    },
+    {
+     "en": "for me",
+     "vi": "đối với tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shoe",
+     "vi": "giày",
+     "pos": "noun"
+    },
+    {
+     "en": "small",
+     "vi": "nhỏ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "These shoes là chủ ngữ số nhiều nên dùng are trước tính từ small."
+  },
+  {
+   "en": "My phone is in my bedroom.",
+   "vi": "Điện thoại của tôi ở trong phòng ngủ.",
+   "accepted": [
+    "My phone's in my bedroom.",
+    "My mobile phone is in my bedroom.",
+    "My cell phone is in my bedroom.",
+    "My mobile phone's in my bedroom.",
+    "My cell phone's in my bedroom."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "bedroom",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My phone",
+     "vi": "điện thoại của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is",
+     "vi": "ở",
+     "role": "verb"
+    },
+    {
+     "en": "in my bedroom",
+     "vi": "trong phòng ngủ của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    },
+    {
+     "en": "bedroom",
+     "vi": "phòng ngủ",
+     "pos": "noun"
+    }
+   ],
+   "note": "My phone là chủ ngữ số ít nên dùng is khi nói về vị trí."
+  },
+  {
+   "en": "We are neighbors on this quiet street.",
+   "vi": "Chúng tôi là hàng xóm trên con phố yên tĩnh này.",
+   "accepted": [
+    "We're neighbors on this quiet street.",
+    "We are neighbours in this quiet street.",
+    "We're neighbours in this quiet street.",
+    "We are neighbours on this quiet street.",
+    "We're neighbours on this quiet street."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "neighbors",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "street",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We are",
+     "vi": "chúng tôi là",
+     "role": "verb"
+    },
+    {
+     "en": "neighbors",
+     "vi": "hàng xóm",
+     "role": "complement"
+    },
+    {
+     "en": "on this quiet street",
+     "vi": "trên con phố yên tĩnh này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbor",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "quiet",
+     "vi": "yên tĩnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Dùng are với we và có thể gộp thành We're trong câu khẳng định."
+  },
+  {
+   "en": "The airport is quite far from our hotel.",
+   "vi": "Sân bay cách khách sạn của chúng tôi khá xa.",
+   "accepted": [
+    "The airport's quite far from our hotel."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "quite",
+     "adverb"
+    ],
+    [
+     "far",
+     "adjective"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The airport",
+     "vi": "sân bay",
+     "role": "subject"
+    },
+    {
+     "en": "is quite far",
+     "vi": "khá xa",
+     "role": "verb"
+    },
+    {
+     "en": "from our hotel",
+     "vi": "cách khách sạn của chúng tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    },
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "The airport là danh từ số ít nên dùng is trước cụm tính từ quite far."
+  },
+  {
+   "en": "Their new neighbors are from Australia.",
+   "vi": "Những người hàng xóm mới của họ đến từ Úc.",
+   "accepted": [
+    "Their new neighbours are from Australia."
+   ],
+   "tokens": [
+    [
+     "Their",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "neighbors",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "Australia",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Their new neighbors",
+     "vi": "những người hàng xóm mới của họ",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "thì",
+     "role": "verb"
+    },
+    {
+     "en": "from Australia",
+     "vi": "đến từ Úc",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbor",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Their new neighbors là chủ ngữ số nhiều nên dùng are để nói về quốc tịch hoặc quê quán."
+  },
+  {
+   "en": "This soup is perfect for a cold evening.",
+   "vi": "Món súp này rất hợp cho một buổi tối lạnh.",
+   "accepted": [
+    "This soup's perfect for a cold evening."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "perfect",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "evening",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This soup",
+     "vi": "món súp này",
+     "role": "subject"
+    },
+    {
+     "en": "is perfect",
+     "vi": "thì rất phù hợp",
+     "role": "verb"
+    },
+    {
+     "en": "for a cold evening",
+     "vi": "cho một buổi tối lạnh",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "soup",
+     "vi": "súp",
+     "pos": "noun"
+    },
+    {
+     "en": "perfect",
+     "vi": "hoàn hảo, rất phù hợp",
+     "pos": "adjective"
+    }
+   ],
+   "note": "This soup là chủ ngữ số ít nên dùng is trước tính từ perfect."
+  },
+  {
+   "en": "Tom and Minh are good friends at school.",
+   "vi": "Tom và Minh là những người bạn tốt ở trường.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "good",
+     "adjective"
+    ],
+    [
+     "friends",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom and Minh",
+     "vi": "Tom và Minh",
+     "role": "subject"
+    },
+    {
+     "en": "are",
+     "vi": "là",
+     "role": "verb"
+    },
+    {
+     "en": "good friends",
+     "vi": "những người bạn tốt",
+     "role": "complement"
+    },
+    {
+     "en": "at school",
+     "vi": "ở trường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "good friend",
+     "vi": "bạn thân thiết",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hai tên nối bằng and tạo thành chủ ngữ số nhiều nên dùng are."
+  },
+  {
+   "en": "Our grandparents are very active for their age.",
+   "vi": "Ông bà chúng tôi rất năng động so với độ tuổi của họ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "are",
+     "verb"
+    ],
+    [
+     "very",
+     "adverb"
+    ],
+    [
+     "active",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "age",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our grandparents",
+     "vi": "ông bà chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "are very active",
+     "vi": "rất năng động",
+     "role": "verb"
+    },
+    {
+     "en": "for their age",
+     "vi": "so với độ tuổi của họ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    },
+    {
+     "en": "active",
+     "vi": "năng động",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Our grandparents là chủ ngữ số nhiều nên dùng are trước tính từ active."
+  }
+ ]
+}

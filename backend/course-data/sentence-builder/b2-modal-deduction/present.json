@@ -1,0 +1,1797 @@
+{
+ "point": "b2-modal-deduction",
+ "lesson": "present",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The lights are on, so Maya must be waiting inside.",
+   "vi": "Đèn vẫn đang bật, vì vậy Maya chắc hẳn đang đợi ở bên trong.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "lights",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "on",
+     "adverb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "Maya",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "inside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The lights are on",
+     "vi": "đèn đang bật",
+     "role": "subject"
+    },
+    {
+     "en": "so",
+     "vi": "vì vậy",
+     "role": "connector"
+    },
+    {
+     "en": "Maya must be waiting",
+     "vi": "Maya chắc hẳn đang đợi",
+     "role": "verb"
+    },
+    {
+     "en": "inside",
+     "vi": "ở bên trong",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "light",
+     "vi": "đèn",
+     "pos": "noun"
+    },
+    {
+     "en": "inside",
+     "vi": "bên trong",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Must + be + V-ing diễn tả suy đoán gần như chắc chắn về một hành động đang diễn ra."
+  },
+  {
+   "en": "Omar might be stuck in traffic because the roads are unusually busy.",
+   "vi": "Omar có thể đang bị kẹt xe vì đường sá đông bất thường.",
+   "accepted": [
+    "Omar may be stuck in traffic because the roads are unusually busy.",
+    "Omar could be stuck in traffic because the roads are unusually busy."
+   ],
+   "tokens": [
+    [
+     "Omar",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "stuck",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "traffic",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "roads",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "unusually",
+     "adverb"
+    ],
+    [
+     "busy",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Omar might be stuck",
+     "vi": "Omar có thể đang bị mắc kẹt",
+     "role": "verb"
+    },
+    {
+     "en": "in traffic",
+     "vi": "trong tình trạng kẹt xe",
+     "role": "adverbial"
+    },
+    {
+     "en": "because the roads are unusually busy",
+     "vi": "vì đường sá đông bất thường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stuck",
+     "vi": "bị mắc kẹt",
+     "pos": "adjective"
+    },
+    {
+     "en": "unusually",
+     "vi": "một cách bất thường",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Might + be diễn tả một tình huống có thể đúng ở hiện tại nhưng chưa chắc chắn."
+  },
+  {
+   "en": "That can't be Tom; he's currently studying in Hanoi.",
+   "vi": "Người đó không thể là Tom được; hiện tại cậu ấy đang học ở Hà Nội.",
+   "accepted": [
+    "That cannot be Tom; he's currently studying in Hanoi."
+   ],
+   "tokens": [
+    [
+     "That",
+     "pronoun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "he's",
+     "auxiliary"
+    ],
+    [
+     "currently",
+     "adverb"
+    ],
+    [
+     "studying",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Hanoi",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That can't be Tom",
+     "vi": "Người đó không thể là Tom",
+     "role": "verb"
+    },
+    {
+     "en": "he's currently studying",
+     "vi": "hiện tại cậu ấy đang học",
+     "role": "verb"
+    },
+    {
+     "en": "in Hanoi",
+     "vi": "ở Hà Nội",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "currently",
+     "vi": "hiện tại",
+     "pos": "adverb"
+    },
+    {
+     "en": "study",
+     "vi": "học",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can't + be diễn tả suy đoán gần như chắc chắn rằng một điều không đúng ở hiện tại."
+  },
+  {
+   "en": "Nina must know the answer because she helped write the report.",
+   "vi": "Nina chắc hẳn biết câu trả lời vì cô ấy đã giúp viết báo cáo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Nina",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "know",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answer",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "helped",
+     "verb"
+    ],
+    [
+     "write",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Nina must know",
+     "vi": "Nina chắc hẳn biết",
+     "role": "verb"
+    },
+    {
+     "en": "the answer",
+     "vi": "câu trả lời",
+     "role": "object"
+    },
+    {
+     "en": "because she helped write the report",
+     "vi": "vì cô ấy đã giúp viết báo cáo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "answer",
+     "vi": "câu trả lời",
+     "pos": "noun"
+    },
+    {
+     "en": "report",
+     "vi": "báo cáo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must + động từ nguyên mẫu diễn tả suy đoán gần như chắc chắn về một sự thật ở hiện tại."
+  },
+  {
+   "en": "The baby must be sleeping because the monitor is completely silent.",
+   "vi": "Em bé chắc hẳn đang ngủ vì thiết bị theo dõi hoàn toàn im lặng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "baby",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "sleeping",
+     "verb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "monitor",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "completely",
+     "adverb"
+    ],
+    [
+     "silent",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The baby",
+     "vi": "em bé",
+     "role": "subject"
+    },
+    {
+     "en": "must be sleeping",
+     "vi": "chắc hẳn đang ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "because the monitor is completely silent",
+     "vi": "vì thiết bị theo dõi hoàn toàn im lặng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "monitor",
+     "vi": "thiết bị theo dõi",
+     "pos": "noun"
+    },
+    {
+     "en": "silent",
+     "vi": "im lặng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Must be + V-ing dùng để suy đoán gần như chắc chắn về hành động đang diễn ra."
+  },
+  {
+   "en": "Could the train be running late again?",
+   "vi": "Có khả năng chuyến tàu lại đang bị trễ không?",
+   "accepted": [
+    "Might the train be running late again?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "running",
+     "verb"
+    ],
+    [
+     "late",
+     "adjective"
+    ],
+    [
+     "again",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could the train",
+     "vi": "Liệu chuyến tàu có thể",
+     "role": "question"
+    },
+    {
+     "en": "be running late",
+     "vi": "đang bị trễ",
+     "role": "verb"
+    },
+    {
+     "en": "again",
+     "vi": "một lần nữa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "train",
+     "vi": "tàu hỏa",
+     "pos": "noun"
+    },
+    {
+     "en": "late",
+     "vi": "trễ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Could + chủ ngữ + be + V-ing dùng để hỏi về khả năng một hành động đang diễn ra."
+  },
+  {
+   "en": "Dad might be using the car right now; neither car key is here.",
+   "vi": "Có thể bố đang dùng xe ngay lúc này. Cả hai chìa khóa xe đều không có ở đây.",
+   "accepted": [
+    "Dad may be using the car right now; neither car key is here.",
+    "Dad could be using the car right now; neither car key is here."
+   ],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "right",
+     "adverb"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "neither",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "key",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "here",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad",
+     "vi": "bố",
+     "role": "subject"
+    },
+    {
+     "en": "might be using the car right now",
+     "vi": "có thể đang dùng xe ngay lúc này",
+     "role": "verb"
+    },
+    {
+     "en": "neither car key is here",
+     "vi": "cả hai chìa khóa xe đều không có ở đây",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "car key",
+     "vi": "chìa khóa ô tô",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might be + V-ing diễn tả một khả năng đang xảy ra ngay lúc nói."
+  },
+  {
+   "en": "This email can't be genuine; the sender's address looks suspicious.",
+   "vi": "Email này không thể là thật được; địa chỉ người gửi trông đáng ngờ.",
+   "accepted": [
+    "This email cannot be genuine; the sender's address looks suspicious."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "email",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "genuine",
+     "adjective"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sender's",
+     "noun"
+    ],
+    [
+     "address",
+     "noun"
+    ],
+    [
+     "looks",
+     "verb"
+    ],
+    [
+     "suspicious",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This email",
+     "vi": "email này",
+     "role": "subject"
+    },
+    {
+     "en": "can't be genuine",
+     "vi": "không thể là thật",
+     "role": "verb"
+    },
+    {
+     "en": "the sender's address",
+     "vi": "địa chỉ người gửi",
+     "role": "subject"
+    },
+    {
+     "en": "looks suspicious",
+     "vi": "trông đáng ngờ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "genuine",
+     "vi": "xác thực, có thật",
+     "pos": "adjective"
+    },
+    {
+     "en": "suspicious",
+     "vi": "đáng ngờ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Can't be + tính từ diễn tả suy đoán chắc chắn rằng một sự việc không đúng."
+  },
+  {
+   "en": "They may be discussing the budget in the meeting room.",
+   "vi": "Họ có thể đang thảo luận về ngân sách trong phòng họp.",
+   "accepted": [
+    "They might be discussing the budget in the meeting room.",
+    "They could be discussing the budget in the meeting room."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "may",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "discussing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "budget",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They may be discussing",
+     "vi": "Họ có thể đang thảo luận",
+     "role": "verb"
+    },
+    {
+     "en": "the budget",
+     "vi": "ngân sách",
+     "role": "object"
+    },
+    {
+     "en": "in the meeting room",
+     "vi": "trong phòng họp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "discuss",
+     "vi": "thảo luận",
+     "pos": "verb"
+    },
+    {
+     "en": "budget",
+     "vi": "ngân sách",
+     "pos": "noun"
+    }
+   ],
+   "note": "May + be + V-ing diễn tả khả năng một hành động đang diễn ra ở hiện tại."
+  },
+  {
+   "en": "I could be mistaken, but the keys aren't on the shelf.",
+   "vi": "Tôi có thể đang nhầm, nhưng những chiếc chìa khóa không nằm trên kệ.",
+   "accepted": [
+    "I could be mistaken, but the keys are not on the shelf.",
+    "I might be mistaken, but the keys aren't on the shelf.",
+    "I may be mistaken, but the keys aren't on the shelf.",
+    "I might be mistaken, but the keys are not on the shelf.",
+    "I may be mistaken, but the keys are not on the shelf."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "mistaken",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shelf",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I could be mistaken",
+     "vi": "Tôi có thể đang nhầm",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the keys",
+     "vi": "những chiếc chìa khóa",
+     "role": "subject"
+    },
+    {
+     "en": "on the shelf",
+     "vi": "trên kệ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mistaken",
+     "vi": "nhầm lẫn",
+     "pos": "adjective"
+    },
+    {
+     "en": "shelf",
+     "vi": "kệ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Could be + tính từ diễn tả khả năng một trạng thái hoặc nhận định đang đúng."
+  },
+  {
+   "en": "Your brother must feel relieved after that interview.",
+   "vi": "Sau buổi phỏng vấn đó, anh trai bạn chắc hẳn thấy nhẹ nhõm.",
+   "accepted": [
+    "Your brother must be feeling relieved after that interview."
+   ],
+   "tokens": [
+    [
+     "Your",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "relieved",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "interview",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Your brother",
+     "vi": "anh hoặc em trai của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "must feel relieved",
+     "vi": "chắc hẳn cảm thấy nhẹ nhõm",
+     "role": "verb"
+    },
+    {
+     "en": "after that interview",
+     "vi": "sau buổi phỏng vấn đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "relieved",
+     "vi": "nhẹ nhõm",
+     "pos": "adjective"
+    },
+    {
+     "en": "interview",
+     "vi": "buổi phỏng vấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must + động từ nguyên mẫu feel thể hiện suy đoán gần như chắc chắn về cảm xúc hiện tại."
+  },
+  {
+   "en": "The neighbours can't be having a party; their house is completely dark.",
+   "vi": "Hàng xóm không thể đang mở tiệc được. Nhà họ tối om.",
+   "accepted": [
+    "The neighbours cannot be having a party; their house is completely dark.",
+    "The neighbors can't be having a party; their house is completely dark.",
+    "The neighbors cannot be having a party; their house is completely dark."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "having",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "party",
+     "noun"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "completely",
+     "adverb"
+    ],
+    [
+     "dark",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The neighbours",
+     "vi": "những người hàng xóm",
+     "role": "subject"
+    },
+    {
+     "en": "can't be having a party",
+     "vi": "không thể đang tổ chức tiệc",
+     "role": "verb"
+    },
+    {
+     "en": "their house",
+     "vi": "nhà của họ",
+     "role": "subject"
+    },
+    {
+     "en": "is completely dark",
+     "vi": "hoàn toàn tối om",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "completely",
+     "vi": "hoàn toàn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Can't be + V-ing diễn tả suy đoán chắc chắn rằng một hành động không đang diễn ra."
+  },
+  {
+   "en": "Why might the printer be making that noise?",
+   "vi": "Tại sao máy in có thể đang phát ra tiếng ồn đó?",
+   "accepted": [
+    "Why could the printer be making that noise?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "noise",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why might",
+     "vi": "Tại sao có thể",
+     "role": "question"
+    },
+    {
+     "en": "the printer",
+     "vi": "máy in",
+     "role": "subject"
+    },
+    {
+     "en": "be making that noise",
+     "vi": "đang phát ra tiếng ồn đó",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "noise",
+     "vi": "tiếng ồn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might + be + V-ing trong câu hỏi diễn tả sự phỏng đoán về nguyên nhân hiện tại."
+  },
+  {
+   "en": "With queues like these, the museum must attract thousands of visitors.",
+   "vi": "Nhìn hàng người dài thế này thì chắc hẳn bảo tàng thu hút hàng nghìn khách tham quan.",
+   "accepted": [],
+   "tokens": [
+    [
+     "With",
+     "preposition"
+    ],
+    [
+     "queues",
+     "noun"
+    ],
+    [
+     "like",
+     "preposition"
+    ],
+    [
+     "these",
+     "pronoun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "museum",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "attract",
+     "verb"
+    ],
+    [
+     "thousands",
+     "numeral"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "visitors",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "With queues like these",
+     "vi": "Với những hàng người xếp hàng như thế này",
+     "role": "adverbial"
+    },
+    {
+     "en": "the museum",
+     "vi": "bảo tàng",
+     "role": "subject"
+    },
+    {
+     "en": "must attract",
+     "vi": "chắc hẳn thu hút",
+     "role": "verb"
+    },
+    {
+     "en": "thousands of visitors",
+     "vi": "hàng nghìn lượt khách",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "queue",
+     "vi": "hàng người xếp hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "attract",
+     "vi": "thu hút",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must + động từ nguyên mẫu attract diễn tả suy đoán gần như chắc chắn về một sự thật hiện tại."
+  },
+  {
+   "en": "That can't be the correct password; the system keeps rejecting it.",
+   "vi": "Đó không thể là mật khẩu chính xác được; hệ thống liên tục từ chối nó.",
+   "accepted": [
+    "That cannot be the correct password; the system keeps rejecting it."
+   ],
+   "tokens": [
+    [
+     "That",
+     "pronoun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "correct",
+     "adjective"
+    ],
+    [
+     "password",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "keeps",
+     "verb"
+    ],
+    [
+     "rejecting",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That can't be",
+     "vi": "Điều đó không thể là",
+     "role": "verb"
+    },
+    {
+     "en": "the correct password",
+     "vi": "mật khẩu chính xác",
+     "role": "complement"
+    },
+    {
+     "en": "the system",
+     "vi": "hệ thống",
+     "role": "subject"
+    },
+    {
+     "en": "keeps rejecting it",
+     "vi": "liên tục từ chối nó",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    },
+    {
+     "en": "reject",
+     "vi": "từ chối",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can't be + cụm danh từ diễn tả suy đoán chắc chắn rằng một nhận định không đúng ở hiện tại."
+  },
+  {
+   "en": "Our flight could be boarding now, so let's check the screen.",
+   "vi": "Chuyến bay của chúng ta có thể đang đón khách lên máy bay, nên hãy xem màn hình thông báo.",
+   "accepted": [
+    "Our flight might be boarding now, so let's check the screen.",
+    "Our flight may be boarding now, so let's check the screen."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "boarding",
+     "verb"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "let's",
+     "verb"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "screen",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our flight",
+     "vi": "chuyến bay của chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "could be boarding",
+     "vi": "có thể đang cho hành khách lên máy bay",
+     "role": "verb"
+    },
+    {
+     "en": "now",
+     "vi": "ngay bây giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "check the screen",
+     "vi": "kiểm tra màn hình",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "flight",
+     "vi": "chuyến bay",
+     "pos": "noun"
+    },
+    {
+     "en": "board",
+     "vi": "cho hành khách lên phương tiện",
+     "pos": "verb"
+    }
+   ],
+   "note": "Could be + V-ing diễn tả một hành động có khả năng đang diễn ra ở thời điểm hiện tại."
+  },
+  {
+   "en": "Could Leo be waiting at the wrong entrance?",
+   "vi": "Liệu Leo có thể đang đợi ở nhầm lối vào không?",
+   "accepted": [
+    "Might Leo be waiting at the wrong entrance?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "Leo",
+     "noun"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "entrance",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could Leo",
+     "vi": "Liệu Leo có thể",
+     "role": "question"
+    },
+    {
+     "en": "be waiting",
+     "vi": "đang đợi",
+     "role": "verb"
+    },
+    {
+     "en": "at the wrong entrance",
+     "vi": "ở nhầm lối vào",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "entrance",
+     "vi": "lối vào",
+     "pos": "noun"
+    },
+    {
+     "en": "wrong",
+     "vi": "sai, nhầm",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Could + chủ ngữ + be + V-ing dùng để hỏi liệu một hành động có thể đang diễn ra hay không."
+  },
+  {
+   "en": "The kitchen smells wonderful; Mum must be baking bread.",
+   "vi": "Nhà bếp có mùi thơm tuyệt vời; mẹ chắc hẳn đang nướng bánh mì.",
+   "accepted": [
+    "The kitchen smells wonderful; Mom must be baking bread."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "smells",
+     "verb"
+    ],
+    [
+     "wonderful",
+     "adjective"
+    ],
+    [
+     "Mum",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "baking",
+     "verb"
+    ],
+    [
+     "bread",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The kitchen smells wonderful",
+     "vi": "Nhà bếp có mùi thơm tuyệt vời",
+     "role": "complement"
+    },
+    {
+     "en": "Mum",
+     "vi": "mẹ",
+     "role": "subject"
+    },
+    {
+     "en": "must be baking",
+     "vi": "chắc hẳn đang nướng",
+     "role": "verb"
+    },
+    {
+     "en": "bread",
+     "vi": "bánh mì",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "kitchen",
+     "vi": "nhà bếp",
+     "pos": "noun"
+    },
+    {
+     "en": "bake",
+     "vi": "nướng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must be + V-ing diễn tả suy đoán gần như chắc chắn về một hoạt động đang diễn ra."
+  },
+  {
+   "en": "The missing file might be in the shared folder.",
+   "vi": "Tệp thất lạc có thể đang nằm trong thư mục dùng chung.",
+   "accepted": [
+    "The missing file may be in the shared folder.",
+    "The missing file could be in the shared folder."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "missing",
+     "adjective"
+    ],
+    [
+     "file",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shared",
+     "adjective"
+    ],
+    [
+     "folder",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The missing file",
+     "vi": "tệp thất lạc",
+     "role": "subject"
+    },
+    {
+     "en": "might be",
+     "vi": "có thể đang nằm",
+     "role": "verb"
+    },
+    {
+     "en": "in the shared folder",
+     "vi": "trong thư mục dùng chung",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shared folder",
+     "vi": "thư mục dùng chung",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might + be nêu suy đoán về vị trí hiện tại của tệp."
+  },
+  {
+   "en": "He can't be working today; his office is closed for repairs.",
+   "vi": "Anh ấy không thể đang làm việc hôm nay được; văn phòng của anh ấy đóng cửa để sửa chữa.",
+   "accepted": [
+    "He cannot be working today; his office is closed for repairs."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "today",
+     "adverb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "closed",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "repairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He can't be working",
+     "vi": "Anh ấy không thể đang làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "his office",
+     "vi": "văn phòng của anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "is closed for repairs",
+     "vi": "đóng cửa để sửa chữa",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    },
+    {
+     "en": "repair",
+     "vi": "sự sửa chữa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can't be + V-ing diễn tả suy đoán gần như chắc chắn rằng hành động không diễn ra ở hiện tại."
+  },
+  {
+   "en": "Anna must be feeling exhausted after working two shifts.",
+   "vi": "Anna chắc hẳn đang thấy kiệt sức sau khi làm hai ca.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "feeling",
+     "verb"
+    ],
+    [
+     "exhausted",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "shifts",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "must be feeling exhausted",
+     "vi": "chắc hẳn đang cảm thấy kiệt sức",
+     "role": "verb"
+    },
+    {
+     "en": "after working",
+     "vi": "sau khi làm việc",
+     "role": "adverbial"
+    },
+    {
+     "en": "two shifts",
+     "vi": "hai ca làm việc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "exhausted",
+     "vi": "kiệt sức",
+     "pos": "adjective"
+    },
+    {
+     "en": "shift",
+     "vi": "ca làm việc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must be + V-ing diễn tả suy đoán gần như chắc chắn về trạng thái đang diễn ra."
+  },
+  {
+   "en": "The children might be playing outside despite the cold weather.",
+   "vi": "Bọn trẻ có thể đang chơi bên ngoài mặc dù thời tiết lạnh.",
+   "accepted": [
+    "The children may be playing outside despite the cold weather.",
+    "The children could be playing outside despite the cold weather."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "playing",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "despite",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "weather",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "might be playing",
+     "vi": "có thể đang chơi",
+     "role": "verb"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "role": "adverbial"
+    },
+    {
+     "en": "despite the cold weather",
+     "vi": "mặc dù thời tiết lạnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "despite",
+     "vi": "mặc dù",
+     "pos": "preposition"
+    },
+    {
+     "en": "weather",
+     "vi": "thời tiết",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might be + V-ing diễn tả một hành động có thể đang xảy ra nhưng chưa được xác nhận."
+  }
+ ]
+}

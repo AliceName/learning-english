@@ -1,0 +1,2340 @@
+{
+ "point": "b2-past-perfect",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I was sorting through some old boxes when I found a letter my grandmother had written.",
+   "vi": "Tôi đang lục tìm trong vài chiếc hộp cũ thì tìm thấy một lá thư mà bà tôi đã viết trước đó.",
+   "accepted": [
+    "I was sorting through some old boxes when I found a letter that my grandmother had written.",
+    "I was sorting through some old boxes when I found a letter my grandma had written."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "sorting",
+     "verb"
+    ],
+    [
+     "through",
+     "preposition"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "boxes",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "letter",
+     "noun"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "written",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was sorting through some old boxes",
+     "vi": "đang lục tìm trong vài chiếc hộp cũ",
+     "role": "verb"
+    },
+    {
+     "en": "when I found a letter my grandmother had written",
+     "vi": "thì tìm thấy một lá thư mà bà tôi đã viết trước đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sort through",
+     "vi": "lục tìm và xem xét từng món",
+     "pos": "verb"
+    }
+   ],
+   "note": "Was sorting diễn tả việc đang diễn ra, found là việc xen vào, còn had written xảy ra trước cả hai."
+  },
+  {
+   "en": "While the mechanic was inspecting the brakes, he noticed that someone had fitted the wrong parts.",
+   "vi": "Trong lúc người thợ máy đang kiểm tra phanh, anh ấy nhận ra rằng ai đó đã lắp nhầm linh kiện trước đó.",
+   "accepted": [
+    "While the mechanic was inspecting the brakes, he noticed someone had fitted the wrong parts.",
+    "While the mechanic was checking the brakes, he noticed that someone had installed the wrong parts.",
+    "While the mechanic was inspecting the brakes, he noticed that someone had installed the wrong parts."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mechanic",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "inspecting",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "brakes",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "fitted",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "parts",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While the mechanic was inspecting the brakes",
+     "vi": "trong lúc người thợ máy đang kiểm tra phanh",
+     "role": "adverbial"
+    },
+    {
+     "en": "he",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "noticed",
+     "vi": "nhận ra",
+     "role": "verb"
+    },
+    {
+     "en": "that someone had fitted the wrong parts",
+     "vi": "rằng ai đó đã lắp nhầm linh kiện trước đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "inspect",
+     "vi": "kiểm tra kỹ lưỡng",
+     "pos": "verb"
+    },
+    {
+     "en": "fit",
+     "vi": "lắp đặt",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had fitted chỉ việc lắp linh kiện xảy ra trước lúc người thợ đang kiểm tra và phát hiện vấn đề."
+  },
+  {
+   "en": "The audience was getting restless because the speaker had missed her flight, so we changed the schedule.",
+   "vi": "Khán giả đang dần mất kiên nhẫn vì nữ diễn giả đã lỡ chuyến bay trước đó, nên chúng tôi thay đổi lịch trình.",
+   "accepted": [
+    "The audience was becoming restless because the speaker had missed her flight, so we changed the schedule."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "audience",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "getting",
+     "verb"
+    ],
+    [
+     "restless",
+     "adjective"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "speaker",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "changed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "schedule",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The audience",
+     "vi": "khán giả",
+     "role": "subject"
+    },
+    {
+     "en": "was getting restless",
+     "vi": "đang dần mất kiên nhẫn",
+     "role": "verb"
+    },
+    {
+     "en": "because the speaker had missed her flight",
+     "vi": "vì nữ diễn giả đã lỡ chuyến bay trước đó",
+     "role": "adverbial"
+    },
+    {
+     "en": "so we changed the schedule",
+     "vi": "nên chúng tôi thay đổi lịch trình",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "restless",
+     "vi": "bồn chồn, mất kiên nhẫn",
+     "pos": "adjective"
+    },
+    {
+     "en": "speaker",
+     "vi": "diễn giả",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had missed nêu nguyên nhân xảy ra trước, was getting mô tả tình trạng đang diễn ra và changed kể hành động tiếp theo."
+  },
+  {
+   "en": "As I was leaving the office, I remembered that I had left my laptop on the desk.",
+   "vi": "Khi đang rời văn phòng, tôi chợt nhớ ra rằng trước đó mình đã để quên máy tính xách tay trên bàn làm việc.",
+   "accepted": [
+    "As I was leaving the office, I remembered I'd left my laptop on the desk.",
+    "As I was leaving the office, I remembered I had left my laptop on the desk.",
+    "While I was leaving the office, I remembered that I had left my laptop on the desk.",
+    "As I was leaving the office, I remembered that I'd left my laptop on the desk.",
+    "While I was leaving the office, I remembered that I'd left my laptop on the desk."
+   ],
+   "tokens": [
+    [
+     "As",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "leaving",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "remembered",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "left",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "desk",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "As I was leaving the office",
+     "vi": "khi tôi đang rời văn phòng",
+     "role": "adverbial"
+    },
+    {
+     "en": "I remembered",
+     "vi": "tôi chợt nhớ ra",
+     "role": "verb"
+    },
+    {
+     "en": "that I had left my laptop",
+     "vi": "rằng trước đó mình đã để quên máy tính xách tay",
+     "role": "object"
+    },
+    {
+     "en": "on the desk",
+     "vi": "trên bàn làm việc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "leave behind",
+     "vi": "bỏ quên, để lại",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had left diễn tả việc để quên máy tính trước thời điểm remembered, trong lúc was leaving đang diễn ra."
+  },
+  {
+   "en": "My father was searching for his glasses when he realised he had put them in his coat pocket.",
+   "vi": "Bố tôi đang tìm kính thì nhận ra rằng trước đó ông đã bỏ kính vào túi áo khoác.",
+   "accepted": [
+    "My father was searching for his glasses when he realized he had put them in his coat pocket.",
+    "My father was looking for his glasses when he realised he had put them in his coat pocket.",
+    "My father was looking for his glasses when he realized he had put them in his coat pocket.",
+    "My father was searching for his glasses when he realised he'd put them in his coat pocket.",
+    "My father was searching for his glasses when he realised that he had put them in his coat pocket.",
+    "My dad was searching for his glasses when he realised he had put them in his coat pocket."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "searching",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "glasses",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "realised",
+     "verb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "put",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "coat",
+     "noun"
+    ],
+    [
+     "pocket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My father",
+     "vi": "bố tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was searching for his glasses",
+     "vi": "đang tìm kính",
+     "role": "verb"
+    },
+    {
+     "en": "when he realised",
+     "vi": "thì ông nhận ra",
+     "role": "adverbial"
+    },
+    {
+     "en": "he had put them in his coat pocket",
+     "vi": "trước đó ông đã bỏ kính vào túi áo khoác",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "search for",
+     "vi": "tìm kiếm",
+     "pos": "verb"
+    },
+    {
+     "en": "realise",
+     "vi": "nhận ra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had put diễn tả việc cất kính xảy ra trước lúc tìm kiếm và nhận ra kính đang ở đâu."
+  },
+  {
+   "en": "The nurse was updating my records when I mentioned that I had reacted badly to the medication.",
+   "vi": "Y tá đang cập nhật hồ sơ của tôi thì tôi đề cập rằng trước đó mình đã có phản ứng không tốt với thuốc.",
+   "accepted": [
+    "The nurse was updating my records when I mentioned I'd reacted badly to the medication.",
+    "The nurse was updating my records when I mentioned I had reacted badly to the medication.",
+    "The nurse was updating my records when I mentioned that I'd reacted badly to the medication.",
+    "The nurse was updating my records when I mentioned that I had reacted badly to the medicine.",
+    "The nurse was updating my records when I mentioned that I'd reacted badly to the medicine."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "updating",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "records",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "mentioned",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "reacted",
+     "verb"
+    ],
+    [
+     "badly",
+     "adverb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "medication",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse",
+     "vi": "y tá",
+     "role": "subject"
+    },
+    {
+     "en": "was updating my records",
+     "vi": "đang cập nhật hồ sơ của tôi",
+     "role": "verb"
+    },
+    {
+     "en": "when I mentioned",
+     "vi": "thì tôi đề cập",
+     "role": "adverbial"
+    },
+    {
+     "en": "that I had reacted badly to the medication",
+     "vi": "rằng trước đó tôi đã có phản ứng không tốt với thuốc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "react",
+     "vi": "phản ứng",
+     "pos": "verb"
+    },
+    {
+     "en": "medication",
+     "vi": "thuốc điều trị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had reacted chỉ phản ứng với thuốc xảy ra trước lúc người bệnh đề cập đến nó khi y tá đang cập nhật hồ sơ."
+  },
+  {
+   "en": "While the students were rehearsing, the lights went out because a fuse had blown.",
+   "vi": "Trong lúc học sinh đang tập dượt thì đèn tắt vì cầu chì trước đó đã bị đứt.",
+   "accepted": [
+    "While the students were rehearsing, the lights went off because a fuse had blown."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "rehearsing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lights",
+     "noun"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "out",
+     "particle"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "fuse",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "blown",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While the students were rehearsing",
+     "vi": "trong lúc các học sinh đang tập dượt",
+     "role": "adverbial"
+    },
+    {
+     "en": "the lights",
+     "vi": "đèn",
+     "role": "subject"
+    },
+    {
+     "en": "went out",
+     "vi": "tắt",
+     "role": "verb"
+    },
+    {
+     "en": "because a fuse had blown",
+     "vi": "vì một cầu chì đã bị đứt trước đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rehearse",
+     "vi": "tập dượt",
+     "pos": "verb"
+    },
+    {
+     "en": "fuse",
+     "vi": "cầu chì",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had blown nêu nguyên nhân xảy ra trước khi đèn tắt, còn were rehearsing mô tả hoạt động đang diễn ra."
+  },
+  {
+   "en": "I didn't recognise the woman who was waving at me because she had dyed her hair.",
+   "vi": "Tôi không nhận ra người phụ nữ đang vẫy tay với mình vì trước đó cô ấy đã nhuộm tóc.",
+   "accepted": [
+    "I did not recognise the woman who was waving at me because she had dyed her hair.",
+    "I didn't recognize the woman who was waving at me because she had dyed her hair.",
+    "I did not recognize the woman who was waving at me because she had dyed her hair.",
+    "I didn't recognise the woman who was waving at me because she'd dyed her hair.",
+    "I didn't recognize the woman who was waving at me because she'd dyed her hair.",
+    "I didn't recognise the woman that was waving at me because she had dyed her hair."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "recognise",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "woman",
+     "noun"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "waving",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "dyed",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "hair",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "didn't recognise",
+     "vi": "không nhận ra",
+     "role": "verb"
+    },
+    {
+     "en": "the woman who was waving at me",
+     "vi": "người phụ nữ đang vẫy tay với tôi",
+     "role": "object"
+    },
+    {
+     "en": "because she had dyed her hair",
+     "vi": "vì trước đó cô ấy đã nhuộm tóc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "recognise",
+     "vi": "nhận ra, nhận diện",
+     "pos": "verb"
+    },
+    {
+     "en": "dye",
+     "vi": "nhuộm màu",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had dyed chỉ việc nhuộm tóc xảy ra trước thời điểm người kể không nhận ra người phụ nữ đang vẫy tay."
+  },
+  {
+   "en": "The chef was chopping vegetables when he discovered that the fridge had stopped working overnight.",
+   "vi": "Đầu bếp đang thái rau củ thì phát hiện rằng tủ lạnh đã ngừng hoạt động trong đêm trước đó.",
+   "accepted": [
+    "The chef was chopping vegetables when he discovered the fridge had stopped working overnight.",
+    "The chef was chopping vegetables when he discovered that the refrigerator had stopped working overnight.",
+    "The chef was chopping vegetables when he found out that the fridge had stopped working overnight."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "chef",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "chopping",
+     "verb"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "discovered",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fridge",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "working",
+     "verb"
+    ],
+    [
+     "overnight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The chef",
+     "vi": "đầu bếp",
+     "role": "subject"
+    },
+    {
+     "en": "was chopping vegetables",
+     "vi": "đang thái rau củ",
+     "role": "verb"
+    },
+    {
+     "en": "when he discovered",
+     "vi": "thì anh ấy phát hiện",
+     "role": "adverbial"
+    },
+    {
+     "en": "that the fridge had stopped working overnight",
+     "vi": "rằng tủ lạnh đã ngừng hoạt động trong đêm trước đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "chop",
+     "vi": "thái, chặt nhỏ",
+     "pos": "verb"
+    },
+    {
+     "en": "overnight",
+     "vi": "trong đêm, qua đêm",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Had stopped working chỉ sự cố xảy ra trong đêm, trước khi đầu bếp phát hiện nó lúc đang thái rau củ."
+  },
+  {
+   "en": "While you were checking the building, did you notice that someone had forced the door open?",
+   "vi": "Trong lúc đang kiểm tra tòa nhà, bạn có nhận ra rằng ai đó đã cạy cửa ra trước đó không?",
+   "accepted": [
+    "While you were checking the building, did you notice someone had forced the door open?",
+    "While you were inspecting the building, did you notice that someone had forced the door open?",
+    "While you were checking the building, did you notice that somebody had forced the door open?"
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "checking",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "building",
+     "noun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "notice",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "forced",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ],
+    [
+     "open",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While you were checking the building",
+     "vi": "trong lúc bạn đang kiểm tra tòa nhà",
+     "role": "adverbial"
+    },
+    {
+     "en": "did you notice",
+     "vi": "bạn có nhận ra không",
+     "role": "question"
+    },
+    {
+     "en": "that someone had forced the door open",
+     "vi": "rằng ai đó đã cạy cửa ra trước đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "force",
+     "vi": "dùng lực, cưỡng ép",
+     "pos": "verb"
+    },
+    {
+     "en": "force open",
+     "vi": "cạy mở, dùng sức để mở",
+     "pos": "verb"
+    }
+   ],
+   "note": "Did you notice hỏi về việc nhận ra trong quá khứ, còn had forced chỉ hành động cạy cửa xảy ra trước đó."
+  },
+  {
+   "en": "While we were unpacking, we realised the airline had damaged one of our suitcases.",
+   "vi": "Trong lúc lấy đồ ra, chúng tôi nhận ra hãng hàng không đã làm hỏng một chiếc vali của mình.",
+   "accepted": [
+    "While we were unpacking, we realized the airline had damaged one of our suitcases.",
+    "While we were unpacking, we realised that the airline had damaged one of our suitcases.",
+    "While we were unpacking, we realized that the airline had damaged one of our suitcases.",
+    "As we were unpacking, we realised the airline had damaged one of our suitcases.",
+    "As we were unpacking, we realized the airline had damaged one of our suitcases."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "unpacking",
+     "verb"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "realised",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airline",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "damaged",
+     "verb"
+    ],
+    [
+     "one",
+     "numeral"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "suitcases",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While we were unpacking",
+     "vi": "trong lúc chúng tôi đang lấy đồ ra khỏi hành lý",
+     "role": "adverbial"
+    },
+    {
+     "en": "we",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "realised",
+     "vi": "nhận ra",
+     "role": "verb"
+    },
+    {
+     "en": "the airline had damaged one of our suitcases",
+     "vi": "hãng hàng không đã làm hỏng một chiếc va li của chúng tôi trước đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "unpack",
+     "vi": "lấy đồ ra khỏi hành lý",
+     "pos": "verb"
+    },
+    {
+     "en": "damage",
+     "vi": "làm hư hỏng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had damaged xác định việc làm hỏng va li xảy ra trước lúc chúng tôi đang lấy đồ và nhận ra sự cố."
+  },
+  {
+   "en": "The printer was making a strange noise, so I checked whether a sheet of paper had got stuck.",
+   "vi": "Máy in đang phát ra tiếng động lạ, nên tôi kiểm tra xem có tờ giấy nào đã bị kẹt trong máy không.",
+   "accepted": [
+    "The printer was making a strange noise, so I checked whether a sheet of paper had gotten stuck.",
+    "The printer was making a strange noise, so I checked if a sheet of paper had got stuck.",
+    "The printer was making a strange noise, so I checked if a sheet of paper had gotten stuck."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "strange",
+     "adjective"
+    ],
+    [
+     "noise",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "sheet",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "paper",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "got",
+     "verb"
+    ],
+    [
+     "stuck",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The printer",
+     "vi": "máy in",
+     "role": "subject"
+    },
+    {
+     "en": "was making a strange noise",
+     "vi": "đang phát ra tiếng động lạ",
+     "role": "verb"
+    },
+    {
+     "en": "so I checked",
+     "vi": "nên tôi kiểm tra",
+     "role": "complement"
+    },
+    {
+     "en": "whether a sheet of paper had got stuck",
+     "vi": "xem trước đó có tờ giấy nào bị kẹt hay không",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "get stuck",
+     "vi": "bị mắc kẹt",
+     "pos": "verb"
+    },
+    {
+     "en": "sheet",
+     "vi": "tờ, miếng mỏng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had got stuck diễn tả sự cố có thể đã xảy ra trước lúc kiểm tra máy in đang phát ra tiếng động lạ."
+  },
+  {
+   "en": "She was still shaking when she told us that a stranger had followed her home.",
+   "vi": "Cô ấy vẫn đang run rẩy khi kể với chúng tôi rằng trước đó một người lạ đã đi theo cô ấy về tận nhà.",
+   "accepted": [
+    "She was still shaking when she told us a stranger had followed her home.",
+    "She was still trembling when she told us that a stranger had followed her home.",
+    "She was still trembling when she told us a stranger had followed her home."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "shaking",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "stranger",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "followed",
+     "verb"
+    ],
+    [
+     "her",
+     "pronoun"
+    ],
+    [
+     "home",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "was still shaking",
+     "vi": "vẫn đang run rẩy",
+     "role": "verb"
+    },
+    {
+     "en": "when she told us",
+     "vi": "khi cô ấy kể với chúng tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "that a stranger had followed her home",
+     "vi": "rằng trước đó một người lạ đã đi theo cô ấy về tận nhà",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "shake",
+     "vi": "run rẩy",
+     "pos": "verb"
+    },
+    {
+     "en": "stranger",
+     "vi": "người lạ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had followed kể lại sự việc xảy ra trước lúc cô ấy kể chuyện và vẫn đang run rẩy."
+  },
+  {
+   "en": "I couldn't explain why the screen was flashing, but I suspected that an update had failed.",
+   "vi": "Tôi không thể giải thích tại sao màn hình đang nhấp nháy, nhưng tôi nghi rằng một bản cập nhật trước đó đã thất bại.",
+   "accepted": [
+    "I could not explain why the screen was flashing, but I suspected that an update had failed.",
+    "I couldn't explain why the screen was flashing, but I suspected an update had failed.",
+    "I could not explain why the screen was flashing, but I suspected an update had failed.",
+    "I couldn't explain why the screen was flickering, but I suspected that an update had failed.",
+    "I could not explain why the screen was flickering, but I suspected that an update had failed."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "couldn't",
+     "modal"
+    ],
+    [
+     "explain",
+     "verb"
+    ],
+    [
+     "why",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "screen",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "flashing",
+     "verb"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "suspected",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "update",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "failed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I couldn't explain",
+     "vi": "tôi không thể giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "why the screen was flashing",
+     "vi": "tại sao màn hình đang nhấp nháy",
+     "role": "object"
+    },
+    {
+     "en": "but I suspected",
+     "vi": "nhưng tôi nghi",
+     "role": "verb"
+    },
+    {
+     "en": "that an update had failed",
+     "vi": "rằng trước đó một bản cập nhật đã thất bại",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "flash",
+     "vi": "nhấp nháy, lóe sáng",
+     "pos": "verb"
+    },
+    {
+     "en": "suspect",
+     "vi": "nghi ngờ, cho rằng có khả năng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had failed chỉ sự cố được cho là đã xảy ra trước lúc người kể quan sát màn hình đang nhấp nháy."
+  },
+  {
+   "en": "The children were building a den when they found a hole that a fox had dug.",
+   "vi": "Bọn trẻ đang dựng một chỗ trú ẩn thì tìm thấy một cái hang mà một con cáo đã đào trước đó.",
+   "accepted": [
+    "The children were building a den when they found a hole a fox had dug.",
+    "The kids were building a den when they found a hole that a fox had dug.",
+    "The children were building a shelter when they found a hole that a fox had dug."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "building",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "den",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "hole",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "fox",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "dug",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "were building a den",
+     "vi": "đang dựng một chỗ trú ẩn",
+     "role": "verb"
+    },
+    {
+     "en": "when they found a hole that a fox had dug",
+     "vi": "thì tìm thấy một cái hang mà một con cáo đã đào trước đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "den",
+     "vi": "chỗ trú ẩn, nơi ẩn náu",
+     "pos": "noun"
+    },
+    {
+     "en": "dig",
+     "vi": "đào, đào bới",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had dug diễn tả việc con cáo đào hang trước khi bọn trẻ tìm thấy nó trong lúc đang dựng chỗ trú ẩn."
+  },
+  {
+   "en": "While we were queuing for tickets, a guard announced that the organisers had cancelled the concert.",
+   "vi": "Trong lúc chúng tôi đang xếp hàng mua vé, một nhân viên bảo vệ thông báo rằng ban tổ chức đã hủy buổi hòa nhạc trước đó.",
+   "accepted": [
+    "While we were queueing for tickets, a guard announced that the organisers had cancelled the concert.",
+    "While we were queuing for tickets, a guard announced that the organisers had canceled the concert.",
+    "While we were lining up for tickets, a guard announced that the organizers had canceled the concert.",
+    "While we were queuing for tickets, a guard announced the organisers had cancelled the concert.",
+    "While we were standing in line for tickets, a guard announced that the organizers had canceled the concert.",
+    "While we were queuing for tickets, a guard announced that the organizers had canceled the concert."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "queuing",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "tickets",
+     "noun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "guard",
+     "noun"
+    ],
+    [
+     "announced",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "organisers",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "cancelled",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "concert",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While we were queuing for tickets",
+     "vi": "trong lúc chúng tôi đang xếp hàng mua vé",
+     "role": "adverbial"
+    },
+    {
+     "en": "a guard",
+     "vi": "một nhân viên bảo vệ",
+     "role": "subject"
+    },
+    {
+     "en": "announced",
+     "vi": "thông báo",
+     "role": "verb"
+    },
+    {
+     "en": "that the organisers had cancelled the concert",
+     "vi": "rằng ban tổ chức đã hủy buổi hòa nhạc trước đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "queue",
+     "vi": "xếp hàng",
+     "pos": "verb"
+    },
+    {
+     "en": "organiser",
+     "vi": "người tổ chức",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had cancelled chỉ quyết định hủy buổi hòa nhạc xảy ra trước lời thông báo khi mọi người đang xếp hàng."
+  },
+  {
+   "en": "The landlord was showing us the flat when I spotted a crack that someone had painted over.",
+   "vi": "Chủ nhà đang dẫn chúng tôi xem căn hộ thì tôi phát hiện một vết nứt mà ai đó đã sơn phủ lên trước đó.",
+   "accepted": [
+    "The landlord was showing us the apartment when I spotted a crack that someone had painted over.",
+    "The landlord was showing us the flat when I spotted a crack someone had painted over.",
+    "The landlord was showing us the apartment when I spotted a crack someone had painted over.",
+    "The landlord was showing us the flat when I noticed a crack that someone had painted over.",
+    "The landlord was showing us the flat when I spotted a crack that somebody had painted over."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "landlord",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "showing",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "flat",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "spotted",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "crack",
+     "noun"
+    ],
+    [
+     "that",
+     "pronoun"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "painted",
+     "verb"
+    ],
+    [
+     "over",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The landlord",
+     "vi": "chủ nhà",
+     "role": "subject"
+    },
+    {
+     "en": "was showing us the flat",
+     "vi": "đang dẫn chúng tôi xem căn hộ",
+     "role": "verb"
+    },
+    {
+     "en": "when I spotted",
+     "vi": "thì tôi phát hiện",
+     "role": "adverbial"
+    },
+    {
+     "en": "a crack that someone had painted over",
+     "vi": "một vết nứt mà ai đó đã sơn phủ lên trước đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "landlord",
+     "vi": "chủ nhà cho thuê",
+     "pos": "noun"
+    },
+    {
+     "en": "paint over",
+     "vi": "sơn phủ lên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had painted over chỉ việc sơn phủ vết nứt xảy ra trước lúc người kể phát hiện nó khi đang xem căn hộ."
+  },
+  {
+   "en": "Had the driver already taken a wrong turn when you noticed that we were heading north?",
+   "vi": "Lúc bạn nhận ra chúng ta đang đi về hướng bắc, tài xế đã rẽ nhầm đường rồi phải không?",
+   "accepted": [
+    "Had the driver already taken a wrong turn when you noticed we were heading north?",
+    "Had the driver already made a wrong turn when you noticed that we were heading north?",
+    "Had the driver already made a wrong turn when you noticed we were heading north?"
+   ],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "driver",
+     "noun"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "turn",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "heading",
+     "verb"
+    ],
+    [
+     "north",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had the driver already taken a wrong turn",
+     "vi": "tài xế đã rẽ nhầm đường trước đó rồi phải không",
+     "role": "question"
+    },
+    {
+     "en": "when you noticed",
+     "vi": "khi bạn nhận ra",
+     "role": "adverbial"
+    },
+    {
+     "en": "that we were heading north",
+     "vi": "rằng chúng ta đang đi về hướng bắc",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "take a turn",
+     "vi": "rẽ sang một hướng",
+     "pos": "verb"
+    },
+    {
+     "en": "head",
+     "vi": "đi về phía, hướng về",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had + chủ ngữ + taken hỏi về việc rẽ nhầm xảy ra trước lúc nhận ra hướng di chuyển."
+  },
+  {
+   "en": "The dog was barking at the fence because a cat had climbed onto it, so I brought him inside.",
+   "vi": "Con chó đang sủa về phía hàng rào vì một con mèo đã trèo lên đó trước đó, nên tôi đưa nó vào nhà.",
+   "accepted": [
+    "The dog was barking at the fence because a cat had climbed onto it, so I took him inside.",
+    "The dog was barking at the fence because a cat had climbed onto it, so I brought it inside.",
+    "The dog was barking at the fence because a cat had climbed onto it, so I took it inside."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "barking",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fence",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cat",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "climbed",
+     "verb"
+    ],
+    [
+     "onto",
+     "preposition"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "brought",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "inside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dog",
+     "vi": "con chó",
+     "role": "subject"
+    },
+    {
+     "en": "was barking at the fence",
+     "vi": "đang sủa về phía hàng rào",
+     "role": "verb"
+    },
+    {
+     "en": "because a cat had climbed onto it",
+     "vi": "vì một con mèo đã trèo lên đó trước đó",
+     "role": "adverbial"
+    },
+    {
+     "en": "so I brought him inside",
+     "vi": "nên tôi đưa nó vào nhà",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "bark at",
+     "vi": "sủa về phía",
+     "pos": "verb"
+    },
+    {
+     "en": "fence",
+     "vi": "hàng rào",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had climbed nêu nguyên nhân xảy ra trước, was barking mô tả hành động đang diễn ra và brought kể hành động tiếp theo."
+  },
+  {
+   "en": "We were discussing the budget when Lan admitted that she hadn't included the delivery costs.",
+   "vi": "Chúng tôi đang thảo luận về ngân sách thì Lan thừa nhận rằng trước đó cô ấy chưa tính chi phí giao hàng vào.",
+   "accepted": [
+    "We were discussing the budget when Lan admitted that she had not included the delivery costs.",
+    "We were discussing the budget when Lan admitted she hadn't included the delivery costs.",
+    "We were discussing the budget when Lan admitted she had not included the delivery costs.",
+    "We were discussing the budget when Lan admitted that she hadn't included the shipping costs.",
+    "We were discussing the budget when Lan admitted that she had not included the shipping costs."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "discussing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "budget",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "admitted",
+     "verb"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "included",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "delivery",
+     "noun"
+    ],
+    [
+     "costs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "were discussing the budget",
+     "vi": "đang thảo luận về ngân sách",
+     "role": "verb"
+    },
+    {
+     "en": "when Lan admitted",
+     "vi": "thì Lan thừa nhận",
+     "role": "adverbial"
+    },
+    {
+     "en": "that she hadn't included the delivery costs",
+     "vi": "rằng trước đó cô ấy chưa tính chi phí giao hàng vào",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "admit",
+     "vi": "thừa nhận",
+     "pos": "verb"
+    },
+    {
+     "en": "delivery cost",
+     "vi": "chi phí giao hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't included diễn tả việc chưa được thực hiện trước thời điểm Lan thừa nhận trong lúc cả nhóm đang thảo luận."
+  },
+  {
+   "en": "The hikers were following a narrow path, unaware that the heavy rain had washed away the bridge they needed to cross.",
+   "vi": "Những người đi bộ đường dài đang men theo một lối mòn hẹp mà không biết rằng mưa lớn trước đó đã cuốn trôi cây cầu họ cần đi qua.",
+   "accepted": [
+    "The hikers were following a narrow path, unaware that heavy rain had washed away the bridge they needed to cross.",
+    "The hikers were following a narrow trail, unaware that the heavy rain had washed away the bridge they needed to cross.",
+    "The hikers were following a narrow path, unaware that the heavy rain had washed away the bridge that they needed to cross."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "hikers",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "following",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "narrow",
+     "adjective"
+    ],
+    [
+     "path",
+     "noun"
+    ],
+    [
+     "unaware",
+     "adjective"
+    ],
+    [
+     "that",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "rain",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "washed",
+     "verb"
+    ],
+    [
+     "away",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bridge",
+     "noun"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "needed",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "cross",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The hikers",
+     "vi": "những người đi bộ đường dài",
+     "role": "subject"
+    },
+    {
+     "en": "were following a narrow path",
+     "vi": "đang men theo một lối mòn hẹp",
+     "role": "verb"
+    },
+    {
+     "en": "unaware that the heavy rain had washed away the bridge",
+     "vi": "mà không biết rằng mưa lớn trước đó đã cuốn trôi cây cầu",
+     "role": "complement"
+    },
+    {
+     "en": "they needed to cross",
+     "vi": "mà họ cần đi qua",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "hiker",
+     "vi": "người đi bộ đường dài",
+     "pos": "noun"
+    },
+    {
+     "en": "wash away",
+     "vi": "cuốn trôi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Had washed away diễn tả việc cây cầu bị cuốn trôi trước thời điểm những người đi bộ đang men theo lối mòn."
+  }
+ ]
+}

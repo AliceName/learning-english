@@ -1,0 +1,1656 @@
+{
+ "point": "b1-gerund-infinitive",
+ "lesson": "verb-to",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I want to improve my English before the next exam.",
+   "vi": "Tôi muốn cải thiện tiếng Anh của mình trước kỳ thi sắp tới.",
+   "accepted": [
+    "I want to get better at English before the next exam.",
+    "I want to improve my English before the upcoming exam."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "want",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "improve",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "exam",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I want",
+     "vi": "Tôi muốn",
+     "role": "verb"
+    },
+    {
+     "en": "to improve my English",
+     "vi": "cải thiện tiếng Anh của mình",
+     "role": "object"
+    },
+    {
+     "en": "before the next exam",
+     "vi": "trước kỳ thi tiếp theo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "improve",
+     "vi": "cải thiện",
+     "pos": "verb"
+    },
+    {
+     "en": "exam",
+     "vi": "kỳ thi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Khi theo sau want là một hành động, dùng to + động từ nguyên mẫu."
+  },
+  {
+   "en": "Lan decided to take the bus because the train was too expensive.",
+   "vi": "Lan quyết định đi xe buýt vì giá vé tàu hỏa quá cao.",
+   "accepted": [
+    "Lan decided to go by bus because the train fare was too high.",
+    "Lan decided to take the bus because the train fare was too high."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "decided",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "expensive",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "decided to take the bus",
+     "vi": "quyết định đi xe buýt",
+     "role": "verb"
+    },
+    {
+     "en": "because the train was too expensive",
+     "vi": "vì giá vé tàu hỏa quá cao",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "decide",
+     "vi": "quyết định",
+     "pos": "verb"
+    },
+    {
+     "en": "expensive",
+     "vi": "đắt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Decide được theo sau bởi to V để diễn tả một quyết định."
+  },
+  {
+   "en": "We hope to visit our grandparents during the summer holiday.",
+   "vi": "Chúng tôi hy vọng sẽ đến thăm ông bà trong kỳ nghỉ hè.",
+   "accepted": [
+    "We hope to visit our grandparents during the summer vacation.",
+    "We hope to visit our grandparents during summer vacation.",
+    "We hope to visit our grandparents during the summer break."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "hope",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "visit",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "summer",
+     "noun"
+    ],
+    [
+     "holiday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "hope to visit",
+     "vi": "hy vọng đến thăm",
+     "role": "verb"
+    },
+    {
+     "en": "our grandparents",
+     "vi": "ông bà của chúng tôi",
+     "role": "object"
+    },
+    {
+     "en": "during the summer holiday",
+     "vi": "trong kỳ nghỉ hè",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hope",
+     "vi": "hy vọng",
+     "pos": "verb"
+    },
+    {
+     "en": "grandparent",
+     "vi": "ông hoặc bà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hope đi với to V khi nói về điều ai đó mong muốn xảy ra."
+  },
+  {
+   "en": "My sister plans to study nursing at university next year.",
+   "vi": "Chị gái tôi dự định học ngành điều dưỡng ở trường đại học vào năm tới.",
+   "accepted": [
+    "My older sister plans to study nursing at university next year.",
+    "My sister plans to study nursing in college next year."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "plans",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "study",
+     "verb"
+    ],
+    [
+     "nursing",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "university",
+     "noun"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "plans to study nursing",
+     "vi": "dự định học ngành điều dưỡng",
+     "role": "verb"
+    },
+    {
+     "en": "at university",
+     "vi": "ở trường đại học",
+     "role": "adverbial"
+    },
+    {
+     "en": "next year",
+     "vi": "vào năm tới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nursing",
+     "vi": "ngành điều dưỡng",
+     "pos": "noun"
+    },
+    {
+     "en": "university",
+     "vi": "trường đại học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Plan đi với to V để diễn tả một kế hoạch trong tương lai."
+  },
+  {
+   "en": "The new employee agreed to attend the training session on Monday.",
+   "vi": "Nhân viên mới đồng ý tham gia buổi đào tạo vào thứ Hai.",
+   "accepted": [
+    "The new employee agreed to take part in the training session on Monday."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "employee",
+     "noun"
+    ],
+    [
+     "agreed",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "attend",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "training",
+     "noun"
+    ],
+    [
+     "session",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Monday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The new employee",
+     "vi": "Nhân viên mới",
+     "role": "subject"
+    },
+    {
+     "en": "agreed to attend",
+     "vi": "đồng ý tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "the training session",
+     "vi": "buổi đào tạo",
+     "role": "object"
+    },
+    {
+     "en": "on Monday",
+     "vi": "vào thứ Hai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "employee",
+     "vi": "nhân viên",
+     "pos": "noun"
+    },
+    {
+     "en": "attend",
+     "vi": "tham dự",
+     "pos": "verb"
+    }
+   ],
+   "note": "Agree được theo sau bởi to V để diễn tả sự đồng ý làm việc gì."
+  },
+  {
+   "en": "Do you need to print your ticket before the concert?",
+   "vi": "Bạn có cần in vé của mình trước buổi hòa nhạc không?",
+   "accepted": [
+    "Do you need to print out your ticket before the concert?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "print",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "ticket",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "concert",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you need to print",
+     "vi": "bạn có cần in không",
+     "role": "question"
+    },
+    {
+     "en": "your ticket",
+     "vi": "vé của bạn",
+     "role": "object"
+    },
+    {
+     "en": "before the concert",
+     "vi": "trước buổi hòa nhạc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "print",
+     "vi": "in",
+     "pos": "verb"
+    },
+    {
+     "en": "concert",
+     "vi": "buổi hòa nhạc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Need đi với to + động từ nguyên mẫu khi nêu việc cần làm, và do đứng trước chủ ngữ trong câu hỏi."
+  },
+  {
+   "en": "Tom promised to help his father repair the kitchen door.",
+   "vi": "Tom hứa giúp bố sửa cánh cửa nhà bếp.",
+   "accepted": [
+    "Tom promised to help his dad repair the kitchen door.",
+    "Tom promised to help his father fix the kitchen door.",
+    "Tom promised to help his father to repair the kitchen door."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "promised",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "help",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "repair",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kitchen",
+     "noun"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "promised to help",
+     "vi": "hứa sẽ giúp",
+     "role": "verb"
+    },
+    {
+     "en": "his father",
+     "vi": "bố của cậu ấy",
+     "role": "object"
+    },
+    {
+     "en": "repair the kitchen door",
+     "vi": "sửa cánh cửa nhà bếp",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "promise",
+     "vi": "hứa",
+     "pos": "verb"
+    },
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Promise đi với to V để diễn tả lời hứa sẽ làm một việc."
+  },
+  {
+   "en": "Anna refused to share her password with anyone at work.",
+   "vi": "Anna từ chối chia sẻ mật khẩu với bất kỳ ai ở nơi làm việc.",
+   "accepted": [
+    "Anna refused to share her password with anybody at work."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "refused",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "share",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "password",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "anyone",
+     "pronoun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "refused to share",
+     "vi": "từ chối chia sẻ",
+     "role": "verb"
+    },
+    {
+     "en": "her password",
+     "vi": "mật khẩu của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "with anyone at work",
+     "vi": "với bất kỳ ai ở nơi làm việc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "refuse",
+     "vi": "từ chối",
+     "pos": "verb"
+    },
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Refuse + to V diễn tả việc từ chối làm một việc."
+  },
+  {
+   "en": "My brother is learning to cook healthy meals for our family.",
+   "vi": "Em trai tôi đang học nấu những bữa ăn tốt cho sức khỏe cho cả nhà.",
+   "accepted": [
+    "My younger brother is learning to cook healthy meals for our family.",
+    "My brother's learning to cook healthy meals for our family.",
+    "My younger brother's learning to cook healthy meals for our family."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "learning",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "cook",
+     "verb"
+    ],
+    [
+     "healthy",
+     "adjective"
+    ],
+    [
+     "meals",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "em trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is learning to cook",
+     "vi": "đang học nấu",
+     "role": "verb"
+    },
+    {
+     "en": "healthy meals",
+     "vi": "những bữa ăn tốt cho sức khỏe",
+     "role": "object"
+    },
+    {
+     "en": "for our family",
+     "vi": "cho gia đình chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "learn",
+     "vi": "học",
+     "pos": "verb"
+    },
+    {
+     "en": "healthy",
+     "vi": "lành mạnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Learn đi với to V để diễn tả việc học cách làm điều gì."
+  },
+  {
+   "en": "This application is easy to use even for older people.",
+   "vi": "Ứng dụng này dễ sử dụng ngay cả đối với người lớn tuổi.",
+   "accepted": [
+    "This app is easy to use even for older people.",
+    "This application is easy to use even for elderly people."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "application",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "easy",
+     "adjective"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "even",
+     "adverb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "older",
+     "adjective"
+    ],
+    [
+     "people",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This application",
+     "vi": "Ứng dụng này",
+     "role": "subject"
+    },
+    {
+     "en": "is easy to use",
+     "vi": "dễ sử dụng",
+     "role": "complement"
+    },
+    {
+     "en": "even for older people",
+     "vi": "ngay cả đối với người lớn tuổi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "application",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    },
+    {
+     "en": "even",
+     "vi": "thậm chí",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Tính từ easy có thể đi với to V để nói việc gì dễ thực hiện."
+  },
+  {
+   "en": "Our teacher was happy to answer all the questions after class.",
+   "vi": "Sau giờ học, giáo viên của chúng tôi rất sẵn lòng trả lời mọi câu hỏi.",
+   "accepted": [
+    "Our teacher was happy to answer all of the questions after class.",
+    "Our teacher was happy to answer all the questions after the lesson."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "happy",
+     "adjective"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "answer",
+     "verb"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "questions",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was happy to answer",
+     "vi": "rất sẵn lòng trả lời",
+     "role": "complement"
+    },
+    {
+     "en": "all the questions",
+     "vi": "tất cả các câu hỏi",
+     "role": "object"
+    },
+    {
+     "en": "after class",
+     "vi": "sau giờ học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teacher",
+     "vi": "giáo viên",
+     "pos": "noun"
+    },
+    {
+     "en": "answer",
+     "vi": "trả lời",
+     "pos": "verb"
+    }
+   ],
+   "note": "Ở đây, happy + to V diễn tả sự sẵn lòng làm một việc."
+  },
+  {
+   "en": "They don't want to move to another apartment this winter.",
+   "vi": "Họ không muốn chuyển đến một căn hộ khác vào mùa đông này.",
+   "accepted": [
+    "They do not want to move to another apartment this winter.",
+    "They don't want to move into another apartment this winter.",
+    "They don't want to move to another flat this winter."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "want",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "apartment",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "winter",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They don't want to move",
+     "vi": "họ không muốn chuyển đi",
+     "role": "verb"
+    },
+    {
+     "en": "to another apartment",
+     "vi": "đến một căn hộ khác",
+     "role": "adverbial"
+    },
+    {
+     "en": "this winter",
+     "vi": "mùa đông này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "move",
+     "vi": "chuyển nhà",
+     "pos": "verb"
+    },
+    {
+     "en": "apartment",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong câu phủ định này, don't đứng trước want và want vẫn đi với to + động từ nguyên mẫu."
+  },
+  {
+   "en": "Why did Minh decide to change his daily exercise routine?",
+   "vi": "Tại sao Minh quyết định thay đổi thói quen tập thể dục hằng ngày?",
+   "accepted": [
+    "Why did Minh decide to change his daily workout routine?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "decide",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "change",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "daily",
+     "adjective"
+    ],
+    [
+     "exercise",
+     "noun"
+    ],
+    [
+     "routine",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why did Minh decide to change",
+     "vi": "tại sao Minh quyết định thay đổi",
+     "role": "question"
+    },
+    {
+     "en": "his daily exercise routine",
+     "vi": "thói quen tập thể dục hằng ngày của cậu ấy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "routine",
+     "vi": "thói quen",
+     "pos": "noun"
+    },
+    {
+     "en": "daily",
+     "vi": "hằng ngày",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Did đưa câu hỏi về quá khứ nên dùng dạng gốc decide, rồi dùng to change để nêu quyết định."
+  },
+  {
+   "en": "The company hopes to open a smaller office near the airport.",
+   "vi": "Công ty hy vọng mở một văn phòng nhỏ hơn gần sân bay.",
+   "accepted": [
+    "The company hopes to open a smaller office close to the airport."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "hopes",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "open",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "smaller",
+     "adjective"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "airport",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The company",
+     "vi": "Công ty",
+     "role": "subject"
+    },
+    {
+     "en": "hopes to open",
+     "vi": "hy vọng mở",
+     "role": "verb"
+    },
+    {
+     "en": "a smaller office",
+     "vi": "một văn phòng nhỏ hơn",
+     "role": "object"
+    },
+    {
+     "en": "near the airport",
+     "vi": "gần sân bay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "company",
+     "vi": "công ty",
+     "pos": "noun"
+    },
+    {
+     "en": "airport",
+     "vi": "sân bay",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hope đi với to V khi nói về dự định hoặc mong muốn trong tương lai."
+  },
+  {
+   "en": "Sarah agreed to look after the children while their parents were away.",
+   "vi": "Sarah đồng ý trông bọn trẻ trong lúc bố mẹ chúng đi vắng.",
+   "accepted": [
+    "Sarah agreed to take care of the children while their parents were away."
+   ],
+   "tokens": [
+    [
+     "Sarah",
+     "noun"
+    ],
+    [
+     "agreed",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "while",
+     "conjunction"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "away",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "agreed to look after",
+     "vi": "đồng ý chăm sóc",
+     "role": "verb"
+    },
+    {
+     "en": "the children",
+     "vi": "bọn trẻ",
+     "role": "object"
+    },
+    {
+     "en": "while their parents were away",
+     "vi": "khi bố mẹ chúng đi vắng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "away",
+     "vi": "đi vắng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Agree đi với to + động từ nguyên mẫu, còn look after the children nghĩa là trông nom bọn trẻ."
+  },
+  {
+   "en": "I need to check the weather before booking our hotel.",
+   "vi": "Tôi cần xem thời tiết trước khi đặt phòng khách sạn.",
+   "accepted": [
+    "I need to check the weather forecast before booking our hotel."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "booking",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "need to check",
+     "vi": "cần kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the weather",
+     "vi": "thời tiết",
+     "role": "object"
+    },
+    {
+     "en": "before booking our hotel",
+     "vi": "trước khi đặt phòng khách sạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "weather",
+     "vi": "thời tiết",
+     "pos": "noun"
+    },
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    }
+   ],
+   "note": "Need to check dùng to + động từ nguyên mẫu để nêu việc cần làm trước khi đặt khách sạn."
+  },
+  {
+   "en": "He has promised to send the finished report before lunchtime.",
+   "vi": "Anh ấy đã hứa gửi bản báo cáo hoàn chỉnh trước giờ ăn trưa.",
+   "accepted": [
+    "He's promised to send the finished report before lunchtime.",
+    "He has promised to send the completed report before lunch.",
+    "He has promised to send the finished report before lunch."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "promised",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "send",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "finished",
+     "adjective"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "lunchtime",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "has promised to send",
+     "vi": "đã hứa gửi",
+     "role": "verb"
+    },
+    {
+     "en": "the finished report",
+     "vi": "bản báo cáo hoàn chỉnh",
+     "role": "object"
+    },
+    {
+     "en": "before lunchtime",
+     "vi": "trước giờ ăn trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "finished",
+     "vi": "hoàn chỉnh",
+     "pos": "adjective"
+    },
+    {
+     "en": "report",
+     "vi": "báo cáo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Has promised nói về lời hứa đã được đưa ra, còn to send nêu nội dung lời hứa."
+  },
+  {
+   "en": "The children refused to leave the playground when it started raining.",
+   "vi": "Bọn trẻ không chịu rời sân chơi khi trời bắt đầu mưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "refused",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "playground",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "started",
+     "verb"
+    ],
+    [
+     "raining",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "Bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "refused to leave",
+     "vi": "từ chối rời đi",
+     "role": "verb"
+    },
+    {
+     "en": "the playground",
+     "vi": "sân chơi",
+     "role": "object"
+    },
+    {
+     "en": "when it started raining",
+     "vi": "khi trời bắt đầu mưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "playground",
+     "vi": "sân chơi",
+     "pos": "noun"
+    },
+    {
+     "en": "refuse",
+     "vi": "từ chối",
+     "pos": "verb"
+    }
+   ],
+   "note": "Refuse được theo sau bởi to V để diễn tả hành động từ chối."
+  },
+  {
+   "en": "Are you planning to invite your classmates to the birthday party?",
+   "vi": "Bạn có dự định mời các bạn cùng lớp đến bữa tiệc sinh nhật không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "planning",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "invite",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "classmates",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "birthday",
+     "noun"
+    ],
+    [
+     "party",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you planning to invite",
+     "vi": "bạn có dự định mời",
+     "role": "question"
+    },
+    {
+     "en": "your classmates",
+     "vi": "các bạn cùng lớp của bạn",
+     "role": "object"
+    },
+    {
+     "en": "to the birthday party",
+     "vi": "đến buổi tiệc sinh nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "invite",
+     "vi": "mời",
+     "pos": "verb"
+    },
+    {
+     "en": "classmate",
+     "vi": "bạn cùng lớp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Are ... planning tạo câu hỏi hiện tại tiếp diễn, còn to invite nêu việc người nói dự định làm."
+  },
+  {
+   "en": "This online form is difficult to complete without a computer.",
+   "vi": "Biểu mẫu trực tuyến này khó hoàn thành nếu không có máy tính.",
+   "accepted": [
+    "This online form is hard to complete without a computer.",
+    "This online form is difficult to fill in without a computer.",
+    "This online form is difficult to fill out without a computer."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "form",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "difficult",
+     "adjective"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "complete",
+     "verb"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This online form",
+     "vi": "Biểu mẫu trực tuyến này",
+     "role": "subject"
+    },
+    {
+     "en": "is difficult to complete",
+     "vi": "khó hoàn thành",
+     "role": "complement"
+    },
+    {
+     "en": "without a computer",
+     "vi": "nếu không có máy tính",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "online",
+     "vi": "trực tuyến",
+     "pos": "adjective"
+    },
+    {
+     "en": "complete",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Difficult có thể đi với to V để diễn tả mức độ khó khi thực hiện việc gì."
+  }
+ ]
+}

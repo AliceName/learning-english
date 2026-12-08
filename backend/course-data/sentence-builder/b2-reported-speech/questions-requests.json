@@ -1,0 +1,1867 @@
+{
+ "point": "b2-reported-speech",
+ "lesson": "questions-requests",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "She asked whether I had submitted the application before the deadline.",
+   "vi": "Cô ấy hỏi liệu tôi đã nộp đơn trước hạn chót hay chưa.",
+   "accepted": [
+    "She asked whether I'd submitted the application before the deadline.",
+    "She asked if I had submitted the application before the deadline.",
+    "She asked if I'd submitted the application before the deadline."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "submitted",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "application",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "deadline",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She asked",
+     "vi": "Cô ấy hỏi",
+     "role": "verb"
+    },
+    {
+     "en": "whether I had submitted",
+     "vi": "liệu tôi đã nộp hay chưa",
+     "role": "question"
+    },
+    {
+     "en": "the application",
+     "vi": "đơn đăng ký",
+     "role": "object"
+    },
+    {
+     "en": "before the deadline",
+     "vi": "trước hạn chót",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "submit",
+     "vi": "nộp",
+     "pos": "verb"
+    },
+    {
+     "en": "deadline",
+     "vi": "hạn chót",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Yes/No được tường thuật bằng whether, theo sau là trật tự câu kể và thì quá khứ hoàn thành."
+  },
+  {
+   "en": "The receptionist asked where my parents were staying during their visit.",
+   "vi": "Nhân viên lễ tân hỏi bố mẹ tôi đang ở đâu trong chuyến thăm của họ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "receptionist",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "staying",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "visit",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The receptionist",
+     "vi": "nhân viên lễ tân",
+     "role": "subject"
+    },
+    {
+     "en": "asked where my parents were staying",
+     "vi": "hỏi bố mẹ tôi đang ở đâu",
+     "role": "question"
+    },
+    {
+     "en": "during their visit",
+     "vi": "trong chuyến thăm của họ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receptionist",
+     "vi": "nhân viên lễ tân",
+     "pos": "noun"
+    },
+    {
+     "en": "visit",
+     "vi": "chuyến thăm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi có từ để hỏi dùng asked + wh-word và giữ trật tự chủ ngữ trước động từ."
+  },
+  {
+   "en": "My manager told us not to disclose confidential information to external clients.",
+   "vi": "Quản lý đã dặn chúng tôi không tiết lộ thông tin bảo mật cho khách hàng bên ngoài.",
+   "accepted": [
+    "My manager told us that not to disclose confidential information to external clients."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "disclose",
+     "verb"
+    ],
+    [
+     "confidential",
+     "adjective"
+    ],
+    [
+     "information",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "external",
+     "adjective"
+    ],
+    [
+     "clients",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My manager",
+     "vi": "quản lý của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "told us not to disclose",
+     "vi": "dặn chúng tôi không tiết lộ",
+     "role": "verb"
+    },
+    {
+     "en": "confidential information",
+     "vi": "thông tin bảo mật",
+     "role": "object"
+    },
+    {
+     "en": "to external clients",
+     "vi": "cho khách hàng bên ngoài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "disclose",
+     "vi": "tiết lộ",
+     "pos": "verb"
+    },
+    {
+     "en": "confidential",
+     "vi": "bảo mật",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Yêu cầu phủ định dùng told + tân ngữ + not to + động từ nguyên mẫu."
+  },
+  {
+   "en": "Tom asked if the train would stop at the next station.",
+   "vi": "Tom hỏi liệu tàu có dừng ở ga tiếp theo hay không.",
+   "accepted": [
+    "Tom asked whether the train would stop at the next station."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "stop",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom asked",
+     "vi": "Tom hỏi",
+     "role": "verb"
+    },
+    {
+     "en": "if the train would stop",
+     "vi": "liệu tàu có dừng hay không",
+     "role": "question"
+    },
+    {
+     "en": "at the next station",
+     "vi": "ở ga tiếp theo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    },
+    {
+     "en": "stop",
+     "vi": "dừng lại",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi Yes/No dùng if và will được lùi thành would khi động từ tường thuật ở quá khứ."
+  },
+  {
+   "en": "The doctor asked how long I had been experiencing those symptoms.",
+   "vi": "Bác sĩ hỏi tôi đã gặp những triệu chứng đó trong bao lâu.",
+   "accepted": [
+    "The doctor asked how long I'd been experiencing those symptoms."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "experiencing",
+     "verb"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "symptoms",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The doctor",
+     "vi": "bác sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "asked how long I had been experiencing",
+     "vi": "hỏi tôi đã gặp trong bao lâu",
+     "role": "question"
+    },
+    {
+     "en": "those symptoms",
+     "vi": "những triệu chứng đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "experience",
+     "vi": "trải qua, gặp phải",
+     "pos": "verb"
+    },
+    {
+     "en": "symptom",
+     "vi": "triệu chứng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi how long giữ trật tự câu kể; thì hiện tại hoàn thành tiếp diễn được lùi thành quá khứ hoàn thành tiếp diễn."
+  },
+  {
+   "en": "Anna asked me whether I could help her move the furniture that weekend.",
+   "vi": "Anna hỏi tôi liệu tôi có thể giúp cô ấy chuyển đồ đạc vào cuối tuần đó không.",
+   "accepted": [
+    "Anna asked me if I could help her move the furniture that weekend."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "help",
+     "verb"
+    ],
+    [
+     "her",
+     "pronoun"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "furniture",
+     "noun"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna asked me",
+     "vi": "Anna hỏi tôi",
+     "role": "verb"
+    },
+    {
+     "en": "whether I could help her",
+     "vi": "liệu tôi có thể giúp cô ấy không",
+     "role": "question"
+    },
+    {
+     "en": "move the furniture",
+     "vi": "chuyển đồ đạc",
+     "role": "object"
+    },
+    {
+     "en": "that weekend",
+     "vi": "vào cuối tuần đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "furniture",
+     "vi": "đồ đạc, nội thất",
+     "pos": "noun"
+    },
+    {
+     "en": "move",
+     "vi": "chuyển nhà, di chuyển",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi Yes/No dùng whether; can được lùi thành could trong câu gián tiếp."
+  },
+  {
+   "en": "Our teacher asked why several students had missed the afternoon lecture.",
+   "vi": "Giáo viên của chúng tôi hỏi vì sao một số học sinh đã bỏ lỡ bài giảng buổi chiều.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "why",
+     "adverb"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ],
+    [
+     "lecture",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "asked why several students had missed",
+     "vi": "hỏi tại sao một số học sinh đã bỏ lỡ",
+     "role": "question"
+    },
+    {
+     "en": "the afternoon lecture",
+     "vi": "buổi giảng buổi chiều",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "several",
+     "vi": "một vài, một số",
+     "pos": "determiner"
+    },
+    {
+     "en": "lecture",
+     "vi": "bài giảng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi why dùng trật tự câu kể; hành động xảy ra trước thời điểm hỏi được diễn đạt bằng quá khứ hoàn thành."
+  },
+  {
+   "en": "The flight attendant told passengers to fasten their seat belts before departure.",
+   "vi": "Tiếp viên hàng không yêu cầu hành khách thắt dây an toàn trước khi khởi hành.",
+   "accepted": [
+    "The flight attendant told passengers to fasten their seatbelts before departure.",
+    "The flight attendant told passengers to buckle their seat belts before departure."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "attendant",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "passengers",
+     "noun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "fasten",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "seat",
+     "noun"
+    ],
+    [
+     "belts",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "departure",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The flight attendant",
+     "vi": "tiếp viên hàng không",
+     "role": "subject"
+    },
+    {
+     "en": "told passengers to fasten",
+     "vi": "yêu cầu hành khách thắt",
+     "role": "verb"
+    },
+    {
+     "en": "their seat belts",
+     "vi": "dây an toàn của họ",
+     "role": "object"
+    },
+    {
+     "en": "before departure",
+     "vi": "trước khi khởi hành",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fasten",
+     "vi": "thắt, cài chặt",
+     "pos": "verb"
+    },
+    {
+     "en": "departure",
+     "vi": "sự khởi hành",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mệnh lệnh được tường thuật bằng told + tân ngữ + to + động từ nguyên mẫu."
+  },
+  {
+   "en": "My sister asked whether I had remembered to renew my driving licence.",
+   "vi": "Chị tôi hỏi liệu tôi đã nhớ gia hạn bằng lái xe hay chưa.",
+   "accepted": [
+    "My sister asked whether I'd remembered to renew my driving licence.",
+    "My sister asked whether I had remembered to renew my driver's license.",
+    "My sister asked if I had remembered to renew my driving licence.",
+    "My sister asked whether I'd remembered to renew my driver's license.",
+    "My sister asked if I'd remembered to renew my driving licence.",
+    "My sister asked if I had remembered to renew my driver's license."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "remembered",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "renew",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "driving",
+     "noun"
+    ],
+    [
+     "licence",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "asked whether I had remembered",
+     "vi": "hỏi liệu tôi đã nhớ hay chưa",
+     "role": "question"
+    },
+    {
+     "en": "to renew my driving licence",
+     "vi": "gia hạn bằng lái xe của tôi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "renew",
+     "vi": "gia hạn, làm mới",
+     "pos": "verb"
+    },
+    {
+     "en": "licence",
+     "vi": "bằng lái, giấy phép",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Yes/No dùng whether; hành động đã hoàn tất trước lúc hỏi được diễn đạt bằng quá khứ hoàn thành."
+  },
+  {
+   "en": "The technician asked which cable connected the printer to the network.",
+   "vi": "Kỹ thuật viên hỏi dây cáp nào kết nối máy in với mạng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "which",
+     "determiner"
+    ],
+    [
+     "cable",
+     "noun"
+    ],
+    [
+     "connected",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "network",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The technician",
+     "vi": "kỹ thuật viên",
+     "role": "subject"
+    },
+    {
+     "en": "asked which cable connected",
+     "vi": "hỏi dây cáp nào kết nối",
+     "role": "question"
+    },
+    {
+     "en": "the printer",
+     "vi": "máy in",
+     "role": "object"
+    },
+    {
+     "en": "to the network",
+     "vi": "với mạng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "network",
+     "vi": "mạng lưới",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi which được giữ trong câu gián tiếp với trật tự chủ ngữ + động từ, không đảo trợ động từ."
+  },
+  {
+   "en": "The coach asked us not to interrupt other players during training.",
+   "vi": "Huấn luyện viên yêu cầu chúng tôi không ngắt lời những người chơi khác trong buổi tập.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "interrupt",
+     "verb"
+    ],
+    [
+     "other",
+     "adjective"
+    ],
+    [
+     "players",
+     "noun"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "training",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The coach",
+     "vi": "huấn luyện viên",
+     "role": "subject"
+    },
+    {
+     "en": "asked us not to interrupt",
+     "vi": "yêu cầu chúng tôi không ngắt lời",
+     "role": "verb"
+    },
+    {
+     "en": "other players",
+     "vi": "những người chơi khác",
+     "role": "object"
+    },
+    {
+     "en": "during training",
+     "vi": "trong buổi tập",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "interrupt",
+     "vi": "ngắt lời, làm gián đoạn",
+     "pos": "verb"
+    },
+    {
+     "en": "training",
+     "vi": "sự huấn luyện, buổi tập",
+     "pos": "noun"
+    }
+   ],
+   "note": "Yêu cầu không làm gì dùng asked + người + not to + động từ nguyên mẫu."
+  },
+  {
+   "en": "Minh asked if the new software was compatible with older devices.",
+   "vi": "Minh hỏi liệu phần mềm mới có tương thích với các thiết bị cũ hay không.",
+   "accepted": [
+    "Minh asked whether the new software was compatible with older devices."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "software",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "compatible",
+     "adjective"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "older",
+     "adjective"
+    ],
+    [
+     "devices",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh asked",
+     "vi": "Minh hỏi",
+     "role": "verb"
+    },
+    {
+     "en": "if the new software was compatible",
+     "vi": "liệu phần mềm mới có tương thích hay không",
+     "role": "question"
+    },
+    {
+     "en": "with older devices",
+     "vi": "với các thiết bị cũ",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "compatible",
+     "vi": "tương thích",
+     "pos": "adjective"
+    },
+    {
+     "en": "device",
+     "vi": "thiết bị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Yes/No dùng if; động từ to be ở hiện tại được lùi thành was."
+  },
+  {
+   "en": "The customer asked when the replacement parts would arrive.",
+   "vi": "Khách hàng hỏi khi nào các bộ phận thay thế sẽ đến.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "customer",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "when",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "replacement",
+     "adjective"
+    ],
+    [
+     "parts",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "arrive",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The customer",
+     "vi": "khách hàng",
+     "role": "subject"
+    },
+    {
+     "en": "asked when the replacement parts would arrive",
+     "vi": "hỏi khi nào các bộ phận thay thế sẽ đến",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "replacement",
+     "vi": "thay thế",
+     "pos": "adjective"
+    },
+    {
+     "en": "part",
+     "vi": "bộ phận, linh kiện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi when dùng trật tự câu kể; will được lùi thành would trong lời tường thuật."
+  },
+  {
+   "en": "Her father told her to check the weather forecast before setting off.",
+   "vi": "Bố cô ấy dặn cô ấy kiểm tra dự báo thời tiết trước khi lên đường.",
+   "accepted": [
+    "Her father told her that to check the weather forecast before setting off."
+   ],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "father",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "her",
+     "pronoun"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "forecast",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "setting",
+     "verb"
+    ],
+    [
+     "off",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her father",
+     "vi": "bố cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "told her to check",
+     "vi": "dặn cô ấy kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the weather forecast",
+     "vi": "dự báo thời tiết",
+     "role": "object"
+    },
+    {
+     "en": "before setting off",
+     "vi": "trước khi lên đường",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "forecast",
+     "vi": "dự báo",
+     "pos": "noun"
+    },
+    {
+     "en": "set off",
+     "vi": "khởi hành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Lời dặn được tường thuật bằng told + tân ngữ + to + động từ nguyên mẫu."
+  },
+  {
+   "en": "The interviewer asked why I had chosen to change careers at that stage.",
+   "vi": "Người phỏng vấn hỏi vì sao đến giai đoạn đó tôi lại chọn chuyển nghề.",
+   "accepted": [
+    "The interviewer asked why I'd chosen to change careers at that stage."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "interviewer",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "why",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "chosen",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "change",
+     "verb"
+    ],
+    [
+     "careers",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "stage",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The interviewer",
+     "vi": "người phỏng vấn",
+     "role": "subject"
+    },
+    {
+     "en": "asked why I had chosen",
+     "vi": "hỏi tại sao tôi đã chọn",
+     "role": "question"
+    },
+    {
+     "en": "to change careers",
+     "vi": "chuyển đổi nghề nghiệp",
+     "role": "object"
+    },
+    {
+     "en": "at that stage",
+     "vi": "vào giai đoạn đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "interviewer",
+     "vi": "người phỏng vấn",
+     "pos": "noun"
+    },
+    {
+     "en": "career",
+     "vi": "sự nghiệp, nghề nghiệp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi why giữ trật tự câu kể; quá khứ đơn được lùi thành quá khứ hoàn thành."
+  },
+  {
+   "en": "The nurse asked whether the patient had taken his medication that morning.",
+   "vi": "Y tá hỏi liệu bệnh nhân đã uống thuốc vào sáng hôm đó hay chưa.",
+   "accepted": [
+    "The nurse asked if the patient had taken his medication that morning."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "patient",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "medication",
+     "noun"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse",
+     "vi": "y tá",
+     "role": "subject"
+    },
+    {
+     "en": "asked whether the patient had taken",
+     "vi": "hỏi liệu bệnh nhân đã uống hay chưa",
+     "role": "question"
+    },
+    {
+     "en": "his medication",
+     "vi": "thuốc của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "that morning",
+     "vi": "vào sáng hôm đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "patient",
+     "vi": "bệnh nhân",
+     "pos": "noun"
+    },
+    {
+     "en": "medication",
+     "vi": "thuốc, dược phẩm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Yes/No dùng whether; quá khứ đơn được lùi thành quá khứ hoàn thành."
+  },
+  {
+   "en": "My colleague asked how I managed to balance work and family responsibilities.",
+   "vi": "Đồng nghiệp hỏi tôi làm thế nào để cân bằng công việc và trách nhiệm gia đình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "colleague",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "managed",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "balance",
+     "verb"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "responsibilities",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My colleague",
+     "vi": "đồng nghiệp của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "asked how I managed",
+     "vi": "hỏi tôi đã xoay xở thế nào",
+     "role": "question"
+    },
+    {
+     "en": "to balance work",
+     "vi": "để cân bằng công việc",
+     "role": "object"
+    },
+    {
+     "en": "and family responsibilities",
+     "vi": "và trách nhiệm gia đình",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "colleague",
+     "vi": "đồng nghiệp",
+     "pos": "noun"
+    },
+    {
+     "en": "responsibility",
+     "vi": "trách nhiệm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi how dùng trật tự câu kể, không đảo trợ động từ sau từ để hỏi."
+  },
+  {
+   "en": "The librarian told visitors not to leave their belongings unattended.",
+   "vi": "Thủ thư dặn khách đừng để đồ đạc ở chỗ không có ai trông.",
+   "accepted": [
+    "The librarian told visitors not to leave their things unattended.",
+    "The librarian told visitors that not to leave their belongings unattended.",
+    "The librarian told visitors that not to leave their things unattended."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "librarian",
+     "noun"
+    ],
+    [
+     "told",
+     "verb"
+    ],
+    [
+     "visitors",
+     "noun"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "belongings",
+     "noun"
+    ],
+    [
+     "unattended",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The librarian",
+     "vi": "thủ thư",
+     "role": "subject"
+    },
+    {
+     "en": "told visitors not to leave",
+     "vi": "yêu cầu khách không để lại",
+     "role": "verb"
+    },
+    {
+     "en": "their belongings unattended",
+     "vi": "đồ đạc của họ mà không có người trông",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "librarian",
+     "vi": "thủ thư",
+     "pos": "noun"
+    },
+    {
+     "en": "unattended",
+     "vi": "không có người trông coi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Mệnh lệnh phủ định dùng told + người nghe + not to + động từ nguyên mẫu."
+  },
+  {
+   "en": "The travel agent asked if we preferred a direct flight or a cheaper connection.",
+   "vi": "Nhân viên đại lý du lịch hỏi chúng tôi thích bay thẳng hay đi chuyến nối chuyến rẻ hơn.",
+   "accepted": [
+    "The travel agent asked whether we preferred a direct flight or a cheaper connection."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "travel",
+     "noun"
+    ],
+    [
+     "agent",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "preferred",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "direct",
+     "adjective"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cheaper",
+     "adjective"
+    ],
+    [
+     "connection",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The travel agent",
+     "vi": "nhân viên du lịch",
+     "role": "subject"
+    },
+    {
+     "en": "asked if we preferred",
+     "vi": "hỏi liệu chúng tôi thích hay không",
+     "role": "question"
+    },
+    {
+     "en": "a direct flight",
+     "vi": "một chuyến bay thẳng",
+     "role": "object"
+    },
+    {
+     "en": "or a cheaper connection",
+     "vi": "hay một chuyến nối chuyến rẻ hơn",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "direct",
+     "vi": "trực tiếp, thẳng",
+     "pos": "adjective"
+    },
+    {
+     "en": "connection",
+     "vi": "chuyến bay nối chuyến",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi lựa chọn được tường thuật bằng if và giữ trật tự câu kể sau chủ ngữ."
+  },
+  {
+   "en": "The supervisor asked who had approved the revised budget without consulting the team.",
+   "vi": "Người giám sát hỏi ai đã phê duyệt ngân sách sửa đổi mà không tham khảo ý kiến cả nhóm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "supervisor",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "who",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "approved",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "revised",
+     "adjective"
+    ],
+    [
+     "budget",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "consulting",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The supervisor",
+     "vi": "người giám sát",
+     "role": "subject"
+    },
+    {
+     "en": "asked who had approved",
+     "vi": "hỏi ai đã phê duyệt",
+     "role": "question"
+    },
+    {
+     "en": "the revised budget",
+     "vi": "ngân sách đã sửa đổi",
+     "role": "object"
+    },
+    {
+     "en": "without consulting the team",
+     "vi": "mà không tham khảo ý kiến nhóm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "supervisor",
+     "vi": "người giám sát",
+     "pos": "noun"
+    },
+    {
+     "en": "approve",
+     "vi": "phê duyệt",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi who làm chủ ngữ của mệnh đề hỏi nên theo sau trực tiếp bằng động từ, không đảo trật tự."
+  },
+  {
+   "en": "The security officer asked whether anyone had noticed a suspicious vehicle near the entrance.",
+   "vi": "Nhân viên an ninh hỏi liệu có ai đã nhìn thấy một chiếc xe đáng ngờ gần lối vào hay chưa.",
+   "accepted": [
+    "The security officer asked if anyone had noticed a suspicious vehicle near the entrance."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "security",
+     "noun"
+    ],
+    [
+     "officer",
+     "noun"
+    ],
+    [
+     "asked",
+     "verb"
+    ],
+    [
+     "whether",
+     "conjunction"
+    ],
+    [
+     "anyone",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "suspicious",
+     "adjective"
+    ],
+    [
+     "vehicle",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "entrance",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The security officer",
+     "vi": "nhân viên an ninh",
+     "role": "subject"
+    },
+    {
+     "en": "asked whether anyone had noticed",
+     "vi": "hỏi liệu có ai đã nhìn thấy hay chưa",
+     "role": "question"
+    },
+    {
+     "en": "a suspicious vehicle",
+     "vi": "một chiếc xe đáng ngờ",
+     "role": "object"
+    },
+    {
+     "en": "near the entrance",
+     "vi": "gần lối vào",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "suspicious",
+     "vi": "đáng ngờ",
+     "pos": "adjective"
+    },
+    {
+     "en": "vehicle",
+     "vi": "phương tiện, xe cộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Yes/No dùng whether; hành động đã xảy ra trước lúc hỏi dùng quá khứ hoàn thành."
+  }
+ ]
+}

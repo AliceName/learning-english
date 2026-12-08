@@ -1,0 +1,1896 @@
+{
+ "point": "b2-modal-deduction",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The basement must be damp; a pipe must have burst overnight.",
+   "vi": "Tầng hầm chắc hẳn đang ẩm ướt; một đường ống chắc hẳn đã bị vỡ trong đêm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "basement",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "damp",
+     "adjective"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "pipe",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "burst",
+     "verb"
+    ],
+    [
+     "overnight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The basement",
+     "vi": "tầng hầm",
+     "role": "subject"
+    },
+    {
+     "en": "must be damp",
+     "vi": "chắc hẳn đang ẩm ướt",
+     "role": "verb"
+    },
+    {
+     "en": "a pipe must have burst",
+     "vi": "một đường ống chắc hẳn đã bị vỡ",
+     "role": "complement"
+    },
+    {
+     "en": "overnight",
+     "vi": "trong đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "damp",
+     "vi": "ẩm ướt",
+     "pos": "adjective"
+    },
+    {
+     "en": "burst",
+     "vi": "vỡ, nổ tung",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must be suy đoán chắc chắn về hiện tại, còn must have + V3 suy đoán chắc chắn về quá khứ."
+  },
+  {
+   "en": "The parcel must be at reception. The courier might have delivered it early.",
+   "vi": "Bưu kiện chắc hẳn đang ở quầy lễ tân. Nhân viên giao hàng có thể đã giao sớm.",
+   "accepted": [
+    "The package must be at reception. The courier might have delivered it early.",
+    "The parcel must be at reception. The courier may have delivered it early.",
+    "The package must be at reception. The courier may have delivered it early.",
+    "The parcel must be at reception. The courier could have delivered it early.",
+    "The package must be at reception. The courier could have delivered it early."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "parcel",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "reception",
+     "noun"
+    ],
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "courier",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "delivered",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "early",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The parcel must be at reception",
+     "vi": "bưu kiện chắc hẳn đang ở quầy lễ tân",
+     "role": "verb"
+    },
+    {
+     "en": "The courier might have delivered it early",
+     "vi": "nhân viên giao hàng có thể đã giao sớm",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "parcel",
+     "vi": "bưu kiện",
+     "pos": "noun"
+    },
+    {
+     "en": "courier",
+     "vi": "nhân viên giao hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must be là suy đoán khá chắc về hiện tại, còn might have delivered là khả năng trong quá khứ."
+  },
+  {
+   "en": "This stain can't be fresh; it must have dried hours ago.",
+   "vi": "Vết bẩn này không thể là vết bẩn mới; nó chắc hẳn đã khô từ vài giờ trước.",
+   "accepted": [
+    "This stain cannot be fresh; it must have dried hours ago."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "stain",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "dried",
+     "verb"
+    ],
+    [
+     "hours",
+     "noun"
+    ],
+    [
+     "ago",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This stain",
+     "vi": "vết bẩn này",
+     "role": "subject"
+    },
+    {
+     "en": "can't be fresh",
+     "vi": "không thể là vết bẩn mới",
+     "role": "verb"
+    },
+    {
+     "en": "it",
+     "vi": "nó",
+     "role": "subject"
+    },
+    {
+     "en": "must have dried hours ago",
+     "vi": "chắc hẳn đã khô từ vài giờ trước",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "stain",
+     "vi": "vết bẩn, vết ố",
+     "pos": "noun"
+    },
+    {
+     "en": "dry",
+     "vi": "khô, trở nên khô",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can't be phủ nhận một khả năng hiện tại, còn must have dried thể hiện suy đoán chắc chắn về quá khứ."
+  },
+  {
+   "en": "The server might be offline. A cable must have come loose.",
+   "vi": "Máy chủ có thể đang ngoại tuyến. Chắc hẳn một dây cáp đã bị lỏng.",
+   "accepted": [
+    "The server may be offline. A cable must have come loose.",
+    "The server could be offline. A cable must have come loose.",
+    "The server might be offline. A cable must have gotten loose.",
+    "The server may be offline. A cable must have gotten loose.",
+    "The server could be offline. A cable must have gotten loose."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "server",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "offline",
+     "adjective"
+    ],
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "cable",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "come",
+     "verb"
+    ],
+    [
+     "loose",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The server might be offline",
+     "vi": "máy chủ có thể đang ngoại tuyến",
+     "role": "verb"
+    },
+    {
+     "en": "A cable must have come loose",
+     "vi": "chắc hẳn một dây cáp đã bị lỏng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "offline",
+     "vi": "ngoại tuyến",
+     "pos": "adjective"
+    },
+    {
+     "en": "come loose",
+     "vi": "bị lỏng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Might be nêu khả năng ở hiện tại, còn must have come loose nêu suy đoán chắc về nguyên nhân đã xảy ra."
+  },
+  {
+   "en": "Lan must feel embarrassed; she might have addressed the wrong person.",
+   "vi": "Lan chắc hẳn thấy ngượng. Có thể cô ấy đã nói nhầm người.",
+   "accepted": [
+    "Lan must feel embarrassed; she may have addressed the wrong person.",
+    "Lan must feel embarrassed; she could have addressed the wrong person.",
+    "Lan must be feeling embarrassed; she might have addressed the wrong person.",
+    "Lan must be feeling embarrassed; she may have addressed the wrong person.",
+    "Lan must be feeling embarrassed; she could have addressed the wrong person."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "feel",
+     "verb"
+    ],
+    [
+     "embarrassed",
+     "adjective"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "addressed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "person",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "must feel embarrassed",
+     "vi": "chắc hẳn đang cảm thấy ngượng ngùng",
+     "role": "verb"
+    },
+    {
+     "en": "she",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "might have addressed the wrong person",
+     "vi": "có thể đã nói với nhầm người",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "embarrassed",
+     "vi": "ngượng ngùng, xấu hổ",
+     "pos": "adjective"
+    },
+    {
+     "en": "address",
+     "vi": "nói trực tiếp với ai",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must feel suy đoán về cảm xúc hiện tại, còn might have addressed suy đoán về hành động trong quá khứ."
+  },
+  {
+   "en": "The patient must be in pain; the anaesthetic might have worn off.",
+   "vi": "Bệnh nhân chắc hẳn đang bị đau; thuốc gây tê có thể đã hết tác dụng.",
+   "accepted": [
+    "The patient must be in pain; the anesthetic might have worn off.",
+    "The patient must be in pain; the anaesthetic may have worn off.",
+    "The patient must be in pain; the anesthetic may have worn off.",
+    "The patient must be in pain; the anaesthetic could have worn off.",
+    "The patient must be in pain; the anesthetic could have worn off."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "patient",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "pain",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "anaesthetic",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "worn",
+     "verb"
+    ],
+    [
+     "off",
+     "particle"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The patient",
+     "vi": "bệnh nhân",
+     "role": "subject"
+    },
+    {
+     "en": "must be in pain",
+     "vi": "chắc hẳn đang bị đau",
+     "role": "verb"
+    },
+    {
+     "en": "the anaesthetic",
+     "vi": "thuốc gây tê",
+     "role": "subject"
+    },
+    {
+     "en": "might have worn off",
+     "vi": "có thể đã hết tác dụng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "anaesthetic",
+     "vi": "thuốc gây tê, thuốc gây mê",
+     "pos": "noun"
+    },
+    {
+     "en": "wear off",
+     "vi": "dần hết tác dụng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must be chỉ suy đoán chắc chắn ở hiện tại; might have worn off chỉ khả năng thuốc đã hết tác dụng."
+  },
+  {
+   "en": "The figures can't be accurate; could someone have entered the wrong totals?",
+   "vi": "Các số liệu này không thể chính xác. Liệu có ai đã nhập sai các số tổng cộng không?",
+   "accepted": [
+    "The figures cannot be accurate; could someone have entered the wrong totals?",
+    "The figures can't be accurate; might someone have entered the wrong totals?",
+    "The figures cannot be accurate; might someone have entered the wrong totals?",
+    "The numbers can't be accurate; could someone have entered the wrong totals?",
+    "The numbers cannot be accurate; could someone have entered the wrong totals?",
+    "The numbers can't be accurate; might someone have entered the wrong totals?"
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "figures",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "accurate",
+     "adjective"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "entered",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "totals",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The figures",
+     "vi": "những số liệu này",
+     "role": "subject"
+    },
+    {
+     "en": "can't be accurate",
+     "vi": "không thể chính xác",
+     "role": "verb"
+    },
+    {
+     "en": "could someone have entered",
+     "vi": "liệu ai đó có thể đã nhập",
+     "role": "question"
+    },
+    {
+     "en": "the wrong totals",
+     "vi": "các số tổng không đúng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "figure",
+     "vi": "số liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "accurate",
+     "vi": "chính xác",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Can't be phủ nhận khả năng hiện tại; Could + chủ ngữ + have + V3 dùng để hỏi về khả năng trong quá khứ."
+  },
+  {
+   "en": "The dog must be scared. It may have heard fireworks earlier.",
+   "vi": "Con chó chắc hẳn đang sợ. Nó có thể đã nghe thấy tiếng pháo hoa trước đó.",
+   "accepted": [
+    "The dog must be scared. It might have heard fireworks earlier.",
+    "The dog must be frightened. It might have heard fireworks earlier.",
+    "The dog must be frightened. It may have heard fireworks earlier.",
+    "The dog must be scared. It could have heard fireworks earlier.",
+    "The dog must be frightened. It could have heard fireworks earlier."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "scared",
+     "adjective"
+    ],
+    [
+     "It",
+     "pronoun"
+    ],
+    [
+     "may",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "heard",
+     "verb"
+    ],
+    [
+     "fireworks",
+     "noun"
+    ],
+    [
+     "earlier",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dog must be scared",
+     "vi": "con chó chắc hẳn đang sợ",
+     "role": "verb"
+    },
+    {
+     "en": "It may have heard fireworks earlier",
+     "vi": "nó có thể đã nghe thấy tiếng pháo hoa trước đó",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "scared",
+     "vi": "sợ hãi",
+     "pos": "adjective"
+    },
+    {
+     "en": "fireworks",
+     "vi": "pháo hoa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must be scared diễn tả suy đoán khá chắc về hiện tại, còn may have heard nêu khả năng về quá khứ."
+  },
+  {
+   "en": "Everyone must have gone home by now, so the hall must be empty.",
+   "vi": "Đến giờ này mọi người chắc hẳn đã về nhà, vì vậy hội trường chắc hẳn đang trống.",
+   "accepted": [
+    "Everybody must have gone home by now, so the hall must be empty."
+   ],
+   "tokens": [
+    [
+     "Everyone",
+     "pronoun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "gone",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hall",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "empty",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Everyone",
+     "vi": "mọi người",
+     "role": "subject"
+    },
+    {
+     "en": "must have gone home by now",
+     "vi": "chắc hẳn đã về nhà vào lúc này",
+     "role": "verb"
+    },
+    {
+     "en": "so the hall",
+     "vi": "vì vậy hội trường",
+     "role": "complement"
+    },
+    {
+     "en": "must be empty",
+     "vi": "chắc hẳn đang trống",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "by now",
+     "vi": "đến giờ này",
+     "pos": "adverb"
+    },
+    {
+     "en": "hall",
+     "vi": "hội trường",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must have gone suy đoán về việc đã xảy ra; must be empty suy đoán về kết quả ở hiện tại."
+  },
+  {
+   "en": "This key can't belong to the cabinet; we might have picked up the wrong one.",
+   "vi": "Chìa khóa này không thể là của chiếc tủ đó; chúng ta có thể đã lấy nhầm chìa.",
+   "accepted": [
+    "This key cannot belong to the cabinet; we might have picked up the wrong one.",
+    "This key can't belong to the cabinet; we may have picked up the wrong one.",
+    "This key can't belong to the cabinet; we could have picked up the wrong one.",
+    "This key cannot belong to the cabinet; we may have picked up the wrong one.",
+    "This key cannot belong to the cabinet; we could have picked up the wrong one."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "key",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "belong",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cabinet",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "picked",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wrong",
+     "adjective"
+    ],
+    [
+     "one",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This key",
+     "vi": "chìa khóa này",
+     "role": "subject"
+    },
+    {
+     "en": "can't belong to the cabinet",
+     "vi": "không thể là của chiếc tủ đó",
+     "role": "verb"
+    },
+    {
+     "en": "we",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "might have picked up the wrong one",
+     "vi": "có thể đã lấy nhầm chìa",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "belong to",
+     "vi": "thuộc về",
+     "pos": "verb"
+    },
+    {
+     "en": "cabinet",
+     "vi": "tủ đựng đồ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can't + V phủ nhận khả năng ở hiện tại, còn might have + V3 nêu một khả năng trong quá khứ."
+  },
+  {
+   "en": "The soup must be too salty; could someone have added the seasoning twice?",
+   "vi": "Món súp chắc hẳn quá mặn; liệu ai đó có thể đã cho gia vị vào hai lần không?",
+   "accepted": [
+    "The soup must be too salty; might someone have added the seasoning twice?"
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "salty",
+     "adjective"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "added",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "seasoning",
+     "noun"
+    ],
+    [
+     "twice",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The soup",
+     "vi": "món súp",
+     "role": "subject"
+    },
+    {
+     "en": "must be too salty",
+     "vi": "chắc hẳn quá mặn",
+     "role": "verb"
+    },
+    {
+     "en": "could someone have added the seasoning",
+     "vi": "liệu ai đó có thể đã cho vào gia vị",
+     "role": "question"
+    },
+    {
+     "en": "twice",
+     "vi": "hai lần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "seasoning",
+     "vi": "gia vị",
+     "pos": "noun"
+    },
+    {
+     "en": "salty",
+     "vi": "có vị mặn",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Must be suy đoán về tình trạng hiện tại; Could + chủ ngữ + have + V3 đặt câu hỏi về nguyên nhân quá khứ."
+  },
+  {
+   "en": "The road can't be safe yet; the crew can't have cleared all the debris in ten minutes.",
+   "vi": "Đường vẫn chưa thể an toàn. Chỉ trong mười phút, đội công nhân không thể nào đã dọn hết đống đổ nát.",
+   "accepted": [
+    "The road cannot be safe yet; the crew cannot have cleared all the debris in ten minutes.",
+    "The road can't be safe yet; the crew couldn't have cleared all the debris in ten minutes.",
+    "The road cannot be safe yet; the crew can't have cleared all the debris in ten minutes.",
+    "The road can't be safe yet; the crew cannot have cleared all the debris in ten minutes.",
+    "The road cannot be safe yet; the crew could not have cleared all the debris in ten minutes.",
+    "The road can't be safe yet; the crew could not have cleared all the debris in ten minutes."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "road",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "safe",
+     "adjective"
+    ],
+    [
+     "yet",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "crew",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "cleared",
+     "verb"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "debris",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "ten",
+     "numeral"
+    ],
+    [
+     "minutes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The road",
+     "vi": "con đường",
+     "role": "subject"
+    },
+    {
+     "en": "can't be safe yet",
+     "vi": "vẫn chưa thể an toàn",
+     "role": "verb"
+    },
+    {
+     "en": "the crew",
+     "vi": "đội công nhân",
+     "role": "subject"
+    },
+    {
+     "en": "can't have cleared all the debris in ten minutes",
+     "vi": "không thể đã dọn hết đống đổ nát trong mười phút",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "debris",
+     "vi": "mảnh vụn, đống đổ nát",
+     "pos": "noun"
+    },
+    {
+     "en": "crew",
+     "vi": "đội công nhân, đội làm việc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can't be phủ nhận khả năng hiện tại; can't have cleared phủ nhận khả năng một việc đã hoàn thành trong quá khứ."
+  },
+  {
+   "en": "Minh must be disappointed. He might have received bad news.",
+   "vi": "Minh chắc hẳn đang thất vọng. Có thể cậu ấy đã nhận được tin xấu.",
+   "accepted": [
+    "Minh must be disappointed. He may have received bad news.",
+    "Minh must be disappointed. He could have received bad news.",
+    "Minh must be disappointed. He might have received some bad news.",
+    "Minh must be disappointed. He might have got some bad news.",
+    "Minh must be disappointed. He could have received some bad news.",
+    "Minh must be disappointed. He may have received some bad news."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "disappointed",
+     "adjective"
+    ],
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "bad",
+     "adjective"
+    ],
+    [
+     "news",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh must be disappointed",
+     "vi": "Minh chắc hẳn đang thất vọng",
+     "role": "verb"
+    },
+    {
+     "en": "He might have received bad news",
+     "vi": "có thể cậu ấy đã nhận được tin xấu",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "disappointed",
+     "vi": "thất vọng",
+     "pos": "adjective"
+    },
+    {
+     "en": "bad news",
+     "vi": "tin xấu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must be disappointed suy đoán khá chắc về hiện tại, còn might have received nêu khả năng trong quá khứ."
+  },
+  {
+   "en": "The battery must be flat because I must have left the screen on all night.",
+   "vi": "Pin chắc hẳn đang cạn. Chắc hẳn tôi đã để màn hình bật suốt đêm.",
+   "accepted": [
+    "The battery must be dead because I must have left the screen on all night."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "battery",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "flat",
+     "adjective"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "left",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "screen",
+     "noun"
+    ],
+    [
+     "on",
+     "adverb"
+    ],
+    [
+     "all",
+     "determiner"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The battery",
+     "vi": "pin",
+     "role": "subject"
+    },
+    {
+     "en": "must be flat",
+     "vi": "chắc hẳn đã cạn",
+     "role": "verb"
+    },
+    {
+     "en": "because I",
+     "vi": "bởi vì tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "must have left the screen on all night",
+     "vi": "chắc hẳn đã để màn hình bật suốt đêm",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "flat",
+     "vi": "cạn điện, hết pin",
+     "pos": "adjective"
+    },
+    {
+     "en": "battery",
+     "vi": "pin, ắc quy",
+     "pos": "noun"
+    }
+   ],
+   "note": "Must be flat suy đoán về tình trạng pin hiện tại; must have left suy đoán chắc chắn về hành động trước đó."
+  },
+  {
+   "en": "These tickets can't be valid anymore; they must have expired last month.",
+   "vi": "Những chiếc vé này không thể còn hiệu lực nữa; chúng chắc hẳn đã hết hạn vào tháng trước.",
+   "accepted": [
+    "These tickets cannot be valid anymore; they must have expired last month.",
+    "These tickets can't be valid any more; they must have expired last month.",
+    "These tickets cannot be valid any more; they must have expired last month."
+   ],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "tickets",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "valid",
+     "adjective"
+    ],
+    [
+     "anymore",
+     "adverb"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "expired",
+     "verb"
+    ],
+    [
+     "last",
+     "determiner"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These tickets",
+     "vi": "những chiếc vé này",
+     "role": "subject"
+    },
+    {
+     "en": "can't be valid anymore",
+     "vi": "không thể còn hiệu lực nữa",
+     "role": "verb"
+    },
+    {
+     "en": "they",
+     "vi": "chúng",
+     "role": "subject"
+    },
+    {
+     "en": "must have expired last month",
+     "vi": "chắc hẳn đã hết hạn vào tháng trước",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "valid",
+     "vi": "hợp lệ, còn hiệu lực",
+     "pos": "adjective"
+    },
+    {
+     "en": "expire",
+     "vi": "hết hạn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can't be valid phủ nhận hiệu lực hiện tại; must have expired suy đoán chắc chắn về việc đã hết hạn."
+  },
+  {
+   "en": "Our tutor must be ill. She might have caught the flu.",
+   "vi": "Gia sư của chúng tôi chắc hẳn đang ốm. Cô ấy có thể đã mắc cúm.",
+   "accepted": [
+    "Our tutor must be sick. She might have caught the flu.",
+    "Our tutor must be ill. She may have caught the flu.",
+    "Our tutor must be sick. She may have caught the flu.",
+    "Our tutor must be ill. She could have caught the flu.",
+    "Our tutor must be sick. She could have caught the flu."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "tutor",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "ill",
+     "adjective"
+    ],
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "caught",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "flu",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our tutor must be ill",
+     "vi": "gia sư của chúng tôi chắc hẳn đang ốm",
+     "role": "verb"
+    },
+    {
+     "en": "She might have caught the flu",
+     "vi": "cô ấy có thể đã mắc cúm",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "tutor",
+     "vi": "gia sư",
+     "pos": "noun"
+    },
+    {
+     "en": "catch the flu",
+     "vi": "mắc bệnh cúm",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must be ill là suy đoán khá chắc về hiện tại, còn might have caught nêu khả năng đã xảy ra."
+  },
+  {
+   "en": "The alarm might be faulty; could the sensor have failed during the night?",
+   "vi": "Thiết bị báo động có thể đang bị lỗi; liệu cảm biến có thể đã hỏng trong đêm không?",
+   "accepted": [
+    "The alarm may be faulty; could the sensor have failed during the night?",
+    "The alarm could be faulty; could the sensor have failed during the night?",
+    "The alarm might be faulty; might the sensor have failed during the night?",
+    "The alarm may be faulty; might the sensor have failed during the night?",
+    "The alarm could be faulty; might the sensor have failed during the night?"
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "alarm",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "faulty",
+     "adjective"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sensor",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "failed",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The alarm",
+     "vi": "thiết bị báo động",
+     "role": "subject"
+    },
+    {
+     "en": "might be faulty",
+     "vi": "có thể đang bị lỗi",
+     "role": "verb"
+    },
+    {
+     "en": "could the sensor have failed",
+     "vi": "liệu cảm biến có thể đã hỏng",
+     "role": "question"
+    },
+    {
+     "en": "during the night",
+     "vi": "trong đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "faulty",
+     "vi": "bị lỗi, hoạt động không đúng",
+     "pos": "adjective"
+    },
+    {
+     "en": "sensor",
+     "vi": "cảm biến",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might be suy đoán về hiện tại; trong câu hỏi suy đoán quá khứ, could đứng trước chủ ngữ và have + V3 đứng sau."
+  },
+  {
+   "en": "The seedlings must need water; the soil can't have retained much moisture.",
+   "vi": "Những cây con chắc hẳn đang cần nước; đất không thể đã giữ lại được nhiều độ ẩm.",
+   "accepted": [
+    "The seedlings must need water; the soil cannot have retained much moisture.",
+    "The seedlings must need water; the soil couldn't have retained much moisture.",
+    "The seedlings must need water; the soil could not have retained much moisture.",
+    "The seedlings must need water; the soil might not have retained much moisture.",
+    "The seedlings must need water; the soil may not have retained much moisture."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "seedlings",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "soil",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "retained",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "moisture",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The seedlings",
+     "vi": "những cây con",
+     "role": "subject"
+    },
+    {
+     "en": "must need water",
+     "vi": "chắc hẳn đang cần nước",
+     "role": "verb"
+    },
+    {
+     "en": "the soil",
+     "vi": "đất",
+     "role": "subject"
+    },
+    {
+     "en": "can't have retained much moisture",
+     "vi": "không thể đã giữ lại được nhiều độ ẩm",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "seedling",
+     "vi": "cây con, cây giống",
+     "pos": "noun"
+    },
+    {
+     "en": "retain",
+     "vi": "giữ lại, duy trì",
+     "pos": "verb"
+    }
+   ],
+   "note": "Must need suy đoán chắc chắn về nhu cầu hiện tại; can't have retained phủ nhận một khả năng trong quá khứ."
+  },
+  {
+   "en": "The hikers can't be far away; they couldn't have covered much ground in this fog.",
+   "vi": "Những người đi bộ đường dài không thể ở xa được. Trong màn sương này họ không thể nào đã đi được xa.",
+   "accepted": [
+    "The hikers cannot be far away; they couldn't have covered much ground in this fog.",
+    "The hikers can't be far away; they can't have covered much ground in this fog.",
+    "The hikers cannot be far away; they cannot have covered much ground in this fog.",
+    "The hikers can't be far away; they could not have covered much ground in this fog.",
+    "The hikers cannot be far away; they could not have covered much ground in this fog.",
+    "The hikers can't be far away; they might not have covered much ground in this fog."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "hikers",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "far",
+     "adverb"
+    ],
+    [
+     "away",
+     "adverb"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "couldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "covered",
+     "verb"
+    ],
+    [
+     "much",
+     "determiner"
+    ],
+    [
+     "ground",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "fog",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The hikers",
+     "vi": "những người đi bộ đường dài",
+     "role": "subject"
+    },
+    {
+     "en": "can't be far away",
+     "vi": "không thể đang ở xa",
+     "role": "verb"
+    },
+    {
+     "en": "they",
+     "vi": "họ",
+     "role": "subject"
+    },
+    {
+     "en": "couldn't have covered much ground in this fog",
+     "vi": "không thể đã đi được quãng đường dài trong màn sương mù này",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "hiker",
+     "vi": "người đi bộ đường dài",
+     "pos": "noun"
+    },
+    {
+     "en": "cover ground",
+     "vi": "đi được một quãng đường",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can't be phủ nhận khả năng hiện tại; couldn't have + V3 phủ nhận khả năng đã xảy ra trong quá khứ."
+  },
+  {
+   "en": "That painting might be a replica. The original must have been sold years ago.",
+   "vi": "Bức tranh đó có thể là bản sao. Bản gốc chắc hẳn đã được bán nhiều năm trước.",
+   "accepted": [
+    "That painting might be a copy. The original must have been sold years ago.",
+    "That painting may be a replica. The original must have been sold years ago.",
+    "That painting may be a copy. The original must have been sold years ago.",
+    "That painting could be a replica. The original must have been sold years ago.",
+    "That painting could be a copy. The original must have been sold years ago."
+   ],
+   "tokens": [
+    [
+     "That",
+     "determiner"
+    ],
+    [
+     "painting",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "replica",
+     "noun"
+    ],
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "original",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "sold",
+     "verb"
+    ],
+    [
+     "years",
+     "noun"
+    ],
+    [
+     "ago",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That painting might be a replica",
+     "vi": "bức tranh đó có thể là bản sao",
+     "role": "verb"
+    },
+    {
+     "en": "The original must have been sold years ago",
+     "vi": "bản gốc chắc hẳn đã được bán nhiều năm trước",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "replica",
+     "vi": "bản sao của một vật hoặc tác phẩm",
+     "pos": "noun"
+    },
+    {
+     "en": "original",
+     "vi": "bản gốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might be nêu khả năng ở hiện tại, còn must have been sold là suy đoán khá chắc về một việc đã xảy ra."
+  }
+ ]
+}

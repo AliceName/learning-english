@@ -1,0 +1,2088 @@
+{
+ "point": "b2-third-conditional",
+ "lesson": "third",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "If I had checked the weather, I would have packed a raincoat.",
+   "vi": "Nếu lúc đó tôi xem dự báo thời tiết thì đã mang áo mưa theo rồi.",
+   "accepted": [
+    "If I had checked the weather forecast, I would have packed a raincoat.",
+    "If I'd checked the weather, I would have packed a raincoat.",
+    "If I had checked the weather, I'd have packed a raincoat.",
+    "If I'd checked the weather forecast, I would have packed a raincoat.",
+    "If I had checked the weather forecast, I'd have packed a raincoat.",
+    "If I'd checked the weather, I'd have packed a raincoat."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "packed",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "raincoat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I had checked",
+     "vi": "Nếu tôi đã kiểm tra",
+     "role": "adverbial"
+    },
+    {
+     "en": "the weather",
+     "vi": "thời tiết",
+     "role": "object"
+    },
+    {
+     "en": "would have packed",
+     "vi": "đã mang theo",
+     "role": "verb"
+    },
+    {
+     "en": "a raincoat",
+     "vi": "một chiếc áo mưa",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "raincoat",
+     "vi": "áo mưa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mệnh đề If dùng had + V3, còn kết quả trái với quá khứ dùng would have + V3."
+  },
+  {
+   "en": "If Maya had saved more money, she could have rented a larger flat.",
+   "vi": "Nếu Maya đã tiết kiệm nhiều tiền hơn, cô ấy đã có thể thuê một căn hộ rộng hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Maya",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "saved",
+     "verb"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "money",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "rented",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "larger",
+     "adjective"
+    ],
+    [
+     "flat",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Maya had saved",
+     "vi": "Nếu Maya đã tiết kiệm",
+     "role": "adverbial"
+    },
+    {
+     "en": "more money",
+     "vi": "nhiều tiền hơn",
+     "role": "object"
+    },
+    {
+     "en": "could have rented",
+     "vi": "đã có thể thuê",
+     "role": "verb"
+    },
+    {
+     "en": "a larger flat",
+     "vi": "một căn hộ rộng hơn",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "save",
+     "vi": "tiết kiệm",
+     "pos": "verb"
+    },
+    {
+     "en": "flat",
+     "vi": "căn hộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Could have + V3 diễn tả khả năng đã có thể xảy ra nhưng thực tế không xảy ra."
+  },
+  {
+   "en": "We might have avoided the delay if the driver had taken the motorway.",
+   "vi": "Chúng tôi có lẽ đã tránh được sự chậm trễ nếu tài xế đã đi đường cao tốc.",
+   "accepted": [
+    "We might have avoided the delay if the driver had taken the highway."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "avoided",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "delay",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "driver",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "motorway",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "Chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "might have avoided",
+     "vi": "có lẽ đã tránh được",
+     "role": "verb"
+    },
+    {
+     "en": "the delay",
+     "vi": "sự chậm trễ",
+     "role": "object"
+    },
+    {
+     "en": "if the driver had taken the motorway",
+     "vi": "nếu tài xế đã đi đường cao tốc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "avoid",
+     "vi": "tránh",
+     "pos": "verb"
+    },
+    {
+     "en": "motorway",
+     "vi": "đường cao tốc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Might have + V3 diễn tả một kết quả trong quá khứ chỉ có khả năng xảy ra."
+  },
+  {
+   "en": "If the nurse had noticed the allergy, she wouldn't have given him that medicine.",
+   "vi": "Nếu y tá đã nhận ra dị ứng của anh ấy, cô ấy đã không cho anh ấy uống loại thuốc đó.",
+   "accepted": [
+    "would not have given",
+    "If the nurse had noticed the allergy, she would not have given him that medicine.",
+    "wouldn't have given"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "noticed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "allergy",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "given",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the nurse had noticed",
+     "vi": "Nếu y tá đã nhận ra",
+     "role": "adverbial"
+    },
+    {
+     "en": "the allergy",
+     "vi": "dị ứng",
+     "role": "object"
+    },
+    {
+     "en": "wouldn't have given",
+     "vi": "đã không cho",
+     "role": "verb"
+    },
+    {
+     "en": "him that medicine",
+     "vi": "anh ấy loại thuốc đó",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "notice",
+     "vi": "nhận ra",
+     "pos": "verb"
+    },
+    {
+     "en": "allergy",
+     "vi": "dị ứng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wouldn't have + V3 diễn tả một hành động đã không xảy ra do điều kiện quá khứ không được đáp ứng."
+  },
+  {
+   "en": "If you had received the warning, would you have acted sooner?",
+   "vi": "Giả sử lúc đó bạn nhận được cảnh báo, liệu bạn có hành động sớm hơn không?",
+   "accepted": [
+    "If you'd received the warning, would you have acted sooner?",
+    "If you had received the warning, would you've acted sooner?",
+    "If you'd received the warning, would you've acted sooner?"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "warning",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "acted",
+     "verb"
+    ],
+    [
+     "sooner",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you had received",
+     "vi": "Nếu bạn đã nhận được",
+     "role": "adverbial"
+    },
+    {
+     "en": "the warning",
+     "vi": "lời cảnh báo",
+     "role": "object"
+    },
+    {
+     "en": "would you have acted",
+     "vi": "liệu bạn đã hành động",
+     "role": "question"
+    },
+    {
+     "en": "sooner",
+     "vi": "sớm hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receive",
+     "vi": "nhận được",
+     "pos": "verb"
+    },
+    {
+     "en": "warning",
+     "vi": "lời cảnh báo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi điều kiện loại 3 dùng would + chủ ngữ + have + V3 để hỏi về kết quả giả định trong quá khứ."
+  },
+  {
+   "en": "If the team hadn't practised regularly, they wouldn't have won the final match.",
+   "vi": "Nếu đội đã không luyện tập thường xuyên, họ đã không giành chiến thắng trong trận chung kết.",
+   "accepted": [
+    "had not practised",
+    "would not have won",
+    "If the team hadn't practised regularly, they would not have won the final match.",
+    "If the team had not practised regularly, they wouldn't have won the final match.",
+    "If the team hadn't practiced regularly, they wouldn't have won the final match.",
+    "hadn't practised"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "practised",
+     "verb"
+    ],
+    [
+     "regularly",
+     "adverb"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "won",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "match",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the team hadn't practised",
+     "vi": "Nếu đội đã không luyện tập",
+     "role": "adverbial"
+    },
+    {
+     "en": "regularly",
+     "vi": "thường xuyên",
+     "role": "adverbial"
+    },
+    {
+     "en": "they wouldn't have won",
+     "vi": "họ đã không giành chiến thắng",
+     "role": "verb"
+    },
+    {
+     "en": "the final match",
+     "vi": "trận chung kết",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "practise",
+     "vi": "luyện tập",
+     "pos": "verb"
+    },
+    {
+     "en": "regularly",
+     "vi": "thường xuyên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Cả mệnh đề điều kiện và kết quả đều có thể ở dạng phủ định với had not và would not have."
+  },
+  {
+   "en": "Had I known about the roadworks, I would have chosen another route.",
+   "vi": "Nếu tôi đã biết về công trình sửa đường, tôi đã chọn một tuyến đường khác.",
+   "accepted": [
+    "If I had known about the roadworks, I would have chosen another route.",
+    "Had I known about the roadworks, I'd have chosen another route.",
+    "If I'd known about the roadworks, I would have chosen another route.",
+    "If I had known about the roadworks, I'd have chosen another route.",
+    "If I'd known about the roadworks, I'd have chosen another route."
+   ],
+   "tokens": [
+    [
+     "Had",
+     "auxiliary"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "known",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "roadworks",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "chosen",
+     "verb"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "route",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Had I known",
+     "vi": "Nếu tôi đã biết",
+     "role": "adverbial"
+    },
+    {
+     "en": "about the roadworks",
+     "vi": "về công trình sửa đường",
+     "role": "adverbial"
+    },
+    {
+     "en": "would have chosen",
+     "vi": "đã chọn",
+     "role": "verb"
+    },
+    {
+     "en": "another route",
+     "vi": "một tuyến đường khác",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "roadworks",
+     "vi": "công trình sửa đường",
+     "pos": "noun"
+    },
+    {
+     "en": "route",
+     "vi": "tuyến đường",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đảo ngữ điều kiện loại 3 bỏ If và đưa Had lên đầu câu, giữ nguyên had + V3."
+  },
+  {
+   "en": "If Tom had backed up his files, he wouldn't have lost his photos.",
+   "vi": "Nếu Tom đã sao lưu các tệp của mình, anh ấy đã không làm mất những bức ảnh.",
+   "accepted": [
+    "would not have lost",
+    "If Tom had backed up his files, he would not have lost his photos.",
+    "wouldn't have lost"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "backed",
+     "verb"
+    ],
+    [
+     "up",
+     "particle"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "files",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "lost",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "photos",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Tom had backed up",
+     "vi": "Nếu Tom đã sao lưu",
+     "role": "adverbial"
+    },
+    {
+     "en": "his files",
+     "vi": "các tệp của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "wouldn't have lost",
+     "vi": "đã không làm mất",
+     "role": "verb"
+    },
+    {
+     "en": "his photos",
+     "vi": "những bức ảnh của anh ấy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "back up",
+     "vi": "sao lưu",
+     "pos": "verb"
+    },
+    {
+     "en": "file",
+     "vi": "tệp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Back up là cụm động từ; điều kiện loại 3 diễn tả việc sao lưu đã không diễn ra và hậu quả đã xảy ra."
+  },
+  {
+   "en": "If Anna had followed the instructions, she might have assembled the furniture correctly.",
+   "vi": "Nếu Anna đã làm theo hướng dẫn, có lẽ cô ấy đã lắp ráp đồ nội thất đúng cách.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "followed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "instructions",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "assembled",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "furniture",
+     "noun"
+    ],
+    [
+     "correctly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Anna had followed",
+     "vi": "Nếu Anna đã làm theo",
+     "role": "adverbial"
+    },
+    {
+     "en": "the instructions",
+     "vi": "hướng dẫn",
+     "role": "object"
+    },
+    {
+     "en": "might have assembled",
+     "vi": "có lẽ đã lắp ráp",
+     "role": "verb"
+    },
+    {
+     "en": "the furniture correctly",
+     "vi": "đồ nội thất đúng cách",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "instruction",
+     "vi": "hướng dẫn",
+     "pos": "noun"
+    },
+    {
+     "en": "assemble",
+     "vi": "lắp ráp",
+     "pos": "verb"
+    }
+   ],
+   "note": "Might have + V3 nhấn mạnh kết quả chỉ có thể đã xảy ra nếu điều kiện quá khứ được đáp ứng."
+  },
+  {
+   "en": "The children would have slept better if their parents had turned off the television.",
+   "vi": "Bọn trẻ đã ngủ ngon hơn nếu bố mẹ chúng đã tắt tivi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "slept",
+     "verb"
+    ],
+    [
+     "better",
+     "adverb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "turned",
+     "verb"
+    ],
+    [
+     "off",
+     "particle"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "television",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "Bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "would have slept",
+     "vi": "đã ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "better",
+     "vi": "ngon hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "if their parents had turned off the television",
+     "vi": "nếu bố mẹ chúng đã tắt tivi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sleep",
+     "vi": "ngủ",
+     "pos": "verb"
+    },
+    {
+     "en": "television",
+     "vi": "tivi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Mệnh đề kết quả có thể đứng trước mệnh đề If nhưng vẫn dùng would have + V3."
+  },
+  {
+   "en": "If we hadn't missed the last bus, we wouldn't have needed a taxi.",
+   "vi": "Nếu chúng tôi đã không lỡ chuyến xe buýt cuối cùng, chúng tôi đã không cần đi taxi.",
+   "accepted": [
+    "had not missed",
+    "would not have needed",
+    "If we hadn't missed the last bus, we would not have needed a taxi.",
+    "If we had not missed the last bus, we wouldn't have needed a taxi.",
+    "hadn't missed",
+    "wouldn't have needed"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "needed",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "taxi",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If we hadn't missed",
+     "vi": "Nếu chúng tôi đã không lỡ",
+     "role": "adverbial"
+    },
+    {
+     "en": "the last bus",
+     "vi": "chuyến xe buýt cuối cùng",
+     "role": "object"
+    },
+    {
+     "en": "we wouldn't have needed",
+     "vi": "chúng tôi đã không cần",
+     "role": "verb"
+    },
+    {
+     "en": "a taxi",
+     "vi": "một chiếc taxi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "miss",
+     "vi": "lỡ",
+     "pos": "verb"
+    },
+    {
+     "en": "taxi",
+     "vi": "xe taxi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't + V3 và wouldn't have + V3 diễn tả điều kiện không xảy ra và kết quả thực tế đáng tiếc."
+  },
+  {
+   "en": "If the company had invested in better equipment, production would have increased significantly.",
+   "vi": "Nếu công ty đã đầu tư vào thiết bị tốt hơn, sản lượng đã tăng đáng kể.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "invested",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "equipment",
+     "noun"
+    ],
+    [
+     "production",
+     "noun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "increased",
+     "verb"
+    ],
+    [
+     "significantly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the company had invested",
+     "vi": "Nếu công ty đã đầu tư",
+     "role": "adverbial"
+    },
+    {
+     "en": "in better equipment",
+     "vi": "vào thiết bị tốt hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "production",
+     "vi": "sản lượng",
+     "role": "subject"
+    },
+    {
+     "en": "would have increased significantly",
+     "vi": "đã tăng đáng kể",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "invest",
+     "vi": "đầu tư",
+     "pos": "verb"
+    },
+    {
+     "en": "production",
+     "vi": "sản lượng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Would have + V3 diễn tả kết quả giả định đã không xảy ra trong quá khứ."
+  },
+  {
+   "en": "If you had taken the earlier flight, you could have attended the meeting.",
+   "vi": "Nếu bạn đã đi chuyến bay sớm hơn, bạn đã có thể tham dự cuộc họp.",
+   "accepted": [
+    "If you'd taken the earlier flight, you could have attended the meeting."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "earlier",
+     "adjective"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "attended",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If you had taken",
+     "vi": "Nếu bạn đã đi",
+     "role": "adverbial"
+    },
+    {
+     "en": "the earlier flight",
+     "vi": "chuyến bay sớm hơn",
+     "role": "object"
+    },
+    {
+     "en": "could have attended",
+     "vi": "đã có thể tham dự",
+     "role": "verb"
+    },
+    {
+     "en": "the meeting",
+     "vi": "cuộc họp",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "flight",
+     "vi": "chuyến bay",
+     "pos": "noun"
+    },
+    {
+     "en": "attend",
+     "vi": "tham dự",
+     "pos": "verb"
+    }
+   ],
+   "note": "Could have + V3 nói về một cơ hội đã có thể tận dụng nhưng không được thực hiện."
+  },
+  {
+   "en": "If my brother hadn't broken his ankle, he would have joined us on the hike.",
+   "vi": "Nếu anh trai tôi không bị gãy mắt cá chân lúc đó, anh ấy đã đi bộ đường dài cùng chúng tôi rồi.",
+   "accepted": [
+    "had not broken",
+    "would have joined",
+    "If my brother had not broken his ankle, he would have joined us on the hike.",
+    "If my brother hadn't broken his ankle, he'd have joined us on the hike.",
+    "hadn't broken",
+    "If my brother had not broken his ankle, he'd have joined us on the hike."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "broken",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "ankle",
+     "noun"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "joined",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hike",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If my brother hadn't broken",
+     "vi": "Nếu em trai tôi đã không bị gãy",
+     "role": "adverbial"
+    },
+    {
+     "en": "his ankle",
+     "vi": "mắt cá chân của nó",
+     "role": "object"
+    },
+    {
+     "en": "he would have joined",
+     "vi": "nó đã tham gia",
+     "role": "verb"
+    },
+    {
+     "en": "us on the hike",
+     "vi": "chuyến đi bộ đường dài cùng chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ankle",
+     "vi": "mắt cá chân",
+     "pos": "noun"
+    },
+    {
+     "en": "hike",
+     "vi": "chuyến đi bộ đường dài",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hadn't + V3 nêu điều kiện phủ định trái với quá khứ; would have + V3 nêu kết quả giả định."
+  },
+  {
+   "en": "If the researchers had collected more data, their conclusions might have been more reliable.",
+   "vi": "Nếu các nhà nghiên cứu đã thu thập thêm dữ liệu, kết luận của họ có lẽ đã đáng tin cậy hơn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "researchers",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "collected",
+     "verb"
+    ],
+    [
+     "more",
+     "determiner"
+    ],
+    [
+     "data",
+     "noun"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "conclusions",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "verb"
+    ],
+    [
+     "more",
+     "adjective"
+    ],
+    [
+     "reliable",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the researchers had collected",
+     "vi": "Nếu các nhà nghiên cứu đã thu thập",
+     "role": "adverbial"
+    },
+    {
+     "en": "more data",
+     "vi": "thêm dữ liệu",
+     "role": "object"
+    },
+    {
+     "en": "their conclusions",
+     "vi": "kết luận của họ",
+     "role": "subject"
+    },
+    {
+     "en": "might have been more reliable",
+     "vi": "có lẽ đã đáng tin cậy hơn",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "researcher",
+     "vi": "nhà nghiên cứu",
+     "pos": "noun"
+    },
+    {
+     "en": "reliable",
+     "vi": "đáng tin cậy",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Might have been + tính từ diễn tả trạng thái giả định có thể đã tồn tại trong quá khứ."
+  },
+  {
+   "en": "Why would the manager have rejected your proposal if you had explained the costs clearly?",
+   "vi": "Giả sử lúc đó bạn đã giải thích rõ các khoản chi phí, cớ gì quản lý lại bác đề xuất của bạn?",
+   "accepted": [
+    "Why would the manager have rejected your proposal if you had clearly explained the costs?",
+    "Why would the manager have rejected your proposal if you'd explained the costs clearly?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "rejected",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "proposal",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "explained",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "costs",
+     "noun"
+    ],
+    [
+     "clearly",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why would the manager",
+     "vi": "Tại sao người quản lý lại",
+     "role": "question"
+    },
+    {
+     "en": "have rejected",
+     "vi": "đã từ chối",
+     "role": "verb"
+    },
+    {
+     "en": "your proposal",
+     "vi": "đề xuất của bạn",
+     "role": "object"
+    },
+    {
+     "en": "if you had explained the costs clearly",
+     "vi": "nếu bạn đã giải thích các khoản chi phí một cách rõ ràng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "proposal",
+     "vi": "đề xuất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Đảo would lên trước chủ ngữ trong câu hỏi về kết quả giả định của quá khứ và giữ had + V3 trong mệnh đề if."
+  },
+  {
+   "en": "If Sarah had booked the hotel in advance, she wouldn't have paid so much.",
+   "vi": "Nếu Sarah đã đặt khách sạn trước, cô ấy đã không phải trả nhiều tiền đến vậy.",
+   "accepted": [
+    "would not have paid",
+    "If Sarah had booked the hotel in advance, she would not have paid so much.",
+    "wouldn't have paid"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "Sarah",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "advance",
+     "noun"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "paid",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "much",
+     "determiner"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If Sarah had booked",
+     "vi": "Nếu Sarah đã đặt",
+     "role": "adverbial"
+    },
+    {
+     "en": "the hotel in advance",
+     "vi": "khách sạn trước",
+     "role": "object"
+    },
+    {
+     "en": "wouldn't have paid",
+     "vi": "đã không phải trả",
+     "role": "verb"
+    },
+    {
+     "en": "so much",
+     "vi": "nhiều đến vậy",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    },
+    {
+     "en": "advance",
+     "vi": "sự trước đó",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wouldn't have + V3 diễn tả một khoản chi phí đã có thể tránh được nếu điều kiện quá khứ khác đi."
+  },
+  {
+   "en": "If I had remembered her birthday, I would have bought her a present.",
+   "vi": "Nếu tôi đã nhớ ngày sinh nhật của cô ấy, tôi đã mua tặng cô ấy một món quà.",
+   "accepted": [
+    "If I had remembered her birthday, I would have bought her a gift.",
+    "If I'd remembered her birthday, I would have bought her a present.",
+    "If I had remembered her birthday, I'd have bought her a present.",
+    "If I'd remembered her birthday, I would have bought her a gift.",
+    "If I had remembered her birthday, I'd have bought her a gift.",
+    "If I'd remembered her birthday, I'd have bought her a present."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "remembered",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "birthday",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "would",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "her",
+     "pronoun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "present",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If I had remembered",
+     "vi": "Nếu tôi đã nhớ",
+     "role": "adverbial"
+    },
+    {
+     "en": "her birthday",
+     "vi": "ngày sinh nhật của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "would have bought",
+     "vi": "đã mua",
+     "role": "verb"
+    },
+    {
+     "en": "her a present",
+     "vi": "tặng cô ấy một món quà",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "remember",
+     "vi": "nhớ",
+     "pos": "verb"
+    },
+    {
+     "en": "present",
+     "vi": "món quà",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had + V3 trong mệnh đề If diễn tả điều kiện trái với thực tế đã xảy ra trong quá khứ."
+  },
+  {
+   "en": "If the technician hadn't updated the software, the system might have crashed again.",
+   "vi": "Nếu kỹ thuật viên đã không cập nhật phần mềm, hệ thống có lẽ đã lại bị sập.",
+   "accepted": [
+    "had not updated",
+    "If the technician had not updated the software, the system might have crashed again.",
+    "hadn't updated"
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "updated",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "software",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "might",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "crashed",
+     "verb"
+    ],
+    [
+     "again",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the technician hadn't updated",
+     "vi": "Nếu kỹ thuật viên đã không cập nhật",
+     "role": "adverbial"
+    },
+    {
+     "en": "the software",
+     "vi": "phần mềm",
+     "role": "object"
+    },
+    {
+     "en": "the system",
+     "vi": "hệ thống",
+     "role": "subject"
+    },
+    {
+     "en": "might have crashed again",
+     "vi": "có lẽ đã lại bị sập",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    },
+    {
+     "en": "crash",
+     "vi": "bị sập",
+     "pos": "verb"
+    }
+   ],
+   "note": "Might have + V3 diễn tả một hậu quả quá khứ có khả năng xảy ra nếu điều kiện không được đáp ứng."
+  },
+  {
+   "en": "We wouldn't have forgotten the tickets if you had put them beside the front door.",
+   "vi": "Chúng tôi đã không quên vé nếu bạn đã đặt chúng cạnh cửa trước.",
+   "accepted": [
+    "We would not have forgotten the tickets if you had put them beside the front door.",
+    "We wouldn't have forgotten the tickets if you'd put them beside the front door.",
+    "We would not have forgotten the tickets if you'd put them beside the front door."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "wouldn't",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "forgotten",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "tickets",
+     "noun"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "put",
+     "verb"
+    ],
+    [
+     "them",
+     "pronoun"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "front",
+     "adjective"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We wouldn't have forgotten",
+     "vi": "Chúng tôi đã không quên",
+     "role": "verb"
+    },
+    {
+     "en": "the tickets",
+     "vi": "những tấm vé",
+     "role": "object"
+    },
+    {
+     "en": "if you had put",
+     "vi": "nếu bạn đã đặt",
+     "role": "adverbial"
+    },
+    {
+     "en": "them beside the front door",
+     "vi": "chúng cạnh cửa trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "forget",
+     "vi": "quên",
+     "pos": "verb"
+    },
+    {
+     "en": "beside",
+     "vi": "bên cạnh",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Mệnh đề kết quả phủ định dùng wouldn't have + V3; mệnh đề điều kiện dùng had + V3."
+  },
+  {
+   "en": "If the electricity hadn't gone out, I could have finished the report before midnight.",
+   "vi": "Nếu lúc đó không mất điện, tôi đã có thể hoàn thành báo cáo trước nửa đêm.",
+   "accepted": [
+    "had not gone out",
+    "If the power hadn't gone out, I could have finished the report before midnight.",
+    "If the electricity had not gone out, I could have finished the report before midnight.",
+    "hadn't gone out",
+    "If the power had not gone out, I could have finished the report before midnight."
+   ],
+   "tokens": [
+    [
+     "If",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "electricity",
+     "noun"
+    ],
+    [
+     "hadn't",
+     "auxiliary"
+    ],
+    [
+     "gone",
+     "verb"
+    ],
+    [
+     "out",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "midnight",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "If the electricity hadn't gone out",
+     "vi": "Nếu điện đã không bị mất",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "Tôi",
+     "role": "subject"
+    },
+    {
+     "en": "could have finished the report",
+     "vi": "đã có thể hoàn thành bản báo cáo",
+     "role": "verb"
+    },
+    {
+     "en": "before midnight",
+     "vi": "trước nửa đêm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "electricity",
+     "vi": "điện",
+     "pos": "noun"
+    },
+    {
+     "en": "midnight",
+     "vi": "nửa đêm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Could have + V3 diễn tả một việc đã có thể hoàn thành nhưng không thành hiện thực do điều kiện quá khứ."
+  }
+ ]
+}

@@ -1,0 +1,1711 @@
+{
+ "point": "a2-past-simple",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "Last Saturday, I missed the bus and walked home.",
+   "vi": "Thứ Bảy tuần trước, tôi đã lỡ chuyến xe buýt và đi bộ về nhà.",
+   "accepted": [
+    "I missed the bus and walked home last Saturday."
+   ],
+   "tokens": [
+    [
+     "Last",
+     "determiner"
+    ],
+    [
+     "Saturday",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "walked",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Last Saturday",
+     "vi": "thứ Bảy tuần trước",
+     "role": "adverbial"
+    },
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "missed the bus",
+     "vi": "đã lỡ chuyến xe buýt",
+     "role": "verb"
+    },
+    {
+     "en": "walked home",
+     "vi": "đã đi bộ về nhà",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "miss the bus",
+     "vi": "lỡ chuyến xe buýt",
+     "pos": "verb"
+    },
+    {
+     "en": "walk home",
+     "vi": "đi bộ về nhà",
+     "pos": "verb"
+    }
+   ],
+   "note": "Missed và walked là hai động từ có quy tắc thêm -ed để kể các hành động đã xảy ra."
+  },
+  {
+   "en": "The beach was empty, so we swam for an hour.",
+   "vi": "Bãi biển lúc đó vắng người, nên chúng tôi đã bơi trong một tiếng.",
+   "accepted": [
+    "The beach was empty, so we swam for one hour."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "beach",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "empty",
+     "adjective"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "swam",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "hour",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The beach",
+     "vi": "bãi biển",
+     "role": "subject"
+    },
+    {
+     "en": "was empty",
+     "vi": "lúc đó vắng người",
+     "role": "complement"
+    },
+    {
+     "en": "so we swam",
+     "vi": "nên chúng tôi đã bơi",
+     "role": "connector"
+    },
+    {
+     "en": "for an hour",
+     "vi": "trong một tiếng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "empty",
+     "vi": "trống, vắng người",
+     "pos": "adjective"
+    },
+    {
+     "en": "swim",
+     "vi": "bơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Was diễn tả trạng thái trong quá khứ, còn swam là dạng quá khứ bất quy tắc của swim."
+  },
+  {
+   "en": "We didn't play tennis on Sunday because the courts were wet.",
+   "vi": "Chủ nhật vừa rồi, chúng tôi đã không chơi quần vợt vì các sân đấu bị ướt.",
+   "accepted": [
+    "We did not play tennis on Sunday because the courts were wet.",
+    "On Sunday, we didn't play tennis because the courts were wet.",
+    "On Sunday, we did not play tennis because the courts were wet."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "tennis",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "courts",
+     "noun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "wet",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We didn't play tennis",
+     "vi": "chúng tôi đã không chơi quần vợt",
+     "role": "verb"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    },
+    {
+     "en": "because the courts were wet",
+     "vi": "vì các sân quần vợt bị ướt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tennis court",
+     "vi": "sân quần vợt",
+     "pos": "noun"
+    },
+    {
+     "en": "wet",
+     "vi": "ướt",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Sau didn't dùng play nguyên mẫu; were là dạng quá khứ của to be với chủ ngữ số nhiều."
+  },
+  {
+   "en": "Did you find your keys after the picnic ended?",
+   "vi": "Bạn có tìm thấy chìa khóa của mình sau khi buổi dã ngoại kết thúc không?",
+   "accepted": [
+    "Did you find your keys after the picnic finished?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "find",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "after",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "picnic",
+     "noun"
+    ],
+    [
+     "ended",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did you find",
+     "vi": "bạn có tìm thấy không",
+     "role": "question"
+    },
+    {
+     "en": "your keys",
+     "vi": "chìa khóa của bạn",
+     "role": "object"
+    },
+    {
+     "en": "after the picnic ended",
+     "vi": "sau khi buổi dã ngoại kết thúc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "picnic",
+     "vi": "buổi dã ngoại",
+     "pos": "noun"
+    },
+    {
+     "en": "end",
+     "vi": "kết thúc",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi quá khứ dùng Did + chủ ngữ + find nguyên mẫu; ended diễn tả hành động đã kết thúc."
+  },
+  {
+   "en": "Were your feet sore after you climbed the hill on Sunday?",
+   "vi": "Bàn chân của bạn có bị đau nhức sau khi bạn leo đồi vào Chủ nhật vừa rồi không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Were",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "feet",
+     "noun"
+    ],
+    [
+     "sore",
+     "adjective"
+    ],
+    [
+     "after",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "climbed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hill",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were your feet sore",
+     "vi": "bàn chân của bạn có bị đau nhức không",
+     "role": "question"
+    },
+    {
+     "en": "after you climbed the hill",
+     "vi": "sau khi bạn leo đồi",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sore",
+     "vi": "đau nhức",
+     "pos": "adjective"
+    },
+    {
+     "en": "climb",
+     "vi": "leo, trèo",
+     "pos": "verb"
+    }
+   ],
+   "note": "Đảo Were lên trước chủ ngữ số nhiều để đặt câu hỏi; climbed là động từ quá khứ có quy tắc."
+  },
+  {
+   "en": "On Sunday, Lan baked cookies and gave some to her neighbours.",
+   "vi": "Chủ nhật vừa rồi, Lan đã nướng bánh quy và cho hàng xóm của mình một ít.",
+   "accepted": [
+    "On Sunday, Lan baked cookies and gave some to her neighbors.",
+    "On Sunday, Lan baked biscuits and gave some to her neighbours.",
+    "On Sunday, Lan baked biscuits and gave some to her neighbors.",
+    "Lan baked cookies and gave some to her neighbours on Sunday.",
+    "Lan baked cookies and gave some to her neighbors on Sunday.",
+    "Lan baked biscuits and gave some to her neighbors on Sunday."
+   ],
+   "tokens": [
+    [
+     "On",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "baked",
+     "verb"
+    ],
+    [
+     "cookies",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "gave",
+     "verb"
+    ],
+    [
+     "some",
+     "pronoun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "On Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    },
+    {
+     "en": "Lan",
+     "vi": "Lan",
+     "role": "subject"
+    },
+    {
+     "en": "baked cookies",
+     "vi": "đã nướng bánh quy",
+     "role": "verb"
+    },
+    {
+     "en": "gave some to her neighbours",
+     "vi": "đã cho hàng xóm của mình một ít",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "bake",
+     "vi": "nướng bánh",
+     "pos": "verb"
+    },
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bake thêm -d thành baked, còn give đổi thành gave khi kể những việc đã làm trong quá khứ."
+  },
+  {
+   "en": "My phone fell on the floor, but the screen didn't break.",
+   "vi": "Điện thoại của tôi đã rơi xuống sàn, nhưng màn hình không bị vỡ.",
+   "accepted": [
+    "My phone fell on the floor, but the screen did not break.",
+    "My phone fell onto the floor, but the screen didn't break.",
+    "My phone fell onto the floor, but the screen did not break."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "fell",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "floor",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "screen",
+     "noun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "break",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My phone",
+     "vi": "điện thoại của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "fell on the floor",
+     "vi": "đã rơi xuống sàn",
+     "role": "verb"
+    },
+    {
+     "en": "but",
+     "vi": "nhưng",
+     "role": "connector"
+    },
+    {
+     "en": "the screen didn't break",
+     "vi": "màn hình không bị vỡ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "fall",
+     "vi": "rơi, ngã",
+     "pos": "verb"
+    },
+    {
+     "en": "screen",
+     "vi": "màn hình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Fall đổi thành fell ở câu khẳng định; sau didn't phải dùng break nguyên mẫu."
+  },
+  {
+   "en": "Dad was tired, but he still cooked dinner on Saturday.",
+   "vi": "Bố mệt nhưng vẫn nấu bữa tối vào thứ Bảy vừa rồi.",
+   "accepted": [
+    "My dad was tired, but he still cooked dinner on Saturday.",
+    "Father was tired, but he still cooked dinner on Saturday.",
+    "Dad was tired, but he still made dinner on Saturday."
+   ],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "tired",
+     "adjective"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "cooked",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Saturday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad",
+     "vi": "bố",
+     "role": "subject"
+    },
+    {
+     "en": "was tired",
+     "vi": "lúc đó mệt",
+     "role": "verb"
+    },
+    {
+     "en": "he still cooked dinner",
+     "vi": "bố vẫn nấu bữa tối",
+     "role": "verb"
+    },
+    {
+     "en": "on Saturday",
+     "vi": "vào thứ Bảy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tired",
+     "vi": "mệt mỏi",
+     "pos": "adjective"
+    },
+    {
+     "en": "still",
+     "vi": "vẫn",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Was diễn tả trạng thái của bố trong quá khứ; cooked là dạng quá khứ có quy tắc của cook."
+  },
+  {
+   "en": "Where did you stay when you were in Da Lat last weekend?",
+   "vi": "Cuối tuần trước, lúc ở Đà Lạt bạn đã ở chỗ nào?",
+   "accepted": [
+    "Where did you stay when you were in Dalat last weekend?",
+    "Where did you stay last weekend when you were in Da Lat?"
+   ],
+   "tokens": [
+    [
+     "Where",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "stay",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "Da",
+     "noun"
+    ],
+    [
+     "Lat",
+     "noun"
+    ],
+    [
+     "last",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Where did you stay",
+     "vi": "bạn đã ở đâu",
+     "role": "question"
+    },
+    {
+     "en": "when you were in Da Lat",
+     "vi": "khi bạn ở Đà Lạt",
+     "role": "adverbial"
+    },
+    {
+     "en": "last weekend",
+     "vi": "cuối tuần trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "stay",
+     "vi": "ở, lưu trú",
+     "pos": "verb"
+    },
+    {
+     "en": "weekend",
+     "vi": "cuối tuần",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Where dùng did + chủ ngữ + stay nguyên mẫu; you đi với were trong quá khứ."
+  },
+  {
+   "en": "The children built a sandcastle before it started to rain.",
+   "vi": "Bọn trẻ đã xây một lâu đài cát trước khi trời bắt đầu mưa.",
+   "accepted": [
+    "The kids built a sandcastle before it started to rain.",
+    "The children built a sandcastle before it started raining.",
+    "The kids built a sandcastle before it started raining.",
+    "The children built a sandcastle before it began to rain."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "built",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "sandcastle",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "started",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "rain",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "built",
+     "vi": "đã xây",
+     "role": "verb"
+    },
+    {
+     "en": "a sandcastle",
+     "vi": "một lâu đài cát",
+     "role": "object"
+    },
+    {
+     "en": "before it started to rain",
+     "vi": "trước khi trời bắt đầu mưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "build",
+     "vi": "xây dựng",
+     "pos": "verb"
+    },
+    {
+     "en": "sandcastle",
+     "vi": "lâu đài cát",
+     "pos": "noun"
+    }
+   ],
+   "note": "Built là dạng quá khứ bất quy tắc của build, còn started được tạo bằng cách thêm -ed."
+  },
+  {
+   "en": "Last weekend, our team lost the match, but nobody complained.",
+   "vi": "Cuối tuần trước, đội của chúng tôi đã thua trận, nhưng không ai phàn nàn.",
+   "accepted": [
+    "Last weekend, our team lost the game, but nobody complained.",
+    "Last weekend, our team lost the match, but no one complained.",
+    "Last weekend, our team lost the game, but no one complained."
+   ],
+   "tokens": [
+    [
+     "Last",
+     "determiner"
+    ],
+    [
+     "weekend",
+     "noun"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "lost",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "match",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "nobody",
+     "pronoun"
+    ],
+    [
+     "complained",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Last weekend",
+     "vi": "cuối tuần trước",
+     "role": "adverbial"
+    },
+    {
+     "en": "our team",
+     "vi": "đội của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "lost the match",
+     "vi": "đã thua trận",
+     "role": "verb"
+    },
+    {
+     "en": "nobody complained",
+     "vi": "không ai phàn nàn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "lose",
+     "vi": "thua, đánh mất",
+     "pos": "verb"
+    },
+    {
+     "en": "complain",
+     "vi": "phàn nàn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Lose đổi thành lost, complain thêm -ed; nobody đã mang nghĩa phủ định nên không cần didn't."
+  },
+  {
+   "en": "I wasn't hungry, so I saved the soup for later.",
+   "vi": "Lúc đó tôi không đói, nên tôi đã để dành món súp ăn sau.",
+   "accepted": [
+    "I was not hungry, so I saved the soup for later.",
+    "I wasn't hungry, so I kept the soup for later.",
+    "I was not hungry, so I kept the soup for later."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wasn't",
+     "verb"
+    ],
+    [
+     "hungry",
+     "adjective"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "saved",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "later",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wasn't hungry",
+     "vi": "lúc đó không đói",
+     "role": "complement"
+    },
+    {
+     "en": "so I saved the soup",
+     "vi": "nên tôi đã để dành món súp",
+     "role": "connector"
+    },
+    {
+     "en": "for later",
+     "vi": "để ăn sau",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "save",
+     "vi": "để dành",
+     "pos": "verb"
+    },
+    {
+     "en": "later",
+     "vi": "lát sau, sau đó",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Wasn't là dạng rút gọn của was not; saved là dạng quá khứ có quy tắc của save."
+  },
+  {
+   "en": "What did you do when the lights went out on Saturday?",
+   "vi": "Bạn đã làm gì khi đèn tắt vào thứ Bảy vừa rồi?",
+   "accepted": [
+    "What did you do on Saturday when the lights went out?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "do",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lights",
+     "noun"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "out",
+     "particle"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Saturday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What did you do",
+     "vi": "bạn đã làm gì",
+     "role": "question"
+    },
+    {
+     "en": "when the lights went out",
+     "vi": "khi đèn tắt",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Saturday",
+     "vi": "vào thứ Bảy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "go out",
+     "vi": "tắt, ngừng sáng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Did đứng trước chủ ngữ và do giữ nguyên mẫu; went out là dạng quá khứ của go out."
+  },
+  {
+   "en": "We were late for the film and missed the beginning.",
+   "vi": "Chúng tôi đến muộn giờ chiếu phim và bỏ lỡ phần đầu.",
+   "accepted": [
+    "We were late for the movie and missed the beginning.",
+    "We were late for the film and missed the start.",
+    "We were late for the movie and missed the start."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "late",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "film",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "missed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "beginning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "were late for the film",
+     "vi": "đã đến muộn buổi chiếu phim",
+     "role": "verb"
+    },
+    {
+     "en": "missed",
+     "vi": "đã bỏ lỡ",
+     "role": "verb"
+    },
+    {
+     "en": "the beginning",
+     "vi": "phần đầu",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "be late for",
+     "vi": "đến muộn, trễ",
+     "pos": "verb"
+    },
+    {
+     "en": "beginning",
+     "vi": "phần đầu, sự bắt đầu",
+     "pos": "noun"
+    }
+   ],
+   "note": "We đi với were trong quá khứ; missed là dạng quá khứ có quy tắc của miss."
+  },
+  {
+   "en": "On Sunday, the nurse checked my throat and gave me advice.",
+   "vi": "Chủ nhật vừa rồi, y tá đã kiểm tra cổ họng của tôi và cho tôi lời khuyên.",
+   "accepted": [
+    "On Sunday, the nurse checked my throat and gave me some advice.",
+    "The nurse checked my throat and gave me advice on Sunday.",
+    "The nurse checked my throat and gave me some advice on Sunday."
+   ],
+   "tokens": [
+    [
+     "On",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "throat",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "gave",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "advice",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "On Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    },
+    {
+     "en": "the nurse",
+     "vi": "y tá",
+     "role": "subject"
+    },
+    {
+     "en": "checked my throat",
+     "vi": "đã kiểm tra cổ họng của tôi",
+     "role": "verb"
+    },
+    {
+     "en": "gave me advice",
+     "vi": "đã cho tôi lời khuyên",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "throat",
+     "vi": "cổ họng",
+     "pos": "noun"
+    },
+    {
+     "en": "advice",
+     "vi": "lời khuyên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Checked là động từ quá khứ có quy tắc, còn gave là dạng quá khứ bất quy tắc của give."
+  },
+  {
+   "en": "Why were the shops closed when you arrived on Sunday?",
+   "vi": "Tại sao các cửa hàng lại đóng cửa khi bạn đến vào Chủ nhật vừa rồi?",
+   "accepted": [
+    "Why were the stores closed when you arrived on Sunday?",
+    "Why were the shops closed when you got there on Sunday?",
+    "Why were the stores closed when you got there on Sunday?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shops",
+     "noun"
+    ],
+    [
+     "closed",
+     "adjective"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why were the shops closed",
+     "vi": "tại sao các cửa hàng lại đóng cửa",
+     "role": "question"
+    },
+    {
+     "en": "when you arrived",
+     "vi": "khi bạn đến",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "closed",
+     "vi": "đóng cửa",
+     "pos": "adjective"
+    },
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi với to be ở quá khứ dùng Why + were + chủ ngữ số nhiều, không dùng did."
+  },
+  {
+   "en": "Minh tidied his room and found an old photo on Sunday.",
+   "vi": "Chủ nhật vừa rồi, Minh đã dọn dẹp phòng của mình và tìm thấy một bức ảnh cũ.",
+   "accepted": [
+    "Minh cleaned his room and found an old photo on Sunday.",
+    "Minh tidied his room and found an old picture on Sunday.",
+    "Minh cleaned his room and found an old picture on Sunday.",
+    "On Sunday, Minh tidied his room and found an old photo.",
+    "Minh tidied up his room and found an old photo on Sunday."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "tidied",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "found",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "photo",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh",
+     "vi": "Minh",
+     "role": "subject"
+    },
+    {
+     "en": "tidied his room",
+     "vi": "đã dọn dẹp phòng của mình",
+     "role": "verb"
+    },
+    {
+     "en": "found an old photo",
+     "vi": "đã tìm thấy một bức ảnh cũ",
+     "role": "verb"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "tidy",
+     "vi": "dọn dẹp, sắp xếp gọn gàng",
+     "pos": "verb"
+    },
+    {
+     "en": "find",
+     "vi": "tìm thấy",
+     "pos": "verb"
+    }
+   ],
+   "note": "Tidy đổi y thành i rồi thêm -ed thành tidied; find có dạng quá khứ bất quy tắc là found."
+  },
+  {
+   "en": "They didn't hear the doorbell because they were outside.",
+   "vi": "Họ đã không nghe thấy tiếng chuông cửa vì lúc đó họ ở bên ngoài.",
+   "accepted": [
+    "They did not hear the doorbell because they were outside.",
+    "They didn't hear the doorbell since they were outside.",
+    "They did not hear the doorbell since they were outside."
+   ],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "didn't",
+     "auxiliary"
+    ],
+    [
+     "hear",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doorbell",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "were",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They",
+     "vi": "họ",
+     "role": "subject"
+    },
+    {
+     "en": "didn't hear",
+     "vi": "đã không nghe thấy",
+     "role": "verb"
+    },
+    {
+     "en": "the doorbell",
+     "vi": "tiếng chuông cửa",
+     "role": "object"
+    },
+    {
+     "en": "because they were outside",
+     "vi": "vì lúc đó họ ở bên ngoài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "doorbell",
+     "vi": "chuông cửa",
+     "pos": "noun"
+    },
+    {
+     "en": "outside",
+     "vi": "ở bên ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Sau didn't dùng hear nguyên mẫu, không dùng heard; they đi với were trong quá khứ."
+  },
+  {
+   "en": "Did the printer work after you changed the ink on Saturday?",
+   "vi": "Máy in có hoạt động sau khi bạn thay mực vào thứ Bảy vừa rồi không?",
+   "accepted": [
+    "Did the printer work after you replaced the ink on Saturday?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "printer",
+     "noun"
+    ],
+    [
+     "work",
+     "verb"
+    ],
+    [
+     "after",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "changed",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "ink",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Saturday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did the printer work",
+     "vi": "máy in có hoạt động không",
+     "role": "question"
+    },
+    {
+     "en": "after you changed the ink",
+     "vi": "sau khi bạn thay mực",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Saturday",
+     "vi": "vào thứ Bảy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "printer",
+     "vi": "máy in",
+     "pos": "noun"
+    },
+    {
+     "en": "ink",
+     "vi": "mực in",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi quá khứ dùng Did + chủ ngữ + work nguyên mẫu; changed là dạng quá khứ của change."
+  },
+  {
+   "en": "I met my classmates on Sunday, and we shared a pizza.",
+   "vi": "Chủ nhật vừa rồi, tôi đã gặp các bạn cùng lớp và chúng tôi ăn chung một chiếc pizza.",
+   "accepted": [
+    "On Sunday, I met my classmates, and we shared a pizza.",
+    "I met my classmates on Sunday, and we shared a pizza together.",
+    "I met up with my classmates on Sunday, and we shared a pizza."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "met",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "classmates",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sunday",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "shared",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "pizza",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "met my classmates",
+     "vi": "đã gặp các bạn cùng lớp",
+     "role": "verb"
+    },
+    {
+     "en": "on Sunday",
+     "vi": "vào Chủ nhật",
+     "role": "adverbial"
+    },
+    {
+     "en": "we shared a pizza",
+     "vi": "chúng tôi đã ăn chung một chiếc pizza",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "classmate",
+     "vi": "bạn cùng lớp",
+     "pos": "noun"
+    },
+    {
+     "en": "share",
+     "vi": "chia sẻ, dùng chung",
+     "pos": "verb"
+    }
+   ],
+   "note": "Meet đổi thành met và share thêm -d thành shared để kể hai hành động đã xảy ra trong quá khứ."
+  }
+ ]
+}

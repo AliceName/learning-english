@@ -17,6 +17,8 @@
 .counts strong { color: var(--ink); }
 .primary { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 10px; color: white; font-weight: 800; text-decoration: none;
   background: linear-gradient(140deg, #1089f8, #0054da 78%); }
+.headingActions { display: flex; flex-wrap: wrap; gap: 8px; }
+.secondary { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border: 1px solid #d9e5fa; border-radius: 10px; background: #f2f3ff; color: #131b2e; font-weight: 800; text-decoration: none; }
 .focus { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 10px 12px; border-radius: 12px; background: #fff4e5; }
 .focus a { color: var(--primary); font-weight: 700; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,1486 @@
+{
+ "point": "a2-modals",
+ "lesson": "can-should",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "My sister can cook delicious meals.",
+   "vi": "Chị gái tôi biết nấu những bữa ăn ngon.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "cook",
+     "verb"
+    ],
+    [
+     "delicious",
+     "adjective"
+    ],
+    [
+     "meals",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "can cook",
+     "vi": "có thể nấu",
+     "role": "verb"
+    },
+    {
+     "en": "delicious meals",
+     "vi": "những bữa ăn ngon",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "delicious",
+     "vi": "ngon",
+     "pos": "adjective"
+    },
+    {
+     "en": "meal",
+     "vi": "bữa ăn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can diễn tả khả năng; sau can dùng động từ nguyên mẫu không to."
+  },
+  {
+   "en": "Can I borrow your umbrella for a moment?",
+   "vi": "Cho tôi mượn ô của bạn một lát được không?",
+   "accepted": [
+    "Can I borrow your umbrella for a minute?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "borrow",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "umbrella",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "moment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can I borrow",
+     "vi": "tôi có thể mượn",
+     "role": "question"
+    },
+    {
+     "en": "your umbrella",
+     "vi": "chiếc ô của bạn",
+     "role": "object"
+    },
+    {
+     "en": "for a moment",
+     "vi": "trong một lát",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "borrow",
+     "vi": "mượn",
+     "pos": "verb"
+    },
+    {
+     "en": "umbrella",
+     "vi": "cái ô",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can đứng trước chủ ngữ để hỏi xin phép một cách thông thường."
+  },
+  {
+   "en": "Tom can't drive at night because his eyes get tired.",
+   "vi": "Tom không thể lái xe vào ban đêm vì mắt cậu ấy bị mỏi.",
+   "accepted": [
+    "Tom cannot drive at night because his eyes get tired."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "drive",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "night",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "eyes",
+     "noun"
+    ],
+    [
+     "get",
+     "verb"
+    ],
+    [
+     "tired",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "can't drive",
+     "vi": "không thể lái xe",
+     "role": "verb"
+    },
+    {
+     "en": "at night",
+     "vi": "vào ban đêm",
+     "role": "adverbial"
+    },
+    {
+     "en": "because his eyes get tired",
+     "vi": "vì mắt cậu ấy bị mỏi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    },
+    {
+     "en": "tired",
+     "vi": "mệt mỏi",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Can't + drive nguyên mẫu diễn tả việc Tom không thể lái xe trong điều kiện này."
+  },
+  {
+   "en": "You should check the train time before leaving home.",
+   "vi": "Bạn nên kiểm tra giờ tàu trước khi rời khỏi nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "check",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "time",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "leaving",
+     "verb"
+    ],
+    [
+     "home",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "should check",
+     "vi": "nên kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the train time",
+     "vi": "giờ tàu",
+     "role": "object"
+    },
+    {
+     "en": "before leaving home",
+     "vi": "trước khi rời khỏi nhà",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "train time",
+     "vi": "giờ tàu chạy",
+     "pos": "noun"
+    }
+   ],
+   "note": "Should dùng để đưa ra lời khuyên; động từ sau should ở dạng nguyên mẫu."
+  },
+  {
+   "en": "We shouldn't leave wet clothes inside the washing machine.",
+   "vi": "Chúng ta không nên để quần áo ướt bên trong máy giặt.",
+   "accepted": [
+    "We shouldn't leave wet clothes in the washing machine.",
+    "We should not leave wet clothes in the washing machine.",
+    "We should not leave wet clothes inside the washing machine."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "shouldn't",
+     "modal"
+    ],
+    [
+     "leave",
+     "verb"
+    ],
+    [
+     "wet",
+     "adjective"
+    ],
+    [
+     "clothes",
+     "noun"
+    ],
+    [
+     "inside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "washing",
+     "noun"
+    ],
+    [
+     "machine",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "shouldn't leave",
+     "vi": "không nên để",
+     "role": "verb"
+    },
+    {
+     "en": "wet clothes",
+     "vi": "quần áo ướt",
+     "role": "object"
+    },
+    {
+     "en": "inside the washing machine",
+     "vi": "bên trong máy giặt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "wet",
+     "vi": "ướt",
+     "pos": "adjective"
+    },
+    {
+     "en": "washing machine",
+     "vi": "máy giặt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Shouldn't diễn tả lời khuyên không nên làm điều gì."
+  },
+  {
+   "en": "Could you speak more slowly, please?",
+   "vi": "Bạn vui lòng nói chậm hơn được không?",
+   "accepted": [
+    "Could you please speak more slowly?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "speak",
+     "verb"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "slowly",
+     "adverb"
+    ],
+    [
+     "please",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could you speak",
+     "vi": "bạn có thể nói",
+     "role": "question"
+    },
+    {
+     "en": "more slowly",
+     "vi": "chậm hơn",
+     "role": "adverbial"
+    },
+    {
+     "en": "please",
+     "vi": "làm ơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "speak",
+     "vi": "nói",
+     "pos": "verb"
+    },
+    {
+     "en": "slowly",
+     "vi": "một cách chậm rãi",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Could you...? dùng để đưa ra lời yêu cầu lịch sự; sau could dùng động từ nguyên mẫu."
+  },
+  {
+   "en": "My grandfather could swim across the river when he was young.",
+   "vi": "Khi còn trẻ, ông tôi có thể bơi qua sông.",
+   "accepted": [
+    "My grandfather could swim across the river when he was younger."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "grandfather",
+     "noun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "swim",
+     "verb"
+    ],
+    [
+     "across",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "river",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "was",
+     "verb"
+    ],
+    [
+     "young",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My grandfather",
+     "vi": "ông tôi",
+     "role": "subject"
+    },
+    {
+     "en": "could swim",
+     "vi": "đã có thể bơi",
+     "role": "verb"
+    },
+    {
+     "en": "across the river",
+     "vi": "qua sông",
+     "role": "adverbial"
+    },
+    {
+     "en": "when he was young",
+     "vi": "khi ông còn trẻ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandfather",
+     "vi": "ông",
+     "pos": "noun"
+    },
+    {
+     "en": "across",
+     "vi": "băng qua",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Could diễn tả khả năng đã có trong quá khứ."
+  },
+  {
+   "en": "Anna can use this app without any help.",
+   "vi": "Anna có thể sử dụng ứng dụng này mà không cần bất kỳ sự trợ giúp nào.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "any",
+     "determiner"
+    ],
+    [
+     "help",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "can use",
+     "vi": "có thể sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "this app",
+     "vi": "ứng dụng này",
+     "role": "object"
+    },
+    {
+     "en": "without any help",
+     "vi": "mà không cần trợ giúp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "app",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can diễn tả khả năng làm được việc gì; sau can dùng động từ nguyên mẫu."
+  },
+  {
+   "en": "Should we take some water for the long walk?",
+   "vi": "Chúng ta có nên mang theo một ít nước cho chuyến đi bộ dài không?",
+   "accepted": [
+    "Should we bring some water for the long walk?"
+   ],
+   "tokens": [
+    [
+     "Should",
+     "modal"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "some",
+     "determiner"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "long",
+     "adjective"
+    ],
+    [
+     "walk",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Should we take",
+     "vi": "chúng ta có nên mang",
+     "role": "question"
+    },
+    {
+     "en": "some water",
+     "vi": "một ít nước",
+     "role": "object"
+    },
+    {
+     "en": "for the long walk",
+     "vi": "cho chuyến đi bộ dài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "walk",
+     "vi": "chuyến đi bộ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Should đặt trước chủ ngữ để hỏi xin lời khuyên hoặc ý kiến."
+  },
+  {
+   "en": "Children shouldn't play near the busy road.",
+   "vi": "Trẻ em không nên chơi gần con đường đông xe cộ.",
+   "accepted": [
+    "Children should not play near the busy road."
+   ],
+   "tokens": [
+    [
+     "Children",
+     "noun"
+    ],
+    [
+     "shouldn't",
+     "modal"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "busy",
+     "adjective"
+    ],
+    [
+     "road",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Children",
+     "vi": "trẻ em",
+     "role": "subject"
+    },
+    {
+     "en": "shouldn't play",
+     "vi": "không nên chơi",
+     "role": "verb"
+    },
+    {
+     "en": "near the busy road",
+     "vi": "gần con đường đông xe",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "busy",
+     "vi": "đông đúc",
+     "pos": "adjective"
+    },
+    {
+     "en": "road",
+     "vi": "con đường",
+     "pos": "noun"
+    }
+   ],
+   "note": "Shouldn't dùng để khuyên ai đó không nên làm việc gì."
+  },
+  {
+   "en": "Could Minh read English books without a dictionary at ten?",
+   "vi": "Lúc mười tuổi, Minh đã có thể đọc sách tiếng Anh mà không cần từ điển chưa?",
+   "accepted": [
+    "Could Minh read English books without a dictionary when he was ten?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "read",
+     "verb"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "dictionary",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "ten",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could Minh read",
+     "vi": "Minh đã có thể đọc",
+     "role": "question"
+    },
+    {
+     "en": "English books",
+     "vi": "sách tiếng Anh",
+     "role": "object"
+    },
+    {
+     "en": "without a dictionary",
+     "vi": "mà không cần từ điển",
+     "role": "adverbial"
+    },
+    {
+     "en": "at ten",
+     "vi": "lúc mười tuổi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dictionary",
+     "vi": "từ điển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Could trong câu hỏi về quá khứ dùng để hỏi khả năng đã có trước đây."
+  },
+  {
+   "en": "I can play this song without looking at the keys.",
+   "vi": "Tôi biết chơi bài này mà không cần nhìn phím đàn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "play",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "song",
+     "noun"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "looking",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "keys",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "can play this song",
+     "vi": "biết chơi bài này",
+     "role": "verb"
+    },
+    {
+     "en": "without looking at the keys",
+     "vi": "mà không cần nhìn phím đàn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "play",
+     "vi": "chơi nhạc",
+     "pos": "verb"
+    },
+    {
+     "en": "key",
+     "vi": "phím đàn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Can + play nguyên mẫu diễn tả khả năng chơi bài nhạc mà không nhìn phím đàn."
+  },
+  {
+   "en": "You should keep your phone away during the exam.",
+   "vi": "Bạn nên cất điện thoại đi trong suốt kỳ thi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "keep",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "away",
+     "adverb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "exam",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "should keep your phone away",
+     "vi": "nên cất điện thoại đi",
+     "role": "verb"
+    },
+    {
+     "en": "during the exam",
+     "vi": "trong suốt kỳ thi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "exam",
+     "vi": "kỳ thi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Should dùng để khuyên ai đó nên làm gì; keep giữ nguyên dạng nguyên mẫu."
+  },
+  {
+   "en": "Could you hold the door for me, please?",
+   "vi": "Bạn vui lòng giữ cửa giúp tôi được không ạ?",
+   "accepted": [
+    "Could you please hold the door for me?",
+    "Can you hold the door for me, please?",
+    "Can you please hold the door for me?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "hold",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "please",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could you hold the door",
+     "vi": "bạn giữ cửa được không",
+     "role": "question"
+    },
+    {
+     "en": "for me",
+     "vi": "giúp tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "please",
+     "vi": "vui lòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hold",
+     "vi": "giữ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Could đi với động từ nguyên mẫu hold để nhờ ai đó làm gì một cách lịch sự."
+  },
+  {
+   "en": "My brother can't remember where he parked the car.",
+   "vi": "Em trai tôi không thể nhớ mình đã đỗ xe ở đâu.",
+   "accepted": [
+    "My brother cannot remember where he parked the car."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "can't",
+     "modal"
+    ],
+    [
+     "remember",
+     "verb"
+    ],
+    [
+     "where",
+     "adverb"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "parked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "em trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "can't remember",
+     "vi": "không thể nhớ",
+     "role": "verb"
+    },
+    {
+     "en": "where he parked the car",
+     "vi": "mình đã đỗ xe ở đâu",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "remember",
+     "vi": "nhớ",
+     "pos": "verb"
+    },
+    {
+     "en": "park",
+     "vi": "đỗ xe",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can't diễn tả việc không có khả năng làm gì; remember theo sau ở dạng nguyên mẫu."
+  },
+  {
+   "en": "We could see the mountains clearly from our hotel room.",
+   "vi": "Từ phòng khách sạn của mình, chúng tôi có thể nhìn rõ những ngọn núi.",
+   "accepted": [
+    "We could clearly see the mountains from our hotel room.",
+    "From our hotel room, we could see the mountains clearly."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "could",
+     "modal"
+    ],
+    [
+     "see",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mountains",
+     "noun"
+    ],
+    [
+     "clearly",
+     "adverb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "could see",
+     "vi": "đã có thể nhìn thấy",
+     "role": "verb"
+    },
+    {
+     "en": "the mountains",
+     "vi": "những ngọn núi",
+     "role": "object"
+    },
+    {
+     "en": "clearly from our hotel room",
+     "vi": "rõ ràng từ phòng khách sạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mountain",
+     "vi": "ngọn núi",
+     "pos": "noun"
+    },
+    {
+     "en": "clearly",
+     "vi": "một cách rõ ràng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Could diễn tả khả năng nhìn thấy hoặc làm được điều gì trong quá khứ."
+  },
+  {
+   "en": "Should Anna call the doctor about her headache?",
+   "vi": "Anna có nên gọi cho bác sĩ để hỏi về cơn đau đầu của mình không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Should",
+     "modal"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "call",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "headache",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Should Anna call",
+     "vi": "Anna có nên gọi",
+     "role": "question"
+    },
+    {
+     "en": "the doctor",
+     "vi": "bác sĩ",
+     "role": "object"
+    },
+    {
+     "en": "about her headache",
+     "vi": "về cơn đau đầu của cô ấy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "headache",
+     "vi": "cơn đau đầu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Should đứng trước chủ ngữ trong câu hỏi xin lời khuyên."
+  },
+  {
+   "en": "Passengers can charge their phones at the station.",
+   "vi": "Hành khách có thể sạc điện thoại ở nhà ga.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Passengers",
+     "noun"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "charge",
+     "verb"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "phones",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Passengers",
+     "vi": "hành khách",
+     "role": "subject"
+    },
+    {
+     "en": "can charge",
+     "vi": "có thể sạc",
+     "role": "verb"
+    },
+    {
+     "en": "their phones",
+     "vi": "điện thoại của họ",
+     "role": "object"
+    },
+    {
+     "en": "at the station",
+     "vi": "tại nhà ga",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "passenger",
+     "vi": "hành khách",
+     "pos": "noun"
+    },
+    {
+     "en": "charge",
+     "vi": "sạc",
+     "pos": "verb"
+    }
+   ],
+   "note": "Can + charge nguyên mẫu diễn tả việc hành khách có thể sạc điện thoại ở nhà ga."
+  },
+  {
+   "en": "You shouldn't share your password with strangers online.",
+   "vi": "Bạn không nên chia sẻ mật khẩu với người lạ trên mạng.",
+   "accepted": [
+    "You should not share your password with strangers online."
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "shouldn't",
+     "modal"
+    ],
+    [
+     "share",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "password",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "strangers",
+     "noun"
+    ],
+    [
+     "online",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "shouldn't share",
+     "vi": "không nên chia sẻ",
+     "role": "verb"
+    },
+    {
+     "en": "your password",
+     "vi": "mật khẩu của bạn",
+     "role": "object"
+    },
+    {
+     "en": "with strangers online",
+     "vi": "với người lạ trên mạng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "share",
+     "vi": "chia sẻ",
+     "pos": "verb"
+    },
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    }
+   ],
+   "note": "Shouldn't dùng để khuyên không nên làm gì; share ở dạng nguyên mẫu."
+  },
+  {
+   "en": "Could your daughter ride a bicycle before she started school?",
+   "vi": "Con gái bạn đã có thể đi xe đạp trước khi bé bắt đầu đi học chưa?",
+   "accepted": [
+    "Could your daughter ride a bike before she started school?"
+   ],
+   "tokens": [
+    [
+     "Could",
+     "modal"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "daughter",
+     "noun"
+    ],
+    [
+     "ride",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "started",
+     "verb"
+    ],
+    [
+     "school",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Could your daughter ride",
+     "vi": "con gái bạn đã có thể đi",
+     "role": "question"
+    },
+    {
+     "en": "a bicycle",
+     "vi": "xe đạp",
+     "role": "object"
+    },
+    {
+     "en": "before she started school",
+     "vi": "trước khi bé bắt đầu đi học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "daughter",
+     "vi": "con gái",
+     "pos": "noun"
+    },
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Could dùng để hỏi về khả năng trong quá khứ; ride là động từ nguyên mẫu."
+  }
+ ]
+}

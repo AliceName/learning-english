@@ -73,3 +73,33 @@ python backend/scripts/import_cefr_decks.py apply --apply
 ```
 
 Chỉ chạy `python backend/scripts/import_cefr_decks.py translate` khi cần dịch các từ còn thiếu nghĩa (ví dụ khi đổi phiên bản wordlist): lệnh này giữ nguyên nghĩa đã có. `translate` dùng khóa Gemini trong User Secrets (`CourseGenerationAi:ApiKey`) và chạy tiếp được nếu bị ngắt. `apply` chỉ in kế hoạch; `--apply` tạo các bộ thẻ thuộc tài khoản admin (tối đa 500 thẻ mỗi bộ, tên dạng “Từ vựng A1 · CEFR-J · phần 1/3”), được chia sẻ chỉ-đọc cho mọi học viên ở mục “Bộ từ theo trình độ” của trang Flashcards. Học viên bấm “Tạo bản sao để ôn” để có lịch ôn riêng. Chạy lại an toàn: bộ đã có thì chỉ thêm thẻ còn thiếu.
+
+## Giọng đọc Chép chính tả (Kokoro-82M → kho media)
+
+Câu chép chính tả lấy từ `backend/speaking-ai/cefr-practice/courses.json` (CEFR-SP). Giọng đọc được tạo sẵn một lần bằng mô hình mở Kokoro-82M (Apache-2.0, qua `kokoro-onnx`, MIT), rồi tải lên kho media (Cloudinary khi bật). Server khi deploy **không** cần Kokoro.
+
+1. Áp dụng `backend/database/007_add_dictation.sql` và khởi động API.
+2. Chỉ máy tạo audio mới cần cài Kokoro, trong một môi trường Python riêng có `kokoro-onnx==0.6.1`. Tải `kokoro-v1.0.onnx` và `voices-v1.0.bin` từ <https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0> vào `%LOCALAPPDATA%\lewa-tts\models`. Máy cần có `ffmpeg` trên PATH.
+3. Tạo mp3 vào `data/dictation-audio/` (ngoài git; chạy lại sẽ tiếp tục):
+   `<python có kokoro> backend/scripts/import_dictation_audio.py generate`
+4. Tải lên và gắn vào câu cho **từng môi trường** (chạy thử trước, thêm `--apply` để ghi):
+   `python backend/scripts/import_dictation_audio.py upload --apply`
+   Với môi trường deploy: `--base-url https://<api>`, kèm biến môi trường `LEWA_ADMIN_EMAIL` / `LEWA_ADMIN_PASSWORD`.
+
+Giọng `us` = `af_heart`, `gb` = `bf_emma`. Câu chưa có audio thì trình duyệt tự đọc bằng `speechSynthesis`.
+
+## Gõ câu theo ngữ pháp (`sentence-builder/`)
+
+- `plan.json`: 24 điểm ngữ pháp của thư viện được chia thành 75 bài nhỏ, có bài ôn tập. Mỗi bài có tiêu đề, tóm tắt hiển thị cho học viên, và trọng tâm dùng để viết prompt.
+- `<point>/<lesson>.json`: câu của từng bài, gồm câu tiếng Anh, nghĩa, đáp án chấp nhận, từ loại, cụm và vai trò, từ khóa, ghi chú. Nội dung do ChatGPT viết theo prompt, script kiểm tra, sau đó **người duyệt** bằng lệnh `approve`.
+- **Chỉ bài `approved` hiện cho học viên.** Riêng môi trường Development hiện cả bản nháp; cấu hình qua `SentenceBuilder:IncludeDrafts`.
+
+Quy trình cho một bài:
+
+1. `python backend/scripts/sentence_builder.py prompt b1-present-perfect for-since --copy`: in prompt vào `data/sentence-builder-prompts/` và chép vào clipboard.
+2. Dán prompt vào ChatGPT, lưu câu trả lời thành tệp, ví dụ `data/replies/for-since.txt`.
+3. `python backend/scripts/sentence_builder.py add data/replies/for-since.txt`: kiểm tra rồi lưu thành bản nháp. Script báo lỗi theo từng câu, ví dụ cụm không nằm trong câu, sai từ loại, hoặc nghĩa tiếng Việt thiếu dấu.
+4. Đọc lại từng câu. Khi đã đạt: `python backend/scripts/sentence_builder.py approve b1-present-perfect for-since --by "<tên người duyệt>"`.
+5. Tạo audio cho từ, cụm và câu mới bằng chính quy trình giọng đọc Chép chính tả (`import_dictation_audio.py generate`, rồi `upload --apply`).
+
+Lệnh `status` liệt kê bài nào còn thiếu, bài nào là nháp, bài nào đã duyệt. Tiến độ học viên lưu chung bảng `DictationAttempts`. Hoàn thành một bài ở độ khó Nâng cao thì ghi thêm một `ExerciseResult` vào bài tương ứng của Thư viện ngữ pháp, để tính mức thành thạo.

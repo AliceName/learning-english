@@ -3,6 +3,7 @@
 const memberPaths: RegExp[] = [
   /^\/(?:dashboard|bookmarks|dictation|flashcards|translation-practice|speaking|courses)$/u,
   /^\/grammar(?:\?focus=(?:sva|tense|form|number|article|prep))?$/u,
+  /^\/grammar\/go-cau(?:\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,40}|\?focus=(?:sva|tense|form|number|article|prep))?$/u,
   /^\/speaking\/sounds(?:\/[a-z0-9-]{1,40})?$/u,
   /^\/courses\/[1-9]\d{0,9}(?:\/lessons\/[1-9]\d{0,9}\/(?:listening|grammar|reading|writing))?$/u,
 ];

@@ -1,0 +1,1673 @@
+{
+ "point": "b1-gerund-infinitive",
+ "lesson": "verb-ing",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "My sister enjoys cooking dinner for our family on Sundays.",
+   "vi": "Chị gái tôi thích nấu bữa tối cho cả nhà vào các ngày Chủ nhật.",
+   "accepted": [
+    "My older sister enjoys cooking dinner for our family on Sundays."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "enjoys",
+     "verb"
+    ],
+    [
+     "cooking",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sundays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "Chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "enjoys cooking dinner",
+     "vi": "thích nấu bữa tối",
+     "role": "verb"
+    },
+    {
+     "en": "for our family",
+     "vi": "cho gia đình chúng tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Sundays",
+     "vi": "vào các ngày Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "enjoy",
+     "vi": "thích, tận hưởng",
+     "pos": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Khi sau enjoy là một hành động, dùng V-ing."
+  },
+  {
+   "en": "Have you finished reading the report for tomorrow's meeting?",
+   "vi": "Bạn đã đọc xong bản báo cáo cho cuộc họp ngày mai chưa?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "reading",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "report",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "tomorrow's",
+     "noun"
+    ],
+    [
+     "meeting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you finished reading",
+     "vi": "bạn đã đọc xong chưa",
+     "role": "question"
+    },
+    {
+     "en": "the report",
+     "vi": "bản báo cáo",
+     "role": "object"
+    },
+    {
+     "en": "for tomorrow's meeting",
+     "vi": "cho cuộc họp ngày mai",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "finish",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    },
+    {
+     "en": "report",
+     "vi": "bản báo cáo",
+     "pos": "noun"
+    },
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau finish, động từ tiếp theo phải ở dạng V-ing, kể cả trong câu hỏi."
+  },
+  {
+   "en": "We avoid using plastic bags when shopping at the local market.",
+   "vi": "Chúng tôi tránh dùng túi nhựa khi đi mua đồ ở chợ địa phương.",
+   "accepted": [
+    "We avoid using plastic bags when we shop at the local market.",
+    "We avoid using plastic bags when shopping at the neighbourhood market."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "avoid",
+     "verb"
+    ],
+    [
+     "using",
+     "verb"
+    ],
+    [
+     "plastic",
+     "noun"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "shopping",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We avoid using",
+     "vi": "Chúng tôi tránh sử dụng",
+     "role": "verb"
+    },
+    {
+     "en": "plastic bags",
+     "vi": "túi nhựa",
+     "role": "object"
+    },
+    {
+     "en": "when shopping",
+     "vi": "khi mua sắm",
+     "role": "adverbial"
+    },
+    {
+     "en": "at the local market",
+     "vi": "ở chợ địa phương",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "avoid",
+     "vi": "tránh",
+     "pos": "verb"
+    },
+    {
+     "en": "plastic",
+     "vi": "nhựa",
+     "pos": "noun"
+    },
+    {
+     "en": "market",
+     "vi": "khu chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau avoid, ta dùng V-ing để nói về việc muốn tránh thực hiện."
+  },
+  {
+   "en": "Would you mind closing the window before leaving the room?",
+   "vi": "Bạn có phiền đóng cửa sổ trước khi ra khỏi phòng không?",
+   "accepted": [
+    "Would you mind closing the window before you leave the room?",
+    "Would you mind shutting the window before leaving the room?"
+   ],
+   "tokens": [
+    [
+     "Would",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "mind",
+     "verb"
+    ],
+    [
+     "closing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "window",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "leaving",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Would you mind",
+     "vi": "bạn có phiền không",
+     "role": "question"
+    },
+    {
+     "en": "closing the window",
+     "vi": "đóng cửa sổ",
+     "role": "complement"
+    },
+    {
+     "en": "before leaving the room",
+     "vi": "trước khi ra khỏi phòng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "mind",
+     "vi": "phiền, ngại",
+     "pos": "verb"
+    },
+    {
+     "en": "close",
+     "vi": "đóng",
+     "pos": "verb"
+    },
+    {
+     "en": "leave",
+     "vi": "rời khỏi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Closing theo sau mind, còn leaving theo sau giới từ before, nên cả hai đều có dạng V-ing."
+  },
+  {
+   "en": "The teacher suggested reviewing our notes before the final exam.",
+   "vi": "Giáo viên đề nghị chúng tôi xem lại phần ghi chép trước kỳ thi cuối kỳ.",
+   "accepted": [
+    "The teacher suggested going over our notes before the final exam.",
+    "The teacher suggested looking over our notes before the final exam."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "suggested",
+     "verb"
+    ],
+    [
+     "reviewing",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "notes",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "exam",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The teacher",
+     "vi": "Giáo viên",
+     "role": "subject"
+    },
+    {
+     "en": "suggested reviewing",
+     "vi": "đề nghị ôn tập",
+     "role": "verb"
+    },
+    {
+     "en": "our notes",
+     "vi": "ghi chép của chúng tôi",
+     "role": "object"
+    },
+    {
+     "en": "before the final exam",
+     "vi": "trước kỳ thi cuối kỳ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "suggest",
+     "vi": "đề nghị, gợi ý",
+     "pos": "verb"
+    },
+    {
+     "en": "review",
+     "vi": "ôn tập, xem lại",
+     "pos": "verb"
+    },
+    {
+     "en": "exam",
+     "vi": "kỳ thi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Suggest thường được theo sau bởi V-ing khi đề xuất một hoạt động."
+  },
+  {
+   "en": "He keeps forgetting his password whenever he uses the office computer.",
+   "vi": "Anh ấy liên tục quên mật khẩu mỗi khi sử dụng máy tính ở văn phòng.",
+   "accepted": [
+    "He keeps forgetting his password every time he uses the office computer."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "keeps",
+     "verb"
+    ],
+    [
+     "forgetting",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "password",
+     "noun"
+    ],
+    [
+     "whenever",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "uses",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "computer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He keeps forgetting",
+     "vi": "anh ấy liên tục quên",
+     "role": "verb"
+    },
+    {
+     "en": "his password",
+     "vi": "mật khẩu của anh ấy",
+     "role": "object"
+    },
+    {
+     "en": "whenever he uses",
+     "vi": "mỗi khi anh ấy dùng",
+     "role": "adverbial"
+    },
+    {
+     "en": "the office computer",
+     "vi": "máy tính văn phòng",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "password",
+     "vi": "mật khẩu",
+     "pos": "noun"
+    },
+    {
+     "en": "whenever",
+     "vi": "mỗi khi",
+     "pos": "conjunction"
+    }
+   ],
+   "note": "Keep đi với V-ing để diễn tả một hành động tiếp tục hoặc lặp đi lặp lại."
+  },
+  {
+   "en": "My grandfather practises playing the guitar every morning.",
+   "vi": "Ông tôi tập chơi đàn ghi-ta mỗi sáng.",
+   "accepted": [
+    "My grandfather practices playing the guitar every morning."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "grandfather",
+     "noun"
+    ],
+    [
+     "practises",
+     "verb"
+    ],
+    [
+     "playing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guitar",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My grandfather",
+     "vi": "ông tôi",
+     "role": "subject"
+    },
+    {
+     "en": "practises playing the guitar",
+     "vi": "tập chơi đàn ghi-ta",
+     "role": "verb"
+    },
+    {
+     "en": "every morning",
+     "vi": "mỗi sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "practise",
+     "vi": "luyện tập",
+     "pos": "verb"
+    },
+    {
+     "en": "guitar",
+     "vi": "đàn ghi-ta",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau động từ practises dùng playing để nói về kỹ năng ông luyện tập mỗi sáng."
+  },
+  {
+   "en": "Are you considering moving to another city for work?",
+   "vi": "Bạn có đang cân nhắc chuyển đến một thành phố khác để làm việc không?",
+   "accepted": [
+    "Are you considering moving to a different city for work?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "considering",
+     "verb"
+    ],
+    [
+     "moving",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "city",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you considering",
+     "vi": "bạn có đang cân nhắc",
+     "role": "question"
+    },
+    {
+     "en": "moving to another city",
+     "vi": "chuyển đến một thành phố khác",
+     "role": "complement"
+    },
+    {
+     "en": "for work",
+     "vi": "để làm việc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "consider",
+     "vi": "cân nhắc",
+     "pos": "verb"
+    },
+    {
+     "en": "another",
+     "vi": "một ... khác",
+     "pos": "determiner"
+    },
+    {
+     "en": "move",
+     "vi": "chuyển đến, di chuyển",
+     "pos": "verb"
+    }
+   ],
+   "note": "Consider đi với V-ing, còn moving là danh động từ làm bổ ngữ cho động từ này."
+  },
+  {
+   "en": "Anna is interested in learning how to repair old bicycles.",
+   "vi": "Anna quan tâm đến việc học cách sửa những chiếc xe đạp cũ.",
+   "accepted": [
+    "Anna's interested in learning how to repair old bicycles.",
+    "Anna is interested in learning how to fix old bikes.",
+    "Anna is interested in learning how to fix old bicycles."
+   ],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "interested",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "learning",
+     "verb"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "repair",
+     "verb"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "bicycles",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "is interested in learning",
+     "vi": "quan tâm đến việc học",
+     "role": "complement"
+    },
+    {
+     "en": "how to repair",
+     "vi": "cách sửa",
+     "role": "complement"
+    },
+    {
+     "en": "old bicycles",
+     "vi": "những chiếc xe đạp cũ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "interested",
+     "vi": "quan tâm, hứng thú",
+     "pos": "adjective"
+    },
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "bicycle",
+     "vi": "xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau giới từ in, ta dùng V-ing, còn learning là danh động từ."
+  },
+  {
+   "en": "My brother is surprisingly good at swimming in deep water.",
+   "vi": "Thật bất ngờ là em trai tôi bơi giỏi ở vùng nước sâu.",
+   "accepted": [
+    "My younger brother is surprisingly good at swimming in deep water.",
+    "My brother's surprisingly good at swimming in deep water.",
+    "My younger brother's surprisingly good at swimming in deep water."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "surprisingly",
+     "adverb"
+    ],
+    [
+     "good",
+     "adjective"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "swimming",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "deep",
+     "adjective"
+    ],
+    [
+     "water",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "em trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "is surprisingly good at swimming",
+     "vi": "bơi giỏi đến bất ngờ",
+     "role": "complement"
+    },
+    {
+     "en": "in deep water",
+     "vi": "ở vùng nước sâu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "surprisingly",
+     "vi": "đến mức bất ngờ",
+     "pos": "adverb"
+    },
+    {
+     "en": "deep",
+     "vi": "sâu",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Sau giới từ at trong cấu trúc good at, động từ phải có dạng V-ing."
+  },
+  {
+   "en": "Please wash your hands before preparing food for the children.",
+   "vi": "Vui lòng rửa tay trước khi chuẩn bị thức ăn cho bọn trẻ.",
+   "accepted": [
+    "Please wash your hands before preparing food for the kids."
+   ],
+   "tokens": [
+    [
+     "Please",
+     "adverb"
+    ],
+    [
+     "wash",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "hands",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "food",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Please wash your hands",
+     "vi": "Vui lòng rửa tay",
+     "role": "verb"
+    },
+    {
+     "en": "before preparing food",
+     "vi": "trước khi chuẩn bị thức ăn",
+     "role": "adverbial"
+    },
+    {
+     "en": "for the children",
+     "vi": "cho bọn trẻ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "prepare",
+     "vi": "chuẩn bị",
+     "pos": "verb"
+    },
+    {
+     "en": "child",
+     "vi": "trẻ em",
+     "pos": "noun"
+    }
+   ],
+   "note": "Before là giới từ trong câu này nên động từ theo sau phải ở dạng V-ing."
+  },
+  {
+   "en": "She left without saying goodbye to anyone at the party.",
+   "vi": "Cô ấy rời buổi tiệc mà không chào tạm biệt ai.",
+   "accepted": [
+    "She left without saying goodbye to anybody at the party."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "left",
+     "verb"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "saying",
+     "verb"
+    ],
+    [
+     "goodbye",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "anyone",
+     "pronoun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "party",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She left",
+     "vi": "cô ấy rời đi",
+     "role": "verb"
+    },
+    {
+     "en": "without saying goodbye to anyone",
+     "vi": "mà không chào tạm biệt ai",
+     "role": "adverbial"
+    },
+    {
+     "en": "at the party",
+     "vi": "ở buổi tiệc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "without",
+     "vi": "mà không",
+     "pos": "preposition"
+    },
+    {
+     "en": "goodbye",
+     "vi": "lời tạm biệt",
+     "pos": "noun"
+    },
+    {
+     "en": "party",
+     "vi": "bữa tiệc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Without là giới từ nên saying phải ở dạng V-ing."
+  },
+  {
+   "en": "Tom apologized for arriving late to the important interview.",
+   "vi": "Tom đã xin lỗi vì đến muộn buổi phỏng vấn quan trọng.",
+   "accepted": [
+    "Tom apologised for arriving late to the important interview.",
+    "Tom apologized for arriving late for the important interview.",
+    "Tom apologised for arriving late for the important interview."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "apologized",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "arriving",
+     "verb"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "interview",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom apologized",
+     "vi": "Tom đã xin lỗi",
+     "role": "verb"
+    },
+    {
+     "en": "for arriving late",
+     "vi": "vì đến muộn",
+     "role": "complement"
+    },
+    {
+     "en": "to the important interview",
+     "vi": "đến buổi phỏng vấn quan trọng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "apologize",
+     "vi": "xin lỗi",
+     "pos": "verb"
+    },
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    },
+    {
+     "en": "interview",
+     "vi": "buổi phỏng vấn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Sau giới từ for, ta dùng arriving thay vì động từ nguyên mẫu."
+  },
+  {
+   "en": "I cannot imagine living alone in a foreign country.",
+   "vi": "Tôi không thể tưởng tượng được cảnh sống một mình ở nước ngoài.",
+   "accepted": [
+    "I can't imagine living alone in a foreign country.",
+    "I cannot imagine living alone abroad.",
+    "I can't imagine living by myself in a foreign country.",
+    "I can't imagine living alone abroad."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "cannot",
+     "modal"
+    ],
+    [
+     "imagine",
+     "verb"
+    ],
+    [
+     "living",
+     "verb"
+    ],
+    [
+     "alone",
+     "adverb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "foreign",
+     "adjective"
+    ],
+    [
+     "country",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I cannot imagine",
+     "vi": "tôi không thể tưởng tượng được",
+     "role": "verb"
+    },
+    {
+     "en": "living alone",
+     "vi": "sống một mình",
+     "role": "complement"
+    },
+    {
+     "en": "in a foreign country",
+     "vi": "ở nước ngoài",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "imagine",
+     "vi": "tưởng tượng",
+     "pos": "verb"
+    },
+    {
+     "en": "alone",
+     "vi": "một mình",
+     "pos": "adverb"
+    },
+    {
+     "en": "foreign",
+     "vi": "nước ngoài, xa lạ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Imagine thường đi với V-ing khi nói về việc tưởng tượng một hành động."
+  },
+  {
+   "en": "The children spent the afternoon drawing pictures in the garden.",
+   "vi": "Bọn trẻ dành cả buổi chiều để vẽ tranh trong vườn.",
+   "accepted": [
+    "The kids spent the afternoon drawing pictures in the garden."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "spent",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ],
+    [
+     "drawing",
+     "verb"
+    ],
+    [
+     "pictures",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The children",
+     "vi": "bọn trẻ",
+     "role": "subject"
+    },
+    {
+     "en": "spent the afternoon",
+     "vi": "dành cả buổi chiều",
+     "role": "verb"
+    },
+    {
+     "en": "drawing pictures",
+     "vi": "để vẽ tranh",
+     "role": "complement"
+    },
+    {
+     "en": "in the garden",
+     "vi": "trong vườn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "spend",
+     "vi": "dành thời gian",
+     "pos": "verb"
+    },
+    {
+     "en": "afternoon",
+     "vi": "buổi chiều",
+     "pos": "noun"
+    },
+    {
+     "en": "garden",
+     "vi": "khu vườn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Cấu trúc spend time doing something dùng V-ing để diễn tả hoạt động dành thời gian thực hiện."
+  },
+  {
+   "en": "Minh is thinking about joining the school football team next semester.",
+   "vi": "Minh đang nghĩ đến việc gia nhập đội bóng đá của trường vào học kỳ tới.",
+   "accepted": [
+    "Minh's thinking about joining the school football team next semester.",
+    "Minh is thinking about joining the school soccer team next semester.",
+    "Minh is thinking about joining the school football team next term.",
+    "Minh's thinking about joining the school soccer team next semester."
+   ],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "thinking",
+     "verb"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "joining",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "football",
+     "noun"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "semester",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh is thinking about joining",
+     "vi": "Minh đang nghĩ đến việc gia nhập",
+     "role": "verb"
+    },
+    {
+     "en": "the school football team",
+     "vi": "đội bóng đá của trường",
+     "role": "object"
+    },
+    {
+     "en": "next semester",
+     "vi": "vào học kỳ tới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "think",
+     "vi": "suy nghĩ",
+     "pos": "verb"
+    },
+    {
+     "en": "join",
+     "vi": "tham gia",
+     "pos": "verb"
+    },
+    {
+     "en": "semester",
+     "vi": "học kỳ",
+     "pos": "noun"
+    }
+   ],
+   "note": "About là giới từ nên joining phải ở dạng V-ing."
+  },
+  {
+   "en": "Does your mother enjoy gardening after finishing her daily chores?",
+   "vi": "Mẹ bạn có thích làm vườn sau khi làm xong việc nhà hằng ngày không?",
+   "accepted": [
+    "Does your mother enjoy gardening after finishing her chores every day?",
+    "Does your mom enjoy gardening after finishing her daily chores?",
+    "Does your mum enjoy gardening after finishing her daily chores?"
+   ],
+   "tokens": [
+    [
+     "Does",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "mother",
+     "noun"
+    ],
+    [
+     "enjoy",
+     "verb"
+    ],
+    [
+     "gardening",
+     "verb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "finishing",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "daily",
+     "adjective"
+    ],
+    [
+     "chores",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Does your mother enjoy gardening",
+     "vi": "mẹ bạn có thích làm vườn không",
+     "role": "question"
+    },
+    {
+     "en": "after finishing her daily chores",
+     "vi": "sau khi làm xong việc nhà hằng ngày",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "garden",
+     "vi": "làm vườn",
+     "pos": "verb"
+    },
+    {
+     "en": "chore",
+     "vi": "việc nhà, việc vặt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Gardening có dạng V-ing sau enjoy, còn finishing có dạng V-ing sau giới từ after."
+  },
+  {
+   "en": "The company avoids hiring inexperienced workers for this position.",
+   "vi": "Công ty tránh tuyển những nhân viên thiếu kinh nghiệm cho vị trí này.",
+   "accepted": [
+    "The company avoids hiring inexperienced employees for this position."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "company",
+     "noun"
+    ],
+    [
+     "avoids",
+     "verb"
+    ],
+    [
+     "hiring",
+     "verb"
+    ],
+    [
+     "inexperienced",
+     "adjective"
+    ],
+    [
+     "workers",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "position",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The company",
+     "vi": "Công ty",
+     "role": "subject"
+    },
+    {
+     "en": "avoids hiring",
+     "vi": "tránh tuyển dụng",
+     "role": "verb"
+    },
+    {
+     "en": "inexperienced workers",
+     "vi": "nhân viên thiếu kinh nghiệm",
+     "role": "object"
+    },
+    {
+     "en": "for this position",
+     "vi": "cho vị trí này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "company",
+     "vi": "công ty",
+     "pos": "noun"
+    },
+    {
+     "en": "inexperienced",
+     "vi": "thiếu kinh nghiệm",
+     "pos": "adjective"
+    },
+    {
+     "en": "position",
+     "vi": "vị trí công việc",
+     "pos": "noun"
+    }
+   ],
+   "note": "Avoid đi với V-ing, còn hiring là danh động từ làm tân ngữ của động từ."
+  },
+  {
+   "en": "Are the students interested in studying abroad after graduation?",
+   "vi": "Các bạn học sinh có quan tâm đến việc du học sau khi tốt nghiệp không?",
+   "accepted": [
+    "Are the students interested in studying overseas after graduation?",
+    "Are the students interested in studying abroad after they graduate?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "interested",
+     "adjective"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "studying",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "graduation",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are the students",
+     "vi": "Các học sinh có",
+     "role": "question"
+    },
+    {
+     "en": "interested in studying abroad",
+     "vi": "quan tâm đến việc du học",
+     "role": "complement"
+    },
+    {
+     "en": "after graduation",
+     "vi": "sau khi tốt nghiệp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "interested",
+     "vi": "quan tâm",
+     "pos": "adjective"
+    },
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Interested in được theo sau bởi V-ing vì in là giới từ."
+  },
+  {
+   "en": "We look forward to hearing your suggestions about the new project.",
+   "vi": "Chúng tôi mong được nghe những đề xuất của bạn về dự án mới.",
+   "accepted": [
+    "We look forward to hearing your proposals about the new project."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "forward",
+     "adverb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "hearing",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "suggestions",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "project",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "look forward to hearing",
+     "vi": "mong được nghe",
+     "role": "verb"
+    },
+    {
+     "en": "your suggestions",
+     "vi": "những đề xuất của bạn",
+     "role": "object"
+    },
+    {
+     "en": "about the new project",
+     "vi": "về dự án mới",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "suggestion",
+     "vi": "đề xuất, gợi ý",
+     "pos": "noun"
+    },
+    {
+     "en": "project",
+     "vi": "dự án",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong look forward to, to là giới từ nên hearing phải ở dạng V-ing."
+  }
+ ]
+}

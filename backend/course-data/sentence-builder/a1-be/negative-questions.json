@@ -1,0 +1,1232 @@
+{
+ "point": "a1-be",
+ "lesson": "negative-questions",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I am not hungry yet.",
+   "vi": "Tôi vẫn chưa đói.",
+   "accepted": [
+    "I'm not hungry yet.",
+    "I am still not hungry.",
+    "I'm still not hungry."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "hungry",
+     "adjective"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "am not",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "hungry",
+     "vi": "đói",
+     "role": "complement"
+    },
+    {
+     "en": "yet",
+     "vi": "chưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hungry",
+     "vi": "đói",
+     "pos": "adjective"
+    },
+    {
+     "en": "yet",
+     "vi": "chưa",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Với chủ ngữ I, dùng am not hoặc I'm not để tạo câu phủ định."
+  },
+  {
+   "en": "Is the shop open on Sundays?",
+   "vi": "Cửa hàng có mở cửa vào Chủ nhật hằng tuần không?",
+   "accepted": [
+    "Is the store open on Sundays?",
+    "Is the shop open every Sunday?",
+    "Is the store open every Sunday?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "open",
+     "adjective"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Sundays",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is the shop",
+     "vi": "cửa hàng có",
+     "role": "question"
+    },
+    {
+     "en": "open",
+     "vi": "mở cửa",
+     "role": "complement"
+    },
+    {
+     "en": "on Sundays",
+     "vi": "vào các ngày Chủ nhật",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "open",
+     "vi": "mở cửa",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Đưa is lên trước chủ ngữ số ít the shop để tạo câu hỏi có hoặc không."
+  },
+  {
+   "en": "Our bags aren't heavy.",
+   "vi": "Những chiếc túi của chúng tôi không nặng.",
+   "accepted": [
+    "Our bags are not heavy."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our bags",
+     "vi": "những chiếc túi của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "aren't",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "heavy",
+     "vi": "nặng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "heavy",
+     "vi": "nặng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Our bags là chủ ngữ số nhiều nên dùng are not, viết tắt là aren't."
+  },
+  {
+   "en": "Are you free after lunch? Yes, I am.",
+   "vi": "Bạn có rảnh sau bữa trưa không? Có, tôi rảnh.",
+   "accepted": [
+    "Are you available after lunch? Yes, I am."
+   ],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "free",
+     "adjective"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "Yes",
+     "interjection"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "am",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are you",
+     "vi": "bạn có",
+     "role": "question"
+    },
+    {
+     "en": "free",
+     "vi": "rảnh",
+     "role": "complement"
+    },
+    {
+     "en": "after lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    },
+    {
+     "en": "Yes, I am",
+     "vi": "có, tôi rảnh",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "free",
+     "vi": "rảnh rỗi",
+     "pos": "adjective"
+    },
+    {
+     "en": "lunch",
+     "vi": "bữa trưa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Are you...? có câu trả lời ngắn khẳng định là Yes, I am."
+  },
+  {
+   "en": "He isn't at work this morning.",
+   "vi": "Anh ấy không có mặt ở chỗ làm sáng nay.",
+   "accepted": [
+    "He is not at work this morning.",
+    "He's not at work this morning."
+   ],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "work",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He",
+     "vi": "anh ấy",
+     "role": "subject"
+    },
+    {
+     "en": "isn't",
+     "vi": "không có mặt",
+     "role": "verb"
+    },
+    {
+     "en": "at work",
+     "vi": "ở chỗ làm",
+     "role": "complement"
+    },
+    {
+     "en": "this morning",
+     "vi": "sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "work",
+     "vi": "chỗ làm",
+     "pos": "noun"
+    },
+    {
+     "en": "morning",
+     "vi": "buổi sáng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Với he, có thể dùng is not, isn't hoặc he's not để diễn đạt sự phủ định."
+  },
+  {
+   "en": "Am I too early for dinner?",
+   "vi": "Tôi đến sớm quá so với giờ ăn tối phải không?",
+   "accepted": [
+    "Am I too early for the evening meal?"
+   ],
+   "tokens": [
+    [
+     "Am",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "early",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "dinner",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Am I",
+     "vi": "tôi có",
+     "role": "question"
+    },
+    {
+     "en": "too early",
+     "vi": "quá sớm",
+     "role": "complement"
+    },
+    {
+     "en": "for dinner",
+     "vi": "cho bữa tối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "early",
+     "vi": "sớm",
+     "pos": "adjective"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Khi chủ ngữ là I, đưa am lên đầu câu để tạo câu hỏi Am I...?"
+  },
+  {
+   "en": "That isn't my jacket.",
+   "vi": "Đó không phải là áo khoác của tôi.",
+   "accepted": [
+    "That is not my jacket.",
+    "That's not my jacket."
+   ],
+   "tokens": [
+    [
+     "That",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "jacket",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "That",
+     "vi": "đó",
+     "role": "subject"
+    },
+    {
+     "en": "isn't",
+     "vi": "không phải là",
+     "role": "verb"
+    },
+    {
+     "en": "my jacket",
+     "vi": "áo khoác của tôi",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "jacket",
+     "vi": "áo khoác",
+     "pos": "noun"
+    }
+   ],
+   "note": "That chỉ một người hoặc vật nên dùng is not hoặc isn't trong câu phủ định."
+  },
+  {
+   "en": "Are both windows closed?",
+   "vi": "Cả hai cửa sổ có đóng không?",
+   "accepted": [
+    "Are both of the windows closed?",
+    "Are both the windows closed?"
+   ],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "both",
+     "determiner"
+    ],
+    [
+     "windows",
+     "noun"
+    ],
+    [
+     "closed",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are both windows",
+     "vi": "cả hai cửa sổ có",
+     "role": "question"
+    },
+    {
+     "en": "closed",
+     "vi": "đóng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "closed",
+     "vi": "đóng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Both windows là chủ ngữ số nhiều nên câu hỏi bắt đầu bằng are."
+  },
+  {
+   "en": "I'm not good at math.",
+   "vi": "Tôi không giỏi môn toán.",
+   "accepted": [
+    "I am not good at math.",
+    "I'm not good at maths.",
+    "I am not good at maths.",
+    "I'm not good at mathematics.",
+    "I am not good at mathematics."
+   ],
+   "tokens": [
+    [
+     "I'm",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "good",
+     "adjective"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "math",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'm not",
+     "vi": "tôi không",
+     "role": "verb"
+    },
+    {
+     "en": "good at math",
+     "vi": "giỏi môn toán",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "math",
+     "vi": "môn toán",
+     "pos": "noun"
+    }
+   ],
+   "note": "I'm not là dạng viết tắt của I am not; sau đó có thể dùng tính từ good."
+  },
+  {
+   "en": "Is your dad a cook? No, he isn't.",
+   "vi": "Bố bạn có phải là đầu bếp không? Không, ông ấy không phải.",
+   "accepted": [
+    "Is your dad a cook? No, he is not.",
+    "Is your father a cook? No, he isn't.",
+    "Is your father a cook? No, he is not.",
+    "Is your dad a cook? No, he's not.",
+    "Is your father a cook? No, he's not."
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "dad",
+     "noun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cook",
+     "noun"
+    ],
+    [
+     "No",
+     "interjection"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is your dad",
+     "vi": "bố bạn có phải là",
+     "role": "question"
+    },
+    {
+     "en": "a cook",
+     "vi": "một đầu bếp",
+     "role": "complement"
+    },
+    {
+     "en": "No, he isn't",
+     "vi": "không, ông ấy không phải",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "cook",
+     "vi": "đầu bếp",
+     "pos": "noun"
+    },
+    {
+     "en": "dad",
+     "vi": "bố",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Is...? về một người nam có thể được trả lời phủ định bằng No, he isn't."
+  },
+  {
+   "en": "We aren't on the bus yet.",
+   "vi": "Chúng tôi vẫn chưa ở trên xe buýt.",
+   "accepted": [
+    "We are not on the bus yet.",
+    "We're not on the bus yet.",
+    "We are still not on the bus.",
+    "We're still not on the bus."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "aren't",
+     "vi": "không ở",
+     "role": "verb"
+    },
+    {
+     "en": "on the bus",
+     "vi": "trên xe buýt",
+     "role": "complement"
+    },
+    {
+     "en": "yet",
+     "vi": "chưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "bus",
+     "vi": "xe buýt",
+     "pos": "noun"
+    },
+    {
+     "en": "yet",
+     "vi": "chưa",
+     "pos": "adverb"
+    }
+   ],
+   "note": "We đi với are; thêm not để tạo dạng phủ định are not hoặc aren't."
+  },
+  {
+   "en": "Is the internet slow today?",
+   "vi": "Mạng internet hôm nay có chậm không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "internet",
+     "noun"
+    ],
+    [
+     "slow",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is the internet",
+     "vi": "mạng internet có",
+     "role": "question"
+    },
+    {
+     "en": "slow",
+     "vi": "chậm",
+     "role": "complement"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "internet",
+     "vi": "mạng internet",
+     "pos": "noun"
+    },
+    {
+     "en": "slow",
+     "vi": "chậm",
+     "pos": "adjective"
+    }
+   ],
+   "note": "The internet đi với is; đảo is lên đầu câu để hỏi về trạng thái của mạng."
+  },
+  {
+   "en": "The twins aren't twelve yet.",
+   "vi": "Cặp song sinh vẫn chưa đủ mười hai tuổi.",
+   "accepted": [
+    "The twins are not twelve yet.",
+    "The twins aren't twelve years old yet.",
+    "The twins are not twelve years old yet."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "twins",
+     "noun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "twelve",
+     "numeral"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The twins",
+     "vi": "cặp song sinh",
+     "role": "subject"
+    },
+    {
+     "en": "aren't",
+     "vi": "chưa đủ",
+     "role": "verb"
+    },
+    {
+     "en": "twelve",
+     "vi": "mười hai tuổi",
+     "role": "complement"
+    },
+    {
+     "en": "yet",
+     "vi": "tính đến lúc này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "twin",
+     "vi": "người sinh đôi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng aren't với chủ ngữ số nhiều để phủ định tuổi; không dùng have để nói tuổi."
+  },
+  {
+   "en": "Are those books for sale?",
+   "vi": "Những cuốn sách kia có để bán không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "those",
+     "determiner"
+    ],
+    [
+     "books",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "sale",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are those books",
+     "vi": "những cuốn sách kia có",
+     "role": "question"
+    },
+    {
+     "en": "for sale",
+     "vi": "để bán",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "for sale",
+     "vi": "để bán",
+     "pos": "adjective"
+    },
+    {
+     "en": "sale",
+     "vi": "việc bán hàng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Those books là chủ ngữ số nhiều nên dùng Are those books...? để đặt câu hỏi."
+  },
+  {
+   "en": "She is not well today.",
+   "vi": "Hôm nay cô ấy không khỏe.",
+   "accepted": [
+    "She isn't well today.",
+    "She's not well today.",
+    "Today she is not well.",
+    "Today she isn't well.",
+    "Today she's not well."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "is",
+     "verb"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "well",
+     "adjective"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She",
+     "vi": "cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "is not",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "well",
+     "vi": "khỏe",
+     "role": "complement"
+    },
+    {
+     "en": "today",
+     "vi": "hôm nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "well",
+     "vi": "khỏe mạnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "She đi với is not trong câu phủ định; well là tính từ chỉ tình trạng sức khỏe."
+  },
+  {
+   "en": "Am I next? Yes, you are.",
+   "vi": "Tôi là người tiếp theo phải không? Đúng, bạn là người tiếp theo.",
+   "accepted": [
+    "Am I the next one? Yes, you are."
+   ],
+   "tokens": [
+    [
+     "Am",
+     "verb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "next",
+     "adjective"
+    ],
+    [
+     "Yes",
+     "interjection"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "are",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Am I",
+     "vi": "có phải tôi là",
+     "role": "question"
+    },
+    {
+     "en": "next",
+     "vi": "người tiếp theo",
+     "role": "complement"
+    },
+    {
+     "en": "Yes, you are",
+     "vi": "đúng, bạn là người tiếp theo",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "next",
+     "vi": "tiếp theo",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Câu hỏi Am I...? được người đối diện trả lời khẳng định bằng Yes, you are."
+  },
+  {
+   "en": "You aren't late for the lesson.",
+   "vi": "Bạn không muộn giờ học.",
+   "accepted": [
+    "You are not late for the lesson.",
+    "You're not late for the lesson.",
+    "You aren't late for class.",
+    "You are not late for class.",
+    "You're not late for class."
+   ],
+   "tokens": [
+    [
+     "You",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ],
+    [
+     "late",
+     "adjective"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lesson",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You",
+     "vi": "bạn",
+     "role": "subject"
+    },
+    {
+     "en": "aren't",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "late for the lesson",
+     "vi": "muộn giờ học",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "late",
+     "vi": "muộn",
+     "pos": "adjective"
+    },
+    {
+     "en": "lesson",
+     "vi": "buổi học",
+     "pos": "noun"
+    }
+   ],
+   "note": "You luôn đi với are; dùng aren't hoặc are not trước tính từ trong câu phủ định."
+  },
+  {
+   "en": "Is his room tidy?",
+   "vi": "Phòng của anh ấy có gọn gàng không?",
+   "accepted": [
+    "Is his room neat?"
+   ],
+   "tokens": [
+    [
+     "Is",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ],
+    [
+     "tidy",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Is his room",
+     "vi": "phòng của anh ấy có",
+     "role": "question"
+    },
+    {
+     "en": "tidy",
+     "vi": "gọn gàng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "tidy",
+     "vi": "gọn gàng",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Đặt is trước chủ ngữ số ít his room để hỏi về đặc điểm của căn phòng."
+  },
+  {
+   "en": "It isn't sunny anymore.",
+   "vi": "Trời không còn nắng nữa.",
+   "accepted": [
+    "It is no longer sunny.",
+    "It's no longer sunny.",
+    "It is not sunny anymore.",
+    "It's not sunny anymore.",
+    "It is not sunny any more.",
+    "It's not sunny any more."
+   ],
+   "tokens": [
+    [
+     "It",
+     "pronoun"
+    ],
+    [
+     "isn't",
+     "verb"
+    ],
+    [
+     "sunny",
+     "adjective"
+    ],
+    [
+     "anymore",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It",
+     "vi": "trời",
+     "role": "subject"
+    },
+    {
+     "en": "isn't",
+     "vi": "không",
+     "role": "verb"
+    },
+    {
+     "en": "sunny",
+     "vi": "có nắng",
+     "role": "complement"
+    },
+    {
+     "en": "anymore",
+     "vi": "còn nữa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "sunny",
+     "vi": "có nắng",
+     "pos": "adjective"
+    },
+    {
+     "en": "anymore",
+     "vi": "nữa",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Khi nói về thời tiết, dùng chủ ngữ it và is not hoặc isn't để phủ định."
+  },
+  {
+   "en": "Are the kids asleep? No, they aren't.",
+   "vi": "Bọn trẻ ngủ rồi à? Chưa, các em chưa ngủ.",
+   "accepted": [
+    "Are the kids asleep? No, they are not.",
+    "Are the children asleep? No, they aren't.",
+    "Are the children asleep? No, they are not.",
+    "Are the kids asleep? No, they're not.",
+    "Are the children asleep? No, they're not."
+   ],
+   "tokens": [
+    [
+     "Are",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "kids",
+     "noun"
+    ],
+    [
+     "asleep",
+     "adjective"
+    ],
+    [
+     "No",
+     "interjection"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "aren't",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are the kids",
+     "vi": "bọn trẻ có",
+     "role": "question"
+    },
+    {
+     "en": "asleep",
+     "vi": "đang ngủ",
+     "role": "complement"
+    },
+    {
+     "en": "No, they aren't",
+     "vi": "chưa, các em chưa ngủ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "asleep",
+     "vi": "đang ngủ",
+     "pos": "adjective"
+    },
+    {
+     "en": "kid",
+     "vi": "đứa trẻ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi Are...? với chủ ngữ số nhiều có thể được trả lời phủ định bằng No, they aren't."
+  }
+ ]
+}

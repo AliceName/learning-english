@@ -67,7 +67,7 @@ const skillItems: Record<string, Omit<PlanItem, "key" | "done">> = {
   speaking: { icon: "mic", title: "Luyện nói một bài", detail: "Kỹ năng bạn chọn ưu tiên trong hồ sơ.", href: "/speaking", cta: "Luyện nói", minutes: 10, activity: "speaking" },
   listening: { icon: "headphones", title: "Học một bài nghe", detail: "Kỹ năng bạn chọn ưu tiên trong hồ sơ. Chọn bài nghe trong khóa học.", href: "/courses", cta: "Mở khóa học", minutes: 15, activity: "listening" },
   reading: { icon: "book", title: "Học một bài đọc", detail: "Kỹ năng bạn chọn ưu tiên trong hồ sơ. Chọn bài đọc trong khóa học.", href: "/courses", cta: "Mở khóa học", minutes: 15, activity: "reading" },
-  grammar: { icon: "check", title: "Làm một bài ngữ pháp", detail: "Kỹ năng bạn chọn ưu tiên trong hồ sơ. Chọn bài ngữ pháp trong khóa học.", href: "/courses", cta: "Mở khóa học", minutes: 10, activity: "grammar" },
+  grammar: { icon: "check", title: "Gõ câu theo ngữ pháp", detail: "Kỹ năng bạn chọn ưu tiên trong hồ sơ. Gõ lại câu mẫu của một điểm ngữ pháp.", href: "/grammar/go-cau", cta: "Gõ câu", minutes: 10, activity: "grammar" },
 };
 
 /**

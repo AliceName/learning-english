@@ -1,0 +1,1370 @@
+{
+ "point": "a2-past-simple",
+ "lesson": "irregular",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "My sister went to the library after lunch.",
+   "vi": "Chị gái tôi đã đến thư viện sau bữa trưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My sister",
+     "vi": "chị gái tôi",
+     "role": "subject"
+    },
+    {
+     "en": "went to the library",
+     "vi": "đã đến thư viện",
+     "role": "verb"
+    },
+    {
+     "en": "after lunch",
+     "vi": "sau bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Go là động từ bất quy tắc, có dạng quá khứ là went."
+  },
+  {
+   "en": "We saw a small deer near the river.",
+   "vi": "Chúng tôi đã nhìn thấy một con hươu nhỏ gần dòng sông.",
+   "accepted": [],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "saw",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "small",
+     "adjective"
+    ],
+    [
+     "deer",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "river",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We",
+     "vi": "chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "saw a small deer",
+     "vi": "đã nhìn thấy một con hươu nhỏ",
+     "role": "verb"
+    },
+    {
+     "en": "near the river",
+     "vi": "gần dòng sông",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "deer",
+     "vi": "con hươu",
+     "pos": "noun"
+    },
+    {
+     "en": "river",
+     "vi": "dòng sông",
+     "pos": "noun"
+    }
+   ],
+   "note": "See là động từ bất quy tắc, chuyển thành saw ở thì quá khứ đơn."
+  },
+  {
+   "en": "Dad bought fresh vegetables at the market.",
+   "vi": "Bố đã mua rau tươi ở chợ.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "fresh",
+     "adjective"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Dad",
+     "vi": "bố",
+     "role": "subject"
+    },
+    {
+     "en": "bought fresh vegetables",
+     "vi": "đã mua rau tươi",
+     "role": "verb"
+    },
+    {
+     "en": "at the market",
+     "vi": "ở chợ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    },
+    {
+     "en": "vegetable",
+     "vi": "rau củ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Buy là động từ bất quy tắc, có dạng quá khứ là bought."
+  },
+  {
+   "en": "Our teacher had a useful map for the trip.",
+   "vi": "Giáo viên của chúng tôi đã có một tấm bản đồ hữu ích cho chuyến đi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "useful",
+     "adjective"
+    ],
+    [
+     "map",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our teacher",
+     "vi": "giáo viên của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "had a useful map",
+     "vi": "đã có một tấm bản đồ hữu ích",
+     "role": "verb"
+    },
+    {
+     "en": "for the trip",
+     "vi": "cho chuyến đi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "useful",
+     "vi": "hữu ích",
+     "pos": "adjective"
+    },
+    {
+     "en": "map",
+     "vi": "bản đồ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Have mang nghĩa sở hữu có dạng quá khứ bất quy tắc là had."
+  },
+  {
+   "en": "Minh made breakfast before his morning class.",
+   "vi": "Minh đã chuẩn bị bữa sáng trước buổi học sáng của mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "breakfast",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ],
+    [
+     "class",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Minh",
+     "vi": "Minh",
+     "role": "subject"
+    },
+    {
+     "en": "made breakfast",
+     "vi": "đã chuẩn bị bữa sáng",
+     "role": "verb"
+    },
+    {
+     "en": "before his morning class",
+     "vi": "trước buổi học sáng của bạn ấy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "breakfast",
+     "vi": "bữa sáng",
+     "pos": "noun"
+    },
+    {
+     "en": "class",
+     "vi": "buổi học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Make là động từ bất quy tắc, chuyển thành made ở thì quá khứ đơn."
+  },
+  {
+   "en": "I took my little brother to the dentist yesterday.",
+   "vi": "Hôm qua tôi đã đưa em trai đến nha sĩ.",
+   "accepted": [
+    "I took my younger brother to the dentist yesterday."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "took",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "little",
+     "adjective"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "dentist",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I",
+     "vi": "tôi",
+     "role": "subject"
+    },
+    {
+     "en": "took my little brother",
+     "vi": "đã đưa em trai tôi",
+     "role": "verb"
+    },
+    {
+     "en": "to the dentist",
+     "vi": "đến nha sĩ",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday",
+     "vi": "hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dentist",
+     "vi": "nha sĩ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Take có dạng quá khứ bất quy tắc là took, không thêm đuôi -ed."
+  },
+  {
+   "en": "The bus got to the station early.",
+   "vi": "Xe buýt đã đến nhà ga sớm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "got",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "station",
+     "noun"
+    ],
+    [
+     "early",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The bus",
+     "vi": "xe buýt",
+     "role": "subject"
+    },
+    {
+     "en": "got to the station",
+     "vi": "đã đến nhà ga",
+     "role": "verb"
+    },
+    {
+     "en": "early",
+     "vi": "sớm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "station",
+     "vi": "nhà ga",
+     "pos": "noun"
+    },
+    {
+     "en": "early",
+     "vi": "sớm",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Get có dạng quá khứ bất quy tắc là got."
+  },
+  {
+   "en": "Anna came home with two heavy bags.",
+   "vi": "Anna đã mang hai chiếc túi nặng về nhà.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "came",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "bags",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Anna",
+     "vi": "Anna",
+     "role": "subject"
+    },
+    {
+     "en": "came home",
+     "vi": "đã về nhà",
+     "role": "verb"
+    },
+    {
+     "en": "with two heavy bags",
+     "vi": "mang theo hai chiếc túi nặng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "heavy",
+     "vi": "nặng",
+     "pos": "adjective"
+    },
+    {
+     "en": "bag",
+     "vi": "túi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Come là động từ bất quy tắc, có dạng quá khứ là came."
+  },
+  {
+   "en": "They ate hot soup on that cold evening.",
+   "vi": "Họ đã ăn súp nóng vào buổi tối lạnh hôm đó.",
+   "accepted": [],
+   "tokens": [
+    [
+     "They",
+     "pronoun"
+    ],
+    [
+     "ate",
+     "verb"
+    ],
+    [
+     "hot",
+     "adjective"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "that",
+     "determiner"
+    ],
+    [
+     "cold",
+     "adjective"
+    ],
+    [
+     "evening",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "They",
+     "vi": "họ",
+     "role": "subject"
+    },
+    {
+     "en": "ate hot soup",
+     "vi": "đã ăn súp nóng",
+     "role": "verb"
+    },
+    {
+     "en": "on that cold evening",
+     "vi": "vào buổi tối lạnh hôm đó",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "soup",
+     "vi": "súp",
+     "pos": "noun"
+    },
+    {
+     "en": "evening",
+     "vi": "buổi tối",
+     "pos": "noun"
+    }
+   ],
+   "note": "Eat chuyển thành ate trong quá khứ đơn vì đây là động từ bất quy tắc."
+  },
+  {
+   "en": "Tom wrote a short note to his coach.",
+   "vi": "Tom đã viết một lời nhắn ngắn cho huấn luyện viên của mình.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "wrote",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "note",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "coach",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Tom",
+     "vi": "Tom",
+     "role": "subject"
+    },
+    {
+     "en": "wrote a short note",
+     "vi": "đã viết một lời nhắn ngắn",
+     "role": "verb"
+    },
+    {
+     "en": "to his coach",
+     "vi": "cho huấn luyện viên của mình",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "note",
+     "vi": "lời nhắn",
+     "pos": "noun"
+    },
+    {
+     "en": "coach",
+     "vi": "huấn luyện viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Write có dạng quá khứ bất quy tắc là wrote."
+  },
+  {
+   "en": "My cousins went camping beside a quiet lake.",
+   "vi": "Các anh chị em họ của tôi đã đi cắm trại bên một hồ nước yên tĩnh.",
+   "accepted": [
+    "My cousins went camping by a quiet lake.",
+    "My cousins went camping next to a quiet lake."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "cousins",
+     "noun"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "camping",
+     "verb"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "quiet",
+     "adjective"
+    ],
+    [
+     "lake",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My cousins",
+     "vi": "các anh chị em họ của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "went camping",
+     "vi": "đã đi cắm trại",
+     "role": "verb"
+    },
+    {
+     "en": "beside a quiet lake",
+     "vi": "bên một hồ nước yên tĩnh",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cousin",
+     "vi": "anh/chị/em họ",
+     "pos": "noun"
+    },
+    {
+     "en": "lake",
+     "vi": "hồ nước",
+     "pos": "noun"
+    }
+   ],
+   "note": "Went là dạng quá khứ đơn bất quy tắc của go."
+  },
+  {
+   "en": "Our neighbours saw a fox behind their house.",
+   "vi": "Những người hàng xóm của chúng tôi đã nhìn thấy một con cáo phía sau nhà họ.",
+   "accepted": [
+    "Our neighbors saw a fox behind their house."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "neighbours",
+     "noun"
+    ],
+    [
+     "saw",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "fox",
+     "noun"
+    ],
+    [
+     "behind",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our neighbours",
+     "vi": "những người hàng xóm của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "saw a fox",
+     "vi": "đã nhìn thấy một con cáo",
+     "role": "verb"
+    },
+    {
+     "en": "behind their house",
+     "vi": "phía sau nhà họ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "fox",
+     "vi": "con cáo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Saw là dạng quá khứ bất quy tắc của see."
+  },
+  {
+   "en": "My aunt bought a warm coat for winter.",
+   "vi": "Dì tôi đã mua một chiếc áo khoác ấm để mặc vào mùa đông.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "aunt",
+     "noun"
+    ],
+    [
+     "bought",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "warm",
+     "adjective"
+    ],
+    [
+     "coat",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "winter",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My aunt",
+     "vi": "dì tôi",
+     "role": "subject"
+    },
+    {
+     "en": "bought a warm coat",
+     "vi": "đã mua một chiếc áo khoác ấm",
+     "role": "verb"
+    },
+    {
+     "en": "for winter",
+     "vi": "để mặc vào mùa đông",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "aunt",
+     "vi": "cô/dì",
+     "pos": "noun"
+    },
+    {
+     "en": "coat",
+     "vi": "áo khoác",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bought là dạng quá khứ đơn bất quy tắc của buy."
+  },
+  {
+   "en": "The new manager had lunch with the staff.",
+   "vi": "Người quản lý mới đã ăn trưa cùng nhân viên.",
+   "accepted": [
+    "The new manager ate lunch with the staff."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "had",
+     "verb"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "staff",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The new manager",
+     "vi": "người quản lý mới",
+     "role": "subject"
+    },
+    {
+     "en": "had lunch",
+     "vi": "đã ăn trưa",
+     "role": "verb"
+    },
+    {
+     "en": "with the staff",
+     "vi": "cùng nhân viên",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    },
+    {
+     "en": "staff",
+     "vi": "nhân viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Had là dạng quá khứ bất quy tắc của have khi nói về việc ăn một bữa."
+  },
+  {
+   "en": "Her grandmother made a beautiful birthday cake.",
+   "vi": "Bà của cô ấy đã làm một chiếc bánh sinh nhật đẹp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Her",
+     "determiner"
+    ],
+    [
+     "grandmother",
+     "noun"
+    ],
+    [
+     "made",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "beautiful",
+     "adjective"
+    ],
+    [
+     "birthday",
+     "noun"
+    ],
+    [
+     "cake",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Her grandmother",
+     "vi": "bà của cô ấy",
+     "role": "subject"
+    },
+    {
+     "en": "made a beautiful birthday cake",
+     "vi": "đã làm một chiếc bánh sinh nhật đẹp",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pos": "noun"
+    },
+    {
+     "en": "beautiful",
+     "vi": "đẹp",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Made là dạng quá khứ bất quy tắc của make."
+  },
+  {
+   "en": "The nurse took my blood pressure before lunch.",
+   "vi": "Y tá đã đo huyết áp cho tôi trước bữa trưa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "took",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "blood",
+     "noun"
+    ],
+    [
+     "pressure",
+     "noun"
+    ],
+    [
+     "before",
+     "preposition"
+    ],
+    [
+     "lunch",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The nurse",
+     "vi": "y tá",
+     "role": "subject"
+    },
+    {
+     "en": "took my blood pressure",
+     "vi": "đã đo huyết áp cho tôi",
+     "role": "verb"
+    },
+    {
+     "en": "before lunch",
+     "vi": "trước bữa trưa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "blood pressure",
+     "vi": "huyết áp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Trong cụm take someone's blood pressure, take đổi thành took ở quá khứ đơn."
+  },
+  {
+   "en": "My phone rang during the meeting.",
+   "vi": "Điện thoại của tôi đã reo trong cuộc họp.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "rang",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My phone",
+     "vi": "điện thoại của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "rang",
+     "vi": "đã reo",
+     "role": "verb"
+    },
+    {
+     "en": "during the meeting",
+     "vi": "trong cuộc họp",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ring",
+     "vi": "reo, đổ chuông",
+     "pos": "verb"
+    },
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Ring là động từ bất quy tắc và có dạng quá khứ đơn là rang."
+  },
+  {
+   "en": "Several guests came early for the wedding.",
+   "vi": "Một vài vị khách đã đến sớm để dự đám cưới.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ],
+    [
+     "came",
+     "verb"
+    ],
+    [
+     "early",
+     "adverb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "wedding",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several guests",
+     "vi": "một vài vị khách",
+     "role": "subject"
+    },
+    {
+     "en": "came early",
+     "vi": "đã đến sớm",
+     "role": "verb"
+    },
+    {
+     "en": "for the wedding",
+     "vi": "để dự đám cưới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "guest",
+     "vi": "khách",
+     "pos": "noun"
+    },
+    {
+     "en": "wedding",
+     "vi": "đám cưới",
+     "pos": "noun"
+    }
+   ],
+   "note": "Came là dạng quá khứ bất quy tắc của come."
+  },
+  {
+   "en": "The hungry children ate sandwiches after their game.",
+   "vi": "Những đứa trẻ đói bụng đã ăn bánh mì kẹp sau trận đấu của chúng.",
+   "accepted": [
+    "The hungry kids ate sandwiches after their game.",
+    "The hungry children ate sandwiches after their match."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "hungry",
+     "adjective"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "ate",
+     "verb"
+    ],
+    [
+     "sandwiches",
+     "noun"
+    ],
+    [
+     "after",
+     "preposition"
+    ],
+    [
+     "their",
+     "determiner"
+    ],
+    [
+     "game",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The hungry children",
+     "vi": "những đứa trẻ đói bụng",
+     "role": "subject"
+    },
+    {
+     "en": "ate sandwiches",
+     "vi": "đã ăn bánh mì kẹp",
+     "role": "verb"
+    },
+    {
+     "en": "after their game",
+     "vi": "sau trận đấu của chúng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hungry",
+     "vi": "đói bụng",
+     "pos": "adjective"
+    },
+    {
+     "en": "sandwich",
+     "vi": "bánh mì kẹp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Ate là dạng quá khứ bất quy tắc của eat."
+  },
+  {
+   "en": "Our science teacher wrote the answers on the board.",
+   "vi": "Giáo viên khoa học của chúng tôi đã viết các câu trả lời lên bảng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "science",
+     "noun"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "wrote",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answers",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "board",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our science teacher",
+     "vi": "giáo viên khoa học của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "wrote the answers",
+     "vi": "đã viết các câu trả lời",
+     "role": "verb"
+    },
+    {
+     "en": "on the board",
+     "vi": "lên bảng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "science",
+     "vi": "khoa học",
+     "pos": "noun"
+    },
+    {
+     "en": "board",
+     "vi": "bảng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Wrote là dạng quá khứ bất quy tắc của write."
+  }
+ ]
+}

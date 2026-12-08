@@ -1,0 +1,1421 @@
+{
+ "point": "a2-future",
+ "lesson": "will",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "The phone is ringing. I'll answer it.",
+   "vi": "Điện thoại đang reo. Tôi sẽ nghe máy ngay.",
+   "accepted": [
+    "The phone is ringing. I will answer it.",
+    "The phone's ringing. I'll answer it.",
+    "The phone's ringing. I will answer it."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "phone",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "ringing",
+     "verb"
+    ],
+    [
+     "I'll",
+     "modal"
+    ],
+    [
+     "answer",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The phone is ringing",
+     "vi": "Điện thoại đang reo",
+     "role": "verb"
+    },
+    {
+     "en": "I'll answer it",
+     "vi": "Tôi sẽ nghe máy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "phone",
+     "vi": "điện thoại",
+     "pos": "noun"
+    },
+    {
+     "en": "answer",
+     "vi": "trả lời, nghe máy",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng I'll + động từ nguyên mẫu để diễn tả quyết định nghe máy ngay lúc nói."
+  },
+  {
+   "en": "You're carrying too many bags; I'll take one.",
+   "vi": "Bạn đang xách nhiều túi quá. Tôi sẽ xách giúp một chiếc.",
+   "accepted": [
+    "You're carrying too many bags; I will take one.",
+    "You are carrying too many bags; I'll take one.",
+    "You are carrying too many bags; I will take one."
+   ],
+   "tokens": [
+    [
+     "You're",
+     "auxiliary"
+    ],
+    [
+     "carrying",
+     "verb"
+    ],
+    [
+     "too",
+     "adverb"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "I'll",
+     "modal"
+    ],
+    [
+     "take",
+     "verb"
+    ],
+    [
+     "one",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "You're carrying",
+     "vi": "bạn đang xách",
+     "role": "verb"
+    },
+    {
+     "en": "too many bags",
+     "vi": "quá nhiều túi",
+     "role": "object"
+    },
+    {
+     "en": "I'll take one",
+     "vi": "tôi sẽ xách giúp một chiếc",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "carry",
+     "vi": "mang, xách",
+     "pos": "verb"
+    },
+    {
+     "en": "bag",
+     "vi": "túi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Dùng I'll + động từ nguyên mẫu để đưa ra quyết định giúp đỡ ngay lúc nói."
+  },
+  {
+   "en": "I won't tell anyone about your surprise party.",
+   "vi": "Tôi sẽ không kể với bất kỳ ai về bữa tiệc bất ngờ của bạn.",
+   "accepted": [
+    "I will not tell anyone about your surprise party."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "won't",
+     "modal"
+    ],
+    [
+     "tell",
+     "verb"
+    ],
+    [
+     "anyone",
+     "pronoun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "surprise",
+     "noun"
+    ],
+    [
+     "party",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I won't tell",
+     "vi": "Tôi sẽ không kể",
+     "role": "verb"
+    },
+    {
+     "en": "anyone",
+     "vi": "bất kỳ ai",
+     "role": "object"
+    },
+    {
+     "en": "about your surprise party",
+     "vi": "về bữa tiệc bất ngờ của bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "surprise party",
+     "vi": "tiệc bất ngờ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Won't + động từ nguyên mẫu diễn tả lời hứa sẽ không làm điều gì."
+  },
+  {
+   "en": "I'll remind you about the meeting tomorrow.",
+   "vi": "Tôi sẽ nhắc bạn về cuộc họp ngày mai.",
+   "accepted": [
+    "I will remind you about the meeting tomorrow."
+   ],
+   "tokens": [
+    [
+     "I'll",
+     "modal"
+    ],
+    [
+     "remind",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'll remind you",
+     "vi": "Tôi sẽ nhắc bạn",
+     "role": "verb"
+    },
+    {
+     "en": "about the meeting",
+     "vi": "về cuộc họp",
+     "role": "adverbial"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "remind",
+     "vi": "nhắc nhở",
+     "pos": "verb"
+    },
+    {
+     "en": "meeting",
+     "vi": "cuộc họp",
+     "pos": "noun"
+    }
+   ],
+   "note": "I'll + động từ nguyên mẫu được dùng để đưa ra lời hứa sẽ nhắc ai đó."
+  },
+  {
+   "en": "Don't worry, we'll wait here until you return.",
+   "vi": "Đừng lo, chúng tôi sẽ đợi ở đây cho đến khi bạn quay lại.",
+   "accepted": [
+    "Don't worry, we will wait here until you return.",
+    "Do not worry, we'll wait here until you return.",
+    "Do not worry, we will wait here until you return."
+   ],
+   "tokens": [
+    [
+     "Don't",
+     "auxiliary"
+    ],
+    [
+     "worry",
+     "verb"
+    ],
+    [
+     "we'll",
+     "modal"
+    ],
+    [
+     "wait",
+     "verb"
+    ],
+    [
+     "here",
+     "adverb"
+    ],
+    [
+     "until",
+     "conjunction"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "return",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Don't worry",
+     "vi": "Đừng lo",
+     "role": "verb"
+    },
+    {
+     "en": "we'll wait here",
+     "vi": "chúng tôi sẽ đợi ở đây",
+     "role": "verb"
+    },
+    {
+     "en": "until you return",
+     "vi": "cho đến khi bạn quay lại",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "worry",
+     "vi": "lo lắng",
+     "pos": "verb"
+    },
+    {
+     "en": "return",
+     "vi": "quay lại",
+     "pos": "verb"
+    }
+   ],
+   "note": "We'll + động từ nguyên mẫu diễn tả lời hứa sẽ đợi ai đó."
+  },
+  {
+   "en": "Will you help me move this table?",
+   "vi": "Bạn giúp tôi chuyển cái bàn này nhé?",
+   "accepted": [
+    "Will you help me to move this table?"
+   ],
+   "tokens": [
+    [
+     "Will",
+     "modal"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "help",
+     "verb"
+    ],
+    [
+     "me",
+     "pronoun"
+    ],
+    [
+     "move",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Will you help me",
+     "vi": "Bạn sẽ giúp tôi chứ",
+     "role": "question"
+    },
+    {
+     "en": "move this table",
+     "vi": "chuyển chiếc bàn này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "move",
+     "vi": "di chuyển",
+     "pos": "verb"
+    },
+    {
+     "en": "table",
+     "vi": "cái bàn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will you + động từ nguyên mẫu dùng để nhờ người nghe giúp một việc."
+  },
+  {
+   "en": "I'll show you how to use this app.",
+   "vi": "Tôi sẽ chỉ cho bạn cách sử dụng ứng dụng này.",
+   "accepted": [
+    "I will show you how to use this app."
+   ],
+   "tokens": [
+    [
+     "I'll",
+     "modal"
+    ],
+    [
+     "show",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "how",
+     "adverb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "use",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "app",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'll show you",
+     "vi": "tôi sẽ chỉ cho bạn",
+     "role": "verb"
+    },
+    {
+     "en": "how to use this app",
+     "vi": "cách sử dụng ứng dụng này",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "show",
+     "vi": "chỉ, hướng dẫn",
+     "pos": "verb"
+    },
+    {
+     "en": "app",
+     "vi": "ứng dụng",
+     "pos": "noun"
+    }
+   ],
+   "note": "I'll + động từ nguyên mẫu diễn tả lời đề nghị hướng dẫn ai đó."
+  },
+  {
+   "en": "My brother will probably arrive late tonight.",
+   "vi": "Anh trai tôi có lẽ sẽ đến muộn vào tối nay.",
+   "accepted": [
+    "My brother will probably get here late tonight."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "probably",
+     "adverb"
+    ],
+    [
+     "arrive",
+     "verb"
+    ],
+    [
+     "late",
+     "adverb"
+    ],
+    [
+     "tonight",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother",
+     "vi": "Anh trai tôi",
+     "role": "subject"
+    },
+    {
+     "en": "will probably arrive",
+     "vi": "có lẽ sẽ đến",
+     "role": "verb"
+    },
+    {
+     "en": "late tonight",
+     "vi": "muộn vào tối nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pos": "noun"
+    },
+    {
+     "en": "probably",
+     "vi": "có lẽ",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Will + probably + động từ nguyên mẫu diễn tả một dự đoán theo ý kiến."
+  },
+  {
+   "en": "I think our team will win the match.",
+   "vi": "Tôi nghĩ đội của chúng ta sẽ thắng trận đấu.",
+   "accepted": [
+    "I think that our team will win the match.",
+    "I think our team will win the game.",
+    "I think that our team will win the game."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "team",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "win",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "match",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I think",
+     "vi": "Tôi nghĩ",
+     "role": "connector"
+    },
+    {
+     "en": "our team",
+     "vi": "đội của chúng ta",
+     "role": "subject"
+    },
+    {
+     "en": "will win the match",
+     "vi": "sẽ thắng trận đấu",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "team",
+     "vi": "đội, nhóm",
+     "pos": "noun"
+    },
+    {
+     "en": "match",
+     "vi": "trận đấu",
+     "pos": "noun"
+    }
+   ],
+   "note": "I think + mệnh đề will diễn tả dự đoán dựa trên ý kiến cá nhân."
+  },
+  {
+   "en": "I don't think the shop will open today.",
+   "vi": "Tôi không nghĩ cửa hàng sẽ mở cửa hôm nay.",
+   "accepted": [
+    "I don't think the store will open today.",
+    "I do not think the store will open today.",
+    "I do not think the shop will open today."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shop",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "open",
+     "verb"
+    ],
+    [
+     "today",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I don't think",
+     "vi": "Tôi không nghĩ",
+     "role": "connector"
+    },
+    {
+     "en": "the shop",
+     "vi": "cửa hàng",
+     "role": "subject"
+    },
+    {
+     "en": "will open today",
+     "vi": "sẽ mở cửa hôm nay",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "cửa hàng",
+     "pos": "noun"
+    },
+    {
+     "en": "open",
+     "vi": "mở cửa",
+     "pos": "verb"
+    }
+   ],
+   "note": "Don't think + mệnh đề will diễn tả dự đoán phủ định theo ý kiến."
+  },
+  {
+   "en": "It will be colder tomorrow, I think.",
+   "vi": "Tôi nghĩ ngày mai trời sẽ lạnh hơn.",
+   "accepted": [
+    "I think it will be colder tomorrow.",
+    "I think it'll be colder tomorrow.",
+    "It'll be colder tomorrow, I think."
+   ],
+   "tokens": [
+    [
+     "It",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "colder",
+     "adjective"
+    ],
+    [
+     "tomorrow",
+     "adverb"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "It will be colder",
+     "vi": "Trời sẽ lạnh hơn",
+     "role": "verb"
+    },
+    {
+     "en": "tomorrow",
+     "vi": "ngày mai",
+     "role": "adverbial"
+    },
+    {
+     "en": "I think",
+     "vi": "tôi nghĩ",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "cold",
+     "vi": "lạnh",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Will be + tính từ diễn tả dự đoán về thời tiết theo ý kiến."
+  },
+  {
+   "en": "Perhaps the bus will come in a few minutes.",
+   "vi": "Có lẽ xe buýt sẽ đến trong vài phút nữa.",
+   "accepted": [
+    "Maybe the bus will come in a few minutes.",
+    "Perhaps the bus will arrive in a few minutes.",
+    "Maybe the bus will arrive in a few minutes."
+   ],
+   "tokens": [
+    [
+     "Perhaps",
+     "adverb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "come",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "few",
+     "determiner"
+    ],
+    [
+     "minutes",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Perhaps",
+     "vi": "có lẽ",
+     "role": "adverbial"
+    },
+    {
+     "en": "the bus",
+     "vi": "xe buýt",
+     "role": "subject"
+    },
+    {
+     "en": "will come",
+     "vi": "sẽ đến",
+     "role": "verb"
+    },
+    {
+     "en": "in a few minutes",
+     "vi": "trong vài phút nữa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "perhaps",
+     "vi": "có lẽ",
+     "pos": "adverb"
+    },
+    {
+     "en": "minute",
+     "vi": "phút",
+     "pos": "noun"
+    }
+   ],
+   "note": "Perhaps + will + động từ nguyên mẫu diễn tả một dự đoán chưa chắc chắn."
+  },
+  {
+   "en": "Do you think she will enjoy the trip?",
+   "vi": "Bạn có nghĩ cô ấy sẽ thích chuyến đi không?",
+   "accepted": [
+    "Do you think she'll enjoy the trip?"
+   ],
+   "tokens": [
+    [
+     "Do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "enjoy",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Do you think",
+     "vi": "Bạn có nghĩ",
+     "role": "question"
+    },
+    {
+     "en": "she will enjoy",
+     "vi": "cô ấy sẽ thích",
+     "role": "verb"
+    },
+    {
+     "en": "the trip",
+     "vi": "chuyến đi",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "enjoy",
+     "vi": "thích, tận hưởng",
+     "pos": "verb"
+    },
+    {
+     "en": "trip",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Do you think + chủ ngữ + will dùng để hỏi ý kiến về một dự đoán."
+  },
+  {
+   "en": "I think this soup will taste better with salt.",
+   "vi": "Tôi nghĩ món súp này sẽ ngon hơn khi thêm muối.",
+   "accepted": [
+    "I think the soup will taste better with salt."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "soup",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "taste",
+     "verb"
+    ],
+    [
+     "better",
+     "adjective"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "salt",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I think",
+     "vi": "Tôi nghĩ",
+     "role": "connector"
+    },
+    {
+     "en": "this soup",
+     "vi": "món súp này",
+     "role": "subject"
+    },
+    {
+     "en": "will taste better",
+     "vi": "sẽ ngon hơn",
+     "role": "verb"
+    },
+    {
+     "en": "with salt",
+     "vi": "khi có muối",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "soup",
+     "vi": "món súp",
+     "pos": "noun"
+    },
+    {
+     "en": "salt",
+     "vi": "muối",
+     "pos": "noun"
+    }
+   ],
+   "note": "I think + will + động từ nguyên mẫu diễn tả dự đoán về hương vị."
+  },
+  {
+   "en": "The teacher will probably explain the answer again.",
+   "vi": "Giáo viên có lẽ sẽ giải thích lại câu trả lời.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "probably",
+     "adverb"
+    ],
+    [
+     "explain",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "answer",
+     "noun"
+    ],
+    [
+     "again",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The teacher",
+     "vi": "Giáo viên",
+     "role": "subject"
+    },
+    {
+     "en": "will probably explain",
+     "vi": "có lẽ sẽ giải thích",
+     "role": "verb"
+    },
+    {
+     "en": "the answer",
+     "vi": "câu trả lời",
+     "role": "object"
+    },
+    {
+     "en": "again",
+     "vi": "một lần nữa",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "teacher",
+     "vi": "giáo viên",
+     "pos": "noun"
+    },
+    {
+     "en": "explain",
+     "vi": "giải thích",
+     "pos": "verb"
+    }
+   ],
+   "note": "Will probably + động từ nguyên mẫu diễn tả dự đoán về hành động của giáo viên."
+  },
+  {
+   "en": "I'll call the doctor now; your cough sounds bad.",
+   "vi": "Tôi sẽ gọi bác sĩ ngay. Nghe bạn ho có vẻ nặng đấy.",
+   "accepted": [
+    "I will call the doctor now; your cough sounds bad.",
+    "I'll call the doctor right now; your cough sounds bad.",
+    "I will call the doctor right now; your cough sounds bad."
+   ],
+   "tokens": [
+    [
+     "I'll",
+     "modal"
+    ],
+    [
+     "call",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "cough",
+     "noun"
+    ],
+    [
+     "sounds",
+     "verb"
+    ],
+    [
+     "bad",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I'll call the doctor",
+     "vi": "tôi sẽ gọi bác sĩ",
+     "role": "verb"
+    },
+    {
+     "en": "now",
+     "vi": "ngay bây giờ",
+     "role": "adverbial"
+    },
+    {
+     "en": "your cough",
+     "vi": "cơn ho của bạn",
+     "role": "subject"
+    },
+    {
+     "en": "sounds bad",
+     "vi": "nghe có vẻ nặng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "doctor",
+     "vi": "bác sĩ",
+     "pos": "noun"
+    },
+    {
+     "en": "cough",
+     "vi": "cơn ho",
+     "pos": "noun"
+    }
+   ],
+   "note": "I'll + động từ nguyên mẫu diễn tả quyết định gọi bác sĩ ngay khi nhận thấy vấn đề."
+  },
+  {
+   "en": "We won't forget your birthday, I promise.",
+   "vi": "Chúng tôi sẽ không quên sinh nhật của bạn, tôi hứa đấy.",
+   "accepted": [
+    "We will not forget your birthday, I promise."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "won't",
+     "modal"
+    ],
+    [
+     "forget",
+     "verb"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "birthday",
+     "noun"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "promise",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We won't forget",
+     "vi": "Chúng tôi sẽ không quên",
+     "role": "verb"
+    },
+    {
+     "en": "your birthday",
+     "vi": "sinh nhật của bạn",
+     "role": "object"
+    },
+    {
+     "en": "I promise",
+     "vi": "tôi hứa",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "forget",
+     "vi": "quên",
+     "pos": "verb"
+    },
+    {
+     "en": "birthday",
+     "vi": "sinh nhật",
+     "pos": "noun"
+    }
+   ],
+   "note": "Won't + động từ nguyên mẫu kết hợp với I promise để nhấn mạnh lời hứa."
+  },
+  {
+   "en": "Who do you think will solve the puzzle first?",
+   "vi": "Bạn nghĩ ai sẽ giải câu đố trước tiên?",
+   "accepted": [
+    "Who do you think will be the first to solve the puzzle?"
+   ],
+   "tokens": [
+    [
+     "Who",
+     "pronoun"
+    ],
+    [
+     "do",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "solve",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "puzzle",
+     "noun"
+    ],
+    [
+     "first",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Who do you think",
+     "vi": "bạn nghĩ ai",
+     "role": "question"
+    },
+    {
+     "en": "will solve the puzzle first",
+     "vi": "sẽ giải câu đố trước tiên",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "solve",
+     "vi": "giải, tìm ra lời giải",
+     "pos": "verb"
+    },
+    {
+     "en": "puzzle",
+     "vi": "câu đố",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will solve dùng để hỏi về dự đoán của người nghe."
+  },
+  {
+   "en": "I will probably choose the blue shirt.",
+   "vi": "Có lẽ tôi sẽ chọn chiếc áo sơ mi màu xanh.",
+   "accepted": [
+    "I'll probably choose the blue shirt."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "probably",
+     "adverb"
+    ],
+    [
+     "choose",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "blue",
+     "adjective"
+    ],
+    [
+     "shirt",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I will probably choose",
+     "vi": "Có lẽ tôi sẽ chọn",
+     "role": "verb"
+    },
+    {
+     "en": "the blue shirt",
+     "vi": "chiếc áo sơ mi màu xanh",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "choose",
+     "vi": "chọn lựa",
+     "pos": "verb"
+    },
+    {
+     "en": "shirt",
+     "vi": "áo sơ mi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Will probably + động từ nguyên mẫu diễn tả dự đoán về lựa chọn của bản thân."
+  },
+  {
+   "en": "I think Dad will be proud of you.",
+   "vi": "Tôi nghĩ bố sẽ tự hào về bạn.",
+   "accepted": [
+    "I think that Dad will be proud of you.",
+    "I think my dad will be proud of you."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "think",
+     "verb"
+    ],
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "verb"
+    ],
+    [
+     "proud",
+     "adjective"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "you",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I think",
+     "vi": "Tôi nghĩ",
+     "role": "connector"
+    },
+    {
+     "en": "Dad",
+     "vi": "Bố",
+     "role": "subject"
+    },
+    {
+     "en": "will be proud",
+     "vi": "sẽ tự hào",
+     "role": "verb"
+    },
+    {
+     "en": "of you",
+     "vi": "về bạn",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "proud",
+     "vi": "tự hào",
+     "pos": "adjective"
+    },
+    {
+     "en": "Dad",
+     "vi": "bố",
+     "pos": "noun"
+    }
+   ],
+   "note": "I think + will be + tính từ diễn tả dự đoán theo ý kiến cá nhân."
+  }
+ ]
+}

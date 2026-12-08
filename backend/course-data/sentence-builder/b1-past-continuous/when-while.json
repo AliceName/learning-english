@@ -1,0 +1,1710 @@
+{
+ "point": "b1-past-continuous",
+ "lesson": "when-while",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I was preparing dinner when my sister called.",
+   "vi": "Tôi đang chuẩn bị bữa tối thì chị gái tôi gọi điện.",
+   "accepted": [],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "preparing",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "called",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I was preparing",
+     "vi": "tôi đang chuẩn bị",
+     "role": "verb"
+    },
+    {
+     "en": "dinner",
+     "vi": "bữa tối",
+     "role": "object"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "my sister called",
+     "vi": "chị gái tôi gọi điện",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "prepare",
+     "vi": "chuẩn bị",
+     "pos": "verb"
+    }
+   ],
+   "note": "Việc chuẩn bị đang diễn ra dùng quá khứ tiếp diễn; cuộc gọi xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "While the students were taking a test, the lights suddenly went out.",
+   "vi": "Trong khi các học sinh đang làm bài kiểm tra, đèn đột nhiên tắt.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "students",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "taking",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "test",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "lights",
+     "noun"
+    ],
+    [
+     "suddenly",
+     "adverb"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "out",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While the students",
+     "vi": "trong khi các học sinh",
+     "role": "adverbial"
+    },
+    {
+     "en": "were taking a test",
+     "vi": "đang làm bài kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "the lights",
+     "vi": "đèn",
+     "role": "subject"
+    },
+    {
+     "en": "suddenly went out",
+     "vi": "đột nhiên tắt",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "student",
+     "vi": "học sinh",
+     "pos": "noun"
+    },
+    {
+     "en": "suddenly",
+     "vi": "đột nhiên",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Học sinh đang làm bài dùng quá khứ tiếp diễn; đèn tắt bất ngờ dùng quá khứ đơn."
+  },
+  {
+   "en": "Were you driving home when the accident happened?",
+   "vi": "Bạn đang lái xe về nhà thì vụ tai nạn xảy ra phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Were",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "driving",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "accident",
+     "noun"
+    ],
+    [
+     "happened",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were you driving",
+     "vi": "bạn có đang lái xe",
+     "role": "question"
+    },
+    {
+     "en": "home",
+     "vi": "về nhà",
+     "role": "adverbial"
+    },
+    {
+     "en": "when",
+     "vi": "khi",
+     "role": "connector"
+    },
+    {
+     "en": "the accident happened",
+     "vi": "vụ tai nạn xảy ra",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "drive",
+     "vi": "lái xe",
+     "pos": "verb"
+    },
+    {
+     "en": "accident",
+     "vi": "tai nạn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hành động lái xe đang diễn ra dùng quá khứ tiếp diễn; tai nạn xảy ra dùng quá khứ đơn."
+  },
+  {
+   "en": "While Minh was wrapping a gift, his cat jumped onto the table.",
+   "vi": "Trong lúc Minh đang gói một món quà, con mèo của cậu ấy nhảy lên bàn.",
+   "accepted": [
+    "While Minh was wrapping a present, his cat jumped onto the table."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "wrapping",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "gift",
+     "noun"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "cat",
+     "noun"
+    ],
+    [
+     "jumped",
+     "verb"
+    ],
+    [
+     "onto",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "table",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While Minh was wrapping a gift",
+     "vi": "trong lúc Minh đang gói một món quà",
+     "role": "adverbial"
+    },
+    {
+     "en": "his cat",
+     "vi": "con mèo của cậu ấy",
+     "role": "subject"
+    },
+    {
+     "en": "jumped onto the table",
+     "vi": "nhảy lên bàn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "wrap",
+     "vi": "gói",
+     "pos": "verb"
+    }
+   ],
+   "note": "Dùng was + V-ing sau while để nêu việc đang diễn ra và quá khứ đơn cho việc chen vào."
+  },
+  {
+   "en": "The baby was sleeping when someone knocked on the door.",
+   "vi": "Em bé đang ngủ thì có người gõ cửa.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "baby",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "sleeping",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "someone",
+     "pronoun"
+    ],
+    [
+     "knocked",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The baby",
+     "vi": "em bé",
+     "role": "subject"
+    },
+    {
+     "en": "was sleeping",
+     "vi": "đang ngủ",
+     "role": "verb"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "someone knocked on the door",
+     "vi": "có người gõ cửa",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "baby",
+     "vi": "em bé",
+     "pos": "noun"
+    },
+    {
+     "en": "knock",
+     "vi": "gõ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Em bé đang ngủ dùng quá khứ tiếp diễn; hành động gõ cửa xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "While we were waiting for the bus, a stranger dropped his bag.",
+   "vi": "Trong khi chúng tôi đang đợi xe buýt, một người lạ làm rơi túi của anh ấy.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "waiting",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "bus",
+     "noun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "stranger",
+     "noun"
+    ],
+    [
+     "dropped",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "bag",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While we were waiting",
+     "vi": "trong khi chúng tôi đang đợi",
+     "role": "verb"
+    },
+    {
+     "en": "for the bus",
+     "vi": "xe buýt",
+     "role": "adverbial"
+    },
+    {
+     "en": "a stranger",
+     "vi": "một người lạ",
+     "role": "subject"
+    },
+    {
+     "en": "dropped his bag",
+     "vi": "làm rơi túi của anh ấy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "stranger",
+     "vi": "người lạ",
+     "pos": "noun"
+    },
+    {
+     "en": "drop",
+     "vi": "làm rơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Việc chờ xe đang diễn ra dùng quá khứ tiếp diễn; người lạ làm rơi túi dùng quá khứ đơn."
+  },
+  {
+   "en": "The dog was chasing a ball when the garden gate swung open.",
+   "vi": "Con chó đang đuổi theo một quả bóng thì cổng vườn bật mở.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "dog",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "chasing",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "ball",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "garden",
+     "noun"
+    ],
+    [
+     "gate",
+     "noun"
+    ],
+    [
+     "swung",
+     "verb"
+    ],
+    [
+     "open",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The dog",
+     "vi": "con chó",
+     "role": "subject"
+    },
+    {
+     "en": "was chasing a ball",
+     "vi": "đang đuổi theo một quả bóng",
+     "role": "verb"
+    },
+    {
+     "en": "when the garden gate swung open",
+     "vi": "thì cổng vườn bật mở",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "chase",
+     "vi": "đuổi theo",
+     "pos": "verb"
+    },
+    {
+     "en": "swing open",
+     "vi": "bật mở",
+     "pos": "verb"
+    }
+   ],
+   "note": "Was chasing là hành động đang diễn ra; swung open là sự việc bất ngờ xen vào."
+  },
+  {
+   "en": "While Anna was shopping, she met an old friend.",
+   "vi": "Trong khi Anna đang mua sắm, cô ấy gặp một người bạn cũ.",
+   "accepted": [
+    "While Anna was shopping, she ran into an old friend."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "shopping",
+     "verb"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "met",
+     "verb"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "friend",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While Anna",
+     "vi": "trong khi Anna",
+     "role": "connector"
+    },
+    {
+     "en": "was shopping",
+     "vi": "đang mua sắm",
+     "role": "verb"
+    },
+    {
+     "en": "she met",
+     "vi": "cô ấy gặp",
+     "role": "verb"
+    },
+    {
+     "en": "an old friend",
+     "vi": "một người bạn cũ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "shop",
+     "vi": "mua sắm",
+     "pos": "verb"
+    },
+    {
+     "en": "meet",
+     "vi": "gặp",
+     "pos": "verb"
+    }
+   ],
+   "note": "Anna đang mua sắm dùng quá khứ tiếp diễn; việc gặp bạn cũ xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "The workers were painting the office when the manager arrived.",
+   "vi": "Các công nhân đang sơn văn phòng thì người quản lý đến.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "workers",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "painting",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The workers",
+     "vi": "các công nhân",
+     "role": "subject"
+    },
+    {
+     "en": "were painting the office",
+     "vi": "đang sơn văn phòng",
+     "role": "verb"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "the manager arrived",
+     "vi": "người quản lý đến",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "worker",
+     "vi": "công nhân",
+     "pos": "noun"
+    },
+    {
+     "en": "manager",
+     "vi": "người quản lý",
+     "pos": "noun"
+    }
+   ],
+   "note": "Công nhân đang sơn văn phòng dùng quá khứ tiếp diễn; người quản lý đến dùng quá khứ đơn."
+  },
+  {
+   "en": "Were the children playing outside when it began to snow?",
+   "vi": "Bọn trẻ đang chơi bên ngoài thì tuyết bắt đầu rơi phải không?",
+   "accepted": [
+    "Were the children playing outside when it started to snow?",
+    "Were the kids playing outside when it began to snow?",
+    "Were the kids playing outside when it started to snow?"
+   ],
+   "tokens": [
+    [
+     "Were",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "children",
+     "noun"
+    ],
+    [
+     "playing",
+     "verb"
+    ],
+    [
+     "outside",
+     "adverb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "began",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "snow",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were the children playing",
+     "vi": "bọn trẻ có đang chơi",
+     "role": "question"
+    },
+    {
+     "en": "outside",
+     "vi": "bên ngoài",
+     "role": "adverbial"
+    },
+    {
+     "en": "when",
+     "vi": "khi",
+     "role": "connector"
+    },
+    {
+     "en": "it began to snow",
+     "vi": "tuyết bắt đầu rơi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "outside",
+     "vi": "bên ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "snow",
+     "vi": "tuyết rơi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Bọn trẻ đang chơi dùng quá khứ tiếp diễn; tuyết bắt đầu rơi dùng quá khứ đơn."
+  },
+  {
+   "en": "While Dad was watering the plants, a bird landed on the fence.",
+   "vi": "Trong khi bố đang tưới cây, một con chim đậu xuống hàng rào.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "Dad",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "watering",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "plants",
+     "noun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "bird",
+     "noun"
+    ],
+    [
+     "landed",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fence",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While Dad",
+     "vi": "trong khi bố",
+     "role": "connector"
+    },
+    {
+     "en": "was watering the plants",
+     "vi": "đang tưới cây",
+     "role": "verb"
+    },
+    {
+     "en": "a bird",
+     "vi": "một con chim",
+     "role": "subject"
+    },
+    {
+     "en": "landed on the fence",
+     "vi": "đậu xuống hàng rào",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "water",
+     "vi": "tưới nước",
+     "pos": "verb"
+    },
+    {
+     "en": "fence",
+     "vi": "hàng rào",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bố đang tưới cây dùng quá khứ tiếp diễn; chim đậu xuống hàng rào dùng quá khứ đơn."
+  },
+  {
+   "en": "She was checking her emails when the computer suddenly froze.",
+   "vi": "Cô ấy đang kiểm tra thư điện tử thì máy tính đột nhiên bị đơ.",
+   "accepted": [
+    "She was checking her email when the computer suddenly froze."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "checking",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "emails",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "computer",
+     "noun"
+    ],
+    [
+     "suddenly",
+     "adverb"
+    ],
+    [
+     "froze",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She was checking",
+     "vi": "cô ấy đang kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "her emails",
+     "vi": "email của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "the computer suddenly froze",
+     "vi": "máy tính đột nhiên bị đơ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "freeze",
+     "vi": "bị đơ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Cô ấy đang kiểm tra email dùng quá khứ tiếp diễn; máy tính bị đơ xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "While Tom was cycling to school, a car suddenly stopped beside him.",
+   "vi": "Trong khi Tom đang đạp xe đến trường, một chiếc ô tô đột nhiên dừng lại bên cạnh cậu ấy.",
+   "accepted": [
+    "While Tom was cycling to school, a car suddenly stopped next to him.",
+    "While Tom was biking to school, a car suddenly stopped beside him.",
+    "While Tom was biking to school, a car suddenly stopped next to him."
+   ],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "cycling",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "car",
+     "noun"
+    ],
+    [
+     "suddenly",
+     "adverb"
+    ],
+    [
+     "stopped",
+     "verb"
+    ],
+    [
+     "beside",
+     "preposition"
+    ],
+    [
+     "him",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While Tom",
+     "vi": "trong khi Tom",
+     "role": "connector"
+    },
+    {
+     "en": "was cycling to school",
+     "vi": "đang đạp xe đến trường",
+     "role": "verb"
+    },
+    {
+     "en": "a car",
+     "vi": "một chiếc ô tô",
+     "role": "subject"
+    },
+    {
+     "en": "suddenly stopped beside him",
+     "vi": "đột nhiên dừng bên cạnh cậu ấy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "cycle",
+     "vi": "đạp xe",
+     "pos": "verb"
+    },
+    {
+     "en": "beside",
+     "vi": "bên cạnh",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Tom đang đạp xe dùng quá khứ tiếp diễn; ô tô đột nhiên dừng lại dùng quá khứ đơn."
+  },
+  {
+   "en": "I wasn't feeling well when my colleague offered to help.",
+   "vi": "Tôi đang cảm thấy không khỏe thì đồng nghiệp đề nghị giúp đỡ.",
+   "accepted": [
+    "I was not feeling well when my colleague offered to help."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "wasn't",
+     "auxiliary"
+    ],
+    [
+     "feeling",
+     "verb"
+    ],
+    [
+     "well",
+     "adjective"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "colleague",
+     "noun"
+    ],
+    [
+     "offered",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "help",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I wasn't feeling well",
+     "vi": "tôi đang cảm thấy không khỏe",
+     "role": "verb"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "my colleague",
+     "vi": "đồng nghiệp của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "offered to help",
+     "vi": "đề nghị giúp đỡ",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "colleague",
+     "vi": "đồng nghiệp",
+     "pos": "noun"
+    },
+    {
+     "en": "offer",
+     "vi": "đề nghị",
+     "pos": "verb"
+    }
+   ],
+   "note": "Tình trạng không khỏe đang kéo dài dùng quá khứ tiếp diễn; lời đề nghị xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "While the family was having lunch, the doorbell rang twice.",
+   "vi": "Trong khi cả gia đình đang ăn trưa, chuông cửa reo hai lần.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "having",
+     "verb"
+    ],
+    [
+     "lunch",
+     "noun"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "doorbell",
+     "noun"
+    ],
+    [
+     "rang",
+     "verb"
+    ],
+    [
+     "twice",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While the family",
+     "vi": "trong khi cả gia đình",
+     "role": "adverbial"
+    },
+    {
+     "en": "was having lunch",
+     "vi": "đang ăn trưa",
+     "role": "verb"
+    },
+    {
+     "en": "the doorbell",
+     "vi": "chuông cửa",
+     "role": "subject"
+    },
+    {
+     "en": "rang twice",
+     "vi": "reo hai lần",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "family",
+     "vi": "gia đình",
+     "pos": "noun"
+    },
+    {
+     "en": "doorbell",
+     "vi": "chuông cửa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Gia đình đang ăn trưa dùng quá khứ tiếp diễn; chuông cửa reo xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "What were you doing when the fire alarm went off?",
+   "vi": "Bạn đang làm gì khi chuông báo cháy bất ngờ kêu?",
+   "accepted": [
+    "What were you doing when the fire alarm sounded?"
+   ],
+   "tokens": [
+    [
+     "What",
+     "pronoun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "doing",
+     "verb"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "fire",
+     "noun"
+    ],
+    [
+     "alarm",
+     "noun"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "off",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "What were you doing",
+     "vi": "bạn đang làm gì",
+     "role": "question"
+    },
+    {
+     "en": "when",
+     "vi": "khi",
+     "role": "connector"
+    },
+    {
+     "en": "the fire alarm",
+     "vi": "chuông báo cháy",
+     "role": "subject"
+    },
+    {
+     "en": "went off",
+     "vi": "bất ngờ kêu",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "alarm",
+     "vi": "chuông báo động",
+     "pos": "noun"
+    },
+    {
+     "en": "go off",
+     "vi": "reo, kêu",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hỏi về hành động đang diễn ra dùng quá khứ tiếp diễn; chuông báo cháy kêu dùng quá khứ đơn."
+  },
+  {
+   "en": "While the nurse was speaking to the patient, another doctor entered the room.",
+   "vi": "Trong khi y tá đang nói chuyện với bệnh nhân, một bác sĩ khác bước vào phòng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "nurse",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "speaking",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "patient",
+     "noun"
+    ],
+    [
+     "another",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "entered",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While the nurse",
+     "vi": "trong khi y tá",
+     "role": "adverbial"
+    },
+    {
+     "en": "was speaking to the patient",
+     "vi": "đang nói chuyện với bệnh nhân",
+     "role": "verb"
+    },
+    {
+     "en": "another doctor",
+     "vi": "một bác sĩ khác",
+     "role": "subject"
+    },
+    {
+     "en": "entered the room",
+     "vi": "bước vào phòng",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "nurse",
+     "vi": "y tá",
+     "pos": "noun"
+    },
+    {
+     "en": "patient",
+     "vi": "bệnh nhân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Y tá đang nói chuyện dùng quá khứ tiếp diễn; bác sĩ bước vào dùng quá khứ đơn."
+  },
+  {
+   "en": "My parents were watching a film when the power suddenly went off.",
+   "vi": "Bố mẹ tôi đang xem phim thì điện đột nhiên bị mất.",
+   "accepted": [
+    "My parents were watching a movie when the power suddenly went off.",
+    "My parents were watching a film when the power suddenly went out.",
+    "My parents were watching a movie when the power suddenly went out."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "watching",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "film",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "power",
+     "noun"
+    ],
+    [
+     "suddenly",
+     "adverb"
+    ],
+    [
+     "went",
+     "verb"
+    ],
+    [
+     "off",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents",
+     "vi": "bố mẹ tôi",
+     "role": "subject"
+    },
+    {
+     "en": "were watching a film",
+     "vi": "đang xem phim",
+     "role": "verb"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "the power suddenly went off",
+     "vi": "điện đột nhiên bị mất",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "parent",
+     "vi": "cha mẹ",
+     "pos": "noun"
+    },
+    {
+     "en": "power",
+     "vi": "điện, nguồn điện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bố mẹ đang xem phim dùng quá khứ tiếp diễn; điện mất đột ngột dùng quá khứ đơn."
+  },
+  {
+   "en": "While I was crossing the street, a cyclist shouted a warning.",
+   "vi": "Trong khi tôi đang băng qua đường, một người đi xe đạp hét lên lời cảnh báo.",
+   "accepted": [],
+   "tokens": [
+    [
+     "While",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "crossing",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "street",
+     "noun"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cyclist",
+     "noun"
+    ],
+    [
+     "shouted",
+     "verb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "warning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "While I",
+     "vi": "trong khi tôi",
+     "role": "connector"
+    },
+    {
+     "en": "was crossing the street",
+     "vi": "đang băng qua đường",
+     "role": "verb"
+    },
+    {
+     "en": "a cyclist",
+     "vi": "một người đi xe đạp",
+     "role": "subject"
+    },
+    {
+     "en": "shouted a warning",
+     "vi": "hét lên lời cảnh báo",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "cross",
+     "vi": "băng qua",
+     "pos": "verb"
+    },
+    {
+     "en": "cyclist",
+     "vi": "người đi xe đạp",
+     "pos": "noun"
+    }
+   ],
+   "note": "Việc băng qua đường đang diễn ra dùng quá khứ tiếp diễn; tiếng hét cảnh báo xen vào dùng quá khứ đơn."
+  },
+  {
+   "en": "He was carrying two heavy boxes when he slipped on the stairs.",
+   "vi": "Anh ấy đang mang hai chiếc hộp nặng thì trượt chân trên cầu thang.",
+   "accepted": [],
+   "tokens": [
+    [
+     "He",
+     "pronoun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "carrying",
+     "verb"
+    ],
+    [
+     "two",
+     "numeral"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "boxes",
+     "noun"
+    ],
+    [
+     "when",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "slipped",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "stairs",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "He was carrying",
+     "vi": "anh ấy đang mang",
+     "role": "verb"
+    },
+    {
+     "en": "two heavy boxes",
+     "vi": "hai chiếc hộp nặng",
+     "role": "object"
+    },
+    {
+     "en": "when",
+     "vi": "thì khi",
+     "role": "connector"
+    },
+    {
+     "en": "he slipped on the stairs",
+     "vi": "anh ấy trượt chân trên cầu thang",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "carry",
+     "vi": "mang, vác",
+     "pos": "verb"
+    },
+    {
+     "en": "slip",
+     "vi": "trượt chân",
+     "pos": "verb"
+    }
+   ],
+   "note": "Việc mang hộp đang diễn ra dùng quá khứ tiếp diễn; hành động trượt chân xen vào dùng quá khứ đơn."
+  }
+ ]
+}

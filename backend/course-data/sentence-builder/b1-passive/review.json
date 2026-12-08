@@ -1,0 +1,1614 @@
+{
+ "point": "b1-passive",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "Drinking water is tested regularly for harmful chemicals.",
+   "vi": "Nước uống được kiểm tra định kỳ để phát hiện các hóa chất có hại.",
+   "accepted": [
+    "Drinking water is regularly tested for harmful chemicals."
+   ],
+   "tokens": [
+    [
+     "Drinking",
+     "noun"
+    ],
+    [
+     "water",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "tested",
+     "verb"
+    ],
+    [
+     "regularly",
+     "adverb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "harmful",
+     "adjective"
+    ],
+    [
+     "chemicals",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Drinking water",
+     "vi": "nước uống",
+     "role": "subject"
+    },
+    {
+     "en": "is tested",
+     "vi": "được kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "regularly",
+     "vi": "định kỳ",
+     "role": "adverbial"
+    },
+    {
+     "en": "for harmful chemicals",
+     "vi": "để phát hiện các hóa chất có hại",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "harmful",
+     "vi": "có hại",
+     "pos": "adjective"
+    },
+    {
+     "en": "chemical",
+     "vi": "hóa chất",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bị động hiện tại đơn: is + V3 (tested) diễn tả quy trình kiểm tra được thực hiện định kỳ."
+  },
+  {
+   "en": "Two fishermen were rescued by the coast guard last night.",
+   "vi": "Hai ngư dân đã được lực lượng tuần duyên cứu tối qua.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Two",
+     "numeral"
+    ],
+    [
+     "fishermen",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "rescued",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "coast",
+     "noun"
+    ],
+    [
+     "guard",
+     "noun"
+    ],
+    [
+     "last",
+     "determiner"
+    ],
+    [
+     "night",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Two fishermen",
+     "vi": "hai ngư dân",
+     "role": "subject"
+    },
+    {
+     "en": "were rescued",
+     "vi": "đã được cứu hộ",
+     "role": "verb"
+    },
+    {
+     "en": "by the coast guard",
+     "vi": "bởi lực lượng bảo vệ bờ biển",
+     "role": "adverbial"
+    },
+    {
+     "en": "last night",
+     "vi": "tối qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rescue",
+     "vi": "cứu hộ",
+     "pos": "verb"
+    },
+    {
+     "en": "coast guard",
+     "vi": "lực lượng bảo vệ bờ biển",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bị động quá khứ đơn dùng were + V3 với chủ ngữ số nhiều; by giới thiệu người thực hiện hành động."
+  },
+  {
+   "en": "The missing paintings have finally been found.",
+   "vi": "Những bức tranh bị mất cuối cùng cũng đã được tìm thấy rồi.",
+   "accepted": [
+    "The missing paintings have been found at last.",
+    "The missing paintings have at last been found."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "missing",
+     "adjective"
+    ],
+    [
+     "paintings",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "finally",
+     "adverb"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "found",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The missing paintings",
+     "vi": "những bức tranh bị mất",
+     "role": "subject"
+    },
+    {
+     "en": "have finally been found",
+     "vi": "cuối cùng cũng đã được tìm thấy",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "missing",
+     "vi": "bị mất, mất tích",
+     "pos": "adjective"
+    },
+    {
+     "en": "painting",
+     "vi": "bức tranh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bị động hiện tại hoàn thành: have + been + V3 (found), nhấn mạnh kết quả đã đạt được đến hiện tại."
+  },
+  {
+   "en": "Free meals will be provided to volunteers throughout the festival.",
+   "vi": "Các suất ăn miễn phí sẽ được cung cấp cho tình nguyện viên trong suốt lễ hội.",
+   "accepted": [
+    "Free meals will be provided for volunteers throughout the festival.",
+    "Free meals will be provided to volunteers during the entire festival."
+   ],
+   "tokens": [
+    [
+     "Free",
+     "adjective"
+    ],
+    [
+     "meals",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "provided",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "volunteers",
+     "noun"
+    ],
+    [
+     "throughout",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "festival",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Free meals",
+     "vi": "các suất ăn miễn phí",
+     "role": "subject"
+    },
+    {
+     "en": "will be provided",
+     "vi": "sẽ được cung cấp",
+     "role": "verb"
+    },
+    {
+     "en": "to volunteers",
+     "vi": "cho tình nguyện viên",
+     "role": "complement"
+    },
+    {
+     "en": "throughout the festival",
+     "vi": "trong suốt lễ hội",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "provide",
+     "vi": "cung cấp",
+     "pos": "verb"
+    },
+    {
+     "en": "throughout",
+     "vi": "trong suốt",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Bị động tương lai đơn: will + be + V3 (provided), diễn tả hành động sẽ được thực hiện."
+  },
+  {
+   "en": "A documentary about ocean life is currently being filmed.",
+   "vi": "Một bộ phim tài liệu về sự sống dưới đại dương hiện đang được quay.",
+   "accepted": [
+    "A documentary about ocean life is being filmed at the moment.",
+    "A documentary about ocean life is being filmed right now.",
+    "A documentary about marine life is currently being filmed."
+   ],
+   "tokens": [
+    [
+     "A",
+     "determiner"
+    ],
+    [
+     "documentary",
+     "noun"
+    ],
+    [
+     "about",
+     "preposition"
+    ],
+    [
+     "ocean",
+     "noun"
+    ],
+    [
+     "life",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "currently",
+     "adverb"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "filmed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "A documentary about ocean life",
+     "vi": "một bộ phim tài liệu về sự sống dưới đại dương",
+     "role": "subject"
+    },
+    {
+     "en": "is currently being filmed",
+     "vi": "hiện đang được quay",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "documentary",
+     "vi": "phim tài liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "film",
+     "vi": "quay phim",
+     "pos": "verb"
+    }
+   ],
+   "note": "Bị động hiện tại tiếp diễn: is + being + V3 (filmed), nhấn mạnh hành động đang được thực hiện."
+  },
+  {
+   "en": "Personal information must not be shared without permission.",
+   "vi": "Thông tin cá nhân không được phép chia sẻ khi chưa có sự cho phép.",
+   "accepted": [
+    "Personal information mustn't be shared without permission.",
+    "Personal data must not be shared without permission.",
+    "Personal data mustn't be shared without permission."
+   ],
+   "tokens": [
+    [
+     "Personal",
+     "adjective"
+    ],
+    [
+     "information",
+     "noun"
+    ],
+    [
+     "must",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "shared",
+     "verb"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "permission",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Personal information",
+     "vi": "thông tin cá nhân",
+     "role": "subject"
+    },
+    {
+     "en": "must not be shared",
+     "vi": "không được phép chia sẻ",
+     "role": "verb"
+    },
+    {
+     "en": "without permission",
+     "vi": "khi chưa có sự cho phép",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "personal information",
+     "vi": "thông tin cá nhân",
+     "pos": "noun"
+    },
+    {
+     "en": "permission",
+     "vi": "sự cho phép",
+     "pos": "noun"
+    }
+   ],
+   "note": "Bị động với must not + be + V3 (shared) diễn tả hành động bị cấm."
+  },
+  {
+   "en": "The cocoa beans are dried in the sun before they are packed.",
+   "vi": "Hạt ca cao được phơi khô dưới ánh nắng trước khi được đóng gói.",
+   "accepted": [
+    "The cocoa beans are dried in the sun before being packed.",
+    "Cocoa beans are dried in the sun before they are packed.",
+    "Cocoa beans are dried in the sun before being packed.",
+    "The cocoa beans are dried in the sun before they're packed.",
+    "Cocoa beans are dried in the sun before they're packed."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "cocoa",
+     "noun"
+    ],
+    [
+     "beans",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "dried",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "sun",
+     "noun"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "packed",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The cocoa beans",
+     "vi": "hạt ca cao",
+     "role": "subject"
+    },
+    {
+     "en": "are dried",
+     "vi": "được phơi khô",
+     "role": "verb"
+    },
+    {
+     "en": "in the sun",
+     "vi": "dưới ánh nắng",
+     "role": "adverbial"
+    },
+    {
+     "en": "before they are packed",
+     "vi": "trước khi chúng được đóng gói",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cocoa bean",
+     "vi": "hạt ca cao",
+     "pos": "noun"
+    },
+    {
+     "en": "pack",
+     "vi": "đóng gói",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hai mệnh đề dùng are + V3 để mô tả các bước liên tiếp trong một quy trình sản xuất."
+  },
+  {
+   "en": "Why were the emergency exits blocked during the concert?",
+   "vi": "Tại sao các lối thoát hiểm lại bị chặn trong buổi hòa nhạc vừa qua?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "emergency",
+     "noun"
+    ],
+    [
+     "exits",
+     "noun"
+    ],
+    [
+     "blocked",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "concert",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "were the emergency exits blocked",
+     "vi": "các lối thoát hiểm lại bị chặn",
+     "role": "question"
+    },
+    {
+     "en": "during the concert",
+     "vi": "trong buổi hòa nhạc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "emergency exit",
+     "vi": "lối thoát hiểm",
+     "pos": "noun"
+    },
+    {
+     "en": "block",
+     "vi": "chặn, cản trở",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi bị động quá khứ đơn: Why + were + chủ ngữ + V3 (blocked)?"
+  },
+  {
+   "en": "No official decision has been reached so far.",
+   "vi": "Cho đến nay, chưa có quyết định chính thức nào được đưa ra.",
+   "accepted": [
+    "No official decision has been made so far.",
+    "So far, no official decision has been reached.",
+    "So far, no official decision has been made.",
+    "An official decision has not been reached yet.",
+    "An official decision hasn't been reached yet."
+   ],
+   "tokens": [
+    [
+     "No",
+     "determiner"
+    ],
+    [
+     "official",
+     "adjective"
+    ],
+    [
+     "decision",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "reached",
+     "verb"
+    ],
+    [
+     "so",
+     "adverb"
+    ],
+    [
+     "far",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "No official decision",
+     "vi": "chưa có quyết định chính thức nào",
+     "role": "subject"
+    },
+    {
+     "en": "has been reached",
+     "vi": "được đưa ra",
+     "role": "verb"
+    },
+    {
+     "en": "so far",
+     "vi": "cho đến nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "official",
+     "vi": "chính thức",
+     "pos": "adjective"
+    },
+    {
+     "en": "reach a decision",
+     "vi": "đi đến quyết định",
+     "pos": "verb"
+    }
+   ],
+   "note": "Has been + V3 là bị động hiện tại hoàn thành; no phủ định chủ ngữ và so far chỉ thời gian đến hiện tại."
+  },
+  {
+   "en": "Will the damaged railway station be rebuilt next year?",
+   "vi": "Nhà ga đường sắt bị hư hại sẽ được xây dựng lại vào năm tới phải không?",
+   "accepted": [
+    "Will the damaged train station be rebuilt next year?"
+   ],
+   "tokens": [
+    [
+     "Will",
+     "modal"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "damaged",
+     "adjective"
+    ],
+    [
+     "railway",
+     "noun"
+    ],
+    [
+     "station",
+     "noun"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "rebuilt",
+     "verb"
+    ],
+    [
+     "next",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Will the damaged railway station be rebuilt",
+     "vi": "nhà ga đường sắt bị hư hại sẽ được xây dựng lại phải không",
+     "role": "question"
+    },
+    {
+     "en": "next year",
+     "vi": "vào năm tới",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "rebuild",
+     "vi": "xây dựng lại",
+     "pos": "verb"
+    },
+    {
+     "en": "railway station",
+     "vi": "nhà ga đường sắt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi bị động tương lai đơn: Will + chủ ngữ + be + V3 (rebuilt)?"
+  },
+  {
+   "en": "Old batteries should be collected separately from household waste.",
+   "vi": "Pin cũ nên được thu gom riêng với rác thải sinh hoạt.",
+   "accepted": [
+    "Old batteries should be collected separately from household rubbish.",
+    "Old batteries should be collected separately from household garbage.",
+    "Used batteries should be collected separately from household waste.",
+    "Used batteries should be collected separately from household rubbish.",
+    "Used batteries should be collected separately from household garbage."
+   ],
+   "tokens": [
+    [
+     "Old",
+     "adjective"
+    ],
+    [
+     "batteries",
+     "noun"
+    ],
+    [
+     "should",
+     "modal"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "collected",
+     "verb"
+    ],
+    [
+     "separately",
+     "adverb"
+    ],
+    [
+     "from",
+     "preposition"
+    ],
+    [
+     "household",
+     "noun"
+    ],
+    [
+     "waste",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Old batteries",
+     "vi": "pin cũ",
+     "role": "subject"
+    },
+    {
+     "en": "should be collected",
+     "vi": "nên được thu gom",
+     "role": "verb"
+    },
+    {
+     "en": "separately from household waste",
+     "vi": "riêng với rác thải sinh hoạt",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "separately",
+     "vi": "riêng biệt",
+     "pos": "adverb"
+    },
+    {
+     "en": "household waste",
+     "vi": "rác thải sinh hoạt",
+     "pos": "noun"
+    }
+   ],
+   "note": "Should + be + V3 (collected) là cấu trúc bị động dùng để đưa ra lời khuyên hoặc khuyến nghị."
+  },
+  {
+   "en": "Patient records are being transferred to a new digital system this week.",
+   "vi": "Hồ sơ bệnh nhân đang được chuyển sang một hệ thống kỹ thuật số mới trong tuần này.",
+   "accepted": [
+    "Patients' records are being transferred to a new digital system this week."
+   ],
+   "tokens": [
+    [
+     "Patient",
+     "noun"
+    ],
+    [
+     "records",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "transferred",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "digital",
+     "adjective"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "week",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Patient records",
+     "vi": "hồ sơ bệnh nhân",
+     "role": "subject"
+    },
+    {
+     "en": "are being transferred",
+     "vi": "đang được chuyển",
+     "role": "verb"
+    },
+    {
+     "en": "to a new digital system",
+     "vi": "sang một hệ thống kỹ thuật số mới",
+     "role": "complement"
+    },
+    {
+     "en": "this week",
+     "vi": "trong tuần này",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "patient record",
+     "vi": "hồ sơ bệnh nhân",
+     "pos": "noun"
+    },
+    {
+     "en": "transfer",
+     "vi": "chuyển, chuyển giao",
+     "pos": "verb"
+    }
+   ],
+   "note": "Are + being + V3 (transferred) diễn tả hành động đang được thực hiện đối với chủ ngữ số nhiều."
+  },
+  {
+   "en": "The ancient coins were discovered beneath the floor of a farmhouse.",
+   "vi": "Những đồng xu cổ đã được phát hiện bên dưới sàn của một ngôi nhà ở trang trại.",
+   "accepted": [
+    "The ancient coins were discovered under the floor of a farmhouse.",
+    "The ancient coins were found beneath the floor of a farmhouse.",
+    "The ancient coins were found under the floor of a farmhouse."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "ancient",
+     "adjective"
+    ],
+    [
+     "coins",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "discovered",
+     "verb"
+    ],
+    [
+     "beneath",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "floor",
+     "noun"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "farmhouse",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The ancient coins",
+     "vi": "những đồng xu cổ",
+     "role": "subject"
+    },
+    {
+     "en": "were discovered",
+     "vi": "đã được phát hiện",
+     "role": "verb"
+    },
+    {
+     "en": "beneath the floor of a farmhouse",
+     "vi": "bên dưới sàn của một ngôi nhà ở trang trại",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ancient",
+     "vi": "cổ xưa",
+     "pos": "adjective"
+    },
+    {
+     "en": "beneath",
+     "vi": "bên dưới",
+     "pos": "preposition"
+    }
+   ],
+   "note": "Were + V3 (discovered) diễn tả sự việc trong quá khứ và nhấn mạnh vật được phát hiện."
+  },
+  {
+   "en": "Can damaged files be recovered without special software?",
+   "vi": "Các tệp bị hỏng có thể được khôi phục mà không cần phần mềm chuyên dụng không?",
+   "accepted": [
+    "Can corrupted files be recovered without special software?",
+    "Can damaged files be restored without special software?",
+    "Can corrupted files be restored without special software?"
+   ],
+   "tokens": [
+    [
+     "Can",
+     "modal"
+    ],
+    [
+     "damaged",
+     "adjective"
+    ],
+    [
+     "files",
+     "noun"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "recovered",
+     "verb"
+    ],
+    [
+     "without",
+     "preposition"
+    ],
+    [
+     "special",
+     "adjective"
+    ],
+    [
+     "software",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Can damaged files be recovered",
+     "vi": "các tệp bị hỏng có thể được khôi phục không",
+     "role": "question"
+    },
+    {
+     "en": "without special software",
+     "vi": "mà không cần phần mềm chuyên dụng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "recover",
+     "vi": "khôi phục",
+     "pos": "verb"
+    },
+    {
+     "en": "software",
+     "vi": "phần mềm",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi bị động với can: Can + chủ ngữ + be + V3 (recovered)?"
+  },
+  {
+   "en": "Since January, more than fifty stray dogs have been adopted.",
+   "vi": "Từ tháng Một đến nay, hơn năm mươi chú chó đi lạc đã được nhận nuôi.",
+   "accepted": [
+    "More than fifty stray dogs have been adopted since January.",
+    "Since January, over fifty stray dogs have been adopted.",
+    "Over fifty stray dogs have been adopted since January."
+   ],
+   "tokens": [
+    [
+     "Since",
+     "preposition"
+    ],
+    [
+     "January",
+     "noun"
+    ],
+    [
+     "more",
+     "adverb"
+    ],
+    [
+     "than",
+     "preposition"
+    ],
+    [
+     "fifty",
+     "numeral"
+    ],
+    [
+     "stray",
+     "adjective"
+    ],
+    [
+     "dogs",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "adopted",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Since January",
+     "vi": "từ tháng Một đến nay",
+     "role": "adverbial"
+    },
+    {
+     "en": "more than fifty stray dogs",
+     "vi": "hơn năm mươi chú chó đi lạc",
+     "role": "subject"
+    },
+    {
+     "en": "have been adopted",
+     "vi": "đã được nhận nuôi",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "stray",
+     "vi": "đi lạc, không có chủ",
+     "pos": "adjective"
+    },
+    {
+     "en": "adopt",
+     "vi": "nhận nuôi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Have been + V3 (adopted) kết hợp với since để diễn tả kết quả tích lũy từ quá khứ đến hiện tại."
+  },
+  {
+   "en": "Products with damaged packaging are not displayed on the shelves.",
+   "vi": "Những sản phẩm có bao bì bị hỏng thì không được trưng bày trên kệ.",
+   "accepted": [
+    "Products with damaged packaging aren't displayed on the shelves.",
+    "Products with damaged packaging are not displayed on shelves.",
+    "Products with damaged packaging aren't displayed on shelves."
+   ],
+   "tokens": [
+    [
+     "Products",
+     "noun"
+    ],
+    [
+     "with",
+     "preposition"
+    ],
+    [
+     "damaged",
+     "adjective"
+    ],
+    [
+     "packaging",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "displayed",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "shelves",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Products with damaged packaging",
+     "vi": "các sản phẩm có bao bì bị hỏng",
+     "role": "subject"
+    },
+    {
+     "en": "are not displayed",
+     "vi": "không được trưng bày",
+     "role": "verb"
+    },
+    {
+     "en": "on the shelves",
+     "vi": "trên kệ",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "packaging",
+     "vi": "bao bì",
+     "pos": "noun"
+    },
+    {
+     "en": "display",
+     "vi": "trưng bày",
+     "pos": "verb"
+    }
+   ],
+   "note": "Bị động phủ định hiện tại đơn: are + not + V3 (displayed), diễn tả quy trình thường áp dụng."
+  },
+  {
+   "en": "The outdoor exhibition will not be held if the weather gets worse.",
+   "vi": "Triển lãm ngoài trời sẽ không được tổ chức nếu thời tiết trở nên xấu hơn.",
+   "accepted": [
+    "The outdoor exhibition won't be held if the weather gets worse.",
+    "The outdoor exhibition will not be held if the weather becomes worse.",
+    "The outdoor exhibition won't be held if the weather becomes worse."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "outdoor",
+     "adjective"
+    ],
+    [
+     "exhibition",
+     "noun"
+    ],
+    [
+     "will",
+     "modal"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "held",
+     "verb"
+    ],
+    [
+     "if",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "weather",
+     "noun"
+    ],
+    [
+     "gets",
+     "verb"
+    ],
+    [
+     "worse",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The outdoor exhibition",
+     "vi": "triển lãm ngoài trời",
+     "role": "subject"
+    },
+    {
+     "en": "will not be held",
+     "vi": "sẽ không được tổ chức",
+     "role": "verb"
+    },
+    {
+     "en": "if",
+     "vi": "nếu",
+     "role": "connector"
+    },
+    {
+     "en": "the weather gets worse",
+     "vi": "thời tiết trở nên xấu hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "exhibition",
+     "vi": "triển lãm",
+     "pos": "noun"
+    },
+    {
+     "en": "outdoor",
+     "vi": "ngoài trời",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Bị động phủ định tương lai đơn: will not + be + V3 (held); mệnh đề if dùng hiện tại đơn."
+  },
+  {
+   "en": "Why are new security cameras being installed at every entrance?",
+   "vi": "Tại sao các camera an ninh mới đang được lắp đặt tại mọi lối vào?",
+   "accepted": [
+    "Why are new security cameras being installed at each entrance?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "security",
+     "noun"
+    ],
+    [
+     "cameras",
+     "noun"
+    ],
+    [
+     "being",
+     "auxiliary"
+    ],
+    [
+     "installed",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "entrance",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "are new security cameras being installed",
+     "vi": "các camera an ninh mới đang được lắp đặt",
+     "role": "question"
+    },
+    {
+     "en": "at every entrance",
+     "vi": "tại mọi lối vào",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "security camera",
+     "vi": "camera an ninh",
+     "pos": "noun"
+    },
+    {
+     "en": "install",
+     "vi": "lắp đặt",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi bị động hiện tại tiếp diễn: Why + are + chủ ngữ + being + V3 (installed)?"
+  },
+  {
+   "en": "The application was rejected because an important section had been left blank.",
+   "vi": "Đơn đăng ký đã bị từ chối vì một mục quan trọng trước đó đã bị bỏ trống.",
+   "accepted": [
+    "The application was turned down because an important section had been left blank."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "application",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "rejected",
+     "verb"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "an",
+     "determiner"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "section",
+     "noun"
+    ],
+    [
+     "had",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "left",
+     "verb"
+    ],
+    [
+     "blank",
+     "adjective"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The application",
+     "vi": "đơn đăng ký",
+     "role": "subject"
+    },
+    {
+     "en": "was rejected",
+     "vi": "đã bị từ chối",
+     "role": "verb"
+    },
+    {
+     "en": "because an important section",
+     "vi": "vì một mục quan trọng",
+     "role": "adverbial"
+    },
+    {
+     "en": "had been left blank",
+     "vi": "trước đó đã bị bỏ trống",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "reject",
+     "vi": "từ chối",
+     "pos": "verb"
+    },
+    {
+     "en": "leave blank",
+     "vi": "để trống",
+     "pos": "verb"
+    }
+   ],
+   "note": "Was + V3 là bị động quá khứ đơn; had been + V3 chỉ hành động bị động xảy ra trước một sự việc quá khứ khác."
+  },
+  {
+   "en": "The equipment has been disinfected and can now be used safely.",
+   "vi": "Thiết bị đã được khử trùng rồi và bây giờ có thể được sử dụng một cách an toàn.",
+   "accepted": [
+    "The equipment has been disinfected and can be used safely now.",
+    "The equipment has been disinfected and can now be safely used.",
+    "The equipment has been disinfected and can safely be used now."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "equipment",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "been",
+     "auxiliary"
+    ],
+    [
+     "disinfected",
+     "verb"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "can",
+     "modal"
+    ],
+    [
+     "now",
+     "adverb"
+    ],
+    [
+     "be",
+     "auxiliary"
+    ],
+    [
+     "used",
+     "verb"
+    ],
+    [
+     "safely",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The equipment",
+     "vi": "thiết bị",
+     "role": "subject"
+    },
+    {
+     "en": "has been disinfected",
+     "vi": "đã được khử trùng rồi",
+     "role": "verb"
+    },
+    {
+     "en": "and",
+     "vi": "và",
+     "role": "connector"
+    },
+    {
+     "en": "can now be used safely",
+     "vi": "bây giờ có thể được sử dụng an toàn",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "disinfect",
+     "vi": "khử trùng",
+     "pos": "verb"
+    },
+    {
+     "en": "equipment",
+     "vi": "thiết bị",
+     "pos": "noun"
+    }
+   ],
+   "note": "Has been + V3 nhấn mạnh kết quả đã hoàn thành; can + be + V3 diễn tả khả năng sử dụng thiết bị hiện tại."
+  }
+ ]
+}

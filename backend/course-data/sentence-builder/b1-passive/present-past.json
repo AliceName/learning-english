@@ -1,0 +1,1585 @@
+{
+ "point": "b1-passive",
+ "lesson": "present-past",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "Fresh bread is delivered to our house every morning.",
+   "vi": "Bánh mì tươi được giao đến nhà chúng tôi mỗi buổi sáng.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Fresh",
+     "adjective"
+    ],
+    [
+     "bread",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "delivered",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "house",
+     "noun"
+    ],
+    [
+     "every",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Fresh bread",
+     "vi": "bánh mì tươi",
+     "role": "subject"
+    },
+    {
+     "en": "is delivered",
+     "vi": "được giao",
+     "role": "verb"
+    },
+    {
+     "en": "to our house",
+     "vi": "đến nhà chúng tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "every morning",
+     "vi": "mỗi buổi sáng",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fresh",
+     "vi": "tươi",
+     "pos": "adjective"
+    },
+    {
+     "en": "deliver",
+     "vi": "giao hàng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại đơn bị động dùng is + V3 khi chủ ngữ là danh từ số ít."
+  },
+  {
+   "en": "The old school library was closed for repairs last month.",
+   "vi": "Thư viện cũ của trường đã được đóng cửa để sửa chữa vào tháng trước.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "library",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "closed",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "repairs",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "month",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The old school library",
+     "vi": "thư viện cũ của trường",
+     "role": "subject"
+    },
+    {
+     "en": "was closed",
+     "vi": "đã bị đóng cửa",
+     "role": "verb"
+    },
+    {
+     "en": "for repairs",
+     "vi": "để sửa chữa",
+     "role": "adverbial"
+    },
+    {
+     "en": "last month",
+     "vi": "tháng trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "library",
+     "vi": "thư viện",
+     "pos": "noun"
+    },
+    {
+     "en": "repair",
+     "vi": "sự sửa chữa",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quá khứ đơn bị động dùng was + V3 với chủ ngữ số ít và thời gian đã qua."
+  },
+  {
+   "en": "Are these vegetables grown on a local farm?",
+   "vi": "Những loại rau này có được trồng tại một trang trại địa phương không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "these",
+     "determiner"
+    ],
+    [
+     "vegetables",
+     "noun"
+    ],
+    [
+     "grown",
+     "verb"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "farm",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are these vegetables grown",
+     "vi": "những loại rau này có được trồng",
+     "role": "question"
+    },
+    {
+     "en": "on a local farm",
+     "vi": "tại một trang trại địa phương",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "vegetable",
+     "vi": "rau",
+     "pos": "noun"
+    },
+    {
+     "en": "local",
+     "vi": "địa phương",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Câu hỏi bị động hiện tại đơn đặt are trước chủ ngữ số nhiều, theo sau là V3."
+  },
+  {
+   "en": "My laptop was repaired by a technician yesterday afternoon.",
+   "vi": "Máy tính xách tay của tôi đã được một kỹ thuật viên sửa vào chiều hôm qua.",
+   "accepted": [],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "laptop",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "technician",
+     "noun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ],
+    [
+     "afternoon",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My laptop",
+     "vi": "máy tính xách tay của tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was repaired",
+     "vi": "đã được sửa",
+     "role": "verb"
+    },
+    {
+     "en": "by a technician",
+     "vi": "bởi một kỹ thuật viên",
+     "role": "adverbial"
+    },
+    {
+     "en": "yesterday afternoon",
+     "vi": "chiều hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "laptop",
+     "vi": "máy tính xách tay",
+     "pos": "noun"
+    },
+    {
+     "en": "technician",
+     "vi": "kỹ thuật viên",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quá khứ đơn bị động dùng was + V3; by nêu rõ người thực hiện hành động."
+  },
+  {
+   "en": "Lunch is not served in this office on weekends.",
+   "vi": "Bữa trưa không được phục vụ tại văn phòng này vào cuối tuần.",
+   "accepted": [
+    "Lunch isn't served in this office on weekends."
+   ],
+   "tokens": [
+    [
+     "Lunch",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "served",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "weekends",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lunch",
+     "vi": "bữa trưa",
+     "role": "subject"
+    },
+    {
+     "en": "is not served",
+     "vi": "không được phục vụ",
+     "role": "verb"
+    },
+    {
+     "en": "in this office",
+     "vi": "tại văn phòng này",
+     "role": "adverbial"
+    },
+    {
+     "en": "on weekends",
+     "vi": "vào cuối tuần",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lunch",
+     "vi": "bữa trưa",
+     "pos": "noun"
+    },
+    {
+     "en": "serve",
+     "vi": "phục vụ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Phủ định bị động hiện tại đơn có dạng is not + V3."
+  },
+  {
+   "en": "Several trees were damaged during the heavy storm.",
+   "vi": "Một số cây đã bị hư hại trong cơn bão lớn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Several",
+     "determiner"
+    ],
+    [
+     "trees",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "damaged",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "heavy",
+     "adjective"
+    ],
+    [
+     "storm",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Several trees",
+     "vi": "một số cây",
+     "role": "subject"
+    },
+    {
+     "en": "were damaged",
+     "vi": "đã bị hư hại",
+     "role": "verb"
+    },
+    {
+     "en": "during the heavy storm",
+     "vi": "trong cơn bão lớn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "several",
+     "vi": "một vài",
+     "pos": "determiner"
+    },
+    {
+     "en": "damage",
+     "vi": "làm hư hại",
+     "pos": "verb"
+    }
+   ],
+   "note": "Chủ ngữ số nhiều trong câu bị động quá khứ dùng were + V3."
+  },
+  {
+   "en": "How often are the classroom windows cleaned?",
+   "vi": "Cửa sổ lớp học được lau bao lâu một lần?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "often",
+     "adverb"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "classroom",
+     "noun"
+    ],
+    [
+     "windows",
+     "noun"
+    ],
+    [
+     "cleaned",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How often",
+     "vi": "thường xuyên như thế nào",
+     "role": "question"
+    },
+    {
+     "en": "are the classroom windows cleaned",
+     "vi": "các cửa sổ lớp học có được lau chùi",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "classroom",
+     "vi": "phòng học",
+     "pos": "noun"
+    },
+    {
+     "en": "clean",
+     "vi": "lau chùi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi bị động hiện tại đơn dùng từ hỏi + are + chủ ngữ + V3."
+  },
+  {
+   "en": "The final exam results were announced by the principal on Friday.",
+   "vi": "Kết quả thi cuối kỳ đã được hiệu trưởng công bố vào thứ Sáu.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "final",
+     "adjective"
+    ],
+    [
+     "exam",
+     "noun"
+    ],
+    [
+     "results",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "announced",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "principal",
+     "noun"
+    ],
+    [
+     "on",
+     "preposition"
+    ],
+    [
+     "Friday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The final exam results",
+     "vi": "kết quả kỳ thi cuối kỳ",
+     "role": "subject"
+    },
+    {
+     "en": "were announced",
+     "vi": "đã được công bố",
+     "role": "verb"
+    },
+    {
+     "en": "by the principal",
+     "vi": "bởi hiệu trưởng",
+     "role": "adverbial"
+    },
+    {
+     "en": "on Friday",
+     "vi": "vào thứ Sáu",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "announce",
+     "vi": "thông báo, công bố",
+     "pos": "verb"
+    },
+    {
+     "en": "principal",
+     "vi": "hiệu trưởng",
+     "pos": "noun"
+    }
+   ],
+   "note": "Kết quả số nhiều dùng were + V3 để diễn tả hành động công bố đã xảy ra."
+  },
+  {
+   "en": "This medicine is kept in a cool, dry place.",
+   "vi": "Thuốc này được bảo quản ở nơi mát mẻ và khô ráo.",
+   "accepted": [
+    "This medicine is stored in a cool, dry place."
+   ],
+   "tokens": [
+    [
+     "This",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "kept",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "cool",
+     "adjective"
+    ],
+    [
+     "dry",
+     "adjective"
+    ],
+    [
+     "place",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "This medicine",
+     "vi": "loại thuốc này",
+     "role": "subject"
+    },
+    {
+     "en": "is kept",
+     "vi": "được bảo quản",
+     "role": "verb"
+    },
+    {
+     "en": "in a cool, dry place",
+     "vi": "ở nơi mát mẻ và khô ráo",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "dry",
+     "vi": "khô ráo",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Hiện tại đơn bị động dùng is + V3 để diễn tả cách bảo quản thường xuyên."
+  },
+  {
+   "en": "Were the hotel rooms checked before the guests arrived?",
+   "vi": "Các phòng khách sạn đã được kiểm tra trước khi khách đến phải không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Were",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hotel",
+     "noun"
+    ],
+    [
+     "rooms",
+     "noun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "before",
+     "conjunction"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "guests",
+     "noun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Were the hotel rooms checked",
+     "vi": "các phòng khách sạn đã được kiểm tra",
+     "role": "question"
+    },
+    {
+     "en": "before the guests arrived",
+     "vi": "trước khi khách đến",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hotel",
+     "vi": "khách sạn",
+     "pos": "noun"
+    },
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi bị động quá khứ đặt were trước chủ ngữ số nhiều và dùng V3 sau chủ ngữ."
+  },
+  {
+   "en": "Plastic bags are banned in many shops across the city.",
+   "vi": "Túi nhựa bị cấm tại nhiều cửa hàng trên khắp thành phố.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Plastic",
+     "noun"
+    ],
+    [
+     "bags",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "banned",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "many",
+     "determiner"
+    ],
+    [
+     "shops",
+     "noun"
+    ],
+    [
+     "across",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "city",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Plastic bags",
+     "vi": "túi nhựa",
+     "role": "subject"
+    },
+    {
+     "en": "are banned",
+     "vi": "bị cấm",
+     "role": "verb"
+    },
+    {
+     "en": "in many shops",
+     "vi": "tại nhiều cửa hàng",
+     "role": "adverbial"
+    },
+    {
+     "en": "across the city",
+     "vi": "trên khắp thành phố",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "plastic",
+     "vi": "nhựa",
+     "pos": "noun"
+    },
+    {
+     "en": "ban",
+     "vi": "cấm",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại đơn bị động dùng are + V3 với chủ ngữ số nhiều."
+  },
+  {
+   "en": "The family photographs were taken during our trip to the mountains.",
+   "vi": "Những bức ảnh gia đình đã được chụp trong chuyến đi đến vùng núi của chúng tôi.",
+   "accepted": [
+    "The family photos were taken during our trip to the mountains."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "family",
+     "noun"
+    ],
+    [
+     "photographs",
+     "noun"
+    ],
+    [
+     "were",
+     "auxiliary"
+    ],
+    [
+     "taken",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "trip",
+     "noun"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "mountains",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The family photographs",
+     "vi": "những bức ảnh gia đình",
+     "role": "subject"
+    },
+    {
+     "en": "were taken",
+     "vi": "đã được chụp",
+     "role": "verb"
+    },
+    {
+     "en": "during our trip",
+     "vi": "trong chuyến đi của chúng tôi",
+     "role": "adverbial"
+    },
+    {
+     "en": "to the mountains",
+     "vi": "đến vùng núi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "photograph",
+     "vi": "bức ảnh",
+     "pos": "noun"
+    },
+    {
+     "en": "mountain",
+     "vi": "núi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quá khứ đơn bị động dùng were + V3 để nói về những bức ảnh đã được chụp."
+  },
+  {
+   "en": "The heating system is checked twice a year.",
+   "vi": "Hệ thống sưởi được kiểm tra hai lần mỗi năm.",
+   "accepted": [],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "heating",
+     "adjective"
+    ],
+    [
+     "system",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "twice",
+     "adverb"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The heating system",
+     "vi": "hệ thống sưởi",
+     "role": "subject"
+    },
+    {
+     "en": "is checked",
+     "vi": "được kiểm tra",
+     "role": "verb"
+    },
+    {
+     "en": "twice a year",
+     "vi": "hai lần mỗi năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "heating",
+     "vi": "hệ thống sưởi",
+     "pos": "adjective"
+    },
+    {
+     "en": "system",
+     "vi": "hệ thống",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại đơn bị động dùng is + V3 để diễn tả một quy trình lặp lại."
+  },
+  {
+   "en": "Our flight was delayed because of thick fog.",
+   "vi": "Chuyến bay của chúng tôi đã bị hoãn vì sương mù dày đặc.",
+   "accepted": [
+    "Our flight was delayed due to thick fog.",
+    "Our flight was delayed because of dense fog.",
+    "Our flight was delayed due to dense fog."
+   ],
+   "tokens": [
+    [
+     "Our",
+     "determiner"
+    ],
+    [
+     "flight",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "delayed",
+     "verb"
+    ],
+    [
+     "because",
+     "preposition"
+    ],
+    [
+     "of",
+     "preposition"
+    ],
+    [
+     "thick",
+     "adjective"
+    ],
+    [
+     "fog",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Our flight",
+     "vi": "chuyến bay của chúng tôi",
+     "role": "subject"
+    },
+    {
+     "en": "was delayed",
+     "vi": "đã bị hoãn",
+     "role": "verb"
+    },
+    {
+     "en": "because of thick fog",
+     "vi": "vì sương mù dày đặc",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "flight",
+     "vi": "chuyến bay",
+     "pos": "noun"
+    },
+    {
+     "en": "delay",
+     "vi": "trì hoãn",
+     "pos": "verb"
+    }
+   ],
+   "note": "Quá khứ đơn bị động dùng was + V3 với chủ ngữ số ít."
+  },
+  {
+   "en": "Are important documents stored in a safe place?",
+   "vi": "Các tài liệu quan trọng có được lưu giữ ở nơi an toàn không?",
+   "accepted": [],
+   "tokens": [
+    [
+     "Are",
+     "auxiliary"
+    ],
+    [
+     "important",
+     "adjective"
+    ],
+    [
+     "documents",
+     "noun"
+    ],
+    [
+     "stored",
+     "verb"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "safe",
+     "adjective"
+    ],
+    [
+     "place",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Are important documents stored",
+     "vi": "các tài liệu quan trọng có được lưu giữ",
+     "role": "question"
+    },
+    {
+     "en": "in a safe place",
+     "vi": "ở nơi an toàn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "document",
+     "vi": "tài liệu",
+     "pos": "noun"
+    },
+    {
+     "en": "store",
+     "vi": "lưu giữ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Câu hỏi bị động hiện tại đơn dùng are + chủ ngữ số nhiều + V3."
+  },
+  {
+   "en": "The broken road was finally fixed by local workers.",
+   "vi": "Con đường bị hỏng cuối cùng đã được các công nhân địa phương sửa chữa.",
+   "accepted": [
+    "The damaged road was finally repaired by local workers.",
+    "The damaged road was finally fixed by local workers.",
+    "The broken road was finally repaired by local workers."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "broken",
+     "adjective"
+    ],
+    [
+     "road",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "finally",
+     "adverb"
+    ],
+    [
+     "fixed",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "local",
+     "adjective"
+    ],
+    [
+     "workers",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The broken road",
+     "vi": "con đường bị hỏng",
+     "role": "subject"
+    },
+    {
+     "en": "was finally fixed",
+     "vi": "cuối cùng đã được sửa chữa",
+     "role": "verb"
+    },
+    {
+     "en": "by local workers",
+     "vi": "bởi các công nhân địa phương",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "broken",
+     "vi": "bị hỏng",
+     "pos": "adjective"
+    },
+    {
+     "en": "worker",
+     "vi": "công nhân",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quá khứ đơn bị động có dạng was + trạng từ + V3; by nêu người sửa chữa."
+  },
+  {
+   "en": "These online lessons are designed for busy adults.",
+   "vi": "Những bài học trực tuyến này được thiết kế dành cho người lớn bận rộn.",
+   "accepted": [],
+   "tokens": [
+    [
+     "These",
+     "determiner"
+    ],
+    [
+     "online",
+     "adjective"
+    ],
+    [
+     "lessons",
+     "noun"
+    ],
+    [
+     "are",
+     "auxiliary"
+    ],
+    [
+     "designed",
+     "verb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "busy",
+     "adjective"
+    ],
+    [
+     "adults",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "These online lessons",
+     "vi": "những bài học trực tuyến này",
+     "role": "subject"
+    },
+    {
+     "en": "are designed",
+     "vi": "được thiết kế",
+     "role": "verb"
+    },
+    {
+     "en": "for busy adults",
+     "vi": "dành cho người lớn bận rộn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "online",
+     "vi": "trực tuyến",
+     "pos": "adjective"
+    },
+    {
+     "en": "design",
+     "vi": "thiết kế",
+     "pos": "verb"
+    }
+   ],
+   "note": "Hiện tại đơn bị động dùng are + V3 với chủ ngữ số nhiều."
+  },
+  {
+   "en": "Why was the meeting cancelled at such short notice?",
+   "vi": "Tại sao cuộc họp lại bị hủy gấp đến vậy?",
+   "accepted": [
+    "Why was the meeting canceled at such short notice?"
+   ],
+   "tokens": [
+    [
+     "Why",
+     "adverb"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "meeting",
+     "noun"
+    ],
+    [
+     "cancelled",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "such",
+     "determiner"
+    ],
+    [
+     "short",
+     "adjective"
+    ],
+    [
+     "notice",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Why",
+     "vi": "tại sao",
+     "role": "question"
+    },
+    {
+     "en": "was the meeting cancelled",
+     "vi": "cuộc họp đã bị hủy",
+     "role": "question"
+    },
+    {
+     "en": "at such short notice",
+     "vi": "với thông báo gấp như vậy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "cancel",
+     "vi": "hủy bỏ",
+     "pos": "verb"
+    },
+    {
+     "en": "notice",
+     "vi": "thông báo",
+     "pos": "noun"
+    }
+   ],
+   "note": "Câu hỏi bị động quá khứ dùng Why + was + chủ ngữ số ít + V3."
+  },
+  {
+   "en": "Fresh fruit is sold at the market near our apartment.",
+   "vi": "Trái cây tươi được bán tại khu chợ gần căn hộ của chúng tôi.",
+   "accepted": [],
+   "tokens": [
+    [
+     "Fresh",
+     "adjective"
+    ],
+    [
+     "fruit",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "sold",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "market",
+     "noun"
+    ],
+    [
+     "near",
+     "preposition"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "apartment",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Fresh fruit",
+     "vi": "trái cây tươi",
+     "role": "subject"
+    },
+    {
+     "en": "is sold",
+     "vi": "được bán",
+     "role": "verb"
+    },
+    {
+     "en": "at the market",
+     "vi": "tại khu chợ",
+     "role": "adverbial"
+    },
+    {
+     "en": "near our apartment",
+     "vi": "gần căn hộ của chúng tôi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fruit",
+     "vi": "trái cây",
+     "pos": "noun"
+    },
+    {
+     "en": "market",
+     "vi": "khu chợ",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại đơn bị động dùng is + V3 với danh từ fruit được xem là không đếm được."
+  },
+  {
+   "en": "The school sports day was organized by several parents in May.",
+   "vi": "Ngày hội thể thao của trường đã được một số phụ huynh tổ chức vào tháng Năm.",
+   "accepted": [
+    "The school sports day was organised by several parents in May."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "sports",
+     "noun"
+    ],
+    [
+     "day",
+     "noun"
+    ],
+    [
+     "was",
+     "auxiliary"
+    ],
+    [
+     "organized",
+     "verb"
+    ],
+    [
+     "by",
+     "preposition"
+    ],
+    [
+     "several",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "May",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The school sports day",
+     "vi": "ngày hội thể thao của trường",
+     "role": "subject"
+    },
+    {
+     "en": "was organized",
+     "vi": "đã được tổ chức",
+     "role": "verb"
+    },
+    {
+     "en": "by several parents",
+     "vi": "bởi một số phụ huynh",
+     "role": "adverbial"
+    },
+    {
+     "en": "in May",
+     "vi": "vào tháng Năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "organize",
+     "vi": "tổ chức",
+     "pos": "verb"
+    },
+    {
+     "en": "parent",
+     "vi": "phụ huynh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Quá khứ đơn bị động dùng was + V3 với chủ ngữ số ít; by nêu người tổ chức."
+  },
+  {
+   "en": "Coffee is not allowed inside the hospital waiting room.",
+   "vi": "Trong phòng chờ của bệnh viện, cà phê là thứ không được phép mang vào.",
+   "accepted": [
+    "Coffee isn't allowed inside the hospital waiting room."
+   ],
+   "tokens": [
+    [
+     "Coffee",
+     "noun"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "not",
+     "adverb"
+    ],
+    [
+     "allowed",
+     "verb"
+    ],
+    [
+     "inside",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "hospital",
+     "noun"
+    ],
+    [
+     "waiting",
+     "adjective"
+    ],
+    [
+     "room",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Coffee",
+     "vi": "cà phê",
+     "role": "subject"
+    },
+    {
+     "en": "is not allowed",
+     "vi": "không được phép",
+     "role": "verb"
+    },
+    {
+     "en": "inside the hospital waiting room",
+     "vi": "bên trong phòng chờ của bệnh viện",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "allow",
+     "vi": "cho phép",
+     "pos": "verb"
+    },
+    {
+     "en": "hospital",
+     "vi": "bệnh viện",
+     "pos": "noun"
+    }
+   ],
+   "note": "Phủ định hiện tại đơn bị động dùng is not + V3 với chủ ngữ không đếm được."
+  }
+ ]
+}

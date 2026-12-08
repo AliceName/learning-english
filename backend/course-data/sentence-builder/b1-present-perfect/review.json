@@ -1,0 +1,1886 @@
+{
+ "point": "b1-present-perfect",
+ "lesson": "review",
+ "status": "approved",
+ "reviewedBy": "Codex (AI review)",
+ "sentences": [
+  {
+   "en": "I've worked at this hospital since I finished university.",
+   "vi": "Tôi đã làm việc tại bệnh viện này từ khi tốt nghiệp đại học đến nay.",
+   "accepted": [
+    "I have worked at this hospital since I finished university.",
+    "I've worked at this hospital since I graduated from university.",
+    "I have worked at this hospital since I graduated from university."
+   ],
+   "tokens": [
+    [
+     "I've",
+     "auxiliary"
+    ],
+    [
+     "worked",
+     "verb"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "hospital",
+     "noun"
+    ],
+    [
+     "since",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "university",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I've worked",
+     "vi": "tôi đã làm việc",
+     "role": "verb"
+    },
+    {
+     "en": "at this hospital",
+     "vi": "tại bệnh viện này",
+     "role": "adverbial"
+    },
+    {
+     "en": "since I finished university",
+     "vi": "kể từ khi tôi tốt nghiệp đại học",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "hospital",
+     "vi": "bệnh viện",
+     "pos": "noun"
+    },
+    {
+     "en": "university",
+     "vi": "trường đại học",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành diễn tả công việc kéo dài từ một thời điểm trong quá khứ đến hiện tại."
+  },
+  {
+   "en": "Have you ever tried cooking dinner for your whole family?",
+   "vi": "Bạn đã từng thử nấu bữa tối cho cả gia đình mình chưa?",
+   "accepted": [
+    "Have you ever tried making dinner for your whole family?"
+   ],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "ever",
+     "adverb"
+    ],
+    [
+     "tried",
+     "verb"
+    ],
+    [
+     "cooking",
+     "verb"
+    ],
+    [
+     "dinner",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "whole",
+     "adjective"
+    ],
+    [
+     "family",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you ever tried",
+     "vi": "bạn đã từng thử chưa",
+     "role": "question"
+    },
+    {
+     "en": "cooking dinner",
+     "vi": "nấu bữa tối",
+     "role": "complement"
+    },
+    {
+     "en": "for your whole family",
+     "vi": "cho cả gia đình bạn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "ever",
+     "vi": "đã từng",
+     "pos": "adverb"
+    },
+    {
+     "en": "whole",
+     "vi": "toàn bộ",
+     "pos": "adjective"
+    }
+   ],
+   "note": "Ever thường dùng trong câu hỏi hiện tại hoàn thành để hỏi về trải nghiệm."
+  },
+  {
+   "en": "Lan hasn't received her exam results yet, even though she took the test last Monday.",
+   "vi": "Lan vẫn chưa nhận được kết quả thi, dù đã làm bài thi vào thứ Hai tuần trước.",
+   "accepted": [
+    "Lan has not received her exam results yet, even though she took the test last Monday.",
+    "Lan hasn't received her test results yet, even though she took the test last Monday.",
+    "Lan has not received her test results yet, even though she took the test last Monday."
+   ],
+   "tokens": [
+    [
+     "Lan",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "received",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "exam",
+     "noun"
+    ],
+    [
+     "results",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ],
+    [
+     "even",
+     "adverb"
+    ],
+    [
+     "though",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "took",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "test",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "Monday",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Lan hasn't received",
+     "vi": "Lan vẫn chưa nhận được",
+     "role": "verb"
+    },
+    {
+     "en": "her exam results",
+     "vi": "kết quả thi của cô ấy",
+     "role": "object"
+    },
+    {
+     "en": "even though she took the test",
+     "vi": "dù cô ấy đã làm bài thi",
+     "role": "adverbial"
+    },
+    {
+     "en": "last Monday",
+     "vi": "thứ Hai tuần trước",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "receive",
+     "vi": "nhận được",
+     "pos": "verb"
+    },
+    {
+     "en": "result",
+     "vi": "kết quả",
+     "pos": "noun"
+    }
+   ],
+   "note": "Yet nhấn mạnh việc vẫn chưa xảy ra tính đến nay, còn took the test đi với mốc quá khứ last Monday."
+  },
+  {
+   "en": "My parents have already booked our holiday, so we don't need to worry.",
+   "vi": "Bố mẹ tôi đã đặt chỗ cho chuyến nghỉ của cả nhà rồi, nên chúng tôi không cần lo nữa.",
+   "accepted": [
+    "My parents have booked our holiday already, so we don't need to worry.",
+    "My parents have already booked our holiday, so we do not need to worry.",
+    "My parents have already booked our vacation, so we don't need to worry.",
+    "My parents have booked our vacation already, so we don't need to worry."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "parents",
+     "noun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "already",
+     "adverb"
+    ],
+    [
+     "booked",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "holiday",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "don't",
+     "auxiliary"
+    ],
+    [
+     "need",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "worry",
+     "verb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My parents have already booked",
+     "vi": "bố mẹ tôi đã đặt chỗ rồi",
+     "role": "verb"
+    },
+    {
+     "en": "our holiday",
+     "vi": "chuyến nghỉ của cả nhà",
+     "role": "object"
+    },
+    {
+     "en": "so we don't need to worry",
+     "vi": "nên chúng tôi không cần lo",
+     "role": "connector"
+    }
+   ],
+   "words": [
+    {
+     "en": "book",
+     "vi": "đặt trước",
+     "pos": "verb"
+    },
+    {
+     "en": "worry",
+     "vi": "lo lắng",
+     "pos": "verb"
+    }
+   ],
+   "note": "Already nhấn mạnh một việc đã hoàn thành trước hiện tại và có kết quả ở hiện tại."
+  },
+  {
+   "en": "Tom has just repaired his bicycle, which broke during yesterday's journey.",
+   "vi": "Tom vừa sửa xong chiếc xe đạp bị hỏng trong chuyến đi hôm qua.",
+   "accepted": [
+    "Tom's just repaired his bicycle, which broke during yesterday's journey.",
+    "Tom has just fixed his bicycle, which broke during yesterday's trip.",
+    "Tom's just fixed his bicycle, which broke during yesterday's trip."
+   ],
+   "tokens": [
+    [
+     "Tom",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "just",
+     "adverb"
+    ],
+    [
+     "repaired",
+     "verb"
+    ],
+    [
+     "his",
+     "determiner"
+    ],
+    [
+     "bicycle",
+     "noun"
+    ],
+    [
+     "which",
+     "pronoun"
+    ],
+    [
+     "broke",
+     "verb"
+    ],
+    [
+     "during",
+     "preposition"
+    ],
+    [
+     "yesterday's",
+     "noun"
+    ],
+    [
+     "journey",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "has just repaired",
+     "vi": "vừa mới sửa",
+     "role": "verb"
+    },
+    {
+     "en": "his bicycle",
+     "vi": "xe đạp của cậu ấy",
+     "role": "object"
+    },
+    {
+     "en": "which broke",
+     "vi": "chiếc xe đã bị hỏng",
+     "role": "verb"
+    },
+    {
+     "en": "during yesterday's journey",
+     "vi": "trong chuyến đi hôm qua",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "repair",
+     "vi": "sửa chữa",
+     "pos": "verb"
+    },
+    {
+     "en": "journey",
+     "vi": "chuyến đi",
+     "pos": "noun"
+    }
+   ],
+   "note": "Just diễn tả việc vừa hoàn thành, còn broke dùng quá khứ đơn vì sự việc xảy ra hôm qua."
+  },
+  {
+   "en": "She's never cooked seafood, but she ordered it at a restaurant in 2022.",
+   "vi": "Cô ấy chưa từng nấu hải sản, nhưng đã gọi món hải sản ở một nhà hàng vào năm 2022.",
+   "accepted": [
+    "She has never cooked seafood, but she ordered it at a restaurant in 2022."
+   ],
+   "tokens": [
+    [
+     "She's",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "cooked",
+     "verb"
+    ],
+    [
+     "seafood",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "ordered",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "at",
+     "preposition"
+    ],
+    [
+     "a",
+     "determiner"
+    ],
+    [
+     "restaurant",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2022",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She's never cooked seafood",
+     "vi": "cô ấy chưa từng nấu hải sản",
+     "role": "verb"
+    },
+    {
+     "en": "but she ordered it",
+     "vi": "nhưng cô ấy đã gọi món đó",
+     "role": "connector"
+    },
+    {
+     "en": "at a restaurant",
+     "vi": "ở một nhà hàng",
+     "role": "adverbial"
+    },
+    {
+     "en": "in 2022",
+     "vi": "vào năm 2022",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "seafood",
+     "vi": "hải sản",
+     "pos": "noun"
+    },
+    {
+     "en": "order",
+     "vi": "gọi món",
+     "pos": "verb"
+    }
+   ],
+   "note": "She's never cooked nói về trải nghiệm tính đến nay, còn ordered đi với mốc quá khứ in 2022."
+  },
+  {
+   "en": "We haven't visited our grandparents since they moved to the countryside.",
+   "vi": "Chúng tôi chưa đến thăm ông bà kể từ khi họ chuyển về vùng nông thôn.",
+   "accepted": [
+    "We have not visited our grandparents since they moved to the countryside.",
+    "We haven't visited our grandparents since they moved to the country.",
+    "We have not visited our grandparents since they moved to the country."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "our",
+     "determiner"
+    ],
+    [
+     "grandparents",
+     "noun"
+    ],
+    [
+     "since",
+     "conjunction"
+    ],
+    [
+     "they",
+     "pronoun"
+    ],
+    [
+     "moved",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "countryside",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We haven't visited",
+     "vi": "chúng tôi chưa đến thăm",
+     "role": "verb"
+    },
+    {
+     "en": "our grandparents",
+     "vi": "ông bà của chúng tôi",
+     "role": "object"
+    },
+    {
+     "en": "since they moved",
+     "vi": "kể từ khi họ chuyển đi",
+     "role": "adverbial"
+    },
+    {
+     "en": "to the countryside",
+     "vi": "về vùng nông thôn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "visit",
+     "vi": "thăm",
+     "pos": "verb"
+    },
+    {
+     "en": "countryside",
+     "vi": "vùng nông thôn",
+     "pos": "noun"
+    }
+   ],
+   "note": "Hiện tại hoàn thành phủ định kết hợp since để diễn tả việc chưa xảy ra từ một mốc quá khứ."
+  },
+  {
+   "en": "Did Anna call you after she arrived home, or has she forgotten again?",
+   "vi": "Anna có gọi cho bạn sau khi cô ấy về đến nhà không, hay cô ấy lại quên rồi?",
+   "accepted": [
+    "Did Anna call you after she got home, or has she forgotten again?"
+   ],
+   "tokens": [
+    [
+     "Did",
+     "auxiliary"
+    ],
+    [
+     "Anna",
+     "noun"
+    ],
+    [
+     "call",
+     "verb"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "after",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "arrived",
+     "verb"
+    ],
+    [
+     "home",
+     "adverb"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "forgotten",
+     "verb"
+    ],
+    [
+     "again",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Did Anna call you",
+     "vi": "Anna có gọi cho bạn không",
+     "role": "question"
+    },
+    {
+     "en": "after she arrived home",
+     "vi": "sau khi cô ấy về đến nhà",
+     "role": "adverbial"
+    },
+    {
+     "en": "or has she forgotten again",
+     "vi": "hay cô ấy lại quên rồi",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "arrive",
+     "vi": "đến nơi",
+     "pos": "verb"
+    },
+    {
+     "en": "forget",
+     "vi": "quên",
+     "pos": "verb"
+    }
+   ],
+   "note": "Did Anna call hỏi về một hành động ở một dịp đã qua, còn has she forgotten hỏi về kết quả có thể còn đúng lúc này."
+  },
+  {
+   "en": "I saw this film last weekend, but my sister hasn't watched it yet.",
+   "vi": "Tôi đã xem bộ phim này cuối tuần trước, nhưng em gái tôi vẫn chưa xem.",
+   "accepted": [
+    "I saw this movie last weekend, but my sister hasn't watched it yet.",
+    "I saw this film last weekend, but my younger sister hasn't watched it yet.",
+    "I saw this film last weekend, but my sister has not watched it yet.",
+    "I saw this movie last weekend, but my younger sister hasn't watched it yet.",
+    "I watched this film last weekend, but my sister hasn't watched it yet."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "saw",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "film",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "weekend",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "sister",
+     "noun"
+    ],
+    [
+     "hasn't",
+     "auxiliary"
+    ],
+    [
+     "watched",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I saw this film",
+     "vi": "tôi đã xem bộ phim này",
+     "role": "verb"
+    },
+    {
+     "en": "last weekend",
+     "vi": "cuối tuần trước",
+     "role": "adverbial"
+    },
+    {
+     "en": "my sister hasn't watched it yet",
+     "vi": "em gái tôi vẫn chưa xem phim đó",
+     "role": "verb"
+    }
+   ],
+   "words": [
+    {
+     "en": "film",
+     "vi": "bộ phim",
+     "pos": "noun"
+    },
+    {
+     "en": "weekend",
+     "vi": "cuối tuần",
+     "pos": "noun"
+    }
+   ],
+   "note": "Last weekend dùng quá khứ đơn, còn hasn't watched yet dùng hiện tại hoàn thành phủ định."
+  },
+  {
+   "en": "How long have you known Minh, and when did you first meet him?",
+   "vi": "Bạn đã quen Minh bao lâu rồi, và lần đầu bạn gặp Minh là khi nào?",
+   "accepted": [],
+   "tokens": [
+    [
+     "How",
+     "adverb"
+    ],
+    [
+     "long",
+     "adverb"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "known",
+     "verb"
+    ],
+    [
+     "Minh",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "when",
+     "adverb"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "first",
+     "adverb"
+    ],
+    [
+     "meet",
+     "verb"
+    ],
+    [
+     "him",
+     "pronoun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "How long have you known Minh",
+     "vi": "bạn đã quen Minh bao lâu rồi",
+     "role": "question"
+    },
+    {
+     "en": "when did you first meet him",
+     "vi": "lần đầu bạn gặp anh ấy là khi nào",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "know",
+     "vi": "quen biết",
+     "pos": "verb"
+    },
+    {
+     "en": "meet",
+     "vi": "gặp gỡ",
+     "pos": "verb"
+    }
+   ],
+   "note": "How long hỏi khoảng thời gian kéo dài đến nay, còn when hỏi thời điểm cụ thể trong quá khứ."
+  },
+  {
+   "en": "My brother has lived abroad for six months, but he visited us in July.",
+   "vi": "Anh trai tôi đã sống ở nước ngoài được sáu tháng, nhưng đã về thăm chúng tôi vào tháng Bảy.",
+   "accepted": [
+    "My older brother has lived abroad for six months, but he visited us in July.",
+    "My brother's lived abroad for six months, but he visited us in July.",
+    "My older brother's lived abroad for six months, but he visited us in July."
+   ],
+   "tokens": [
+    [
+     "My",
+     "determiner"
+    ],
+    [
+     "brother",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "lived",
+     "verb"
+    ],
+    [
+     "abroad",
+     "adverb"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "six",
+     "numeral"
+    ],
+    [
+     "months",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "he",
+     "pronoun"
+    ],
+    [
+     "visited",
+     "verb"
+    ],
+    [
+     "us",
+     "pronoun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "July",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "My brother has lived",
+     "vi": "anh trai tôi đã sống",
+     "role": "verb"
+    },
+    {
+     "en": "abroad for six months",
+     "vi": "ở nước ngoài được sáu tháng",
+     "role": "adverbial"
+    },
+    {
+     "en": "but he visited us",
+     "vi": "nhưng anh ấy đã đến thăm chúng tôi",
+     "role": "connector"
+    },
+    {
+     "en": "in July",
+     "vi": "vào tháng Bảy",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "abroad",
+     "vi": "ở nước ngoài",
+     "pos": "adverb"
+    },
+    {
+     "en": "month",
+     "vi": "tháng",
+     "pos": "noun"
+    }
+   ],
+   "note": "For six months diễn tả khoảng thời gian đến hiện tại, còn in July chỉ thời điểm quá khứ đã kết thúc."
+  },
+  {
+   "en": "Has the baker decorated the cake yet, or is she still making the icing?",
+   "vi": "Thợ làm bánh đã trang trí bánh xong chưa, hay cô ấy vẫn đang làm lớp kem phủ?",
+   "accepted": [
+    "Has the baker decorated the cake yet, or is she still making the frosting?"
+   ],
+   "tokens": [
+    [
+     "Has",
+     "auxiliary"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "baker",
+     "noun"
+    ],
+    [
+     "decorated",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "cake",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "is",
+     "auxiliary"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "still",
+     "adverb"
+    ],
+    [
+     "making",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "icing",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Has the baker decorated",
+     "vi": "thợ làm bánh đã trang trí chưa",
+     "role": "question"
+    },
+    {
+     "en": "the cake",
+     "vi": "chiếc bánh",
+     "role": "object"
+    },
+    {
+     "en": "or is she still making",
+     "vi": "hay cô ấy vẫn đang làm",
+     "role": "question"
+    },
+    {
+     "en": "the icing",
+     "vi": "lớp kem phủ",
+     "role": "object"
+    }
+   ],
+   "words": [
+    {
+     "en": "decorate",
+     "vi": "trang trí",
+     "pos": "verb"
+    },
+    {
+     "en": "icing",
+     "vi": "lớp kem phủ bánh",
+     "pos": "noun"
+    }
+   ],
+   "note": "Has ... decorated hỏi về kết quả đến lúc nói, còn is ... making chỉ hoạt động vẫn đang diễn ra."
+  },
+  {
+   "en": "I've lost my office keys, so I couldn't open the door this morning.",
+   "vi": "Tôi bị mất chìa khóa văn phòng nên sáng nay tôi đã không thể mở cửa.",
+   "accepted": [
+    "I have lost my office keys, so I couldn't open the door this morning.",
+    "I've lost my office keys, so I could not open the door this morning."
+   ],
+   "tokens": [
+    [
+     "I've",
+     "auxiliary"
+    ],
+    [
+     "lost",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "office",
+     "noun"
+    ],
+    [
+     "keys",
+     "noun"
+    ],
+    [
+     "so",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "couldn't",
+     "modal"
+    ],
+    [
+     "open",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "door",
+     "noun"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "morning",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I've lost my office keys",
+     "vi": "tôi đã làm mất chìa khóa văn phòng",
+     "role": "verb"
+    },
+    {
+     "en": "so I couldn't open",
+     "vi": "nên tôi không thể mở",
+     "role": "connector"
+    },
+    {
+     "en": "the door",
+     "vi": "cánh cửa",
+     "role": "object"
+    },
+    {
+     "en": "this morning",
+     "vi": "sáng nay",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "lose",
+     "vi": "làm mất",
+     "pos": "verb"
+    },
+    {
+     "en": "office",
+     "vi": "văn phòng",
+     "pos": "noun"
+    }
+   ],
+   "note": "I've lost nhấn mạnh chìa khóa vẫn thất lạc, còn couldn't open kể lại việc không mở được cửa sáng nay."
+  },
+  {
+   "en": "She has studied English since childhood, and she passed her first English exam in 2020.",
+   "vi": "Cô ấy học tiếng Anh từ nhỏ đến nay và đã đỗ kỳ thi tiếng Anh đầu tiên vào năm 2020.",
+   "accepted": [
+    "She's studied English since childhood, and she passed her first English exam in 2020."
+   ],
+   "tokens": [
+    [
+     "She",
+     "pronoun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "studied",
+     "verb"
+    ],
+    [
+     "English",
+     "noun"
+    ],
+    [
+     "since",
+     "preposition"
+    ],
+    [
+     "childhood",
+     "noun"
+    ],
+    [
+     "and",
+     "conjunction"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "passed",
+     "verb"
+    ],
+    [
+     "her",
+     "determiner"
+    ],
+    [
+     "first",
+     "numeral"
+    ],
+    [
+     "English",
+     "adjective"
+    ],
+    [
+     "exam",
+     "noun"
+    ],
+    [
+     "in",
+     "preposition"
+    ],
+    [
+     "2020",
+     "numeral"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "She has studied English",
+     "vi": "cô ấy đã học tiếng Anh",
+     "role": "verb"
+    },
+    {
+     "en": "since childhood",
+     "vi": "từ nhỏ",
+     "role": "adverbial"
+    },
+    {
+     "en": "she passed her first English exam",
+     "vi": "cô ấy đã đỗ kỳ thi tiếng Anh đầu tiên",
+     "role": "verb"
+    },
+    {
+     "en": "in 2020",
+     "vi": "vào năm 2020",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "childhood",
+     "vi": "thời thơ ấu",
+     "pos": "noun"
+    },
+    {
+     "en": "pass",
+     "vi": "thi đỗ",
+     "pos": "verb"
+    }
+   ],
+   "note": "Has studied + since nói về việc còn tiếp diễn, còn passed diễn tả kết quả thi vào năm 2020."
+  },
+  {
+   "en": "Have you checked the train times, or did you forget to look online?",
+   "vi": "Bạn đã kiểm tra giờ tàu chưa, hay bạn đã quên xem trên mạng?",
+   "accepted": [
+    "Have you checked the train schedule, or did you forget to look online?"
+   ],
+   "tokens": [
+    [
+     "Have",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "checked",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "train",
+     "noun"
+    ],
+    [
+     "times",
+     "noun"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "you",
+     "pronoun"
+    ],
+    [
+     "forget",
+     "verb"
+    ],
+    [
+     "to",
+     "particle"
+    ],
+    [
+     "look",
+     "verb"
+    ],
+    [
+     "online",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Have you checked",
+     "vi": "bạn đã kiểm tra chưa",
+     "role": "question"
+    },
+    {
+     "en": "the train times",
+     "vi": "giờ tàu",
+     "role": "object"
+    },
+    {
+     "en": "or did you forget",
+     "vi": "hay bạn đã quên",
+     "role": "question"
+    },
+    {
+     "en": "to look online",
+     "vi": "xem trên mạng",
+     "role": "complement"
+    }
+   ],
+   "words": [
+    {
+     "en": "check",
+     "vi": "kiểm tra",
+     "pos": "verb"
+    },
+    {
+     "en": "online",
+     "vi": "trên mạng",
+     "pos": "adverb"
+    }
+   ],
+   "note": "Hiện tại hoàn thành hỏi việc kiểm tra đã xong chưa, còn quá khứ đơn hỏi hành động quên đã xảy ra."
+  },
+  {
+   "en": "The doctor has changed my medicine because I felt worse yesterday.",
+   "vi": "Bác sĩ đã đổi thuốc cho tôi vì hôm qua tôi thấy bệnh nặng hơn.",
+   "accepted": [
+    "The doctor's changed my medicine because I felt worse yesterday.",
+    "The doctor has changed my medication because I felt worse yesterday.",
+    "The doctor's changed my medication because I felt worse yesterday."
+   ],
+   "tokens": [
+    [
+     "The",
+     "determiner"
+    ],
+    [
+     "doctor",
+     "noun"
+    ],
+    [
+     "has",
+     "auxiliary"
+    ],
+    [
+     "changed",
+     "verb"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "medicine",
+     "noun"
+    ],
+    [
+     "because",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "felt",
+     "verb"
+    ],
+    [
+     "worse",
+     "adjective"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "The doctor",
+     "vi": "bác sĩ",
+     "role": "subject"
+    },
+    {
+     "en": "has changed my medicine",
+     "vi": "đã đổi thuốc cho tôi",
+     "role": "verb"
+    },
+    {
+     "en": "because I felt worse yesterday",
+     "vi": "vì hôm qua tôi thấy bệnh nặng hơn",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "medicine",
+     "vi": "thuốc",
+     "pos": "noun"
+    },
+    {
+     "en": "change",
+     "vi": "đổi",
+     "pos": "verb"
+    }
+   ],
+   "note": "Has changed nêu kết quả đến nay, còn felt worse kể lại tình trạng vào hôm qua."
+  },
+  {
+   "en": "We have never flown together, although we travelled to three countries last year.",
+   "vi": "Chúng tôi chưa từng đi máy bay cùng nhau, dù năm ngoái đã đi du lịch đến ba nước.",
+   "accepted": [
+    "We've never flown together, although we travelled to three countries last year.",
+    "We have never flown together, although we traveled to three countries last year.",
+    "We've never flown together, although we traveled to three countries last year."
+   ],
+   "tokens": [
+    [
+     "We",
+     "pronoun"
+    ],
+    [
+     "have",
+     "auxiliary"
+    ],
+    [
+     "never",
+     "adverb"
+    ],
+    [
+     "flown",
+     "verb"
+    ],
+    [
+     "together",
+     "adverb"
+    ],
+    [
+     "although",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "travelled",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "three",
+     "numeral"
+    ],
+    [
+     "countries",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "year",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "We have never flown together",
+     "vi": "chúng tôi chưa bao giờ đi máy bay cùng nhau",
+     "role": "verb"
+    },
+    {
+     "en": "although we travelled",
+     "vi": "mặc dù chúng tôi đã đi du lịch",
+     "role": "connector"
+    },
+    {
+     "en": "to three countries last year",
+     "vi": "đến ba quốc gia vào năm ngoái",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "fly",
+     "vi": "bay",
+     "pos": "verb"
+    },
+    {
+     "en": "travel",
+     "vi": "du lịch",
+     "pos": "verb"
+    }
+   ],
+   "note": "Never diễn tả trải nghiệm chưa từng có, còn last year là thời gian đã kết thúc nên dùng quá khứ đơn."
+  },
+  {
+   "en": "Has your manager approved the new schedule yet, or did she reject it yesterday?",
+   "vi": "Quản lý của bạn đã duyệt lịch trình mới chưa, hay hôm qua cô ấy đã bác bỏ lịch đó?",
+   "accepted": [
+    "Has your manager approved the new schedule yet, or did she turn it down yesterday?"
+   ],
+   "tokens": [
+    [
+     "Has",
+     "auxiliary"
+    ],
+    [
+     "your",
+     "determiner"
+    ],
+    [
+     "manager",
+     "noun"
+    ],
+    [
+     "approved",
+     "verb"
+    ],
+    [
+     "the",
+     "determiner"
+    ],
+    [
+     "new",
+     "adjective"
+    ],
+    [
+     "schedule",
+     "noun"
+    ],
+    [
+     "yet",
+     "adverb"
+    ],
+    [
+     "or",
+     "conjunction"
+    ],
+    [
+     "did",
+     "auxiliary"
+    ],
+    [
+     "she",
+     "pronoun"
+    ],
+    [
+     "reject",
+     "verb"
+    ],
+    [
+     "it",
+     "pronoun"
+    ],
+    [
+     "yesterday",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "Has your manager approved",
+     "vi": "quản lý của bạn đã duyệt chưa",
+     "role": "question"
+    },
+    {
+     "en": "the new schedule",
+     "vi": "lịch trình mới",
+     "role": "object"
+    },
+    {
+     "en": "or did she reject it yesterday",
+     "vi": "hay hôm qua cô ấy đã bác bỏ lịch đó",
+     "role": "question"
+    }
+   ],
+   "words": [
+    {
+     "en": "approve",
+     "vi": "phê duyệt",
+     "pos": "verb"
+    },
+    {
+     "en": "schedule",
+     "vi": "lịch trình",
+     "pos": "noun"
+    }
+   ],
+   "note": "Yet dùng trong câu hỏi hiện tại hoàn thành, còn yesterday yêu cầu dùng quá khứ đơn."
+  },
+  {
+   "en": "I've known this neighbour for years, but we only became friends last summer.",
+   "vi": "Tôi đã quen người hàng xóm này nhiều năm, nhưng mãi đến mùa hè vừa rồi chúng tôi mới trở thành bạn.",
+   "accepted": [
+    "I have known this neighbour for years, but we only became friends last summer.",
+    "I've known this neighbor for years, but we only became friends last summer.",
+    "I have known this neighbor for years, but we only became friends last summer."
+   ],
+   "tokens": [
+    [
+     "I've",
+     "auxiliary"
+    ],
+    [
+     "known",
+     "verb"
+    ],
+    [
+     "this",
+     "determiner"
+    ],
+    [
+     "neighbour",
+     "noun"
+    ],
+    [
+     "for",
+     "preposition"
+    ],
+    [
+     "years",
+     "noun"
+    ],
+    [
+     "but",
+     "conjunction"
+    ],
+    [
+     "we",
+     "pronoun"
+    ],
+    [
+     "only",
+     "adverb"
+    ],
+    [
+     "became",
+     "verb"
+    ],
+    [
+     "friends",
+     "noun"
+    ],
+    [
+     "last",
+     "adjective"
+    ],
+    [
+     "summer",
+     "noun"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I've known this neighbour",
+     "vi": "tôi đã quen người hàng xóm này",
+     "role": "verb"
+    },
+    {
+     "en": "for years",
+     "vi": "nhiều năm",
+     "role": "adverbial"
+    },
+    {
+     "en": "we only became friends",
+     "vi": "chúng tôi mới trở thành bạn",
+     "role": "verb"
+    },
+    {
+     "en": "last summer",
+     "vi": "mùa hè vừa rồi",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "neighbour",
+     "vi": "hàng xóm",
+     "pos": "noun"
+    },
+    {
+     "en": "become",
+     "vi": "trở thành",
+     "pos": "verb"
+    }
+   ],
+   "note": "For years nói về thời gian quen biết đến nay, còn last summer xác định lúc họ trở thành bạn bè."
+  },
+  {
+   "en": "I haven't spoken to my old teacher since I finished high school five years ago.",
+   "vi": "Từ khi tốt nghiệp cấp ba cách đây năm năm, tôi vẫn chưa nói chuyện lại với thầy giáo cũ của mình.",
+   "accepted": [
+    "I have not spoken to my old teacher since I finished high school five years ago.",
+    "I haven't talked to my old teacher since I finished high school five years ago.",
+    "I have not talked to my old teacher since I finished high school five years ago."
+   ],
+   "tokens": [
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "haven't",
+     "auxiliary"
+    ],
+    [
+     "spoken",
+     "verb"
+    ],
+    [
+     "to",
+     "preposition"
+    ],
+    [
+     "my",
+     "determiner"
+    ],
+    [
+     "old",
+     "adjective"
+    ],
+    [
+     "teacher",
+     "noun"
+    ],
+    [
+     "since",
+     "conjunction"
+    ],
+    [
+     "I",
+     "pronoun"
+    ],
+    [
+     "finished",
+     "verb"
+    ],
+    [
+     "high",
+     "adjective"
+    ],
+    [
+     "school",
+     "noun"
+    ],
+    [
+     "five",
+     "numeral"
+    ],
+    [
+     "years",
+     "noun"
+    ],
+    [
+     "ago",
+     "adverb"
+    ]
+   ],
+   "chunks": [
+    {
+     "en": "I haven't spoken",
+     "vi": "tôi chưa nói chuyện",
+     "role": "verb"
+    },
+    {
+     "en": "to my old teacher",
+     "vi": "với thầy giáo cũ của tôi",
+     "role": "complement"
+    },
+    {
+     "en": "since I finished high school",
+     "vi": "từ khi tôi tốt nghiệp cấp ba",
+     "role": "adverbial"
+    },
+    {
+     "en": "five years ago",
+     "vi": "cách đây năm năm",
+     "role": "adverbial"
+    }
+   ],
+   "words": [
+    {
+     "en": "speak",
+     "vi": "nói chuyện",
+     "pos": "verb"
+    },
+    {
+     "en": "finish",
+     "vi": "hoàn thành",
+     "pos": "verb"
+    }
+   ],
+   "note": "Haven't spoken nói về khoảng thời gian đến nay, còn finished high school five years ago xác định mốc bắt đầu."
+  }
+ ]
+}

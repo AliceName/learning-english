@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Icon from "@/components/site-icon";
-import { recordLearningInteraction } from "@/lib/learning-activity";
-import { addDictationProgress, checkDictation, DICTATION_LEVELS, dictationHint, dictationProgressKey, isDictationSet,
-  readDictationProgress, type DictationCheck, type DictationLevel, type DictationMode, type DictationProgress,
-  type DictationSet } from "@/lib/dictation";
+import { checkDictation, DICTATION_LEVELS, dictationHint, isDictationProgress, isDictationSet, type DictationCheck,
+  type DictationLevel, type DictationLevelProgress, type DictationMode, type DictationSentence, type DictationSet } from "@/lib/dictation";
 import styles from "./dictation.module.css";
 
 const modes: { key: DictationMode; label: string; detail: string }[] = [
@@ -15,6 +13,24 @@ const modes: { key: DictationMode; label: string; detail: string }[] = [
   { key: "listen", label: "Nghe nhiều lần", detail: "Câu chỉ hiện sau khi kiểm tra" },
 ];
 const statusLabel = { correct: "đúng", wrong: "sai", missing: "thiếu" } as const;
+
+const voiceOf = { "en-US": "us", "en-GB": "gb" } as const;
+
+/** Stored audio when the sentence has it for this voice; otherwise (or if it fails to play) the browser voice. */
+function playSentence(sentence: DictationSentence, slow: boolean, accent: "en-US" | "en-GB", player: { current: HTMLAudioElement | null },
+  onError: (message: string) => void) {
+  player.current?.pause();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const voice = voiceOf[accent];
+  if (!sentence.voices.includes(voice)) { speak(sentence.text, slow, accent, onError); return; }
+  const audio = new Audio(`/api/dictation/audio/${sentence.id}?voice=${voice}`);
+  audio.playbackRate = slow ? .75 : 1;
+  player.current = audio;
+  let fellBack = false;
+  const fallBack = () => { if (!fellBack && player.current === audio) { fellBack = true; speak(sentence.text, slow, accent, onError); } };
+  audio.onerror = fallBack;
+  audio.play().catch(error => { if (!(error instanceof DOMException && error.name === "AbortError")) fallBack(); });
+}
 
 function speak(text: string, slow: boolean, accent: "en-US" | "en-GB", onError: (message: string) => void) {
   if (!("speechSynthesis" in window)) { onError("Trình duyệt chưa hỗ trợ đọc câu. Hãy dùng Chrome hoặc Edge."); return; }
@@ -37,7 +53,9 @@ export default function DictationPractice({ account, initialLevel }: { account: 
   const [typed, setTyped] = useState("");
   const [result, setResult] = useState<DictationCheck | null>(null);
   const [score, setScore] = useState({ done: 0, perfect: 0 });
-  const [progress, setProgress] = useState<DictationProgress>({});
+  const [progress, setProgress] = useState<DictationLevelProgress[]>([]);
+  const [saveError, setSaveError] = useState("");
+  const player = useRef<HTMLAudioElement | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -53,9 +71,20 @@ export default function DictationPractice({ account, initialLevel }: { account: 
         setSet(value); setError("");
       })
       .catch(() => { if (!controller.signal.aborted) { setSet(null); setError("Chưa tải được câu. Hãy thử lại."); } })
-      .finally(() => { if (!controller.signal.aborted) { setLoading(false); setProgress(readDictationProgress(account)); } });
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [level, round, account]);
+  }, [level, round]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/dictation/progress", { cache: "no-store", signal: controller.signal })
+      .then(async response => { const value: unknown = await response.json(); if (response.ok && isDictationProgress(value)) setProgress(value); })
+      .catch(() => { /* progress chips are optional */ });
+    return () => controller.abort();
+  }, [account]);
+
+  // Stop a playing sentence when the learner leaves the page (the player holds a plain Audio object, not a DOM node).
+  useEffect(() => { const audio = player; return () => audio.current?.pause(); }, []);
 
   const startRound = useCallback((next: DictationLevel) => {
     setLoading(true); setError(""); setResult(null); setTyped(""); setIndex(0); setScore({ done: 0, perfect: 0 });
@@ -64,7 +93,8 @@ export default function DictationPractice({ account, initialLevel }: { account: 
 
   const sentence = set?.sentences[index];
   const finished = set !== null && index >= set.sentences.length;
-  const play = (slow = false) => sentence && speak(sentence.text, slow, accent, setError);
+  const play = (slow = false) => sentence && playSentence(sentence, slow, accent, player, setError);
+  const levelProgress = (item: DictationLevel) => progress.find(entry => entry.level === item);
 
   function check(event: FormEvent) {
     event.preventDefault();
@@ -72,10 +102,16 @@ export default function DictationPractice({ account, initialLevel }: { account: 
     const checked = checkDictation(sentence.text, typed);
     setResult(checked);
     setScore(current => ({ done: current.done + 1, perfect: current.perfect + (checked.perfect ? 1 : 0) }));
-    const next = addDictationProgress(progress, level, checked.perfect);
-    setProgress(next);
-    try { window.localStorage.setItem(dictationProgressKey(account), JSON.stringify(next)); } catch { /* progress is optional */ }
-    void recordLearningInteraction("listening");
+    setSaveError("");
+    // The server records the sentence and the day's listening activity; the check above stands even if saving fails.
+    fetch("/api/dictation/attempts", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sentenceId: sentence.id, correctWords: checked.correct, totalWords: checked.total }) })
+      .then(async response => {
+        const value: unknown = await response.json().catch(() => null);
+        if (response.ok && isDictationProgress(value)) setProgress(value);
+        else setSaveError("Chưa lưu được kết quả câu này vào tiến độ.");
+      })
+      .catch(() => setSaveError("Chưa lưu được kết quả câu này vào tiến độ."));
   }
 
   function nextSentence() {
@@ -95,7 +131,8 @@ export default function DictationPractice({ account, initialLevel }: { account: 
         <fieldset><legend>Cấp độ câu</legend>
           {DICTATION_LEVELS.map(item => <label key={item} className={styles.chip} data-active={item === level || undefined}>
             <input type="radio" name="level" value={item} checked={item === level} onChange={() => startRound(item)} />{item}
-            {progress[item] && <small>{progress[item]!.sentences} câu</small>}</label>)}
+            {levelProgress(item) && levelProgress(item)!.practised > 0 && <small title={`Đã luyện ${levelProgress(item)!.practised}/${levelProgress(item)!.available} câu, đúng hoàn toàn ${levelProgress(item)!.perfect} câu`}>
+              {levelProgress(item)!.practised}/{levelProgress(item)!.available}</small>}</label>)}
         </fieldset>
         <fieldset><legend>Cách luyện</legend>
           {modes.map(item => <label key={item.key} className={styles.chip} data-active={item.key === mode || undefined} title={item.detail}>
@@ -134,6 +171,7 @@ export default function DictationPractice({ account, initialLevel }: { account: 
               title={token.status === "wrong" ? `Bạn gõ: ${token.typed}` : statusLabel[token.status]}>
               {token.status === "wrong" && <del>{token.typed}</del>}{token.text}<span className={styles.srOnly}> ({statusLabel[token.status]})</span></span>)}</p>
             {result.extra.length > 0 && <p>Thừa: <span lang="en">{result.extra.join(", ")}</span></p>}
+            {saveError && <p className={styles.error}>{saveError}</p>}
             <p className={styles.sentence} lang="en">{sentence.text}</p>
           </div>
           <div className={styles.listen}>
@@ -147,7 +185,10 @@ export default function DictationPractice({ account, initialLevel }: { account: 
         <p><strong>{score.perfect}/{score.done}</strong> câu đúng hoàn toàn ở cấp {level}.</p>
         <button type="button" className={styles.primary} onClick={() => startRound(level)}>Luyện 10 câu mới</button>
       </div>}
-      {set && <p className={styles.source}>Nguồn câu: {set.source}. Giọng đọc là giọng máy của trình duyệt.</p>}
+      {finished && levelProgress(level) && <p>Cấp {level}: đã luyện {levelProgress(level)!.practised}/{levelProgress(level)!.available} câu, đúng hoàn toàn {levelProgress(level)!.perfect} câu. Lượt sau ưu tiên câu bạn chưa gặp hoặc chưa đúng hết.</p>}
+      {set && <p className={styles.source}>Nguồn câu: {set.source}. {set.sentences.some(item => item.voices.length > 0)
+        ? "Giọng đọc tạo sẵn bằng mô hình Kokoro-82M (giọng máy); câu chưa có thì trình duyệt tự đọc."
+        : "Giọng đọc là giọng máy của trình duyệt."}</p>}
     </section>
   </main>;
 }

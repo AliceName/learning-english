@@ -153,6 +153,7 @@ builder.Services.AddScoped<AiCourseService>();
 builder.Services.AddHostedService<AiCourseWorker>();
 builder.Services.AddSingleton<WritingTaskLibrary>();
 builder.Services.AddSingleton<DictationLibrary>();
+builder.Services.AddSingleton<SentenceBuilderLibrary>();
 builder.Services.Configure<WritingApiOptions>(builder.Configuration.GetSection("WritingAi:Api"));
 builder.Services.AddSingleton<WritingApiBudget>();
 builder.Services.AddHttpClient<WritingApiClient>(client => client.Timeout = Timeout.InfiniteTimeSpan)
