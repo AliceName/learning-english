@@ -20,7 +20,8 @@ public sealed class MinhqndDictionaryClient(IHttpClientFactory factory, IOptions
             var query = $"api/v1/lookup?word={Uri.EscapeDataString(normalizedWord)}&lang={VocabularyWord.Language(direction)}&def_lang={VocabularyWord.DefinitionLanguage(direction)}";
             using var response = await client.GetAsync(query, HttpCompletionOption.ResponseHeadersRead, deadline.Token);
             if (response.StatusCode == HttpStatusCode.NotFound) throw new VocabularyException(404, "word_not_found", "Chưa tìm thấy từ này.");
-            if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new VocabularyException(503, "dictionary_busy", "Nguồn từ điển đang bận. Hãy thử lại sau.", 10);
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                throw new VocabularyException(503, "dictionary_busy", "Nguồn từ điển đang bận. Hãy thử lại sau.", DictionaryRetryAfter.Seconds(response));
             if (!response.IsSuccessStatusCode) throw new VocabularyException(503, "dictionary_busy", "Nguồn từ điển tạm thời chưa sẵn sàng.");
             if (response.Content.Headers.ContentType?.MediaType != "application/json") throw Invalid();
             byte[] bytes;
