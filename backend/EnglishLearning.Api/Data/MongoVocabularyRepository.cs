@@ -21,7 +21,11 @@ public sealed class MongoVocabularyRepository(IMongoDatabase database, IOptions<
         using var deadline = Deadline(cancellationToken);
         var doc = await collection.Find(new BsonDocument("_id", key)).Limit(1).FirstOrDefaultAsync(deadline.Token);
         var entry = doc is null ? null : VocabularyEntryDocument.Read(doc, key, direction);
-        if (doc is not null && entry is null) logger.LogWarning("Invalid vocabulary document found; attempting source recovery.");
+        if (doc is not null && entry is null)
+        {
+            if (direction != "en-en") throw new InvalidOperationException("Invalid bilingual vocabulary document.");
+            logger.LogWarning("Invalid vocabulary document found; attempting source recovery.");
+        }
         return entry;
     }
 

@@ -19,16 +19,16 @@ public sealed class AdminOverviewController(EnglishLearningDbContext db, ILogger
 {
     [HttpGet]
     public Task<ActionResult<AdminOverview>> Get([FromServices] AdminOverviewService overview, CancellationToken ct) =>
-        ExecuteAsync(() => overview.GetAsync(ct), ct);
+        ExecuteAsync(async () => await overview.GetAsync(ct), ct);
 
     [HttpGet("services")]
     public Task<ActionResult<AdminServiceReport>> Services([FromServices] AdminServiceHealth health, [FromQuery] bool refresh = false,
-        CancellationToken ct = default) => ExecuteAsync(() => health.GetAsync(refresh, ct), ct);
+        CancellationToken ct = default) => ExecuteAsync(async () => await health.GetAsync(refresh, ct), ct);
 
     /// <summary>Per Writing library task: learners, rounds, revisions, errors per 100 words, off-topic share.</summary>
     [HttpGet("/api/v1/admin/stats/writing-tasks")]
     public Task<ActionResult<AdminWritingTaskReport>> WritingTasks([FromServices] AdminContentStatsService stats, CancellationToken ct) =>
-        ExecuteAsync(() => stats.WritingTasksAsync(ct), ct);
+        ExecuteAsync(async () => await stats.WritingTasksAsync(ct), ct);
 
     /// <summary>Per lesson of a system course: learners, scores, time, pass rate, not started, most-missed questions.</summary>
     [HttpGet("/api/v1/admin/courses/{id:int:min(1)}/stats")]

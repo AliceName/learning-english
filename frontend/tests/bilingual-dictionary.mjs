@@ -28,6 +28,15 @@ await context.route("**/api/vocabulary?*", async route => {
   const query = new URL(route.request().url()).searchParams;
   const direction = query.get("direction"), word = query.get("word");
   directions.push({ direction, word });
+  if (word === "api" && direction === "vi-en") {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({
+      word, direction, language: "vi", provider: "minhqnd", source: "mongodb", isPersisted: true,
+      fetchedAtUtc: new Date().toISOString(), providerAttribution: { name: "@minhqnd", url: "https://dict.minhqnd.com/" },
+      entries: [{ word, phonetics: [], meanings: [], translations: [{ language: "en", text: "application programming interface" }],
+        license: { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" }, sourceUrls: ["https://dict.minhqnd.com/"] }]
+    }) });
+    return;
+  }
   if (word === "older") await new Promise(resolve => setTimeout(resolve, 500));
   const meanings = direction === "en-vi" ? ["Sách.", "Sổ sách kế toán."] : direction === "vi-en" ? ["a student"] : ["A greeting."];
   const phonetic = direction === "vi-en" ? "[học-sinh-fallback]" : direction === "en-vi" ? "/hə.ˈloʊ̯/" : "/english-ipa/";
@@ -122,6 +131,12 @@ try {
   assert.equal(await page.getByText("Hà-Nội", { exact: true }).count(), 0);
   assert.equal(await page.getByText("Huế", { exact: true }).count(), 0);
   assert.equal(await page.getByRole("button", { name: /Nghe nghĩa/ }).count(), 0);
+  await search("api");
+  await page.getByRole("heading", { name: "Bản dịch", exact: true }).waitFor();
+  await page.getByText("application programming interface", { exact: true }).waitFor();
+  await page.getByText("Nguồn & giấy phép", { exact: true }).click();
+  assert.equal(await page.getByRole("link", { name: "CC BY-SA 4.0", exact: true }).getAttribute("href"), "https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(await page.getByRole("link", { name: "@minhqnd", exact: true }).getAttribute("href"), "https://dict.minhqnd.com/");
   await bilingual.click(); await search("book");
   await page.getByText("Sách.", { exact: true }).waitFor();
   prepareFailure = true;
@@ -145,7 +160,7 @@ try {
   assert.ok((await panel.boundingBox()).width < mobileBounds.width);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ passed: true, lookups: directions.length, audioPreparations: prepared.length,
-    checks: ["three directions", "Vietnamese phrase", "Vietnamese IPA hidden and English IPA visible", "equivalent IPA deduplicated and variants collapsible", "on-demand selected meaning", "audio cache", "URL cleanup", "audio failure and retry", "stale request canceled", "mobile tabs", "maximize and restore preserve results", "mobile maximize fits viewport"] }));
+    checks: ["translation-only entry and attribution", "three directions", "Vietnamese phrase", "Vietnamese IPA hidden and English IPA visible", "equivalent IPA deduplicated and variants collapsible", "on-demand selected meaning", "audio cache", "URL cleanup", "audio failure and retry", "stale request canceled", "mobile tabs", "maximize and restore preserve results", "mobile maximize fits viewport"] }));
 } catch (error) {
   console.error(JSON.stringify({ prepared, errors, panel: await page.locator("#dictionary-panel").innerText().catch(() => ""),
     playback: await page.evaluate(() => window.__dictionaryPlayback).catch(() => []) }));

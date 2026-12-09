@@ -573,17 +573,44 @@ Luyện nói tự do có endpoint POST `/api/v1/speaking/free/score`; không t�
 
 Dịch vụ mô hình mặc định ở `http://127.0.0.1:8001`, cấu hình bằng `SpeakingAi:BaseUrl`. Hướng dẫn chi tiết và giới hạn đánh giá ở `../SPEAKING.md`.
 
-## Từ điển song ngữ và đọc nghĩa tiếng Việt
+## Từ điển song ngữ từ MongoDB
 
-Endpoint `GET /api/v1/vocabulary?word=book&direction=en-vi` hỗ trợ ba giá trị direction `en-en`, `en-vi`, `vi-en`. Khi thiếu direction, mặc định `en-en`. Request cần tài khoản đang hoạt động. Dữ liệu cache song ngữ được lưu vào hai collection riêng, nguồn từ `https://dict.minhqnd.com/` và giữ metadata nguồn ở từng nghĩa.
+Người clone lần đầu hoặc vừa pull bản chuyển từ API sang MongoDB thực hiện [bước 5 trong README gốc](../README.md#5-cấu-hình-mongodb-cho-từ-điển). Mục đó hướng dẫn lấy file dữ liệu, khai báo URI cho cả công cụ import và backend, chạy kiểm tra, nhập hai chiều và xác nhận health. Database và User Secrets của người phát triển cần được thiết lập riêng trên mỗi máy.
 
-Chuẩn bị hai collection bằng `dotnet run --project backend/EnglishLearning.Api -- --initialize-bilingual-vocabulary=true` từ repository root. Cấu hình tên nằm trong `MongoDbSettings:EnglishVietnameseCollectionName` và `MongoDbSettings:VietnameseEnglishCollectionName`.
+Tải tệp SQLite từ [bản phát hành của Minhqnd](https://github.com/minhqnd/dictionary/releases/tag/v2.0.0) và lưu thành `dictionary.db` ở gốc repository. Kiểm tra SHA-256 trước khi nhập dữ liệu.
 
-Audio phát âm Anh–Anh dùng endpoint hiện tại. Audio nghĩa Việt dùng `POST /api/v1/vocabulary/definition-audio/prepare` với body `{ "word": "book", "direction": "en-vi", "definitionId": "<id nhận từ lookup>" }`. Backend đối chiếu ID với nghĩa, tạo TTS theo yêu cầu rồi lưu Cloudinary. Response cung cấp playbackUrl qua proxy frontend. GET `/api/v1/vocabulary/definition-audio?key=<audioKey>` chỉ đọc asset đã chuẩn bị và hỗ trợ Range.
+Endpoint `GET /api/v1/vocabulary?word=book&direction=en-vi` hỗ trợ `en-en`, `en-vi`, `vi-en` và mặc định `en-en`. Hai chiều song ngữ đọc trực tiếp từ MongoDB đã nhập. Nguồn dữ liệu là Minhqnd, giấy phép CC BY-SA 4.0, ghi công tại https://dict.minhqnd.com/. SQLite chỉ được dùng trong project công cụ nhập riêng. Backend web xác thực tài khoản bằng SQL Server.
 
-TTS mặc định tắt để nghiệm thu chất lượng giọng. Sau khi nghe đánh giá mẫu và đối chiếu điều kiện lưu media, bật bằng biến môi trường `DefinitionAudioSettings__Enabled=true` cùng cấu hình Cloudinary hợp lệ, rồi khởi động lại backend. `MaxTextLength`, `VoiceProfile`, giới hạn byte, thời lượng, deadline, số tác vụ và hạn mức tài khoản cấu hình trong `DefinitionAudioSettings`. Kiểm tra server xác nhận MIME, kích thước, chuỗi khung MPEG Layer III và thời lượng. Trình duyệt xử lý giải mã và phản hồi lỗi phát. Đánh giá nghe xác nhận độ chính xác đọc nội dung.
+Chạy từ gốc kho mã với .NET SDK 9. Kiểm tra toàn bộ dữ liệu và ánh xạ trước khi ghi bằng lệnh sau.
 
-Kiểm thử liên quan nằm trong `BilingualVocabularyTests`, `BilingualHttpTests`, `DefinitionAudioTests`, `DefinitionAudioCloudTests` và `BilingualLiveTests`. Test nguồn thật bật bằng `ENGLISHLEARNING_RUN_LIVE_BILINGUAL_TEST=1`. Test MongoDB bật bằng `ENGLISHLEARNING_TEST_MONGODB_CONNECTION_STRING`, dùng database kết thúc bằng `Tests` và collection có prefix test. Test giao diện `frontend/tests/bilingual-dictionary.mjs` dùng Playwright, hỗ trợ `PLAYWRIGHT_MODULE_PATH` và `VOCABULARY_TEST_BASE_URL`.
+```powershell
+dotnet run --project backend/EnglishLearning.DictionaryImport -- --source dictionary.db --report reports/dictionary-dry-run.json
+```
+
+Công cụ dùng URI trong `MongoDbSettings__ConnectionString`, database trong `--database` hoặc `MongoDbSettings__DatabaseName`. URI mặc định là MongoDB local `127.0.0.1:27017`; job production cần được cấp secret tương ứng. Công cụ không đọc User Secrets của web. Chọn hai collection có phiên bản mới theo mẫu tên dưới đây. Giá trị `--expected-sha256` lấy từ bản nguồn đã xác minh.
+
+```powershell
+dotnet run --project backend/EnglishLearning.DictionaryImport -- --source dictionary.db --apply true --database EnglishLearningDB --en-vi VocabularyEntriesEnVi_20261209 --vi-en VocabularyEntriesViEn_20261209 --expected-sha256 9259403f0675b2991a1bd0ef6d0dbc5933afdb135632af095a60662f09bbf1d3 --report reports/dictionary-import.json
+```
+
+Công cụ ghép dữ liệu theo khóa chuẩn hóa dùng chung với API, giữ năm field gốc của mỗi tài liệu, ghi lô tối đa 500 tài liệu hoặc khoảng 8 MiB và kiểm tra hash toàn bộ BSON theo thứ tự khóa. Manifest ở `BilingualDictionaryImports` chỉ chuyển sang `ready` sau khi cả hai collection được đối chiếu. Dữ liệu đã ready được đọc và kiểm tra khi chạy lại lệnh. Nếu lỗi giữa chừng, chạy lại cùng nguồn và cùng cặp collection. Lease hai phút ngăn hai job cùng ghi. Job bị ngắt cần hết lease trước khi thử lại. Phiên bản nguồn hoặc định dạng khác phải dùng cặp tên mới. Công cụ trả exit code 1 khi nhập hoặc xác minh thất bại.
+
+Sau khi import thành công, cấp các biến môi trường dưới đây cho tất cả replica của backend rồi khởi động lại. Với máy phát triển có thể lưu hai tên collection qua `dotnet user-secrets set` trong project API.
+
+```text
+MongoDbSettings__DatabaseName=EnglishLearningDB
+MongoDbSettings__EnglishVietnameseCollectionName=VocabularyEntriesEnVi_20261209
+MongoDbSettings__VietnameseEnglishCollectionName=VocabularyEntriesViEn_20261209
+DefinitionAudioSettings__Enabled=false
+```
+
+Dùng `GET /api/v1/health/dictionary` trước khi chuyển traffic. Endpoint kiểm tra manifest của đúng cặp cấu hình và tài liệu mẫu trong cả hai collection, trả HTTP 503 nếu dữ liệu chưa sẵn sàng. Request tra song ngữ kiểm tra trạng thái này, đọc theo `_id`, ưu tiên nghĩa đích qua các biến thể tiếng Việt và dùng bản dịch khi thiếu nghĩa. Mục từ tồn tại nhưng thiếu dữ liệu đích trả `404 definition_language_unavailable`; từ vắng trả `404 word_not_found`. BSON sai hoặc MongoDB không truy cập được trả `503 dictionary_unavailable`. `source=mongodb`, `isPersisted=true` và `fetchedAtUtc` thể hiện thời điểm nhập phiên bản.
+
+Nạp dữ liệu riêng cho staging và production. Dùng dung lượng BSON, storage và index trong báo cáo để kiểm tra tài nguyên môi trường đích. Giữ cặp collection đã xác minh hoặc bản sao lưu để quay lui bằng cấu hình. Dữ liệu được giữ trong MongoDB qua các lần restart, scale và phát hành web. Image web không cần chứa `dictionary.db`. Lệnh `initialize-bilingual-vocabulary` chỉ cấp validator; công cụ import tạo bộ dữ liệu và manifest sẵn sàng.
+
+Audio phát âm Anh–Anh dùng endpoint hiện tại. Audio đọc nghĩa Việt là tính năng riêng qua `/api/v1/vocabulary/definition-audio` và Cloudinary, mặc định tắt bằng `DefinitionAudioSettings:Enabled=false`. Nếu cần bật, kiểm tra endpoint TTS Minhqnd, cấu hình lưu trữ và chất lượng giọng trước. IPA trong dữ liệu vẫn hiển thị khi tính năng đọc nghĩa tắt. Khi đổi phiên bản dữ liệu, `definitionId` có thể đổi và client cần tra lại sau HTTP 409.
+
+Kiểm thử ánh xạ và import nằm trong `DictionaryImportTests`, luồng đọc nằm trong `BilingualLocalTests`. Đặt `ENGLISHLEARNING_TEST_MONGODB_CONNECTION_STRING` để bật integration, dùng database tên kết thúc bằng `Tests`. Các collection được tạo theo UUID và dọn sau test. Để chạy smoke test chỉ đọc trên dữ liệu đã nhập, đặt `ENGLISHLEARNING_RUN_LIVE_BILINGUAL_TEST=1` cùng các biến MongoDB ở trên rồi chạy `BilingualLiveTests`. Test giao diện `frontend/tests/bilingual-dictionary.mjs` hỗ trợ `PLAYWRIGHT_MODULE_PATH` và `VOCABULARY_TEST_BASE_URL`.
 ## Bộ thẻ từ vựng trong khóa học
 
 Phiên bản có bộ thẻ khóa học yêu cầu áp dụng riêng script `database/005_link_flashcard_decks_to_courses.sql` vào đúng database trước khi khởi động lại API. Script thêm `FlashcardDecks.CourseId INT NULL` và FK tới `Courses`, giữ nguyên các bộ thẻ hiện hữu. API không tự chạy script. Thay đổi này được người dùng duyệt ngày 14/11/2026.

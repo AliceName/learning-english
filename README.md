@@ -1,6 +1,6 @@
 # LEWA — Learning English With AI
 
-Ứng dụng học tiếng Anh với khóa học 5 kỹ năng, bộ thẻ từ vựng và lộ trình cá nhân tạo từ tài liệu. Hướng dẫn này dùng **Windows PowerShell**, dành cho người lấy mã nguồn ở nhánh **`nga`** về chạy trên máy cá nhân.
+Ứng dụng học tiếng Anh với khóa học 5 kỹ năng, bộ thẻ từ vựng và lộ trình cá nhân tạo từ tài liệu. Hướng dẫn này dùng **Windows PowerShell** để chạy nhánh **`Viet`** trên máy cá nhân.
 
 ## Tính năng hiện có
 
@@ -18,7 +18,7 @@
 **Để chạy lần đầu:** làm lần lượt mục 1–9 bên dưới. SQL Server cần cho tài khoản và dữ liệu học tập. MongoDB, Cloudinary và các dịch vụ AI được bật theo tính năng bạn muốn dùng; không cần huấn luyện mô hình để mở website hoặc học Reading/Grammar/Flashcards.
 
 - [Chuẩn bị môi trường](#1-chuẩn-bị-môi-trường) · [Lấy mã nguồn](#2-clone-code-và-cài-dependencies) · [Tạo database](#4-tạo-database-và-áp-dụng-schema-sql)
-- [Chạy backend](#7-chạy-backend) · [Chạy frontend](#8-cấu-hình-và-chạy-frontend) · [Dùng các tính năng mới](#sử-dụng-các-tính-năng-mới)
+- [Chạy ứng dụng local](#7-chạy-ứng-dụng-local) · [Chạy frontend](#8-cấu-hình-và-chạy-frontend) · [Dùng các tính năng mới](#sử-dụng-các-tính-năng-mới)
 - [Cập nhật bản đã cài](#10-những-lần-chạy-tiếp-theo) · [Xử lý lỗi](#lỗi-thường-gặp-sau-khi-clone)
 
 ## 1. Chuẩn bị môi trường
@@ -30,11 +30,11 @@
 | .NET SDK | **9.0.307** hoặc bản vá mới hơn trong nhánh **9.0.3xx**, theo [global.json](global.json) | Build và chạy backend .NET 9 |
 | SQL Server | Instance đang chạy, tài khoản có quyền tạo/truy cập database | Lưu tài khoản, khóa học và kết quả học tập |
 | `sqlcmd` hoặc SQL Server Management Studio (SSMS) | Kết nối được SQL Server của bạn | Chạy các script tạo schema |
-| MongoDB | MongoDB local hoặc MongoDB Atlas; cần cho chức năng từ điển | Lưu các mục từ và cache nghĩa |
+| MongoDB | MongoDB local hoặc MongoDB Atlas; cần cho chức năng từ điển | Lưu bộ dữ liệu Anh–Việt/Việt–Anh đã nhập và cache nghĩa Anh–Anh |
 | Cloudinary | Tài khoản và thông tin API riêng; cần cho chức năng upload ảnh/audio và audio từ điển | Lưu media của ứng dụng |
 | Gemini API | API key có quyền dùng model văn bản; cần thêm model TTS nếu tạo Listening | Tạo khóa học AI; không cần cho các bài học được Admin biên soạn sẵn |
 
-Python **không bắt buộc** để chạy giao diện, tài khoản, Reading, Grammar, Flashcards hoặc tạo khóa học qua Gemini. Chấm Speaking và hỗ trợ Writing bằng mô hình local cần Python cùng checkpoint riêng; xem [SPEAKING.md](SPEAKING.md) và mục 12. Cần Internet để tải dependencies và gọi các dịch vụ ngoài như Gemini, nguồn từ điển, Cloudinary.
+Python **không bắt buộc** để chạy giao diện, tài khoản, Reading, Grammar, Flashcards hoặc tạo khóa học qua Gemini. Chấm Speaking và hỗ trợ Writing bằng mô hình local cần Python cùng checkpoint riêng; xem [SPEAKING.md](SPEAKING.md) và mục 12. Cần Internet để tải dependencies và gọi các dịch vụ ngoài như Gemini, nguồn từ điển Anh–Anh, Cloudinary. Anh–Việt và Việt–Anh đọc dữ liệu đã nhập vào MongoDB theo bước 5.
 
 Kiểm tra các công cụ đã vào `PATH`:
 
@@ -50,7 +50,7 @@ Cài riêng SDK được yêu cầu trong `global.json`; chỉ có SDK thuộc n
 ## 2. Clone code và cài dependencies
 
 ```powershell
-git clone --branch nga --single-branch https://github.com/AliceName/learning-english.git
+git clone --branch Viet --single-branch https://github.com/AliceName/learning-english.git
 cd learning-english
 
 dotnet restore EnglishLearningSystem.sln --locked-mode
@@ -60,7 +60,7 @@ npm --prefix frontend ci
 
 `npm ci` sử dụng `frontend/package-lock.json`; không cần cài từng package thủ công. `dotnet tool restore` cài các công cụ trong `.config/dotnet-tools.json`, không tự tạo database.
 
-Lệnh clone chọn trực tiếp nhánh `nga`, nơi chứa các cập nhật mô tả trong README. Kiểm tra bằng `git branch --show-current`. Nếu đã có repository trên máy, xem mục 10 để cập nhật.
+Kiểm tra nhánh hiện tại bằng `git branch --show-current`. Nếu đã có repository trên máy, xem mục 10 để cập nhật.
 
 GitHub chỉ cung cấp mã nguồn và tài nguyên được commit. Database, tài khoản đã tạo trên máy khác, .NET User Secrets, `.env.local`, cache và media trên Cloudinary **không được sao chép theo khi clone**. Các bước sau thiết lập chúng cho máy của bạn.
 
@@ -86,7 +86,7 @@ User Secrets nằm ngoài repository, dùng cho cấu hình local. Không lưu m
 
 ## 4. Tạo database và áp dụng schema SQL
 
-Chạy **7 script theo thứ tự**, chỉ chuyển sang lệnh tiếp theo khi lệnh trước thành công. Nếu mở terminal mới, khai báo lại `$sqlServerInstance` với instance ở bước 3.
+Chạy **6 script theo thứ tự**, chỉ chuyển sang lệnh tiếp theo khi lệnh trước thành công. Nếu mở terminal mới, khai báo lại `$sqlServerInstance` với instance ở bước 3.
 
 ```powershell
 $sqlServerInstance = '.\SQLEXPRESS'
@@ -107,36 +107,85 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `003_add_grammar_lesson_type.sql` | Cho phép bài học Grammar |
 | `004_add_translation_practice.sql` | Tạo kho câu, kho đáp án và lịch sử phát đề cho Luyện phiên dịch |
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
-| `006_add_learning_activity.sql` | Lưu hoạt động học tập theo tài khoản |
-| `007_add_dictation.sql` | Lưu tiến độ Chép chính tả, Gõ câu theo ngữ pháp và liên kết giọng đọc |
+| `006_add_learning_activity.sql` | Tạo bảng lưu loại hoạt động theo ngày và tài khoản cho chuỗi ngày học |
+| `007_add_dictation.sql` | Tạo `DictationAttempts` (tiến độ Chép chính tả theo tài khoản) và `DictationAudio` (giọng đọc tạo sẵn cho từng câu) |
 
-Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007. Script 005 cần cả `Courses` và `FlashcardDecks` đã được tạo bởi baseline 001.
+Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007.
 
 Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Không dùng `dotnet ef database update` hoặc `EnsureCreated` thay cho các script này. Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
 
 ## 5. Cấu hình MongoDB cho từ điển
 
-Khởi động MongoDB local, hoặc chuẩn bị URI MongoDB Atlas có quyền truy cập database của bạn. Ví dụ cấu hình local:
+**Máy mới cần nhập bộ từ điển Anh–Việt/Việt–Anh vào MongoDB một lần.** Sau khi clone hoặc pull, thực hiện các bước dưới đây từ thư mục gốc repository, trong cùng một terminal PowerShell. Khởi động MongoDB local, hoặc chuẩn bị URI MongoDB Atlas và quyền truy cập database riêng của bạn.
+
+### 5.1. Kết nối MongoDB
+
+Ví dụ dùng MongoDB local:
 
 ```powershell
-dotnet user-secrets set 'MongoDbSettings:ConnectionString' 'mongodb://localhost:27017' --project backend/EnglishLearning.Api
-dotnet user-secrets set 'MongoDbSettings:DatabaseName' 'EnglishLearningDB' --project backend/EnglishLearning.Api
+$env:MongoDbSettings__ConnectionString = 'mongodb://127.0.0.1:27017'
+$env:MongoDbSettings__DatabaseName = 'EnglishLearningDB'
+
+dotnet user-secrets set 'MongoDbSettings:ConnectionString' $env:MongoDbSettings__ConnectionString --project backend/EnglishLearning.Api
+dotnet user-secrets set 'MongoDbSettings:DatabaseName' $env:MongoDbSettings__DatabaseName --project backend/EnglishLearning.Api
 dotnet user-secrets set 'MongoDbSettings:VocabularyCollectionName' 'VocabularyEntries' --project backend/EnglishLearning.Api
+```
+
+Backend Development đọc User Secrets. Công cụ import đọc biến môi trường của terminal; khi chạy trên terminal khác, khai báo lại hai biến ở trên. Nếu dùng Atlas, cấp URI có mật khẩu qua biến môi trường bí mật, lưu cùng cấu hình cho backend và cho phép máy nhập dữ liệu kết nối. Tài khoản import cần quyền tạo collection, cấp validator/index và ghi dữ liệu. Giữ thông tin kết nối trong cấu hình riêng của máy.
+
+### 5.2. Chuẩn bị file dữ liệu
+
+Dùng file SQLite `dictionary.db` ở gốc repository nếu đã có sau khi clone. Nếu thiếu file, lấy asset `dictionary.db` từ bản phát hành của nhà cung cấp và đặt vào thư mục gốc, cùng cấp với `EnglishLearningSystem.sln`. Nếu Git LFS được dùng để phân phối file trên nhánh của bạn, chạy `git lfs pull` để lấy nội dung thật trước khi import. Dữ liệu của Minhqnd có giấy phép CC BY-SA 4.0 và yêu cầu ghi công. [Bản phát hành dữ liệu](https://github.com/minhqnd/dictionary/releases/tag/v2.0.0)
+
+```powershell
+Get-Item .\dictionary.db | Select-Object Name, Length
+$dictionarySha = (Get-FileHash .\dictionary.db -Algorithm SHA256).Hash.ToLowerInvariant()
+$dictionarySha
+```
+
+Bản dữ liệu đã kiểm chứng khi triển khai tính năng có kích thước 178.987.008 byte và SHA-256 `9259403f0675b2991a1bd0ef6d0dbc5933afdb135632af095a60662f09bbf1d3`. File từ nguồn hoặc phiên bản khác có thể có hash khác. Biến `$dictionarySha` ghi nhận hash của file đang dùng; bước tiếp theo kiểm tra cấu trúc và ánh xạ dữ liệu trước khi nhập.
+
+### 5.3. Kiểm tra và nhập hai chiều song ngữ
+
+Chạy kiểm tra trước khi ghi vào MongoDB:
+
+```powershell
+dotnet run --project backend/EnglishLearning.DictionaryImport -- --source dictionary.db --expected-sha256 $dictionarySha --report reports/dictionary-dry-run.json
+if ($LASTEXITCODE -ne 0) { throw 'Kiểm tra dữ liệu thất bại. Xem lỗi trước khi nhập.' }
+```
+
+Đọc báo cáo để kiểm tra số mục hợp lệ, mục bị loại theo giới hạn đầu vào và mục thiếu nghĩa đích. Chọn cặp tên collection theo phiên bản dữ liệu, rồi nhập:
+
+```powershell
+$enViCollection = 'VocabularyEntriesEnVi_20261209'
+$viEnCollection = 'VocabularyEntriesViEn_20261209'
+
+dotnet run --project backend/EnglishLearning.DictionaryImport -- --source dictionary.db --apply true --database $env:MongoDbSettings__DatabaseName --en-vi $enViCollection --vi-en $viEnCollection --expected-sha256 $dictionarySha --report reports/dictionary-import.json
+if ($LASTEXITCODE -ne 0) { throw 'Import chưa hoàn tất. Xem lỗi và chạy lại cùng nguồn, cùng cặp collection.' }
+```
+
+Công cụ ghi theo lô, đối chiếu hash toàn bộ tài liệu và chỉ đánh dấu phiên bản sẵn sàng khi cả hai chiều hoàn tất. Bản nguồn có SHA-256 như trên nhập được 117.842 mục Anh–Việt và 57.126 mục Việt–Anh sau lọc và chuẩn hóa. Báo cáo nằm trong `reports/` của máy đang chạy; thư mục này được Git bỏ qua.
+
+Nếu nhập bị ngắt, chờ lease hai phút hết hạn rồi chạy lại cùng lệnh, file nguồn và cặp collection. Khi đổi file nguồn hoặc định dạng import, chọn hậu tố phiên bản mới cho cả hai tên. Chạy lại với bộ đã sẵn sàng sẽ kiểm tra lại dữ liệu. Lệnh `--initialize-bilingual-vocabulary=true` trước đây chỉ tạo validator; bước import cung cấp đầy đủ dữ liệu và manifest mà luồng tra cứu mới cần.
+
+### 5.4. Cấu hình backend dùng bộ vừa nhập
+
+Chạy sau khi import thành công:
+
+```powershell
+dotnet user-secrets set 'MongoDbSettings:EnglishVietnameseCollectionName' $enViCollection --project backend/EnglishLearning.Api
+dotnet user-secrets set 'MongoDbSettings:VietnameseEnglishCollectionName' $viEnCollection --project backend/EnglishLearning.Api
+dotnet user-secrets set 'DefinitionAudioSettings:Enabled' 'false' --project backend/EnglishLearning.Api
 
 dotnet run --project backend/EnglishLearning.Api --launch-profile http -- --initialize-vocabulary=true
+if ($LASTEXITCODE -ne 0) { throw 'Khởi tạo collection Anh–Anh thất bại. Kiểm tra MongoDB và cấu hình backend.' }
 ```
 
-Nếu dùng Atlas, thay URI local bằng URI của môi trường riêng và cho phép máy của bạn kết nối. Giữ URI có mật khẩu trong User Secrets.
+Lệnh cuối chuẩn bị collection/validator Anh–Anh và thoát. Anh–Anh dùng nguồn Free Dictionary API khi cache trống. Anh–Việt và Việt–Anh đọc MongoDB đã nhập. SQLite được dùng bởi công cụ import; backend web chạy với dữ liệu trong MongoDB.
 
-Lệnh `--initialize-vocabulary=true` tạo collection/validator từ điển Anh–Anh theo [MONGODB_SCHEMA.md](MONGODB_SCHEMA.md), sau đó thoát; đây chưa phải lệnh chạy API. Để dùng thêm Anh–Việt và Việt–Anh, chạy tiếp:
+Sau khi chạy ứng dụng theo bước 7–9, đăng nhập, mở từ điển và thử `hello` ở chiều Anh–Việt, `học sinh`, `hòa`, `api` ở chiều Việt–Anh. Mục chỉ có bản dịch hiển thị nhãn **Bản dịch**. Giọng đọc nghĩa Việt được đặt tắt vì endpoint TTS Minhqnd trả HTTP 402 tại lần kiểm tra ngày 09/12/2026; nghĩa, ví dụ và IPA vẫn hiển thị.
 
-```powershell
-dotnet run --project backend/EnglishLearning.Api --launch-profile http -- --initialize-bilingual-vocabulary=true
-```
-
-Khởi động bình thường không tự áp dụng validator. Từ điển sẽ lấy và lưu mục từ khi người đã đăng nhập tra lần đầu, không cần nhập sẵn toàn bộ từ vựng.
-
-Nếu chỉ cần xem giao diện hoặc dùng phần tài khoản/khóa học, có thể chưa chạy MongoDB; chức năng từ điển sẽ không có đầy đủ khả năng lưu cache. Việc MongoDB mất kết nối không ngăn API khởi động, nhưng cấu hình MongoDB vẫn phải hợp lệ.
+Mỗi máy hoặc database MongoDB mới cần nhập riêng. Các lần khởi động lại dùng bộ đã có. Để deploy staging/production, nạp dữ liệu vào MongoDB của môi trường đích rồi cấp URI, database và cặp collection bằng biến môi trường trước khi chuyển traffic. [Chi tiết import và triển khai backend](backend/README.md#từ-điển-song-ngữ-từ-mongodb)
 
 ## 6. Cấu hình Cloudinary nếu sử dụng ảnh/audio
 
@@ -179,7 +228,32 @@ Tạo bài Listening cần **cả Gemini TTS và Cloudinary đã bật** để s
 
 Nếu chưa có key, bạn vẫn chạy ứng dụng, học khóa có sẵn và dùng các chức năng không gọi Gemini. Trang tạo khóa học AI sẽ báo chưa khả dụng.
 
-## 7. Chạy backend
+### Chấm Writing bằng Gemini — phương án B (tùy chọn)
+
+Mặc định, trang Luyện viết dùng model của LEWA (phương án A). Có thể chuyển phần **sửa lỗi** sang Gemini. Gemini còn trả thêm **gợi ý nâng cấp** cho những phần đã đúng. CEFR vẫn do model LEWA chấm, nên **dịch vụ AI Writing Python (cổng 8000) vẫn phải chạy** ở cả hai phương án.
+
+```powershell
+# local (mặc định): chỉ model LEWA · api: sửa lỗi bằng Gemini · auto: thử Gemini, lỗi thì dùng model LEWA
+dotnet user-secrets set 'WritingAi:Provider' 'auto' --project backend/EnglishLearning.Api
+# Key riêng cho Writing (không bắt buộc); nếu bỏ trống sẽ lần lượt dùng TranslationAi:ApiKey, CourseGenerationAi:ApiKey, GEMINI_API_KEY
+dotnet user-secrets set 'WritingAi:Api:ApiKey' 'THAY_BANG_GEMINI_API_KEY_CUA_BAN' --project backend/EnglishLearning.Api
+```
+
+- **Quay lại phương án A:** `dotnet user-secrets remove 'WritingAi:Provider' --project backend/EnglishLearning.Api`.
+- **Áp dụng thay đổi:** đổi `WritingAi:Provider` có hiệu lực ngay, không cần khởi động lại backend. Đổi model hoặc hạn mức thì phải khởi động lại.
+- **Tùy chọn khác:**
+  - `WritingAi:Api:Model`: mặc định dùng model Gemini của phần Dịch.
+  - `WritingAi:Api:CallsPerDay`: mặc định 200 lượt mỗi ngày, đếm trong bộ nhớ của backend.
+  - `WritingAi:Api:TimeoutSeconds`: mặc định 45.
+- **Dữ liệu và chi phí:** bài viết của học viên được gửi tới Gemini và tốn hạn mức của API key. Mỗi lần nộp bài có bật sửa lỗi là một lượt gọi.
+- **Kiểm tra cấu hình:** trang Admin → Tổng quan có dòng "AI sửa bài viết (Gemini)", cho biết đã có key chưa và đang ở chế độ nào. Dòng này không gọi API.
+- **Khi chạy test:** project test luôn ép `WritingAi:Provider=local`, nên chạy test không bao giờ gọi Gemini thật.
+
+## 7. Chạy ứng dụng local
+
+Chạy `.\Start-Dev.cmd` từ thư mục gốc để khởi động frontend, backend và AI Writing. Launcher đợi cả ba dịch vụ sẵn sàng. Nhấn Ctrl+C trong terminal của launcher để dừng các tiến trình do nó khởi tạo. Nếu muốn chạy frontend và backend ở hai terminal riêng, làm theo phần dưới.
+
+### Chạy backend riêng
 
 Mở **terminal thứ nhất** tại thư mục gốc repository:
 
@@ -195,15 +269,18 @@ dotnet run --project backend/EnglishLearning.Api --launch-profile http
 
 Giữ terminal đang chạy. API mặc định tại [http://localhost:5000](http://localhost:5000); Swagger tại [http://localhost:5000/swagger](http://localhost:5000/swagger).
 
+Trên Windows, backend Development tự khởi động AI Writing nếu cổng 8000 đang trống và model đã có sẵn local. Backend tái sử dụng AI đã healthy trên cổng 8000 và chỉ dừng AI do nó khởi tạo. Nếu AI không sẵn sàng, kiểm tra log backend. API vẫn chạy và Writing báo không khả dụng. Tắt auto-start bằng `$env:WritingAi__AutoStart = 'false'` trước khi chạy backend, hoặc đặt `WritingAi:AutoStart` thành `false` trong cấu hình Development. Khi chạy bằng `Start-Dev.cmd`, launcher quản lý AI trực tiếp.
+
 Từ terminal khác, kiểm tra các dịch vụ:
 
 ```powershell
 Invoke-RestMethod http://localhost:5000/api/v1/health
 Invoke-RestMethod http://localhost:5000/api/v1/health/database
 Invoke-RestMethod http://localhost:5000/api/v1/health/mongodb
+Invoke-RestMethod http://localhost:5000/api/v1/health/dictionary
 ```
 
-Endpoint đầu chỉ xác nhận API đang chạy. Hai endpoint sau kiểm tra kết nối SQL Server và MongoDB, trả `503` khi kết nối lỗi. MongoDB health chỉ ping, không thay thế bước khởi tạo collection/validator.
+Endpoint đầu xác nhận API đang chạy. `health/database` và `health/mongodb` kiểm tra kết nối SQL Server và MongoDB. `health/dictionary` kiểm tra bộ dữ liệu song ngữ đã nhập và đúng cặp collection cấu hình, trả `healthy` khi sẵn sàng. HTTP 503 ở endpoint này cần xử lý theo bước 5 dù MongoDB ping thành công.
 
 ## 8. Cấu hình và chạy frontend
 
@@ -297,25 +374,26 @@ Nội dung AI được kiểm tra cấu trúc và có một lần yêu cầu sin
 
 Khởi động SQL Server và MongoDB nếu dùng từ điển, sau đó chạy lại hai terminal ở bước 7 và 8. Không cần tạo lại database, JWT hoặc admin mỗi lần mở dự án.
 
-Để cập nhật từ GitHub, trước hết lưu các thay đổi riêng bằng commit hoặc stash. Từ thư mục gốc repository, khi đang ở nhánh `nga` và không có thay đổi chưa lưu:
+Để cập nhật từ GitHub, trước hết lưu các thay đổi riêng bằng commit hoặc stash. Từ thư mục gốc repository, khi đang ở nhánh `Viet` và không có thay đổi chưa lưu:
 
 ```powershell
 git fetch origin
-git switch nga
-git pull --ff-only origin nga
+git switch Viet
+git pull --ff-only origin Viet
 dotnet restore EnglishLearningSystem.sln --locked-mode
 npm --prefix frontend ci
 ```
 
-Nếu clone cũ chưa có nhánh `nga`, sau `git fetch origin`, dùng `git switch --track origin/nga` thay cho `git switch nga`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin nga` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
+Nếu clone cũ chưa có nhánh `Viet`, sau `git fetch origin`, dùng `git switch --track origin/Viet` thay cho `git switch Viet`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin Viet` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
 
-**Nâng cấp từ bản đã chạy script 001–004:** khai báo lại instance SQL của bạn và chạy bổ sung:
+**Cập nhật từ luồng từ điển API sang MongoDB:** thực hiện [bước 5](#5-cấu-hình-mongodb-cho-từ-điển) để nhập vào cặp collection mới, lưu hai tên vào User Secrets rồi khởi động lại backend. Cache song ngữ của bản cũ chỉ chứa các từ đã từng tra; bộ dữ liệu đã nhập cần được xác minh bằng `health/dictionary`. Những lần pull sau có thể tiếp tục dùng bộ này nếu nguồn dữ liệu và định dạng import tương thích.
+
+**Nâng cấp database đã có:** nếu database mới có script 001–003, chạy tiếp 004 rồi 005. Nếu đã chạy 004, chỉ cần chạy 005. Dùng instance và tên database mà backend đang kết nối:
 
 ```powershell
 $sqlServerInstance = '.\SQLEXPRESS'
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
-sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
-sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/007_add_dictation.sql
 ```
 
 Sau đó khởi động lại backend và frontend. API không tự chạy SQL; không xóa/tạo lại database chỉ để lấy giao diện hoặc tính năng mới. Giữ `.env.local`, User Secrets và các thư mục dữ liệu local. Ngoài SQL, tiến trình tạo khóa AI được lưu tại `backend/EnglishLearning.Api/App_Data/ai-courses/` (hoặc `CourseGeneration:DataRoot` đã cấu hình); cần giữ thư mục này nếu muốn tiếp tục các lượt cũ sau khi đổi máy/triển khai lại. Git không mang theo dữ liệu đó.
@@ -350,6 +428,8 @@ Các lệnh `test:ai-courses`, `test:reading`, `test:grammar`, `test:speaking` v
 ## 12. AI Writing (GEC/CEFR) — nghiên cứu tùy chọn
 
 Tính năng Writing chạy qua ba thành phần local: trang Next.js `/writing`, API .NET và dịch vụ Python FastAPI tại `127.0.0.1:8000`. Dịch vụ Python dùng checkpoint đã huấn luyện; cài package không tự cung cấp checkpoint. Trang Writing là công cụ gợi ý sửa và phản hồi theo khả năng được bật, không phải chứng nhận CEFR/IELTS/TOEFL. Kết quả phụ thuộc dữ liệu, checkpoint và cấu hình local; cần tự xem xét trước khi áp dụng.
+
+> **Cài đặt và chạy Writing trên máy mới (dành cho agent/người mới):** làm theo [docs/WRITING_SETUP_FOR_AGENTS.md](docs/WRITING_SETUP_FOR_AGENTS.md). Tài liệu này gồm thư viện đề, điểm bám đề, giải thích lỗi v2, kịch bản nghiệm thu và các quy tắc giấy phép.
 
 ### Quyền dữ liệu và mô hình
 
@@ -393,6 +473,35 @@ Hai requirements bổ sung cài dependencies cho service và evaluator; `require
 
 Đặt bản corpus đã được cấp phép trong thư mục local riêng, không thuộc Git. `data.py` nhận một ZIP hoặc thư mục đã giải nén giữ cấu trúc chính thức gồm `whole-corpus/en-writeandimprove2024-corpus.tsv` và các thư mục `user-prompt-first-versions/`, `user-prompt-final-versions/` chứa các cặp `.orig`, `.corr`, `.ids` theo split. Xác minh tùy chọn và schema bằng `data.py --help`; pipeline kiểm tra ID, version/split, căn hàng và hash. `Train-Expanded.ps1 -PrepareOnly` tạo `ai/writing/data/prepared-first-final/` với `gec-{train,dev,test}.jsonl`, `cefr-{train,dev,test}.jsonl` và `preparation-report.json`. JSONL giữ ID/provenance, source text, corrected text (GEC) hoặc human-final CEFR label; report giữ source/prepared hashes và số lượng theo split. Test GEC của corpus không có correction reference. Việc chuẩn bị vẫn đọc learner data và ghi derivative local; chỉ làm trên máy được phép lưu corpus.
 
+Thư viện đề trên trang Writing đọc `ai/writing/data/prompt-catalogue.v1.json`. Tạo lại file này từ 50 đề gốc bằng lệnh sau; nếu corpus nằm ở nơi khác, đổi đường dẫn `--source`. Lệnh giữ nội dung đề, chuyển ký hiệu Unicode sang ký tự hiển thị, ưu tiên số từ nêu rõ trong đề và tạo mã phiên bản tương thích với API. Checklist là lời nhắc tự kiểm tra, chưa phải rubric được chuyên gia kiểm định.
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\prepare_task_catalogue.py --source .\ai\writing\data\whole-corpus\en-writeandimprove2024-prompts-info.tsv
+```
+
+Với cLang-8, `prepare_clang8.py` ghép file `lang-8-20111007-L1-v2.dat` được cấp từ [biểu mẫu NAIST](https://docs.google.com/forms/d/17gZZsC_rnaACMXmPiab3kjqBEtRHPMz0UG9Dk-x_F0k/viewform) với `clang8_en.detokenized.tsv` chính thức gồm năm cột. Chỉ tải repository cLang-8 chưa cung cấp câu nguồn. Ví dụ sau dùng các file cLang-8/JFLEG đã tải vào snapshot local `gec-sources-20261117`; mọi đường dẫn phải tồn tại và output/report phải mới:
+
+```powershell
+$gecSources = '.\ai\writing\data\NewData\gec-sources-20261117'
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\prepare_clang8.py --targets "$gecSources\clang8\clang8_en.detokenized.tsv" --jfleg-root "$gecSources\jfleg" --wi-root .\ai\writing\data --lang8-raw .\ai\writing\data\NewData\lang8\lang-8-20111007-L1-v2.dat --output .\ai\writing\.cache\prepared\clang8-filtered-v1 --report .\reports\clang8-preparation-20261117\filtered.json
+```
+
+Bước này chỉ chuẩn bị dữ liệu, không train. SQLite giới hạn RAM; output giữ câu chữ và nhãn gT5, chuẩn hóa NFC/khoảng trắng, loại markup/Unicode escape chưa xác minh, mẫu rỗng, mẫu vượt ngân sách ByT5 và mọi nhóm có cùng input nhưng target mâu thuẫn. Các câu vốn giữ nguyên vẫn được giữ. Cả input và target được so với nguồn/bản sửa JFLEG validation/test cùng W&I first/final dev/test để loại trùng sau chuẩn hóa; chưa kiểm tra trùng ngữ nghĩa hoặc bảo đảm chất lượng ngữ pháp của nhãn. JFLEG giữ đủ bốn reference riêng, không đưa vào train. Raw Lang-8 không cung cấp author ID nên output khai báo rõ tác giả không xác định. Nếu bỏ `--lang8-raw`, script chỉ kiểm tra targets và tạo tập đánh giá, ghi `awaiting_lang8_raw`, không tạo `gec-train.jsonl` và trả exit code 2. Mã nguồn và test không chứa câu trích từ corpus.
+
+Có thể chuẩn bị W&I 2024 + W&I+LOCNESS mà không cần Lang-8 bằng `prepare_gec_mixture.py`. Script đọc trực tiếp archive [W&I+LOCNESS v2.1 của Cambridge](https://www.cl.cam.ac.uk/research/nl/bea2019st/), không chạy code trong archive. JSON gốc cung cấp character edits; M2 cung cấp ranh giới câu được đối chiếu với toàn bộ ký tự gốc. Edit đi qua ranh giới câu sẽ gộp các câu đó; không tách rồi ghép hai danh sách câu bằng vị trí. Theo `json_to_m2.py` chính thức, replacement `null` chỉ đánh dấu lỗi chưa có bản sửa, còn `""` là xóa. Các đoạn có lỗi chưa được sửa bị loại khỏi train và tập chọn checkpoint; bản dev đầy đủ vẫn được giữ riêng.
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\prepare_gec_mixture.py --wi2024 .\ai\writing\.cache\prepared\prepared-verified-unicode-train-v2 --wi-root .\ai\writing\data --wi2019-archive .\ai\writing\.cache\dataset-assessments\wi_locness_v2.1.bea19.tar.gz --jfleg-root .\ai\writing\data\NewData\gec-sources-20261117\jfleg --output .\ai\writing\.cache\prepared\wi2024-bea2019-20261117-v1 --report .\reports\gec-mixture-20261117\preparation.json
+```
+
+Đây chỉ là bước chuẩn bị, không load model hoặc train. Output/report phải là đường dẫn mới. `gec-train.jsonl` chứa train đã lọc, `gec-dev.jsonl` là tập chọn checkpoint tổng hợp; `wi2024-dev.jsonl`, `wi2019-dev.jsonl`, `jfleg-validation.jsonl` giữ các tập riêng để đánh giá theo nguồn. W&I 2024 dev/test được sao chép nguyên bytes; M2 dev và test input W&I+LOCNESS được giữ trong `frozen/`; JFLEG test giữ đủ bốn reference. Tất cả train được kiểm tra trùng ở cả input và target với các tập đánh giá, giới hạn 384 byte-token ByT5 mỗi phía, giữ câu đúng, loại mọi nhóm target mâu thuẫn và loại các tác giả train đã có trong dev W&I+LOCNESS khi biết ID. Author ID thiếu hoặc được ẩn danh khác nhau giữa hai corpus không cho phép khẳng định mọi người viết hoàn toàn độc lập; kiểm tra trùng ngữ nghĩa chưa được thực hiện.
+
+`evaluation-plan.json` mô tả việc gọi trực tiếp `inference.Adapter.correct` để đánh giá model thô, không đi qua `WritingEngine` hoặc lớp luật thì/email. Nó không phải kết quả đánh giá. `--audit-parent <run-dir>` có thể lặp lại để kiểm tra văn bản train của adapter cũ đã trùng các tập đánh giá mới hay chưa; nếu có, ưu tiên một run khởi tạo từ base model cho phép so sánh độc lập với adaptation trước. Không chạy JFLEG test để chọn checkpoint. Kiểm tra lại source/output hashes, train/dev split và việc loại trùng trước lượt train sau bằng:
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe -B -c "import sys; sys.path.insert(0, 'ai/writing'); from prepare_gec_mixture import verify; verify('reports/gec-mixture-20261117/preparation.json'); print('Verified mixture and frozen evaluation files')"
+```
+
 Khi đã có dữ liệu và đã kiểm tra GPU/chi phí, ví dụ chạy GEC bằng cấu hình mặc định historical (6 epochs, batch 16, learning rate 2e-4, LoRA q/v) với tên run riêng:
 
 ```powershell
@@ -402,6 +511,8 @@ $source = Join-Path $env:USERPROFILE 'Downloads\write-and-improve-corpus-2024-v2
 ```
 
 Đây là lệnh **huấn luyện thật**, có thể tốn nhiều giờ và GPU; không chạy như bước cài đặt thông thường. Dùng `Get-Help .\ai\writing\Train-Expanded.ps1 -Full` để yêu cầu trợ giúp PowerShell mà không chạy launcher, sau đó xác minh dữ liệu, quyền sử dụng, cache model, GPU và dung lượng. Script không có comment-based help block; nếu PowerShell chỉ hiện trợ giúp chung, xem tham số khai báo ở đầu file và phần này của README. Script tạo log dưới `ai/writing/.cache/training-launcher-logs/` và output/checkpoints dưới `ai/writing/artifacts/<run-name>/`; manifest ghi cấu hình, data/model hashes và metrics. GEC mặc định: 6 epochs, batch 16, LR `2e-4`, LoRA q/v. CEFR mặc định: 6 epochs, batch 8, LR `2e-4`. `-BatchSize`, `-Epochs`, `-LearningRate`, `-GecLoraProfile` cho phép thay đổi cấu hình; ghi lại lựa chọn để so sánh công bằng. `-Resume` chỉ dùng khi có checkpoint cùng run đầy đủ; nó khôi phục optimizer/scheduler/state. `-InitRun` khởi tạo adapter weights từ run khác nhưng dùng optimizer/run mới. Không đặt `-StopLocalAi` trừ khi chủ động chấp thuận dừng dịch vụ Writing đang chạy. Không truyền private path/essay vào log được chia sẻ.
+
+Khi corpus nằm ngay trong `ai/writing/data`, truyền `-PreparedDataRoot` cho `Train-Expanded.ps1` để đặt dữ liệu đã xử lý ngoài thư mục nguồn, ví dụ `ai/writing/.cache/prepared`. Tham số `-GradientAccumulation` cho phép giữ batch hiệu dụng khi giảm `-BatchSize` để vừa VRAM. Training và đánh giá chỉ tự chọn BF16 khi GPU hỗ trợ bằng phần cứng; GPU như GTX 1650 dùng FP32.
 
 `Train-VerifiedCorpus.ps1` là thí nghiệm riêng trên verified Unicode train profile, yêu cầu dữ liệu prepared tương ứng và mặc định khởi tạo từ `ai/writing/artifacts/gec-expanded-v1`; run nền tảng phải có trước hoặc truyền `-InitRun` hợp lệ. Không coi đây là lệnh bắt đầu sạch trên clone mới.
 
@@ -424,13 +535,22 @@ $source = Join-Path $env:USERPROFILE 'Downloads\write-and-improve-corpus-2024-v2
 
 ### Phục vụ local và đánh giá
 
-Cài dependency phục vụ riêng nếu cần bằng Python trong đúng environment: `ai/writing/.venv/Scripts/python.exe -m pip install -r ai/writing/requirements-service.txt`. Khởi chạy AI service bằng `ai/writing/Start-Writing.ps1`; mặc định feedback model tắt và GEC run không đặt. Cấu hình CEFR/GEC bằng tên thư mục run đã có trong `ai/writing/artifacts/`. Có thể chạy ba dịch vụ cùng lúc bằng `Start-Dev.cmd`, nhưng script cần checkpoint CEFR `cefr-my-first-run`, GEC `gec-expanded-v1`, Python environment và dependencies của backend/frontend. Nếu chưa có các run đó, dùng các lệnh khởi chạy riêng và chọn model có sẵn.
+Trang Writing dùng Gemini API trực tiếp để ước lượng CEFR, sửa lỗi, nhận xét và kiểm tra độ bám đề; không cần khởi chạy model Writing local. Cấu hình `WritingAi:Api:ApiKey` trong .NET User Secrets, hoặc dùng khóa `TranslationAi:ApiKey` đã có trên máy. `scripts/dev.cjs` chỉ khởi chạy API và frontend.
 
 Để cài dependency evaluator, chạy `ai/writing/.venv/Scripts/python.exe -m pip install -r ai/writing/requirements-evaluation.txt`. Đánh giá GEC offline:
 
 ```powershell
 .\ai\writing\.venv\Scripts\python.exe .\ai\writing\evaluate_gec.py --run .\ai\writing\artifacts\gec-team-local-01 --output .\ai\writing\.cache\eval-gec-team-local-01 --device cuda
 ```
+
+Nếu đã chuyển dữ liệu của run huấn luyện sang checkout hiện tại, chạy từ thư mục gốc và chỉ định thư mục prepared tương ứng:
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\evaluate_gec.py --run .\ai\writing\artifacts\gec-viet-full-18ep-bs2-ga8-20261111 --data-root .\ai\writing\data\prepared-first-final --output .\ai\writing\.cache\eval-gec-local --device cpu
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\audit_gec.py --run .\ai\writing\artifacts\gec-viet-full-18ep-bs2-ga8-20261111 --data-root .\ai\writing\data\prepared-first-final --output .\ai\writing\.cache\audit-gec-local
+```
+
+Bỏ `--data-root` nếu các đường dẫn trong `run.json` vẫn dùng được. Khi có tham số, mỗi tên file train/dev ghi trong manifest phải xuất hiện đúng một lần dưới thư mục đã chọn và khớp SHA-256. Nếu thiếu file, kiểm tra đúng bộ prepared của run. Nếu trùng tên, chọn thư mục hẹp hơn. `--sample-file` vẫn yêu cầu xác minh dev gốc. Chế độ audit experiment dùng đường dẫn gốc để xác minh toàn bộ provenance. Khi dùng `--rescore`, điểm và M2 được ghi lại trong thư mục kết quả đã lưu.
 
 Script lấy mẫu dev cân bằng (mặc định 128 câu mỗi nhóm), chạy inference và chấm edit bằng ERRANT. Đây là diagnostic sample, không phải toàn bộ dev hay test accuracy. Dùng thư mục output mới; predictions và report chứa dữ liệu dẫn xuất riêng tư. Corpus GEC chính thức không có test correction references nên pipeline không thể đưa ra test F-score đáng tin cậy từ corpus này. Các sample dev được dùng nhiều lần để tuning không phải holdout độc lập. Exact/reference-match không chứng minh chất lượng ngữ pháp tổng quát.
 
@@ -473,6 +593,12 @@ Các model/checkpoint, dữ liệu, cache, báo cáo riêng và environment loca
 | Bộ thẻ khóa học không tải được / `Invalid column name 'CourseId'` | Chạy script 005 trên database mà backend đang kết nối; database cũ đã có 001–004 chỉ cần bổ sung 005 |
 | Lỗi `JwtOptions.SigningKey` | Chạy `Initialize-JwtSecret.ps1`; nếu đã có khóa sai/quá ngắn, sửa cấu hình trong User Secrets. Chạy backend bằng môi trường Development |
 | Từ điển không lưu được dữ liệu | Kiểm tra MongoDB, URI/quyền truy cập và chạy `--initialize-vocabulary=true` trên đúng database |
+| Anh–Việt/Việt–Anh báo `dictionary_unavailable`, MongoDB ping vẫn thành công | Làm bước 5, xác nhận import thành công, database và hai tên collection đúng với User Secrets/biến môi trường, rồi khởi động lại backend và kiểm tra `health/dictionary` |
+| Import báo thiếu file, SQLite không mở được hoặc sai schema | Kiểm tra `dictionary.db` ở thư mục gốc và nội dung SQLite thật; lấy đúng file từ nguồn phát hành hoặc Git LFS nếu nhánh sử dụng LFS |
+| Import báo khác nguồn/định dạng hoặc collection đã có dữ liệu không thuộc phiên nhập | Chọn cặp tên có hậu tố phiên bản mới cho cả hai chiều và nhập lại; cập nhật cấu hình backend sau khi xác minh thành công |
+| Import báo collection đang thuộc job khác | Kiểm tra job đang chạy; nếu job đã bị ngắt, chờ lease hai phút hết hạn rồi chạy lại cùng lệnh |
+| Tra từ trả `word_not_found` hoặc `definition_language_unavailable` | Kiểm tra hướng tra; lần lượt là thiếu mục từ hoặc mục có sẵn nhưng thiếu nghĩa/bản dịch đích. Xem báo cáo import cho các mục vượt giới hạn đầu vào |
+| Có nghĩa và IPA nhưng thiếu nút đọc nghĩa tiếng Việt | `DefinitionAudioSettings:Enabled=false` là cấu hình hướng dẫn hiện tại; TTS dùng dịch vụ riêng và cần được kiểm tra trước khi bật |
 | Upload/audio báo chưa cấu hình storage | Chạy `Set-CloudinarySecrets.ps1`, kiểm tra Cloudinary rồi khởi động lại API |
 | Frontend báo không kết nối được API | Kiểm tra backend đang chạy và `API_BASE_URL`; sửa `.env.local` rồi khởi động lại Next.js |
 | Next.js chặn dev resource khi dùng địa chỉ khác | Dùng `localhost:3000` hoặc `127.0.0.1:3000` đã được cấu hình; hostname khác cần khai báo cụ thể trong `allowedDevOrigins` rồi khởi động lại dev server |
@@ -491,6 +617,8 @@ Các model/checkpoint, dữ liệu, cache, báo cáo riêng và environment loca
 | CUDA out of memory | Dừng run, kiểm tra batch/free VRAM; lần chạy mới có thể dùng `-BatchSize` nhỏ hơn nhưng là cấu hình khác. Không resume nếu batch/config không khớp |
 
 ## Tài liệu trong repository
+
+- [Bàn giao AI Writing](docs/handoff-ai-writing/00_READ_ME_FIRST.md) hướng dẫn dựng môi trường, chẩn đoán GEC và đánh giá độ bám đề.
 
 | Tài liệu/thư mục | Nội dung |
 | --- | --- |

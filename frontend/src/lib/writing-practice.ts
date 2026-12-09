@@ -202,7 +202,7 @@ export function improvedSentences(current: string, previous: string, shades: rea
   return spans;
 }
 
-type DictionaryLike = { entries?: { meanings?: { partOfSpeech?: string; definitions?: { definition?: string }[] }[] }[] };
+type DictionaryLike = { entries?: { translations?: { text?: string }[]; meanings?: { partOfSpeech?: string; definitions?: { definition?: string }[] }[] }[] };
 
 /** Phrases such as "listen to" are looked up by their first word; single words as they are. */
 export function dictionaryLookupWord(term: string): string {
@@ -217,7 +217,7 @@ export function dictionaryLookupWord(term: string): string {
  */
 export function dictionaryGloss(response: DictionaryLike, term: string): string {
   const meaning = response.entries?.[0]?.meanings?.find(m => m.definitions?.some(d => d.definition?.trim()));
-  if (!meaning) return "";
+  if (!meaning) return (response.entries ?? []).flatMap(entry => entry.translations ?? []).map(item => item.text?.trim()).filter(Boolean).slice(0, 2).join(" / ");
   const definitions = (meaning.definitions ?? []).map(d => d.definition?.trim()).filter(Boolean).slice(0, 2).join(" / ");
   const rest = term.trim().split(/\s+/u).slice(1).join(" ");
   return `${meaning.partOfSpeech ? `(${meaning.partOfSpeech}) ` : ""}${definitions}${rest ? ` — đi với “${rest}”` : ""}`;

@@ -59,10 +59,14 @@ function Entry({ entry, index, prepared, result, definitionPlayer }: { entry: Di
       {meaning.synonyms.length > 0 && <p className={styles.related}><b>Đồng nghĩa:</b> {meaning.synonyms.join(", ")}</p>}
       {meaning.antonyms.length > 0 && <p className={styles.related}><b>Trái nghĩa:</b> {meaning.antonyms.join(", ")}</p>}
     </section>)}
+    {!!entry.translations?.length && <section className={styles.meaning}>
+      <h4>Bản dịch</h4>
+      <ul>{entry.translations.map(translation => <li key={translation.language + translation.text}>{translation.text}</li>)}</ul>
+    </section>}
     {entry.origin && <details className={styles.credits}><summary>Nguồn gốc từ</summary><p>{entry.origin}</p></details>}
     <details className={styles.credits}><summary>Nguồn & giấy phép</summary>
-      <p>{result.providerAttribution?.name ?? "Free Dictionary API"} {entry.license && <>· <License license={entry.license} /></>}</p>
-      {result.provider === "minhqnd" && <p>Dữ liệu được chuẩn hóa để hiển thị. Xem nguồn và giấy phép tại trang nhà cung cấp.</p>}
+      <p>{result.providerAttribution?.url ? <a href={safeDictionaryUrl(result.providerAttribution.url) ?? undefined} target="_blank" rel="noopener noreferrer">{result.providerAttribution.name}</a> : "Free Dictionary API"} {entry.license && <>· <License license={entry.license} /></>}</p>
+      {result.provider === "minhqnd" && <p>Dữ liệu từ điển Minhqnd, được chuẩn hóa và nhóm theo từ loại để hiển thị.</p>}
       {entry.sourceUrls.map((value, i) => { const url = safeDictionaryUrl(value); return url && <a key={i} href={url} target="_blank" rel="noopener noreferrer">{url}</a>; })}
     </details>
   </article>;

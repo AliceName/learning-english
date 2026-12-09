@@ -13,12 +13,6 @@ public sealed class MongoDbSettings
     [Range(100, 10000)] public int OperationTimeoutMs { get; set; } = 1000;
 }
 
-public sealed class MinhqndDictionarySettings
-{
-    [Range(1, 15)] public int TimeoutSeconds { get; set; } = 5;
-    [Range(1024, 2097152)] public int MaxResponseBytes { get; set; } = 1048576;
-}
-
 public sealed class DefinitionAudioSettings
 {
     public bool Enabled { get; set; }

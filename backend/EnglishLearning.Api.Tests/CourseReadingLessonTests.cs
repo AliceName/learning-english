@@ -6,6 +6,9 @@ using EnglishLearning.Api.Services;
 using EnglishLearning.Api.Services.AiCourses;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 namespace EnglishLearning.Api.Tests;
 
@@ -75,8 +78,14 @@ public sealed class CourseReadingLessonTests
 
     private static EnglishLearningDbContext Database() => new(new DbContextOptionsBuilder<EnglishLearningDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
-    private static CourseTextLessonService Service(EnglishLearningDbContext db) => new(db,
-        new(new ListeningGradingService(new EphemeralDataProtectionProvider())), new(new HttpClient()));
+    private static CourseTextLessonService Service(EnglishLearningDbContext db)
+    {
+        var options = Options.Create(new WritingApiOptions());
+        var time = TimeProvider.System;
+        var api = new WritingApiClient(new HttpClient(), options, new WritingApiBudget(time, options), time,
+            new ConfigurationBuilder().Build(), NullLogger<WritingApiClient>.Instance);
+        return new(db, new(new ListeningGradingService(new EphemeralDataProtectionProvider())), new(api));
+    }
     private static async Task<Lesson> Seed(EnglishLearningDbContext db, ReadingContent content)
     {
         db.Courses.Add(new Course { CourseId = 1, Title = "Reading course" });

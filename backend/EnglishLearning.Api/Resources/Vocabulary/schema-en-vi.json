@@ -133,7 +133,7 @@
           },
           "meanings": {
             "bsonType": "array",
-            "minItems": 1,
+            "minItems": 0,
             "items": {
               "bsonType": "object",
               "required": [
@@ -222,6 +222,27 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          },
+          "translations": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "required": [
+                "language",
+                "text"
+              ],
+              "properties": {
+                "language": {
+                  "enum": [
+                    "vi"
+                  ]
+                },
+                "text": {
+                  "bsonType": "string",
+                  "pattern": "\\S"
                 }
               }
             }

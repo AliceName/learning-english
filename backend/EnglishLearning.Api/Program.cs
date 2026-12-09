@@ -273,20 +273,13 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOptions<MongoDbSettings>().Bind(builder.Configuration.GetSection(MongoDbSettings.SectionName))
     .ValidateDataAnnotations().Validate(options => new[] { options.VocabularyCollectionName, options.EnglishVietnameseCollectionName,
         options.VietnameseEnglishCollectionName }.Distinct().Count() == 3, "Vocabulary collections must have distinct names.").ValidateOnStart();
-builder.Services.AddOptions<MinhqndDictionarySettings>().Bind(builder.Configuration.GetSection("MinhqndDictionarySettings"))
-    .ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<DefinitionAudioSettings>().Bind(builder.Configuration.GetSection("DefinitionAudioSettings"))
     .ValidateDataAnnotations().Validate(options => options.MaxPendingPreparations >= options.MaxConcurrentPreparations,
         "Definition audio preparation limits are invalid.").ValidateOnStart();
-builder.Services.AddHttpClient("MinhqndDictionary", client =>
-{
-    client.BaseAddress = new Uri("https://dict.minhqnd.com/");
-    client.Timeout = Timeout.InfiniteTimeSpan;
-    client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
-}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddHttpClient("DefinitionAudio", client => client.Timeout = Timeout.InfiniteTimeSpan)
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddSingleton<BilingualVocabularyService>();
+builder.Services.AddSingleton<IBilingualDictionaryStore, BilingualDictionaryStore>();
 builder.Services.AddSingleton<IBilingualVocabularyService>(services => services.GetRequiredService<BilingualVocabularyService>());
 builder.Services.AddSingleton<DefinitionAudioService>();
 builder.Services.AddOptions<DictionaryApiSettings>().Bind(builder.Configuration.GetSection(DictionaryApiSettings.SectionName))

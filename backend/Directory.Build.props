@@ -1,0 +1,7 @@
+<Project TreatAsLocalProperty="EnableProjectDataOnBuild">
+  <!-- C# Dev Kit 11.12.6 ships a ProjectData task that requires .NET 10. -->
+  <PropertyGroup Condition="'$(EnableProjectDataOnBuild)' == 'true' And '$(MSBuildVersion)' &lt; '18.0'
+                            And $([System.Text.RegularExpressions.Regex]::IsMatch('$(CustomAfterMicrosoftCommonTargets)', '[/\\]ms-dotnettools[.]csdevkit-11[.]12[.]6(-[^/\\]+)?[/\\]'))">
+    <EnableProjectDataOnBuild>false</EnableProjectDataOnBuild>
+  </PropertyGroup>
+</Project>

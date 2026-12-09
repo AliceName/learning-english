@@ -95,7 +95,7 @@ export function isWritingPreflight(value: unknown, text: string, corrections: bo
       || !(text.charCodeAt(offset - 1) >= 0xd800 && text.charCodeAt(offset - 1) <= 0xdbff
         && text.charCodeAt(offset) >= 0xdc00 && text.charCodeAt(offset) <= 0xdfff);
     if (!validBoundary(sentence.start) || !validBoundary(sentence.end)) return false;
-    const expected = index >= value.gecSentenceLimit ? "sentenceLimit"
+    const expected = index >= Number(value.gecSentenceLimit) ? "sentenceLimit"
       : sentence.tokens > Number(value.gecInputLimit) ? "inputOverBudget" : "ready";
     if (sentence.status !== expected) return false;
     previousEnd = sentence.end;

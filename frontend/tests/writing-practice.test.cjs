@@ -214,6 +214,7 @@ test('card meanings are prefilled from the first Vietnamese definitions, with th
   const listen = { entries: [{ meanings: [{ partOfSpeech: 'Động từ', definitions: [{ definition: 'Nghe, lắng nghe.' }] }] }] };
   assert.equal(dictionaryGloss(listen, 'listen to'), '(Động từ) Nghe, lắng nghe. — đi với “to”');
   assert.equal(dictionaryGloss({ entries: [] }, 'x'), '');
+  assert.equal(dictionaryGloss({ entries: [{ meanings: [], translations: [{ text: 'giao diện' }] }] }, 'interface'), 'giao diện');
   assert.equal(dictionaryLookupWord('listen to'), 'listen');
   assert.equal(dictionaryLookupWord('beautiful'), 'beautiful');
 });

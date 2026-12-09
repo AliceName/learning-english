@@ -16,6 +16,20 @@ namespace EnglishLearning.Api.Controllers;
 [Produces("application/json")]
 public sealed class HealthController : ControllerBase
 {
+    [HttpGet("dictionary")]
+    public async Task<ActionResult<HealthResponse>> GetDictionaryHealth([FromServices] IBilingualDictionaryStore dictionary,
+        CancellationToken cancellationToken)
+    {
+        Response.Headers.CacheControl = "no-store";
+        try
+        {
+            await dictionary.EnsureReadyAsync(cancellationToken);
+            return Ok(new HealthResponse("healthy", "Bilingual dictionary dataset is ready"));
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { return StatusCode(499); }
+        catch (Exception error) when (error is MongoException or OperationCanceledException or TimeoutException or InvalidOperationException)
+        { return StatusCode(503, new HealthResponse("unavailable", "Bilingual dictionary dataset is unavailable")); }
+    }
     [HttpGet("media")]
     public ActionResult<MediaRuntimeStatus> GetMediaRuntime([FromServices] MediaRuntimeState runtime)
     { Response.Headers.CacheControl = "no-store"; return Ok(runtime.Status()); }

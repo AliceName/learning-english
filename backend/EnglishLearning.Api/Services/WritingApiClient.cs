@@ -434,7 +434,7 @@ public sealed class WritingApiClient(HttpClient client, IOptions<WritingApiOptio
             var raw = await ReadAsync<RawRelevance>(response.Content, deadline.Token);
             if (raw.Value.Score is < 0 or > 5 || !double.IsFinite(raw.Value.TopicSimilarity)
                 || raw.Value.TopicSimilarity is < -1 or > 1) return null;
-            var points = (raw.Value.Points ?? []).Where(point => point is not null && HasText(point.Point, 400))
+            var points = (raw.Value.Points ?? []).OfType<RawRelevancePoint>().Where(point => HasText(point.Point, 400))
                 .Take(8).Select(point =>
                 {
                     var evidence = string.IsNullOrWhiteSpace(point.Evidence) ? null : point.Evidence.Trim();
@@ -620,7 +620,7 @@ public sealed class WritingApiClient(HttpClient client, IOptions<WritingApiOptio
                 || fixedText.Length > 24000 || fixedText == original) continue;
             var start = text.IndexOf(original, cursor, StringComparison.Ordinal);
             if (start < 0) continue;
-            var explanations = (sentence!.Edits ?? [])
+            var explanations = (sentence!.Edits ?? []).OfType<RawEdit>()
                 .Where(edit => edit is { Original: not null, Suggestion: not null, Message: { Length: > 0 and <= 2000 } }
                     && Categories.Contains(edit.Category) && edit.Original.Length + edit.Suggestion.Length > 0
                     && edit.Original != edit.Suggestion && edit.Original.Length <= 12000 && edit.Suggestion.Length <= 24000
