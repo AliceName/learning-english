@@ -106,6 +106,15 @@ public sealed class SpeakingScorerClient(HttpClient client) : ISpeakingScorer
                     || !double.IsFinite(p.Score) || p.Score is < 0 or > 2 || !double.IsFinite(p.StartSeconds) || !double.IsFinite(p.EndSeconds)
                     || p.StartSeconds < 0 || p.EndSeconds < p.StartSeconds || p.EndSeconds > result.DurationSeconds + .01
                     || p.RawScore is { } raw && (!double.IsFinite(raw) || raw is < 0 or > 2)) return false;
+                if ((p.ConsonantReview is true || p.DetectorReview is true) && (result.Interpretation is not { } guidance
+                    || guidance.FeedbackMode == "record_again" || !string.IsNullOrWhiteSpace(word.Reason)
+                    || p.Score < guidance.ReviewThreshold)) return false;
+                if (p.DetectorReview is true && (result.SentenceUncertainty is null || p.ConsonantReview is true))
+                    return false;
+                if (p.EvidenceLimited is true && (result.Interpretation is not { } limits
+                    || limits.FeedbackMode == "record_again" || !string.IsNullOrWhiteSpace(word.Reason)
+                    || p.RawScore is not { } original || original <= p.Score
+                    || p.Score < limits.PracticeThreshold || p.Score >= limits.ReviewThreshold)) return false;
                 scores.Add(p.Score);
             }
             if (word.Status == "unsupported" && (word.Phones.Length != 0 || word.Score is not null)) return false;
@@ -114,7 +123,39 @@ public sealed class SpeakingScorerClient(HttpClient client) : ISpeakingScorer
         }
         return scores.Count > 0 && scores.Count <= result.ReferenceTokenCount
             && Math.Abs(result.Coverage - (double)scores.Count / result.ReferenceTokenCount) < .00001
-            && Math.Abs(result.OverallScore - scores.Average() * 50) < .02
+            && ValidOverall(result, scores)
             && (result.Status == "scored") == (scores.Count == result.ReferenceTokenCount);
+    }
+
+    // Recompute the sentence estimate with the exact fitted artifact used by Python.
+    // Legacy results and ungraded retries retain the original arithmetic check.
+    private static readonly (string Version, double[] Weights) Quality = ReadQuality();
+
+    private static (string, double[]) ReadQuality()
+    {
+        using var stream = typeof(SpeakingScorerClient).Assembly.GetManifestResourceStream("Speaking.Quality.v1.json")
+            ?? throw new InvalidOperationException("Missing Speaking calibration.");
+        using var json = JsonDocument.Parse(stream);
+        var model = json.RootElement;
+        var weights = model.GetProperty("sentence").EnumerateArray().Select(v => v.GetDouble()).ToArray();
+        if (weights.Length != 3 || weights.Any(v => !double.IsFinite(v) || v < 0))
+            throw new InvalidOperationException("Invalid Speaking calibration.");
+        return (model.GetProperty("base_version").GetString() + "-" + model.GetProperty("id").GetString(), weights);
+    }
+
+    private static bool ValidOverall(SpeakingAssessment result, List<double> scores)
+    {
+        var mean = scores.Average() * 50;
+        if (!result.ModelVersion.Contains("-qa1-", StringComparison.Ordinal))
+            return result.SentenceUncertainty is null && Math.Abs(result.OverallScore - mean) < .02;
+        if (result.ModelVersion != Quality.Version || result.Interpretation is null) return false;
+        if (result.Interpretation.FeedbackMode == "record_again")
+            return result.SentenceUncertainty is null && Math.Abs(result.OverallScore - mean) < .02;
+        if (result.SentenceUncertainty is not { } entropy || !double.IsFinite(entropy) || entropy is < 0 or > 1)
+            return false;
+        var w = Quality.Weights;
+        var estimate = 100 - w[0] * Math.Sqrt(Math.Max(0, 1 - mean / 100))
+                           - w[1] * (1 - scores.Min() / 2) - w[2] * entropy;
+        return Math.Abs(result.OverallScore - Math.Clamp(estimate, 0, mean)) < .01;
     }
 }

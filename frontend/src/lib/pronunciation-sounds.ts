@@ -171,9 +171,13 @@ export type SoundScore = { score: number | null; count: number; tone: SoundTone 
  */
 export function soundScore(assessment: SpeakingAssessment, sound: Pick<PronunciationSound, "cmu" | "kind">,
   practiceThreshold = 1.1, reviewThreshold = 1.5): SoundScore {
+  if (assessment.interpretation?.feedbackMode === "record_again")
+    return { score: null, count: 0, tone: "unassessed" };
   const scores: number[] = [];
   for (const word of assessment.words) {
     if (word.status !== "scored") continue;
+    // A partially scored word can end in an unsupported phone.
+    if (sound.kind === "final" && word.reason?.trim()) continue;
     const phones = sound.kind === "final" ? word.phones.slice(-1) : word.phones;
     for (const phone of phones) if (phone.sourcePhone.replace(/[0-2]$/, "") === sound.cmu) scores.push(phone.score);
   }
@@ -193,6 +197,7 @@ export function readSoundProgress(account: string): SoundProgress {
 }
 
 export function addSoundProgress(progress: SoundProgress, slug: string, score: number | null): SoundProgress {
+  if (score === null) return progress;
   const current = progress[slug] ?? { best: 0, attempts: 0 };
-  return { ...progress, [slug]: { best: Math.max(current.best, score ?? 0), attempts: current.attempts + 1 } };
+  return { ...progress, [slug]: { best: Math.max(current.best, score), attempts: current.attempts + 1 } };
 }

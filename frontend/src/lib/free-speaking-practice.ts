@@ -1,18 +1,20 @@
 import type { PracticeAttempt, PracticeContext, PracticeSentence } from "./free-speaking-history";
-import { feedbackMode } from "./pronunciation-feedback";
+import { primaryWordAdvice, reportableScore } from "./pronunciation-feedback";
 import { compareAssessments } from "./speaking-practice";
 
 export function practiceScore(sentence: PracticeSentence) {
   const assessment = sentence.result?.assessment;
-  return assessment && feedbackMode(assessment) !== "record_again" ? assessment.overallScore : null;
+  return assessment ? reportableScore(assessment) : null;
 }
 
 export function practiceBand(sentence: PracticeSentence) {
   const score = practiceScore(sentence);
   if (score === null) return sentence.result ? "record_again" : "pending";
-  if (score < 60) return "priority";
-  if (score < 80) return "review";
-  if (score < 90) return "good";
+  const assessment = sentence.result?.assessment;
+  const advice = assessment && primaryWordAdvice(assessment);
+  if (score < 60 || advice?.band === "practice") return "priority";
+  if (score < 80 || advice?.band === "listen") return "review";
+  if (score < 90 || assessment?.warnings?.length) return "good";
   return "excellent";
 }
 

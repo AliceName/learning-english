@@ -13,7 +13,7 @@ import { allPracticeTargets, compareAttempts, completedPracticeTargets, getPract
 import PronunciationFeedback from "./pronunciation-feedback";
 import SpeakingAssignment from "./speaking-assignment";
 import SpeakingScenery from "./speaking-artwork";
-import { feedbackMode } from "@/lib/pronunciation-feedback";
+import { feedbackMode, primaryWordAdvice, reportableScore, scoreExplanation } from "@/lib/pronunciation-feedback";
 import { speakingReviewPlan, type SpeakingReviewPlan } from "@/lib/free-speaking-practice";
 import { recordingIssueAdvice } from "@/lib/speaking-recording-issue";
 import SpeakingReviewDialog from "./speaking-review-dialog";
@@ -70,6 +70,8 @@ export default function SpeakingPractice({ lesson, initialHistory, historyUnavai
   const following = targets[position + 1];
   const nextPending = [...targets.slice(position + 1), ...targets.slice(0, position + 1)].find(item => !completed.has(item.key));
   const resultMode = result ? feedbackMode(result.assessment) : "normal";
+  const resultScore = result ? reportableScore(result.assessment) : null;
+  const advice = result ? primaryWordAdvice(result.assessment) : null;
   const comparison = result ? compareAttempts(result, history) : null;
   const canRetry = !!result && matchesPracticeTarget(result, lesson, index, target.segmentIndex);
   const isRecording = phase === "recording";
@@ -361,15 +363,19 @@ export default function SpeakingPractice({ lesson, initialHistory, historyUnavai
       {error && <div className={styles.error} role="alert">{error}</div>}
       </div><aside className={styles.insights} aria-label="Kết quả và lịch sử luyện nói">
       <div aria-busy={phase === "submitting"}>{result ? <section className={styles.card} aria-labelledby="result-title">
-        <div className={styles.cardTop}><h2 ref={resultHeading} tabIndex={-1} id="result-title">Kết quả bản ghi</h2><span>{result.assessment.status === "partial" ? "Chấm được một phần" : "Đã chấm"}</span></div>
-        <p className={styles.scopeLabel}>{result.scope?.kind === "segment" ? `Điểm riêng cụm ${result.scope.segmentIndex + 1} · câu ${result.sentenceIndex + 1}` : `Điểm cả câu ${result.sentenceIndex + 1}`}</p>
-        {result.scope?.kind === "segment" && <p className={styles.hint}>Câu đầy đủ: <span lang="en">{result.scope.sentenceText}</span><br />Điểm bên dưới chỉ áp dụng cho cụm đã đọc.</p>}
+        <div className={styles.cardTop}><h2 ref={resultHeading} tabIndex={-1} id="result-title">Kết quả bản ghi</h2><span>{resultScore === null ? "Cần thu lại" : result.assessment.status === "partial" ? "Chấm được một phần" : "Đã chấm"}</span></div>
+        <p className={styles.scopeLabel}>{result.scope?.kind === "segment" ? `Cụm ${result.scope.segmentIndex + 1} · câu ${result.sentenceIndex + 1}` : `Câu ${result.sentenceIndex + 1}`}</p>
+        {result.scope?.kind === "segment" && <p className={styles.hint}>Câu đầy đủ: <span lang="en">{result.scope.sentenceText}</span>{resultScore !== null && <><br />Điểm bên dưới chỉ áp dụng cho cụm đã đọc.</>}</p>}
         <p lang="en">{result.referenceText}</p><p className={styles.hint}>Bản ghi lúc {new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "medium", timeZone: "Asia/Bangkok" }).format(new Date(result.createdAt))}</p>
         {!canRetry && <p className={styles.notes}>Câu mẫu hoặc cách chia cụm của bản ghi này đã thay đổi. Chọn phần luyện ở phía trên để đọc nội dung hiện tại.</p>}
+        {resultScore === null ? <p className={styles.notes}>Chưa đủ tín hiệu để tính điểm cho {unit} này. Hãy ghi âm lại khi bạn sẵn sàng.</p> :
         <div className={styles.score}><div className={styles.scoreRing}>
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" /><circle cx="50" cy="50" r="43" pathLength="100" strokeDasharray={`${result.assessment.overallScore} 100`} /></svg>
-          <strong>{result.assessment.overallScore.toFixed(1)}<small>/100</small></strong>
-        </div><div><b>{resultMode === "record_again" ? "Điểm tạm · nên ghi âm lại" : resultMode === "limited_coverage" ? "Điểm phần đã chấm" : "Điểm phát âm"}</b><p>Điểm được tính từ trung bình các âm đã đánh giá.</p></div></div>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" /><circle cx="50" cy="50" r="43" pathLength="100" strokeDasharray={`${resultScore} 100`} /></svg>
+          <strong>{resultScore.toFixed(1)}<small>/100</small></strong>
+        </div><div><b>{resultMode === "limited_coverage" ? "Điểm phần đã chấm" : "Điểm phát âm"}</b>
+          <p>{scoreExplanation(result.assessment)}</p>
+          {advice && <p><strong>{advice.text}</strong></p>}
+        </div></div>}
         <dl className={styles.metrics}>
           <div><dt>Độ phủ</dt><dd>{(result.assessment.coverage * 100).toFixed(0)}%</dd></div>
           <div><dt>Âm đã chấm</dt><dd>{assessedPhones}/{result.assessment.referenceTokenCount}</dd></div>
@@ -382,8 +388,7 @@ export default function SpeakingPractice({ lesson, initialHistory, historyUnavai
         {playingWord && <p className={styles.notice} role="status">Đang nghe đoạn ghi âm quanh từ “{playingWord}”… <button className={styles.secondary} onClick={() => stopPlayback()}>Dừng đoạn ghi âm</button></p>}
         {audioNotice && <p className={styles.error} role="status">{audioNotice}</p>}
         {result.audioUrl && <audio ref={wordAudio} hidden key={`segment-${result.attemptId}`} src={result.audioUrl} preload="metadata" onTimeUpdate={event => { if (segmentEnd.current !== null && event.currentTarget.currentTime >= segmentEnd.current) event.currentTarget.pause(); }} onPlay={event => { if (busy) event.currentTarget.pause(); else stopPlayback(event.currentTarget); }} onPause={event => { if (event.currentTarget.paused) { segmentEnd.current = null; setPlayingWord(""); } }} onEnded={() => { segmentEnd.current = null; setPlayingWord(""); }} onError={() => setAudioNotice("Chưa tải được bản ghi đã lưu. Bạn có thể thử lại từ lịch sử.")} />}
-        <details className={styles.details}><summary>Điểm chi tiết từng từ và âm · thang 0–2</summary><div className={styles.words}>{result.assessment.words.map(word => <article key={word.index} className={styles.word}><div><strong lang="en">{word.text}</strong><span>{word.score === null ? "Chưa đánh giá được" : `${word.score.toFixed(2)} / 2`}</span></div>{word.phones.length ? <><div className={styles.phones}>{word.phones.map((phone, i) => <span key={i} title={`${phone.sourcePhone}: ${phone.score.toFixed(2)} / 2`}><b lang="en">/{phone.symbol}/</b><small>{phone.score.toFixed(2)}</small></span>)}</div>{word.reason && <p>{word.reason}</p>}</> : <p>{word.reason}</p>}</article>)}</div></details>
-        {result.assessment.warnings.length > 0 && <ul className={styles.notes}>{result.assessment.warnings.map((warning, i) => <li key={i}>{warning}</li>)}</ul>}
+        {resultScore !== null && <details className={styles.details}><summary>Điểm chi tiết từng từ và âm · thang 0–2</summary><div className={styles.words}>{result.assessment.words.map(word => <article key={word.index} className={styles.word}><div><strong lang="en">{word.text}</strong><span>{word.score === null ? "Chưa đánh giá được" : `${word.score.toFixed(2)} / 2`}</span></div>{word.phones.length ? <><div className={styles.phones}>{word.phones.map((phone, i) => <span key={i} title={`${phone.sourcePhone}: ${phone.score.toFixed(2)} / 2`}><b lang="en">/{phone.symbol}/</b><small>{phone.score.toFixed(2)}</small></span>)}</div>{word.reason && <p>{word.reason}</p>}</> : <p>{word.reason}</p>}</article>)}</div></details>}
         <div className={styles.feedback}><h3><Icon name="sparkles" />Gợi ý cải thiện</h3><p>{result.assessment.feedback}</p></div>
         {result.audioUrl ? <><h3>Nghe lại toàn bộ bản ghi đã chấm</h3><audio key={result.audioUrl} src={result.audioUrl} controls preload="metadata" aria-label="Nghe lại bản ghi đã lưu" onPlay={event => { if (busy) event.currentTarget.pause(); else stopPlayback(event.currentTarget); }} onError={() => setAudioNotice("Chưa phát được bản ghi đã lưu. Hãy tải lại lịch sử và thử lại.")} /></>
           : <p className={styles.hint} role="status">Kết quả đã được lưu, nhưng bản ghi này không có để nghe lại (chưa lưu được hoặc đã quá 20 lần luyện gần nhất).</p>}
@@ -399,7 +404,10 @@ export default function SpeakingPractice({ lesson, initialHistory, historyUnavai
     <section className={styles.history} aria-label="Lịch sử luyện nói">
       <div className={styles.cardTop}><h2>Lần luyện gần đây</h2><button className={styles.secondary} disabled={busy || historyLoading} onClick={() => void reloadHistory()}>{historyLoading ? "Đang tải…" : "Tải lại"}</button></div><p>20 bản ghi mới nhất. Chọn một lần luyện để nghe và xem phản hồi.</p>
       {historyError && <p className={styles.historyError} role="status">{historyError}</p>}
-      {history.length === 0 ? <div className={styles.empty}>Kết quả sẽ xuất hiện ở đây sau khi gửi chấm thành công.</div> : <ol>{history.map(attempt => <li key={attempt.attemptId}><button disabled={busy || !lesson.sentences[attempt.sentenceIndex]} aria-pressed={result?.attemptId === attempt.attemptId} onClick={() => selectSentence(attempt.sentenceIndex, attempt)}><span>Câu {attempt.sentenceIndex + 1} · {attempt.scope?.kind === "segment" ? `cụm ${attempt.scope.segmentIndex + 1}` : "cả câu"}<small>{new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(attempt.createdAt))}</small>{feedbackMode(attempt.assessment) === "record_again" && <small>Cần thu lại</small>}</span><strong>{attempt.assessment.overallScore.toFixed(1)}<small>/100</small></strong></button></li>)}</ol>}
+      {history.length === 0 ? <div className={styles.empty}>Kết quả sẽ xuất hiện ở đây sau khi gửi chấm thành công.</div> : <ol>{history.map(attempt => {
+        const score = reportableScore(attempt.assessment);
+        return <li key={attempt.attemptId}><button disabled={busy || !lesson.sentences[attempt.sentenceIndex]} aria-pressed={result?.attemptId === attempt.attemptId} onClick={() => selectSentence(attempt.sentenceIndex, attempt)}><span>Câu {attempt.sentenceIndex + 1} · {attempt.scope?.kind === "segment" ? `cụm ${attempt.scope.segmentIndex + 1}` : "cả câu"}<small>{new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(attempt.createdAt))}</small></span>{score === null ? <strong>Cần thu lại</strong> : <strong>{score.toFixed(1)}<small>/100</small></strong>}</button></li>;
+      })}</ol>}
     </section></aside></div></div>
     {account && reviewPlan && <SpeakingReviewDialog account={account} plan={reviewPlan} onClose={() => setReviewPlan(null)} />}
   </main>;

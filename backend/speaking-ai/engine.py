@@ -16,6 +16,8 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
+from match_evidence import limit_contradicted_scores, matches_prompt
+from pronunciation_quality import apply_quality, load_model, source_digest
 from read_pronunciation import WORD_PATTERN, phonetic_spellings
 
 MAX_BYTES = 2 * 1024 * 1024
@@ -70,6 +72,28 @@ def reference_words(text):
     return [w.replace('’', "'") for w in words]
 
 
+# eSpeak can attach reduced forms and linking /r/ to the previous word.
+# These sequences are boundary hints only. Never pass them to map_word_consensus.
+_CONNECTED_FORMS = {
+    'the': [('DH', 'IH')],
+    'been': [('B', 'IY', 'N')],
+    'have': [('AH', 'V'), ('HH', 'AH', 'V')],
+    'for': [('F', 'ER', 'R')],
+    'were': [('W', 'ER', 'R')],
+}
+
+
+def resolve_word_boundaries(words, candidates, chunks, isolated, mapping):
+    from reference_mapping import restore_boundaries
+    original = restore_boundaries(candidates, chunks, isolated, mapping)
+    if original is not None:
+        return original
+    # Require a unique, gapless partition of the original sentence tokens.
+    hints = [pronunciations + _CONNECTED_FORMS.get(word.lower(), [])
+             for word, pronunciations in zip(words, candidates, strict=True)]
+    return restore_boundaries(hints, chunks, isolated, mapping)
+
+
 def edit_ratio(expected, decoded):
     previous = list(range(len(decoded) + 1))
     for i, x in enumerate(expected, 1):
@@ -83,8 +107,8 @@ def edit_ratio(expected, decoded):
 def assess_recording_match(expected, decoded, duration, has_clipping):
     """Describe acoustic/phoneme evidence, never reconstruct a word transcript.
 
-    Thresholds preserve the serving heuristic; this distance is not a calibrated
-    probability that the learner said a different sentence.
+    The raw distance remains available for diagnostics even when distributed
+    matches provide enough evidence to score a borderline recording.
     """
     ratio = edit_ratio(expected, decoded)
     details = {'durationSeconds': round(duration, 4), 'hasClipping': has_clipping,
@@ -97,9 +121,12 @@ def assess_recording_match(expected, decoded, duration, has_clipping):
                              'Hãy giảm tiếng ồn và thử đọc một cụm ngắn hơn.',
                              {'code': 'phoneme_mismatch', **details})
     warnings = ['Âm thanh có dấu hiệu quá lớn; nên đặt microphone xa hơn.'] if has_clipping else []
-    if ratio > .4:
-        warnings.append('Một số âm trong bản ghi chưa khớp rõ với câu mẫu; điểm chỉ mang tính tham khảo.')
-    issue = {'code': 'clipping' if has_clipping else 'phoneme_mismatch', **details} if has_clipping or ratio > .4 else None
+    matched = matches_prompt(expected, decoded, ratio)
+    if not matched:
+        warnings.append('Chưa đủ âm khớp với câu mẫu. Hãy nghe lại và kiểm tra cả phần đầu lẫn cuối câu.')
+    elif ratio > .4 and not has_clipping:
+        warnings.append('Một số âm khác mẫu nhưng vẫn đủ tín hiệu để chấm. Hãy nghe lại các từ được gợi ý.')
+    issue = {'code': 'clipping' if has_clipping else 'phoneme_mismatch', **details} if has_clipping or not matched else None
     return ratio, warnings, issue
 
 
@@ -161,7 +188,7 @@ class SpeakingEngine:
         import cmudict
         import torch
         from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
-        from phone_mapping import PhoneMapping
+        from phone_mapping import PhoneMapping, VOWELS
         from training_common import config, snapshot_path, FEATURE_NAMES, BASE_PHONES, file_digest
         from score_interpretation import ScoreCalibration
         self.torch = torch
@@ -169,6 +196,11 @@ class SpeakingEngine:
         snapshot = Path(model_path) if model_path is not None else snapshot_path(cfg)
         self.processor = Wav2Vec2Processor.from_pretrained(str(snapshot), local_files_only=True)
         self.mapping = PhoneMapping.load(self.root / cfg['features']['phone_mapping'], self.processor.tokenizer.get_vocab())
+        self.phone_variants = {
+            base: [variant['id'] for variant in spec['reference_variants']]
+            for base, spec in self.mapping.phones.items()
+        }
+        self.consonant_variants = {p: ids for p, ids in self.phone_variants.items() if p not in VOWELS}
         self.package = torch.load(self.root / 'checkpoints/pronunciation_scorer.pt', map_location='cpu', weights_only=True)
         if self.package['feature_names'] != FEATURE_NAMES or self.package['mapping_sha256'] != file_digest(self.root / cfg['features']['phone_mapping']):
             raise RuntimeError('Scorer feature schema/mapping mismatch; use the matching training artifacts.')
@@ -194,6 +226,7 @@ class SpeakingEngine:
         self.base_phones = BASE_PHONES
         self.canonical = [self.mapping.phones[p]['canonical_id'] for p in BASE_PHONES]
         self.special = set(self.mapping.document['special_tokens'].values())
+        self.blank_id = self.mapping.document['ctc_blank_id']
         self.model_version = ('gop-ctc-mlp-' + file_digest(self.root / 'checkpoints/pronunciation_scorer.pt')[:16]
                               + '-ref2-' + file_digest(Path(__file__).with_name('reference_mapping.py'))[:12])
         self.calibration = ScoreCalibration.load(Path(__file__).parent / 'configs/scoring-calibration.json',
@@ -201,16 +234,20 @@ class SpeakingEngine:
             mapping_sha256=self.package['mapping_sha256'], feature_signature=self.package['feature_signature'],
             reference_mapping_sha256=file_digest(Path(__file__).with_name('reference_mapping.py')))
         self.model_version += '-' + self.calibration.document['calibration_id']
-        self.model_version += '-readctx1-' + file_digest(Path(__file__).with_name('read_pronunciation.py'))[:12]
+        self.model_version += '-readctx1-' + source_digest(Path(__file__).with_name('read_pronunciation.py'), crlf=True)[:12]
         self.model_version += '-word-evidence1'
         self.model_version += '-' + self.training_support['support_id']
+        self.model_version += '-connected1-consonants1'
+        self.model_version += '-match2-' + source_digest(Path(__file__).with_name('match_evidence.py'))[:12]
+        self.quality = load_model(Path(__file__).parent / 'configs/quality-v1.json', self.model_version)
+        self.model_version += '-' + self.quality['id']
         self.lock = threading.Lock()
         self.stride, self.receptive = 1, 1
         for kernel, stride in zip(self.model.config.conv_kernel, self.model.config.conv_stride):
             self.receptive += (kernel - 1) * self.stride; self.stride *= stride
 
     def build_reference(self, text, sentence_text=None, start_word_index=0):
-        from reference_mapping import restore_boundaries, map_word_consensus
+        from reference_mapping import map_word_consensus
         from phonemizer.separator import Separator
         words = reference_words(text)
         try:
@@ -232,7 +269,7 @@ class SpeakingEngine:
             isolated = [p.split() for p in tokenizer.backend.phonemize(
                 spellings, separator=Separator(phone=' ', word='', syllable=''))]
             try:
-                chunks = restore_boundaries(candidates, chunks, isolated, self.mapping)
+                chunks = resolve_word_boundaries(words, candidates, chunks, isolated, self.mapping)
             except ValueError:
                 chunks = None
             if chunks is None:
@@ -290,6 +327,8 @@ class SpeakingEngine:
                     ('word_index', 'target_index', 'source_phone', 'base_phone')} for phone in labelled]})
         ratio, warnings, issue = assess_recording_match(tokens, decoded, duration, has_clipping)
         recording_issue = issue is not None
+        if trace is not None:
+            trace['matchedPrompt'] = not recording_issue
         try:
             states, spans, _ = viterbi_align(lp, targets)
         except ValueError as exc:
@@ -298,11 +337,14 @@ class SpeakingEngine:
                                   'hasClipping': has_clipping, 'phonemeEditRatio': round(ratio, 4)}) from exc
         x, _, metadata = phoneme_features(lp, states, spans, labelled, self.canonical, self.special)
         raw_prediction = predict_package(self.package, x)
-        prediction = self.calibration.apply(raw_prediction)
-        for phone, score, raw_score in zip(metadata, prediction, raw_prediction):
+        calibrated = self.calibration.apply(raw_prediction)
+        prediction = limit_contradicted_scores(calibrated, metadata, words, lp, self.consonant_variants,
+                                               targets, self.blank_id, recording_issue)
+        for phone, score, raw_score, original in zip(metadata, prediction, raw_prediction, calibrated, strict=True):
             i = phone['target_index']; span = spans[i]
             words[phone['word_index']]['phones'].append({
                 'sourcePhone': phone['source_phone'], 'symbol': tokens[i], 'score': round(float(score), 4), 'rawScore': round(float(raw_score), 4),
+                **({'evidenceLimited': True} if score < original else {}),
                 'startSeconds': round(span['start_frame'] * self.stride / 16000, 4),
                 'endSeconds': round(min(len(audio), (span['end_frame_exclusive'] - 1) * self.stride + self.receptive) / 16000, 4)})
         for word in words:
@@ -317,12 +359,17 @@ class SpeakingEngine:
         coverage = len(prediction) / len(targets)
         if coverage < 1:
             warnings.append('Một số từ chưa được hỗ trợ; điểm tổng chỉ tính các âm đã được đánh giá.')
-        from score_interpretation import build_feedback
+        from score_interpretation import build_feedback, mark_consonant_reviews
         interpretation = self.calibration.interpretation(coverage, recording_issue)
+        mark_consonant_reviews(words, metadata, lp, self.consonant_variants, interpretation)
+        quality = apply_quality(self.quality, words, metadata, lp, self.phone_variants, self.blank_id, recording_issue)
         result = {'status': 'scored' if coverage == 1 else 'partial', 'modelVersion': self.model_version,
-            'durationSeconds': round(duration, 4), 'overallScore': round(float(np.mean(prediction)) * 50, 2),
+            'durationSeconds': round(duration, 4),
+            'overallScore': quality[0] if quality else round(float(np.mean(prediction)) * 50, 2),
             'coverage': round(coverage, 6), 'referenceTokenCount': len(targets), 'words': words,
             'warnings': warnings, 'feedback': build_feedback(words, coverage, interpretation), 'interpretation': interpretation}
+        if quality is not None:
+            result['sentenceUncertainty'] = quality[1]
         if issue is not None:
             result['recordingIssue'] = issue
         return result

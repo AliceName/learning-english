@@ -30,6 +30,30 @@ test("recordings needing retry never become low-score sentences or enter the sco
   assert.equal(practiceBand({ result: attempt("2", 30) }), "priority");
 });
 
+test("a contradicted consonant is worth reviewing even when other words lift the average", () => {
+  const sentence = { result: attempt("2", 97) };
+  assert.equal(practiceBand(sentence), "excellent");
+  sentence.result.assessment.warnings = ["Một số âm khác mẫu."];
+  assert.notEqual(practiceBand(sentence), "excellent");
+  sentence.result.assessment.warnings = [];
+  Object.assign(sentence.result.assessment.interpretation, { practiceThreshold: 1.1, reviewThreshold: 1.5 });
+  Object.assign(sentence.result.assessment.words[0], { status: "scored", score: 1.8 });
+  sentence.result.assessment.words[0].phones[0].score = 1.4;
+  sentence.result.assessment.words[0].phones[0].evidenceLimited = true;
+  assert.equal(practiceBand(sentence), "review");
+  assert.equal(practiceScore(sentence), 97);
+  sentence.result.assessment.overallScore = 52;
+  assert.equal(practiceBand(sentence), "priority");
+});
+
+test("a red phoneme takes priority over a high sentence average", () => {
+  const result = attempt("3", 88.57);
+  result.assessment.words = [{ status: "scored", index: 0, text: "love", score: 1.54,
+    phones: [{ sourcePhone: "V", symbol: "v", score: .7959 }] }];
+  assert.equal(practiceBand({ result }), "priority");
+  assert.equal(practiceScore({ result }), 88.57);
+});
+
 test("history compares the selected attempt with its predecessor and blocks model/audio/mapping changes", () => {
   const items = [attempt("3", 90), attempt("2", 70), attempt("1", 60)];
   assert.equal(comparePracticeAttempts(items[1], items).delta, 10);

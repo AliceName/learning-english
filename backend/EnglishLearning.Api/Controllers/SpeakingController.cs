@@ -46,7 +46,9 @@ public sealed class SpeakingController(EnglishLearningDbContext db, SpeakingLess
         try { url = await storage.SaveAsync(wav, ct); }
         catch (CloudMediaException error) { logger.LogWarning("Speaking recording not stored for user {UserId} ({Code}).", uid, error.Code); }
         var attempt = new SpeakingAttempt { UserId = uid, LessonId = lesson.LessonId, AudioUrl = url,
-            OverallScore = (decimal)assessment.OverallScore, DurationSeconds = (int)Math.Ceiling(assessment.DurationSeconds),
+            // Preserve the diagnostic result in JSON, but exclude retries from score averages.
+            OverallScore = assessment.Interpretation?.FeedbackMode == "record_again" ? null : (decimal)assessment.OverallScore,
+            DurationSeconds = (int)Math.Ceiling(assessment.DurationSeconds),
             Feedback = assessment.Feedback, CreatedAt = time.GetUtcNow().UtcDateTime,
             PhonemeScores = JsonSerializer.Serialize(new StoredSpeakingResult(1, request.SentenceIndex, text, assessment, scope), SpeakingLessonService.JsonOptions) };
         try { db.SpeakingAttempts.Add(attempt); await db.SaveChangesAsync(ct); }

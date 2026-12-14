@@ -9,7 +9,7 @@ import { practiceAttempts, type PracticeContext, type PracticeResult, type Pract
 import { comparePracticeAttempts, speakingReviewPlan, type SpeakingReviewPlan } from "@/lib/free-speaking-practice";
 import { recordingIssueAdvice } from "@/lib/speaking-recording-issue";
 import { PcmRecorder, type RecordingStopReason } from "@/lib/pcm-recorder";
-import { feedbackMode } from "@/lib/pronunciation-feedback";
+import { feedbackMode, primaryWordAdvice, scoreExplanation } from "@/lib/pronunciation-feedback";
 import type { SpeakingAssessment, SpeakingWord } from "@/lib/speaking";
 import { microphoneError, wordAudioRange } from "@/lib/speaking-practice";
 import PronunciationFeedback from "./pronunciation-feedback";
@@ -68,6 +68,7 @@ export default function FreeSpeakingDialog({ initialSentence, showResult, initia
   const recording = showingResult ? result?.recording : clip;
   const busy = phase !== "idle";
   const resultVisible = showingResult && !!result;
+  const advice = resultVisible ? primaryWordAdvice(result.assessment) : null;
   const attempts = sentence ? practiceAttempts(sentence) : [];
   const selected = attempts.find(attempt => attempt.id === selectedAttempt);
   const comparison = selected ? comparePracticeAttempts(selected, attempts) : null;
@@ -346,7 +347,9 @@ export default function FreeSpeakingDialog({ initialSentence, showResult, initia
             <div><small>Độ phủ âm đã chấm</small><strong>{Math.round(result.assessment.coverage * 100)}%</strong></div>
             <div><small>Thời lượng</small><strong>{result.assessment.durationSeconds.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}<small> giây</small></strong></div>
           </div>
-          <p className={styles.scoreScope}>Điểm tham khảo trên các âm đã chấm, không phải phần trăm phát âm đúng.</p>
+          {feedbackMode(result.assessment) !== "record_again" && <p className={styles.scoreScope}>
+            {scoreExplanation(result.assessment)} {advice && <strong>{advice.text}</strong>}
+          </p>}
           <p className={styles.modelFeedback}>{result.assessment.feedback}</p>
           <section className={styles.playbackCard} aria-label="Bản ghi của bạn">
             <h3><Icon name="headphones" /> Nghe lại bản ghi</h3>

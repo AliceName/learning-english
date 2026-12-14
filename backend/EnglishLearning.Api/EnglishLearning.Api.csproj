@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\Pronunciation\en_US.txt.gz" />
+    <EmbeddedResource Include="..\speaking-ai\configs\quality-v1.json" LogicalName="Speaking.Quality.v1.json" />
     <EmbeddedResource Include="Resources\Vocabulary\schema.json" />
     <EmbeddedResource Include="Resources\Vocabulary\schema-en-vi.json" />
     <EmbeddedResource Include="Resources\Vocabulary\schema-vi-en.json" />
