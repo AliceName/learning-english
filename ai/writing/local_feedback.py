@@ -6,6 +6,8 @@ llama-server process, which guarantees its generation does not keep running.
 """
 from __future__ import annotations
 
+import asyncio
+from contextlib import suppress
 import hashlib
 import json
 import os
@@ -51,6 +53,10 @@ class FeedbackBusyError(RuntimeError):
 
 class FeedbackUnavailable(RuntimeError):
     """A private error code only; never put essay content in an exception."""
+
+
+class FeedbackCancelled(FeedbackUnavailable):
+    pass
 
 
 def _sha(path: Path):
@@ -150,8 +156,12 @@ def validate_feedback(payload: dict, text: str, topic: str | None, errors: list[
 
 class LlamaRuntime:
     """Own the worker: never kill or send prompts to an unrelated server."""
-    def __init__(self, manifest):
+    def __init__(self, manifest, *, gpu_device=None, output_tokens=OUTPUT_TOKENS, retain_on_cancel=False):
         self.manifest = manifest
+        self.gpu_device = gpu_device
+        self.output_tokens = output_tokens
+        self.retain_on_cancel = retain_on_cancel
+        self.cancellation = None
         self.process = None
         self.base_url = None
         self._process_lock = threading.RLock()
@@ -182,6 +192,13 @@ class LlamaRuntime:
     def warmup(self, timeout=REQUEST_SECONDS):
         self.ensure_started(time.monotonic() + timeout)
 
+    def _worker_url(self):
+        with self._process_lock:
+            url = self.base_url
+        if url is None:
+            raise FeedbackUnavailable("runtime_closed")
+        return url
+
     def ensure_started(self, deadline):
         import httpx
         if self.ready:
@@ -191,9 +208,11 @@ class LlamaRuntime:
             listener.bind(("127.0.0.1", 0))
             port = listener.getsockname()[1]
         command = [self.manifest["runtimePath"], "--model", self.manifest["modelPath"],
-                   "--host", "127.0.0.1", "--port", str(port), "--n-gpu-layers", "0",
+                   "--host", "127.0.0.1", "--port", str(port), "--n-gpu-layers", "99" if self.gpu_device else "0",
                    "--ctx-size", str(CONTEXT_TOKENS), "--parallel", "1", "--threads", "4",
-                   "--no-context-shift", "--predict", str(OUTPUT_TOKENS)]
+                   "--no-context-shift", "--predict", str(self.output_tokens)]
+        if self.gpu_device:
+            command += ["--device", self.gpu_device, "--reasoning", "off"]
         with self._process_lock:
             self.process = subprocess.Popen(command, cwd=str(Path(self.manifest["runtimePath"]).parent),
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -207,7 +226,7 @@ class LlamaRuntime:
                     if process.poll() is not None:
                         raise FeedbackUnavailable("runtime_start_failed")
                     try:
-                        result = client.get(self.base_url + "/health", timeout=min(0.5, remaining))
+                        result = client.get(self._worker_url() + "/health", timeout=min(0.5, remaining))
                         if result.status_code == 200:
                             return
                     except httpx.HTTPError:
@@ -217,31 +236,83 @@ class LlamaRuntime:
             self.close()
             raise
 
-    def generate(self, messages, deadline):
+    async def _cancellable_completion(self, url, body, deadline, cancellation):
         import httpx
+
+        async with httpx.AsyncClient(trust_env=False) as client:
+            request = asyncio.create_task(client.post(url, json=body, timeout=self._remaining(deadline)))
+            try:
+                while not request.done():
+                    if cancellation.is_set():
+                        raise FeedbackCancelled("cancelled")
+                    await asyncio.wait({request}, timeout=.05)
+                return request.result()
+            finally:
+                if not request.done():
+                    request.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await request
+
+    def _slot_released(self, client, worker, deadline):
+        import httpx
+
+        until = min(deadline, time.monotonic() + 3)
+        while time.monotonic() < until:
+            try:
+                result = client.get(worker + "/slots", timeout=min(.2, self._remaining(until)))
+                result.raise_for_status()
+                slots = result.json()
+                if isinstance(slots, list) and len(slots) == 1 and slots[0].get("is_processing") is False:
+                    return True
+            except httpx.TimeoutException:
+                # The native task queue can take a polling interval to process a disconnect.
+                continue
+            except (httpx.HTTPError, ValueError, AttributeError, FeedbackUnavailable):
+                return False
+            time.sleep(.05)
+        return False
+
+    def generate(self, messages, deadline, *, schema=OUTPUT_SCHEMA):
+        import httpx
+        cancellation = self.cancellation
+        if cancellation is not None and cancellation.is_set():
+            raise FeedbackCancelled("cancelled")
         self.ensure_started(deadline)
         try:
             with httpx.Client(trust_env=False) as client:
+                template_options = {"chat_template_kwargs": {"enable_thinking": False}} if self.gpu_device else {}
                 # Count the rendered chat template rather than guessing words or
                 # silently allowing the runtime to shift/truncate the context.
-                rendered = client.post(self.base_url + "/apply-template", json={"messages": messages,
+                rendered = client.post(self._worker_url() + "/apply-template", json={"messages": messages, **template_options,
                     "add_generation_prompt": True}, timeout=self._remaining(deadline))
                 rendered.raise_for_status()
                 prompt = rendered.json().get("prompt")
                 if not isinstance(prompt, str):
                     raise FeedbackUnavailable("template_failed")
-                tokenized = client.post(self.base_url + "/tokenize", json={"content": prompt,
+                tokenized = client.post(self._worker_url() + "/tokenize", json={"content": prompt,
                     "add_special": True}, timeout=self._remaining(deadline))
                 tokenized.raise_for_status()
                 tokens = tokenized.json().get("tokens")
-                if not isinstance(tokens, list) or len(tokens) + OUTPUT_TOKENS > CONTEXT_TOKENS:
+                if not isinstance(tokens, list) or len(tokens) + self.output_tokens > CONTEXT_TOKENS:
                     raise FeedbackUnavailable("context_budget")
-                result = client.post(self.base_url + "/v1/chat/completions", json={
-                    "messages": messages, "temperature": 0, "max_tokens": OUTPUT_TOKENS,
+                worker = self._worker_url()
+                url = worker + "/v1/chat/completions"
+                body = {
+                    "messages": messages, **template_options, "temperature": 0, "max_tokens": self.output_tokens,
                     "stream": False, "seed": 20261027,
                     "response_format": {"type": "json_schema", "json_schema": {
-                        "name": "writing_feedback", "strict": True, "schema": OUTPUT_SCHEMA}}},
-                    timeout=self._remaining(deadline))
+                        "name": "writing_feedback", "strict": True, "schema": schema}}}
+                if cancellation is None:
+                    result = client.post(url, json=body, timeout=self._remaining(deadline))
+                elif cancellation.is_set():
+                    raise FeedbackCancelled("cancelled")
+                else:
+                    try:
+                        result = asyncio.run(self._cancellable_completion(url, body, deadline, cancellation))
+                    except FeedbackCancelled:
+                        if not self._slot_released(client, worker, deadline):
+                            self.close()
+                        raise
                 result.raise_for_status()
                 self._remaining(deadline)
                 choices = result.json().get("choices")
@@ -251,6 +322,8 @@ class LlamaRuntime:
                 if not isinstance(content, str) or len(content) > 12000:
                     raise FeedbackUnavailable("invalid_completion")
                 return json.loads(content)
+        except FeedbackCancelled:
+            raise
         except BaseException:
             # Also clear malformed workers; no hidden retry within a request.
             self.close()
@@ -258,8 +331,12 @@ class LlamaRuntime:
 
 
 class FeedbackEngine:
+    prompt_version = PROMPT_VERSION
+    word_limits = (80, 150)
+
     def __init__(self, runtime=None, *, configured=False, configuration_error=False):
         self.runtime = runtime
+        self.retain_on_cancel = getattr(runtime, "retain_on_cancel", False) is True
         self.configured = configured
         self.configuration_error = configuration_error
         self.lock = threading.Lock()
@@ -293,7 +370,7 @@ class FeedbackEngine:
 
     def cancel(self, event):
         event.set()
-        if self._active_event is event:
+        if self._active_event is event and not self.retain_on_cancel:
             self.close()
 
     def warmup(self, timeout=REQUEST_SECONDS):
@@ -310,18 +387,25 @@ class FeedbackEngine:
         manifest = self.runtime.manifest if self.runtime else {}
         return {"status": "unavailable", "items": [], "message": message,
                 "modelId": manifest.get("modelId"), "modelSha256": manifest.get("modelSha256"),
-                "promptVersion": PROMPT_VERSION if self.enabled else None}
+                "promptVersion": self.prompt_version if self.enabled else None}
 
-    def analyze(self, text: str, topic: str | None, errors: list[dict], cancellation=None):
+    def feedback_content(self, text, topic, errors, requirements, deadline):
+        output = self.runtime.generate(feedback_messages(text, topic, errors), deadline)
+        return {"items": validate_feedback(output, text, topic, errors)}
+
+    def analyze(self, text: str, topic: str | None, errors: list[dict], cancellation=None, requirements=None):
         started = time.monotonic()
         if not self.enabled:
             return self.unavailable("Phần nhận xét cục bộ chưa được bật hoặc chưa đạt kiểm thử. Kết quả đã lưu vẫn được giữ.")
-        if not 80 <= len(text.split()) <= 150:
-            return self.unavailable("Phần nhận xét thử nghiệm hiện hỗ trợ bài từ 80 đến 150 từ. Bài gốc không bị cắt ngắn.")
+        minimum, maximum = self.word_limits
+        if not minimum <= len(text.split()) <= maximum:
+            return self.unavailable(f"Phần nhận xét thử nghiệm hiện hỗ trợ bài từ {minimum} đến {maximum} từ. Bài gốc không bị cắt ngắn.")
         if not self.lock.acquire(blocking=False):
             raise FeedbackBusyError("Phần nhận xét đang xử lý bài khác. Vui lòng thử lại sau.")
         event = cancellation or threading.Event()
         self._active_event = event
+        if self.retain_on_cancel:
+            self.runtime.cancellation = event
         finished = threading.Event()
         deadline = started + REQUEST_SECONDS
 
@@ -330,7 +414,7 @@ class FeedbackEngine:
             # stopped. Repeatedly kill our owned worker until teardown finishes,
             # including cancellation racing with process startup.
             while not finished.wait(0.02):
-                if event.is_set() or time.monotonic() >= deadline:
+                if time.monotonic() >= deadline or (event.is_set() and not self.retain_on_cancel):
                     self.close()
 
         watchdog = threading.Thread(target=enforce_deadline, daemon=True, name="writing-feedback-deadline")
@@ -344,20 +428,24 @@ class FeedbackEngine:
                    or e["suggestion"] == e["original"] for e in errors):
                 raise FeedbackUnavailable("invalid_accepted_suggestions")
             topic = topic.strip() if topic and topic.strip() else None
-            output = self.runtime.generate(feedback_messages(text, topic, errors), deadline)
+            content = self.feedback_content(text, topic, errors, requirements, deadline)
+            if self.retain_on_cancel and event.is_set():
+                raise FeedbackCancelled("cancelled")
             if event.is_set() or time.monotonic() - started >= REQUEST_SECONDS:
                 raise FeedbackUnavailable("deadline")
-            items = validate_feedback(output, text, topic, errors)
-            return {"status": "ready", "items": items,
+            return {"status": "ready", **content,
                     "message": "Nhận xét thử nghiệm từ model có sẵn chạy cục bộ; chưa được chuyên gia kiểm chứng và chưa fine-tune bằng W&I.",
                     "modelId": self.runtime.manifest["modelId"],
-                    "modelSha256": self.runtime.manifest["modelSha256"], "promptVersion": PROMPT_VERSION}
-        except Exception:
+                    "modelSha256": self.runtime.manifest["modelSha256"], "promptVersion": self.prompt_version}
+        except Exception as error:
             # Neither exceptions nor model prose are put in logs/responses.
-            self.close()
+            if not isinstance(error, FeedbackCancelled):
+                self.close()
             return self.unavailable("Chưa tạo được nhận xét hợp lệ trong giới hạn cho phép. Kết quả đã lưu vẫn được giữ; bạn có thể thử lại.")
         finally:
             finished.set()
             watchdog.join(timeout=0.1)
+            if self.retain_on_cancel:
+                self.runtime.cancellation = None
             self._active_event = None
             self.lock.release()

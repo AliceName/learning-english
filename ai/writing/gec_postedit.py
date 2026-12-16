@@ -160,7 +160,7 @@ def _lemmas(doc) -> dict:
     return {token.idx: token.lemma_.casefold() for token in doc} if doc is not None else {}
 
 
-def keep_safe_edits(original: str, proposed: str) -> tuple[str, list[str]]:
+def keep_safe_edits(original: str, proposed: str, *, allow_article_deletion=None) -> tuple[str, list[str]]:
     """Apply only the safe changes of `proposed` to `original`; return the text and dropped reasons."""
     source, target = list(_TOKENS.finditer(original)), list(_TOKENS.finditer(proposed))
     if not source or not target:
@@ -186,6 +186,10 @@ def keep_safe_edits(original: str, proposed: str) -> tuple[str, list[str]]:
         reason = _risk(old_tokens[i1:i2], new_tokens[j1:j2], i1, doc, char_start, previous, following,
                        [old_lemma.get(m.start()) for m in old_words] if old_lemma else None,
                        [new_lemma.get(m.start()) for m in new_words] if new_lemma else None)
+        if (reason == "article_deletion" and allow_article_deletion is not None and doc is not None
+                and i2 == i1 + 1 and j1 == j2 and old_tokens[i1].casefold() == "the"
+                and allow_article_deletion(doc, char_start, old_tokens[i1])):
+            reason = None
         if reason:
             dropped.append(reason)
             pieces.extend(old_segments[i1:i2])

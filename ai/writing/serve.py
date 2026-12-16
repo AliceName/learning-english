@@ -6,6 +6,7 @@ import logging
 import os
 from pathlib import Path
 import threading
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -26,6 +27,10 @@ class WritingRequest(BaseModel):
         if not value.strip():
             raise ValueError("Bài viết không được để trống.")
         return value
+
+
+class AnalysisRequest(WritingRequest):
+    guided: bool = False
 
 
 class RelevanceRequest(BaseModel):
@@ -69,8 +74,9 @@ class AcceptedSuggestion(BaseModel):
 class FeedbackRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     text: str = Field(min_length=1, max_length=12000)
-    topic: str | None = Field(default=None, max_length=500)
+    topic: str | None = Field(default=None, max_length=8000)
     errors: list[AcceptedSuggestion] = Field(default_factory=list, max_length=200)
+    requirements: list[Annotated[str, Field(min_length=1, max_length=1000)]] | None = Field(default=None, max_length=12)
 
     @field_validator("text")
     @classmethod
@@ -80,28 +86,79 @@ class FeedbackRequest(BaseModel):
         return value
 
 
+def configure_request_reuse(engine, pin):
+    from writing_candidate_models import digest
+
+    source = ROOT / "approved_article/request_reuse.py"
+    version = "request-reuse-v1"
+    if pin.get("version") != version or digest(source) != pin.get("sourceSha256"):
+        raise ValueError("Approved Writing request reuse source mismatch")
+    from approved_article.request_reuse import install
+
+    install(engine)
+    engine.gec.run_name += "+" + version
+    engine.guard_version += "+" + version
+
+
 def create_app(engine_factory=None, feedback_factory=None, relevance_factory=None):
     @asynccontextmanager
     async def lifespan(app):
-        if engine_factory:
-            app.state.engine = engine_factory()
-        else:
-            cefr = Path(os.getenv("WRITING_CEFR_RUN", str(ROOT / "artifacts/cefr-my-first-run")))
-            gec = os.getenv("WRITING_GEC_RUN")
-            if gec is None:
-                gec = json.loads((ROOT / "model-defaults.json").read_text(encoding="utf-8"))["gecRun"]
-            app.state.engine = WritingEngine(cefr, ROOT / gec if gec.strip() else None,
-                                             os.getenv("WRITING_DEVICE", "auto"))
-        app.state.feedback_engine = feedback_factory() if feedback_factory else FeedbackEngine.from_env()
-        if relevance_factory:
-            app.state.relevance = relevance_factory()
-        else:
-            lazy = LazyRelevance()
-            app.state.relevance = lazy if lazy.available else None
+        feedback = None
+        approved = None
         try:
+            if engine_factory:
+                app.state.engine = engine_factory()
+            else:
+                cefr = Path(os.getenv("WRITING_CEFR_RUN", str(ROOT / "artifacts/cefr-my-first-run")))
+                gec = os.getenv("WRITING_GEC_RUN")
+                if gec is None:
+                    defaults = json.loads((ROOT / "model-defaults.json").read_text(encoding="utf-8"))
+                    if feedback_factory is None and cefr.resolve() == (ROOT / "artifacts/cefr-my-first-run").resolve():
+                        approved = defaults.get("approvedProfile")
+                    gec = defaults["gecRun"]
+                if approved:
+                    from writing_approved import load_profile
+                    app.state.engine, feedback = load_profile(approved, cefr)
+                    pin = approved.get("latencyOptimization")
+                    if pin is not None:
+                        from writing_candidate_models import digest
+
+                        if (pin.get("version") != "local-qwen-v8-v1"
+                                or digest(ROOT / "approved_article/local_decode.py") != pin.get("sourceSha256")):
+                            raise ValueError("Approved Writing local decoder source mismatch")
+                        from approved_article.local_decode import install
+
+                        # Length batching captures the original model before proposal reuse wraps it.
+                        feedback = install(app.state.engine, feedback, ROOT / approved["bundle"], pin)
+                    if "requestReuse" in approved:
+                        configure_request_reuse(app.state.engine, approved["requestReuse"])
+                    if pin is not None:
+                        app.state.engine.gec.run_name += "+len-v1"
+                else:
+                    app.state.engine = WritingEngine(cefr, ROOT / gec if gec.strip() else None,
+                                                     os.getenv("WRITING_DEVICE", "auto"))
+            if feedback is None:
+                feedback = feedback_factory() if feedback_factory else FeedbackEngine.from_env()
+            app.state.feedback_engine = feedback
+            app.state.guide = None
+            if approved:
+                try:
+                    from guided_runtime import GuidedSelector
+                    app.state.guide = GuidedSelector(app.state.engine, ROOT / approved["bundle"])
+                except Exception as error:
+                    # Missing optional assets must not prevent local assessment.
+                    logging.getLogger(__name__).warning("Practice unavailable (%s)", type(error).__name__)
+            if approved:
+                feedback.warmup(timeout=45)
+            if relevance_factory:
+                app.state.relevance = relevance_factory()
+            else:
+                lazy = LazyRelevance()
+                app.state.relevance = lazy if lazy.available else None
             yield
         finally:
-            app.state.feedback_engine.close()
+            if feedback is not None:
+                feedback.close()
             app.state.engine = None
 
     app = FastAPI(title="Local Writing AI", lifespan=lifespan)
@@ -120,9 +177,15 @@ def create_app(engine_factory=None, feedback_factory=None, relevance_factory=Non
     @app.get("/internal/writing/capabilities")
     def capabilities(request: Request):
         engine = request.app.state.engine
-        feedback = request.app.state.feedback_engine.health()
+        feedback_engine = request.app.state.feedback_engine
+        feedback = feedback_engine.health()
         enabled = bool(feedback.get("feedbackEnabled"))
+        minimum, maximum = getattr(feedback_engine, "word_limits", FeedbackEngine.word_limits)
+        feedback_bounds = {"feedbackMinWords": minimum, "feedbackMaxWords": maximum} if (
+            enabled and (minimum, maximum) != FeedbackEngine.word_limits) else {}
         return {"status": "ready", "busy": engine.lock.locked(), **engine.processing_limits(), "feedbackEnabled": enabled,
+                **feedback_bounds,
+                **({"practiceEnabled": True} if request.app.state.guide is not None else {}),
                 "relevanceEnabled": request.app.state.relevance is not None,
                 "feedbackStatus": "enabled" if enabled else
                     "unavailable" if feedback.get("feedbackStatus") == "configuration_error" else "disabled"}
@@ -139,8 +202,9 @@ def create_app(engine_factory=None, feedback_factory=None, relevance_factory=Non
     async def feedback(body: FeedbackRequest, request: Request):
         engine = request.app.state.feedback_engine
         cancelled = threading.Event()
-        task = asyncio.create_task(asyncio.to_thread(engine.analyze, body.text, body.topic,
-            [item.model_dump() for item in body.errors], cancelled))
+        inputs = (body.text, body.topic, [item.model_dump() for item in body.errors], cancelled)
+        kwargs = {"requirements": body.requirements} if body.requirements is not None else {}
+        task = asyncio.create_task(asyncio.to_thread(engine.analyze, *inputs, **kwargs))
         try:
             while not task.done():
                 if await request.is_disconnected():
@@ -170,8 +234,14 @@ def create_app(engine_factory=None, feedback_factory=None, relevance_factory=Non
             raise HTTPException(status_code=503, detail="Chưa chấm được độ bám đề. Bài viết vẫn được lưu.") from error
 
     @app.post("/internal/writing/analyze")
-    def analyze(body: WritingRequest, request: Request):
+    def analyze(body: AnalysisRequest, request: Request):
+        if body.guided and not body.corrections:
+            raise HTTPException(status_code=422, detail="Luyện viết cần bật kiểm tra ngữ pháp.")
+        if body.guided and request.app.state.guide is None:
+            raise HTTPException(status_code=503, detail="Chế độ luyện viết chưa sẵn sàng.")
         try:
+            if body.guided:
+                return request.app.state.engine.analyze(body.text, True, guide=request.app.state.guide)
             return request.app.state.engine.analyze(body.text, body.corrections)
         except InputBudgetError as error:
             raise HTTPException(status_code=422, detail=str(error)) from error

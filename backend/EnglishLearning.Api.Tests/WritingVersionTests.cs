@@ -41,6 +41,93 @@ public sealed class WritingVersionTests
         await VerifyVersions(factory, ai, "owner@example.test", "other@example.test");
     }
 
+    private sealed class ControlledGemini : HttpMessageHandler
+    {
+        internal readonly TaskCompletionSource Started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        internal readonly TaskCompletionSource Release = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        internal int Calls;
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+        {
+            Interlocked.Increment(ref Calls);
+            Started.TrySetResult();
+            await Release.Task.WaitAsync(TimeSpan.FromSeconds(10), token);
+            var data = JsonSerializer.Serialize(new { sentences = Array.Empty<object>(), upgrades = Array.Empty<object>() });
+            return new(HttpStatusCode.OK) { Content = JsonContent.Create(new
+            {
+                candidates = new[] { new { finishReason = "STOP", content = new { parts = new[] { new { text = data } } } } }
+            }) };
+        }
+    }
+
+    [Fact]
+    public async Task Reference_requires_owned_saved_submission_and_fresh_consent_and_never_rewrites_it()
+    {
+        var database = Guid.NewGuid().ToString();
+        var external = new ControlledGemini();
+        await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            builder.UseEnvironment("Development")
+                .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "test-only",
+                    ["WritingAi:Api:ApiKey"] = "synthetic", ["WritingAi:Api:AllowLearnerChoice"] = "true",
+                    ["WritingAi:Api:Model"] = "gemini-test", ["WritingAi:Provider"] = "local"
+                }))
+                .ConfigureServices(services =>
+                {
+                    services.RemoveAll<EnglishLearningDbContext>();
+                    services.AddScoped(_ => new EnglishLearningDbContext(new DbContextOptionsBuilder<EnglishLearningDbContext>()
+                        .UseInMemoryDatabase(database).Options));
+                    services.AddHttpClient<WritingAiClient>().ConfigurePrimaryHttpMessageHandler(() => new WritingHandler());
+                    services.RemoveAll<WritingApiClient>();
+                    services.AddScoped(sp => ActivatorUtilities.CreateInstance<WritingApiClient>(sp, new HttpClient(external, false)));
+                }));
+        using var client = factory.CreateClient();
+        using var outsider = factory.CreateClient();
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
+            var user = new User { Email = "test@example.test", FullName = "Learner", PasswordHash = "test", IsActive = true };
+            var other = new User { Email = "second@example.test", FullName = "Other", PasswordHash = "test", IsActive = true };
+            db.Users.AddRange(user, other);
+            await db.SaveChangesAsync();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
+                scope.ServiceProvider.GetRequiredService<JwtTokenService>().CreateToken(user).AccessToken);
+            outsider.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
+                scope.ServiceProvider.GetRequiredService<JwtTokenService>().CreateToken(other).AccessToken);
+        }
+
+        var request = new { originalText = "An example.", corrections = true, requestId = Guid.NewGuid() };
+        var created = await Submit(client, request, HttpStatusCode.Created);
+        var path = Submissions + "/" + created.SubmissionId;
+        var before = await client.GetStringAsync(path);
+        var advice = path + "/reference";
+        var consent = new { externalConsent = true };
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync(Submissions,
+            new { originalText = "Test.", corrections = true, mode = "api", externalConsent = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync(advice, new { externalConsent = false })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync(advice,
+            new { externalConsent = true, originalText = "Different" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await outsider.PostAsJsonAsync(advice, consent)).StatusCode);
+        Assert.Equal(0, external.Calls);
+        var pending = client.PostAsJsonAsync(advice, consent);
+        await external.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        try
+        {
+            using var repeated = await client.PostAsJsonAsync(advice, consent);
+            Assert.Equal(HttpStatusCode.Conflict, repeated.StatusCode);
+        }
+        finally { external.Release.TrySetResult(); }
+        using var response = await pending;
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var extra = (await response.Content.ReadFromJsonAsync<WritingReferenceResponse>())!;
+        Assert.Equal("gemini", extra.Provider);
+        Assert.Equal(before, await client.GetStringAsync(path));
+        Assert.Equal("assessment", created.Mode);
+        Assert.Equal(created.SubmissionId, (await Submit(client, request, HttpStatusCode.OK)).SubmissionId);
+        Assert.Equal(1, external.Calls);
+    }
+
     internal static async Task VerifyVersions(WebApplicationFactory<Program> factory, WritingHandler ai, string ownerEmail, string otherEmail)
     {
         using var ownerClient = factory.CreateClient();
@@ -130,6 +217,26 @@ public sealed class WritingVersionTests
         Assert.Equal(first.OriginalText, original.OriginalText);
         Assert.Equal(first.CorrectedText, original.CorrectedText);
         Assert.Equal(first.Provenance, original.Provenance);
+
+        var practice = new { parentSubmissionId = first.SubmissionId, originalText = "She go home.",
+            corrections = true, mode = "practice", requestId = Guid.NewGuid() };
+        var guided = await Submit(ownerClient, practice);
+        Assert.Equal("practice", guided.Mode);
+        Assert.Null(guided.CorrectedText);
+        Assert.Empty(guided.Errors);
+        var saved = (await ownerClient.GetFromJsonAsync<WritingSubmissionResponse>(Submissions + "/" + guided.SubmissionId))!;
+        Assert.Equal("goes", Assert.Single(Assert.Single(saved.Guidance!.Groups)).Suggestion);
+        Assert.Equal(first.SubmissionId, saved.PracticeRootId);
+        Assert.Equal(guided.SubmissionId, (await Submit(ownerClient, practice, HttpStatusCode.OK)).SubmissionId);
+        Assert.Equal(HttpStatusCode.Conflict, (await ownerClient.PostAsJsonAsync(Submissions,
+            new { practice.parentSubmissionId, practice.originalText, practice.corrections, practice.requestId, mode = "assessment" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await otherClient.GetAsync(Submissions + "/" + guided.SubmissionId)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await ownerClient.PostAsJsonAsync(Submissions,
+            new { originalText = "No consent.", mode = "api", corrections = true })).StatusCode);
+        var full = await Submit(ownerClient, new { parentSubmissionId = guided.SubmissionId, practice.originalText, mode = "assessment", corrections = true });
+        Assert.Equal("assessment", full.Mode);
+        Assert.Null(full.Guidance);
+        Assert.Equal(guided.SubmissionId, full.ParentSubmissionId);
     }
 
     private static async Task<WritingSubmissionResponse> Submit(HttpClient client, object request, HttpStatusCode status = HttpStatusCode.Created)
@@ -148,6 +255,12 @@ public sealed class WritingVersionTests
         {
             Interlocked.Increment(ref calls);
             using var body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync(cancellationToken));
+            if (body.RootElement.TryGetProperty("guided", out var guided) && guided.GetBoolean())
+            {
+                var tip = new WritingHint("suggest", 0, 12, "Kiểm tra động từ.", "go", "goes", 4, 6);
+                return new(HttpStatusCode.OK) { Content = JsonContent.Create(
+                    new WritingAnalysis("B1", null, [], [], Guidance: new([[tip]], 1, 1))) };
+            }
             Assert.Equal(2, body.RootElement.EnumerateObject().Count());
             var text = body.RootElement.GetProperty("text").GetString()!;
             var corrected = body.RootElement.GetProperty("corrections").GetBoolean() ? text + " Corrected." : null;

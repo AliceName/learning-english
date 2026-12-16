@@ -11,7 +11,7 @@ public sealed class WritingAiException(string message, int statusCode = 503) : E
     public int StatusCode { get; } = statusCode;
 }
 
-public sealed class WritingAiClient(HttpClient http)
+public sealed class WritingAiClient(HttpClient http, IConfiguration? configuration = null)
 {
     private static readonly JsonSerializerOptions FeedbackJsonOptions = new(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow };
@@ -28,6 +28,9 @@ public sealed class WritingAiClient(HttpClient http)
             return value is { Status: "ready", CefrLimit: > 0 and <= 12000, GecSentenceLimit: 20 }
                 && value.FeedbackStatus is "enabled" or "disabled" or "unavailable"
                 && value.FeedbackEnabled == (value.FeedbackStatus == "enabled")
+                && ((value.FeedbackMinWords is null && value.FeedbackMaxWords is null)
+                    || (value.FeedbackEnabled && value.FeedbackMinWords is >= 1
+                        && value.FeedbackMaxWords >= value.FeedbackMinWords && value.FeedbackMaxWords <= 500))
                 && (value.CorrectionsEnabled ? value.GecInputLimit is > 0 and <= 12000 : value.GecInputLimit is null)
                 ? value : UnavailableCapabilities();
         }
@@ -93,8 +96,10 @@ public sealed class WritingAiClient(HttpClient http)
 
     public async Task<WritingAnalysis> AnalyzeAsync(SubmitWritingRequest request, CancellationToken cancellationToken)
     {
-        using var response = await http.PostAsJsonAsync("internal/writing/analyze",
-            new { text = request.OriginalText, corrections = request.Corrections }, cancellationToken);
+        var guided = request.Mode == "practice";
+        object body = guided ? new { text = request.OriginalText, corrections = true, guided = true }
+            : new { text = request.OriginalText, corrections = request.Corrections };
+        using var response = await http.PostAsJsonAsync("internal/writing/analyze", body, cancellationToken);
         if (response.StatusCode == HttpStatusCode.UnprocessableEntity)
         {
             var message = "Bài chưa đủ điều kiện chấm CEFR hoặc vượt giới hạn mô hình. Hãy kiểm tra lại nội dung.";
@@ -126,26 +131,58 @@ public sealed class WritingAiClient(HttpClient http)
             || result.Errors.Any(e => !ValidSuggestion(e, request.OriginalText))
             || result.Warnings.Any(w => w is null || w.Length > 2000)
             || !ValidProvenance(result.Provenance) || result.Feedback is not null
+            || result.Upgrades is not null || result.Provenance?.Provider == "gemini"
+            || (guided ? !ValidGuidance(result, request.OriginalText) : result.Guidance is not null)
             || !ValidCoverage(result.GecCoverage, result, request.Corrections))
             throw new WritingAiException("AI trả về kết quả chưa hợp lệ.");
         return result;
     }
 
+    private static bool ValidGuidance(WritingAnalysis result, string text)
+    {
+        if (result.Guidance is not { Groups: { Length: <= 7 } groups } guide
+            || result.CorrectedText is not null || result.Errors.Length != 0 || result.GecCoverage is not null
+            || guide.Checked is < 0 or > 20 || guide.Total > 12000 || guide.Checked > guide.Total) return false;
+        var ranges = new List<(int Start, int End)>();
+        for (var i = 0; i < groups.Length; i++)
+        {
+            if (groups[i] is not { Length: >= 1 and <= 3 } group || (i < groups.Length - 1 && group.Length != 3)) return false;
+            foreach (var hint in group)
+            {
+                if (hint is null || !Bounded(hint.Message, 1000, true) || hint.Start < 0 || hint.End <= hint.Start
+                    || hint.End > text.Length || !Utf16Boundary(text, hint.Start) || !Utf16Boundary(text, hint.End)
+                    || ranges.Any(r => r.Start < hint.End && hint.Start < r.End)) return false;
+                ranges.Add((hint.Start, hint.End));
+                if (hint.Mode == "review")
+                {
+                    if (hint.TargetStart != null || hint.TargetEnd != null || hint.Original != null || hint.Suggestion != null) return false;
+                }
+                else if (hint.Mode != "suggest" || hint.TargetStart is not int start || hint.TargetEnd is not int end
+                    || start < hint.Start || end > hint.End || start >= end || !Utf16Boundary(text, start)
+                    || !Utf16Boundary(text, end) || text[start..end] != hint.Original
+                    || !Bounded(hint.Suggestion, 500, true) || hint.Original == hint.Suggestion) return false;
+            }
+        }
+        return ranges.Count <= guide.Checked;
+    }
+
     public async Task<WritingFeedback> FeedbackAsync(string text, string? topic, WritingSuggestion[] errors,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, string[]? requirements = null)
     {
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         deadline.CancelAfter(TimeSpan.FromSeconds(28));
         try
         {
-            using var response = await http.PostAsJsonAsync("internal/writing/feedback",
-                new { text, topic, errors = errors.Select(item => new
-                    { item.Original, item.Suggestion, item.Explanations }).ToArray() }, deadline.Token);
+            var requestedRubric = configuration?.GetValue("WritingAi:RubricFeedback", false) == true ? requirements : null;
+            var accepted = errors.Select(item => new { item.Original, item.Suggestion, item.Explanations }).ToArray();
+            object body = requestedRubric is null ? new { text, topic, errors = accepted }
+                : new { text, topic, errors = accepted, requirements = requestedRubric };
+            using var response = await http.PostAsJsonAsync("internal/writing/feedback", body, deadline.Token);
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
                 throw new WritingAiException("Phần nhận xét đang xử lý bài khác. Hãy thử lại sau.", 429);
             if (!response.IsSuccessStatusCode) return UnavailableFeedback();
             var result = await response.Content.ReadFromJsonAsync<WritingFeedback>(FeedbackJsonOptions, deadline.Token);
-            return ValidFeedback(result, text, topic, errors) ? result! : UnavailableFeedback();
+            return ValidFeedback(result, text, topic, errors, requestedRubric) ? result! : UnavailableFeedback();
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -195,6 +232,7 @@ public sealed class WritingAiClient(HttpClient http)
     private static bool ValidProvenance(WritingProvenance? provenance) => provenance is null ||
         (Bounded(provenance.CefrRun, 120) && Bounded(provenance.GecRun, 120)
          && ValidHash(provenance.CefrAdapterSha256) && ValidHash(provenance.GecAdapterSha256)
+         && ValidHash(provenance.GecModelSha256)
          && Bounded(provenance.ExplanationVersion, 80) && Bounded(provenance.GuardVersion, 80)
          && Bounded(provenance.InputPolicyVersion, 80));
 
@@ -225,13 +263,14 @@ public sealed class WritingAiClient(HttpClient http)
                 && suggestion.Suggestion.Contains(e.Suggestion, StringComparison.Ordinal)
                 && Bounded(e.Message, 2000, true) && Bounded(e.TemplateVersion, 80, true))));
 
-    private static bool ValidFeedback(WritingFeedback? feedback, string text, string? topic, WritingSuggestion[] errors)
+    private static bool ValidFeedback(WritingFeedback? feedback, string text, string? topic, WritingSuggestion[] errors,
+        string[]? requirements)
     {
         if (feedback is null || feedback.Status is not ("ready" or "unavailable")
             || feedback.Items is null || feedback.Items.Length > 4
             || !Bounded(feedback.Message, 2000, true) || !Bounded(feedback.ModelId, 200)
             || !ValidHash(feedback.ModelSha256) || !Bounded(feedback.PromptVersion, 80)) return false;
-        if (feedback.Status == "unavailable") return feedback.Items.Length == 0;
+        if (feedback.Status == "unavailable") return feedback.Items.Length == 0 && feedback.TaskCoverage is null;
         if (feedback.Items.Length == 0 || !Bounded(feedback.ModelId, 200, true)
             || feedback.ModelSha256 is null || !Bounded(feedback.PromptVersion, 80, true)) return false;
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -248,6 +287,19 @@ public sealed class WritingAiClient(HttpClient http)
                     || !errors[index].Original.Contains(item.Quote, StringComparison.Ordinal)) return false;
             }
             else if (item.SuggestionIndex is not null) return false;
+        }
+        if (requirements is not { Length: > 0 }) return feedback.TaskCoverage is null;
+        if (feedback.TaskCoverage is not { } coverage || coverage.Length != requirements.Length) return false;
+        for (var index = 0; index < coverage.Length; index++)
+        {
+            var point = coverage[index];
+            if (point is null || point.Requirement != requirements[index]) return false;
+            if (point.Status == "missing")
+            {
+                if (point.Evidence is not null) return false;
+            }
+            else if (point.Status is not ("met" or "partial") || !Bounded(point.Evidence, 500, true)
+                || !text.Contains(point.Evidence!, StringComparison.Ordinal)) return false;
         }
         return true;
     }

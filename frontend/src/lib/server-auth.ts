@@ -27,7 +27,16 @@ export type PublicUser = {
 
 export function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  return !origin || origin === new URL(request.url).origin;
+  if (!origin) return true;
+  const target = new URL(request.url);
+  const host = request.headers.get("host")?.toLowerCase();
+  const port = target.port ? `:${target.port}` : "";
+  // Next can normalize HTTP loopback URLs to localhost while retaining the browser's Host.
+  if (target.protocol === "http:" && (target.hostname === "localhost" || target.hostname === "127.0.0.1") &&
+      (host === `localhost${port}` || host === `127.0.0.1${port}`)) {
+    return origin === `http://${host}`;
+  }
+  return origin === target.origin;
 }
 
 export function backendUrl(path: string) {

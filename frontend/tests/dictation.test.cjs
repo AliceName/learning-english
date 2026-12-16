@@ -40,6 +40,9 @@ test("an empty answer marks every word missing", () => {
 
 test("hint keeps punctuation and blanks each word", () => {
   assert.equal(dictationHint("I didn't go, sorry."), "___ ___ ___, ___.");
+  assert.equal(dictationHint("I didn't — go, sorry.", 2), "— ___, ___.");
+  assert.equal(dictationHint("The U.S. has 50 states.", 1), "___. ___ ___ ___.");
+  assert.equal(dictationHint("I am here.", 3), "");
 });
 
 test("sentence sets need hash ids and known voices; server progress needs whole non-negative counts", () => {

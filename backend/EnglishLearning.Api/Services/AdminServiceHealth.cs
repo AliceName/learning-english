@@ -109,15 +109,12 @@ public sealed class AdminServiceHealth(IServiceScopeFactory scopes, IHttpClientF
 
     private AdminServiceStatus WritingApi()
     {
-        var use = WritingAnalysisRouter.ReadMode(configuration) switch
-        {
-            "api" => "Đang dùng để sửa lỗi Writing.",
-            "auto" => "Đang dùng để sửa lỗi Writing; lỗi thì chuyển về bộ sửa của LEWA.",
-            _ => "Đang tắt (WritingAi:Provider = local), Writing dùng bộ sửa của LEWA.",
-        };
+        var use = WritingAnalysisRouter.AllowsApi(configuration)
+            ? "Chỉ gửi bài đã lưu khi người học xác nhận xin thêm gợi ý."
+            : "Đang tắt cho người học. Writing chỉ dùng model cục bộ.";
         return WritingApiClient.IsConfigured(configuration)
-            ? new("writing_api", "AI sửa bài viết (Gemini)", "configured", null, $"Đã có key; không gọi thử. {use}")
-            : new("writing_api", "AI sửa bài viết (Gemini)", "unconfigured", null, $"Chưa cấu hình key. {use}");
+            ? new("writing_api", "Gợi ý tham khảo Writing (Gemini)", "configured", null, $"Đã có key; không gọi thử. {use}")
+            : new("writing_api", "Gợi ý tham khảo Writing (Gemini)", "unconfigured", null, $"Chưa cấu hình key. {use}");
     }
 
     private AdminServiceStatus TranslationAi() => !string.IsNullOrWhiteSpace(translation.Value.ApiKey)

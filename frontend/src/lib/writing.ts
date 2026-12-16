@@ -37,6 +37,11 @@ export type WritingFeedback = {
   modelId: string | null;
   modelSha256: string | null;
   promptVersion: string | null;
+  taskCoverage?: {
+    requirement: string;
+    status: "met" | "partial" | "missing";
+    evidence: string | null;
+  }[] | null;
 };
 
 export type WritingTask = {
@@ -78,7 +83,17 @@ export function isWritingTaskCatalogue(value: unknown): value is WritingTaskCata
     && new Set(c.items.map(t => t.id)).size === c.items.length;
 }
 
+export type WritingMode = "assessment" | "practice";
+export type WritingHint = {
+  start: number; end: number; message: string;
+} & ({ mode: "review"; original?: null; suggestion?: null; targetStart?: null; targetEnd?: null } | {
+  mode: "suggest"; original: string; suggestion: string; targetStart: number; targetEnd: number;
+});
+export type WritingGuidance = { groups: WritingHint[][]; checked: number; total: number };
+
 export type WritingResult = {
+  mode?: WritingMode | "api" | null; // Legacy records only.
+  guidance?: WritingGuidance | null;
   versionNumber?: number | null;
   parentVersionNumber?: number | null;
   targetCefr?: string | null;
@@ -100,6 +115,7 @@ export type WritingResult = {
     cefrAdapterSha256: string | null;
     gecRun: string | null;
     gecAdapterSha256: string | null;
+    gecModelSha256?: string | null;
     explanationVersion: string | null;
     guardVersion?: string | null;
     inputPolicyVersion?: string | null;
@@ -129,6 +145,12 @@ function validUpgrades(value: unknown, text: string): boolean {
       && Number.isInteger(item.sourceStart) && Number.isInteger(item.sourceEnd)
       && text.slice(item.sourceStart as number, item.sourceEnd as number) === item.original;
   });
+}
+
+export function isWritingReference(value: unknown, text: string): value is { provider: "gemini"; upgrades: WritingUpgrade[] } {
+  const item = value as { provider?: unknown; upgrades?: unknown };
+  return item?.provider === "gemini" && Array.isArray(item.upgrades) && item.upgrades.length <= 6
+    && validUpgrades(item.upgrades, text);
 }
 
 /** Prompt relevance from the local embedding model (library tasks only). */
@@ -237,7 +259,35 @@ function validSuggestion(value: unknown): value is WritingSuggestion {
     }));
 }
 
-function validFeedback(value: unknown, original: string, topic: unknown, errors: WritingSuggestion[]): boolean {
+function validTaskCoverage(value: unknown, original: string, task: unknown): boolean {
+  if (value == null) return true;
+  if (!isWritingTask(task) || !Array.isArray(value) || value.length !== task.requirements.length) return false;
+  return value.every((entry, index) => {
+    if (!entry || typeof entry !== "object" || entry.requirement !== task.requirements[index]) return false;
+    if (entry.status === "missing") return entry.evidence === null;
+    return (entry.status === "met" || entry.status === "partial") && boundedText(entry.evidence, 500)
+      && original.includes(entry.evidence);
+  });
+}
+
+/** Use only the submitted task snapshot and quotes verifiable in this exact submission. */
+export function writingRequirementReview(result: Pick<WritingResult, "task" | "feedback" | "originalText">) {
+  const items = result.feedback?.taskCoverage;
+  if (result.feedback?.status !== "ready" || !items?.length
+    || !validTaskCoverage(items, result.originalText, result.task)) return null;
+  const counts = { met: 0, partial: 0, missing: 0 };
+  for (const item of items) counts[item.status]++;
+  return { items, ...counts };
+}
+
+export function sameWritingTask(a: WritingResult["task"], b: WritingResult["task"]): boolean {
+  if (!a || !b) return a == null && b == null;
+  return a.id === b.id && a.version === b.version && a.prompt === b.prompt
+    && a.wordMode === b.wordMode && a.minWords === b.minWords && a.maxWords === b.maxWords
+    && a.requirements.length === b.requirements.length && a.requirements.every((r, i) => r === b.requirements[i]);
+}
+
+function validFeedback(value: unknown, original: string, topic: unknown, errors: WritingSuggestion[], task: unknown): boolean {
   if (value == null) return true;
   if (typeof value !== "object") return false;
   const feedback = value as Record<string, unknown>;
@@ -245,8 +295,8 @@ function validFeedback(value: unknown, original: string, topic: unknown, errors:
     || !boundedText(feedback.message, 1000) || !nullableText(feedback.modelId, 200)
     || !nullableHash(feedback.modelSha256) || !nullableText(feedback.promptVersion, 100)
     || !Array.isArray(feedback.items) || feedback.items.length > 4) return false;
-  if (feedback.status === "unavailable") return feedback.items.length === 0;
-  if (!feedback.items.length) return false;
+  if (feedback.status === "unavailable") return feedback.items.length === 0 && feedback.taskCoverage == null;
+  if (!feedback.items.length || !validTaskCoverage(feedback.taskCoverage, original, task)) return false;
   const seen = new Set<string>();
   return feedback.items.every(value => {
     if (!value || typeof value !== "object") return false;
@@ -263,9 +313,9 @@ function validFeedback(value: unknown, original: string, topic: unknown, errors:
   });
 }
 
-export function writingFeedbackEligible(result: Pick<WritingResult, "originalText">): boolean {
+export function writingFeedbackEligible(result: Pick<WritingResult, "originalText">, minimum = 80, maximum = 150): boolean {
   const words = result.originalText.trim().split(/\s+/u).length;
-  return words >= 80 && words <= 150;
+  return words >= minimum && words <= maximum;
 }
 
 export function writingSubmissionId(value: unknown): number | null {
@@ -295,6 +345,10 @@ export function isWritingResult(value: unknown): value is WritingResult {
       && writingBoundary(item.originalText as string, error.sourceEnd as number)
       && (item.originalText as string).slice(error.sourceStart, error.sourceEnd ?? undefined) === error.original))
     && validCoverage(item.gecCoverage, item.correctedText, item.errors)
+    && (item.mode === "practice" ? (item.correctedText === null && !item.errors.length && item.gecCoverage == null
+      && validWritingGuidance(item.guidance, item.originalText))
+      : (item.mode == null || item.mode === "assessment" || item.mode === "api") && item.guidance == null)
+    && (item.mode !== "api" || (item.provenance as { provider?: string } | null)?.provider === "gemini")
     && Array.isArray(item.warnings) && item.warnings.length <= 30
     && item.warnings.every(warning => typeof warning === "string")
     && typeof item.createdAt === "string" && Number.isFinite(Date.parse(item.createdAt))
@@ -303,6 +357,8 @@ export function isWritingResult(value: unknown): value is WritingResult {
       && nullableText((item.provenance as Record<string, unknown>).gecRun, 200)
       && nullableHash((item.provenance as Record<string, unknown>).cefrAdapterSha256)
       && nullableHash((item.provenance as Record<string, unknown>).gecAdapterSha256)
+      && ((item.provenance as Record<string, unknown>).gecModelSha256 == null
+        || nullableHash((item.provenance as Record<string, unknown>).gecModelSha256))
       && nullableText((item.provenance as Record<string, unknown>).explanationVersion, 100)
       && ((item.provenance as Record<string, unknown>).guardVersion == null
         || boundedText((item.provenance as Record<string, unknown>).guardVersion, 100))
@@ -311,6 +367,30 @@ export function isWritingResult(value: unknown): value is WritingResult {
       && ((item.provenance as Record<string, unknown>).provider == null
         || boundedText((item.provenance as Record<string, unknown>).provider, 40))))
     && validUpgrades(item.upgrades, item.originalText as string)
-    && validFeedback(item.feedback, item.originalText as string, item.topic, item.errors as WritingSuggestion[])
+    && validFeedback(item.feedback, item.originalText as string, item.topic, item.errors as WritingSuggestion[], item.task)
     && validRelevance(item.relevance, item.originalText as string);
+}
+
+function validWritingGuidance(value: unknown, text: string): value is WritingGuidance {
+  if (!value || typeof value !== "object") return false;
+  const { checked, total, groups } = value as WritingGuidance;
+  if (!Number.isInteger(checked) || !Number.isInteger(total) || checked < 0 || total < checked
+    || checked > 20 || total > 12000 || !Array.isArray(groups) || groups.length > 7) return false;
+  const ranges: WritingHint[] = [];
+  for (const [index, group] of groups.entries()) {
+    if (!Array.isArray(group) || !group.length || group.length > 3 || (index < groups.length - 1 && group.length !== 3)) return false;
+    for (const hint of group) {
+      if (!hint || !boundedText(hint.message, 1000) || !writingBoundary(text, hint.start)
+        || !writingBoundary(text, hint.end) || hint.start >= hint.end
+        || ranges.some(r => r.start < hint.end && hint.start < r.end)) return false;
+      if (hint.mode === "review") {
+        if (hint.original != null || hint.suggestion != null || hint.targetStart != null || hint.targetEnd != null) return false;
+      } else if (hint.mode !== "suggest" || !writingBoundary(text, hint.targetStart)
+        || !writingBoundary(text, hint.targetEnd) || hint.targetStart < hint.start || hint.targetEnd > hint.end
+        || hint.targetStart >= hint.targetEnd || text.slice(hint.targetStart, hint.targetEnd) !== hint.original
+        || hint.original === hint.suggestion || !boundedText(hint.suggestion, 500)) return false;
+      ranges.push(hint);
+    }
+  }
+  return ranges.length <= checked;
 }

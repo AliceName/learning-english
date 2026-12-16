@@ -44,11 +44,34 @@ function setup(reply) {
     headers.set("cookie", `linguaai_session=${access}; linguaai_refresh=${refresh}`);
     return new NextRequest(`http://frontend.test${path}`, { ...init, headers });
   };
-  return { calls, proxy, config, request };
+  return { calls, proxy, config, request, auth, session, fetch };
 }
 
 const issued = () => ({ accessToken: token(now() + 1800), refreshToken: replacement,
   expiresIn: 1800, expiresAt: new Date(Date.now() + 1800000).toISOString(), user: { userId: 42 } });
+
+test("production login uses the browser's exact loopback origin when Next normalizes its URL", async () => {
+  const { auth, session, fetch, calls } = setup(() => Response.json(issued()));
+  const { POST } = load("src/app/api/auth/login/route.ts", {
+    "next/server": { NextResponse }, "@/lib/server-auth": auth, "@/lib/server-session": session,
+    "@/lib/backend-request": { backendRequestSignal: signal => signal, isBackendTimeout: () => false },
+    "@/lib/read-json-body": load("src/lib/read-json-body.ts", {}, fetch),
+  }, fetch);
+  for (const [origin, host, status] of [
+    ["http://127.0.0.1:3000", "127.0.0.1:3000", 200],
+    ["http://localhost:3000", "localhost:3000", 200],
+    ["http://localhost:3000", "127.0.0.1:3000", 403],
+    ["http://127.0.0.1:3001", "127.0.0.1:3001", 403],
+    ["https://unrelated.example", "localhost:3000", 403],
+  ]) {
+    const response = await POST(new NextRequest("http://localhost:3000/api/auth/login", {
+      method: "POST", headers: { origin, host },
+      body: JSON.stringify({ email: "user@example.test", password: "test-only-password" }),
+    }));
+    assert.equal(response.status, status, `${origin} -> ${host}`);
+  }
+  assert.equal(calls.length, 2);
+});
 
 test("login and registration reject oversized requests before contacting the API", async () => {
   let calls = 0;

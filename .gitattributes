@@ -1,2 +1,5 @@
 # Calibration verifies this file by its exact SHA256 bytes.
 backend/speaking-ai/reference_mapping.py -text
+# The local Writing bundle verifies source bytes on startup.
+ai/writing/approved_article/*.py -text
+ai/writing/writing_approved.py -text

@@ -10,13 +10,18 @@ param(
 $ErrorActionPreference = 'Stop'
 $taskPython = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
 if (-not (Test-Path -LiteralPath $taskPython)) { throw 'Run Install-Training.ps1 and install requirements-service.txt first.' }
+$taskUseApprovedProfile = $false
 if (-not $PSBoundParameters.ContainsKey('GecRun')) {
-    $GecRun = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'model-defaults.json') -Raw | ConvertFrom-Json).gecRun
+    $taskDefaults = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'model-defaults.json') -Raw | ConvertFrom-Json
+    $GecRun = $taskDefaults.gecRun
     if (-not $GecRun) { throw 'Missing default GEC run in model-defaults.json.' }
+    $taskUseApprovedProfile = $null -ne $taskDefaults.approvedProfile -and -not $EnableFeedback
 }
 $env:WRITING_CEFR_RUN = if ([IO.Path]::IsPathRooted($CefrRun)) { $CefrRun } else { Join-Path $PSScriptRoot $CefrRun }
 # Windows PowerShell removes empty env values. Preserve explicit GEC disable.
-$env:WRITING_GEC_RUN = if ($GecRun) { if ([IO.Path]::IsPathRooted($GecRun)) { $GecRun } else { Join-Path $PSScriptRoot $GecRun } } else { ' ' }
+$env:WRITING_GEC_RUN = if ($taskUseApprovedProfile) { $null } elseif ($GecRun) {
+    if ([IO.Path]::IsPathRooted($GecRun)) { $GecRun } else { Join-Path $PSScriptRoot $GecRun }
+} else { ' ' }
 $env:WRITING_DEVICE = $Device
 $env:WRITING_FEEDBACK_ENABLED = '0'
 $env:WRITING_FEEDBACK_MANIFEST = ''
@@ -87,6 +92,10 @@ if ($EnableFeedback) {
 }
 $env:OMP_NUM_THREADS = '2'
 $env:MKL_NUM_THREADS = '2'
+if ($taskUseApprovedProfile -and $null -ne $taskDefaults.approvedProfile.latencyOptimization) {
+    $env:OMP_WAIT_POLICY = 'PASSIVE'
+    $env:KMP_BLOCKTIME = '0'
+}
 $env:HF_HUB_OFFLINE = '1'
 # Windows PowerShell 5 converts redirected native stderr into error records.
 # Uvicorn writes ordinary INFO messages there; fail on its exit code instead.

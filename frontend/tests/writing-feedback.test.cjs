@@ -47,6 +47,36 @@ test("feedback eligibility uses the saved original and inclusive 80–150 word l
     assert.equal(writing.writingFeedbackEligible({ originalText: Array(count).fill("word").join(" \n") }), expected);
 });
 
+function taskFixture() {
+  return { id: "a".repeat(36), version: "b".repeat(64), sourceSha256: "c".repeat(64),
+    sourcePromptSha256: "d".repeat(64), reviewStatus: "automated-reviewed-not-expert",
+    title: "Practice", prompt: "Describe a study habit.", genre: "Essay", topic: "Study",
+    level: "Beginner", minWords: 30, maxWords: 300, wordMode: "range",
+    requirements: ["Describe a habit.", "State the duration."] };
+}
+
+test("optional feedback uses the active runtime limits independently of a 25-word task", () => {
+  for (const n of [25, 29, 30, 300, 301]) {
+    const reply = { task: { ...taskFixture(), wordMode: "minimum", minWords: 25 }, originalText: Array(n).fill("word").join(" ") };
+    assert.equal(writing.writingFeedbackEligible(reply, 30, 300), n >= 30 && n <= 300);
+    assert.equal(writing.isWritingTask(reply.task), true);
+  }
+});
+
+test("preview feedback uses the saved rubric and exact evidence", () => {
+  const task = taskFixture();
+  const taskCoverage = [{ requirement: task.requirements[0], status: "met", evidence: suggestion.original },
+    { requirement: task.requirements[1], status: "missing", evidence: null }];
+  const reply = { ...result, task, feedback: { ...feedback, taskCoverage } };
+  assert.equal(writing.isWritingResult(reply), true);
+  assert.equal(writing.isWritingResult({ ...reply, task: null }), false);
+  assert.equal(writing.isWritingResult({ ...reply, feedback: { ...reply.feedback,
+    taskCoverage: [{ ...taskCoverage[0], evidence: "Made up quotation" }, taskCoverage[1]] } }), false);
+  assert.equal(writing.isWritingResult({ ...reply, feedback: { ...reply.feedback,
+    taskCoverage: taskCoverage.toReversed() } }), false);
+  assert.equal(writing.writingFeedbackEligible({ originalText: "word ".repeat(250) }, 30, 300), true);
+});
+
 test("optional input policy provenance accepts legacy absence but rejects malformed supplied values", () => {
   for (const inputPolicyVersion of [undefined, null, "cefr-input-v1"])
     assert.equal(writing.isWritingResult({ ...result, provenance: { ...result.provenance, inputPolicyVersion } }), true);
@@ -178,7 +208,7 @@ test("malformed, foreign, missing feedback and interrupted upstream results neve
   assert.equal(response.status, 499);
 });
 
-test("saved feedback renders evidence as text without auto-requesting or changing the original essay", () => {
+function writingRenderer() {
   const React = require("react"), { renderToStaticMarkup } = require("react-dom/server");
   const styles = { default: new Proxy({}, { get: (_, key) => key }) };
   const icon = { default: () => null };
@@ -191,7 +221,7 @@ test("saved feedback renders evidence as text without auto-requesting or changin
     "./info-tip": infoTip, "./writing.module.css": styles,
   });
   let fetchCalls = 0;
-  const practice = loadTs("lib/writing-practice.ts");
+  const practice = loadTs("lib/writing-practice.ts", { "./writing": writing });
   const form = loadTs("app/writing/writing-form.tsx", {
     "react": React, "react/jsx-runtime": require("react/jsx-runtime"), "next/link": {
       default: ({ children, prefetch, ...props }) => { void prefetch; return React.createElement("a", props, children); },
@@ -218,6 +248,10 @@ test("saved feedback renders evidence as text without auto-requesting or changin
     "react-dom": require("react-dom"),
     "./writing-task-library": { default: () => null, taskLevels: { Beginner: "A1–A2", Intermediate: "B1–B2", Advanced: "C1–C2" } },
     "./writing-comparison": comparison,
+    "./writing-modes": loadTs("app/writing/writing-modes.tsx", {
+      "@/lib/writing": writing, "./writing-upgrades": { default: () => null },
+      react: React, "react/jsx-runtime": require("react/jsx-runtime"), "./writing.module.css": styles,
+    }),
     "@/lib/writing-practice": practice,
     "./writing-practice-panels": loadTs("app/writing/writing-practice-panels.tsx", {
       react: React, "react/jsx-runtime": require("react/jsx-runtime"), "@/components/site-icon": icon,
@@ -225,8 +259,48 @@ test("saved feedback renders evidence as text without auto-requesting or changin
     }),
     "./info-tip": infoTip, "./writing.module.css": styles,
   }, { fetch: () => { fetchCalls += 1; throw new Error("Unexpected automatic request"); } }).default;
+  return { React, renderToStaticMarkup, comparison, form, practice, revision, requestCount: () => fetchCalls };
+}
+
+// Opt in with a private archive of saved API responses. Do not log learner text.
+if (process.env.WRITING_LOCAL_REPLAY) {
+  test("replay saved API responses against the current UI without model or network requests", t => {
+    const { React, renderToStaticMarkup, form, requestCount } = writingRenderer();
+    const rows = JSON.parse(fs.readFileSync(process.env.WRITING_LOCAL_REPLAY, "utf8").replace(/^\uFEFF/u, ""));
+    assert.ok(rows.length > 0);
+    const totals = { submissions: 0, requirements: 0, missing: 0, partial: 0, met: 0 };
+    for (const { status, value } of rows) {
+      assert.equal(status, 200);
+      assert.equal(writing.isWritingResult(value), true);
+      const markup = renderToStaticMarkup(React.createElement(form, { authenticated: true, initialResult: value }));
+      totals.submissions++;
+      const items = value.feedback?.taskCoverage;
+      if (!items?.length) {
+        assert.ok(!markup.includes("ý đã đáp ứng"));
+        continue;
+      }
+      const count = items.filter(x => x.status === "met").length;
+      assert.ok(markup.includes(`${count}/${items.length} ý đã đáp ứng`));
+      assert.equal(markup.includes("Rà lại các ý của đề"), count < items.length);
+      assert.ok(!markup.includes("Điểm bám đề") && !markup.includes("Bám đề tốt"));
+      for (const item of items) {
+        totals.requirements++;
+        totals[item.status]++;
+        if (item.evidence) {
+          const quote = renderToStaticMarkup(React.createElement("q", { lang: "en" }, item.evidence));
+          assert.ok(markup.includes(quote));
+        }
+      }
+    }
+    t.diagnostic(JSON.stringify(totals));
+    assert.equal(requestCount(), 0);
+  });
+}
+
+test("saved feedback renders evidence as text without auto-requesting or changing the original essay", () => {
+  const { React, renderToStaticMarkup, form, practice, revision, comparison, requestCount } = writingRenderer();
   const html = renderToStaticMarkup(React.createElement(form, { authenticated: true, unavailable: false, targetLevel: "B2", initialResult: result }));
-  assert.equal(fetchCalls, 0);
+  assert.equal(requestCount(), 0);
   assert.ok(html.includes("Gợi ý thay learn bằng study."));
   assert.ok(html.includes("Ý chính xuất hiện ngay đầu bài."));
   assert.ok(html.includes("I learn English every day."));
@@ -259,9 +333,54 @@ test("saved feedback renders evidence as text without auto-requesting or changin
   assert.match(html, /aria-label="Xem gợi ý 1: learn"/u);
   const [firstEdit] = revision.writingEdits(result).edits;
   assert.ok(html.includes(`id="writing-suggestion-${firstEdit.id}" tabindex="-1"`));
+  const task = taskFixture();
+  const relevance = { score: 5, offTopic: false, points: [{ point: "inferred wording", covered: false }] };
+  const reviewed = { ...result, task, relevance, feedback: { ...feedback, taskCoverage: [
+    { requirement: task.requirements[0], status: "partial", evidence: suggestion.original },
+    { requirement: task.requirements[1], status: "missing", evidence: null },
+  ] } };
+  const summary = record => renderToStaticMarkup(React.createElement(comparison.WritingSummary,
+    { result: record, canRequestFeedback: true }));
+  const reviewedHtml = summary(reviewed);
+  assert.match(reviewedHtml, /0\/2 ý đã đáp ứng/);
+  assert.match(reviewedHtml, /1 ý đáp ứng một phần · 1 ý còn thiếu/);
+  assert.match(reviewedHtml, /<q lang="en">I learn English every day\.<\/q>/);
+  assert.doesNotMatch(reviewedHtml, /5\/5|Bám đề tốt|inferred wording/);
+  assert.match(reviewedHtml, /loại đề xuất ở 1 câu/);
+  const action = practice.nextSteps(reviewed)[0];
+  assert.equal(action.key, "points");
+  assert.equal(action.count, 2);
+  assert.ok(action.detail.includes(task.requirements[1]));
+  assert.equal(practice.nextSteps({ ...reviewed, relevance: null })[0].key, "points");
+  for (const unavailable of [null, { status: "unavailable" }, feedback]) {
+    const record = { ...reviewed, feedback: unavailable };
+    const unscored = summary(record);
+    assert.match(unscored, /Tự kiểm tra từng yêu cầu/);
+    assert.doesNotMatch(unscored, /Còn thiếu|Đã đáp ứng|Đáp ứng một phần|inferred wording/);
+    assert.ok(!practice.nextSteps(record).some(s => s.key === "points"));
+  }
+  const accepted = { ...reviewed, feedback: { ...feedback, taskCoverage: task.requirements.map(requirement =>
+    ({ requirement, status: "met", evidence: suggestion.original })) } };
+  assert.deepEqual({ ...practice.versionProgress(reviewed, accepted).requirements }, { newlyMet: 2, needsReview: 0 });
+  assert.deepEqual({ ...practice.versionProgress(accepted, reviewed).requirements }, { newlyMet: 0, needsReview: 2 });
+  for (const drift of [{ version: "e".repeat(64) }, { prompt: "New prompt" }, { requirements: task.requirements.toReversed() }]) {
+    const other = { ...task, ...drift };
+    assert.equal(writing.sameWritingTask(task, other), false);
+    assert.equal(practice.versionProgress(reviewed, { ...accepted, task: other }).requirements, null);
+  }
+  assert.equal(practice.versionProgress(reviewed, { ...accepted, feedback: { ...accepted.feedback, promptVersion: "v2" } }).requirements, null);
+  assert.equal(writing.writingRequirementReview({ ...reviewed, originalText: "No matching evidence" }), null);
+  for (const n of [20, 21]) {
+    const record = { ...result, errors: [], correctedText: original, feedback: null,
+      gecCoverage: { totalBodySentences: n, changed: 0, unchanged: 20, rejected: 0, sentenceLimit: n-20, inputOverBudget: 0, incomplete: 0 } };
+    assert.equal(writing.isWritingResult(record), true);
+    assert.equal(summary(record).includes("Câu chưa được kiểm tra"), n === 21);
+    assert.equal(practice.nextSteps(record)[0].key, n === 21 ? "check" : "review");
+  }
+
   const waiting = renderToStaticMarkup(React.createElement(form, { authenticated: true, unavailable: false, initialResult: { ...result, feedback: null } }));
   assert.ok(waiting.includes("Nhận xét &amp; gợi ý cải thiện"));
-  assert.equal(fetchCalls, 0);
+  assert.equal(requestCount(), 0);
 
   const repeated = "😀 Tiếng Việt\r\nShe learn.\r\nShe learn.";
   const second = repeated.lastIndexOf("She learn.");
@@ -285,4 +404,19 @@ test("saved feedback renders evidence as text without auto-requesting or changin
   const empty = renderToStaticMarkup(React.createElement(form, { authenticated: true, unavailable: false,
     initialResult: { ...result, correctedText: null, errors: [], gecCoverage: null, feedback: null } }));
   assert.equal(empty.includes("<progress"), false);
+});
+
+test("practice hints preserve offsets and keep suggested answers out of review-only messages", () => {
+  const hint = { mode: "suggest", start: 0, end: 26, targetStart: 2, targetEnd: 7, original: "learn", suggestion: "study", message: "Kiểm tra cách dùng từ." };
+  const practice = { ...result, mode: "practice", feedback: null, gecCoverage: null, correctedText: null, errors: [],
+    guidance: { groups: [[hint]], checked: 1, total: 2 } };
+  assert.equal(writing.isWritingResult(practice), true);
+  for (const h of [{ ...hint, mode: "review" }, { ...hint, targetEnd: 8 }, { ...hint, start: -1 }, { ...hint, targetStart: 30 }]) {
+    assert.equal(writing.isWritingResult({ ...practice, guidance: { ...practice.guidance, groups: [[h]] } }), false);
+  }
+  assert.equal(writing.isWritingResult({ ...practice, guidance: null }), false);
+  assert.equal(writing.isWritingResult({ ...practice, mode: "assessment" }), false);
+  assert.equal(writing.isWritingResult({ ...practice, correctedText: original }), false);
+  assert.equal(writing.isWritingResult({ ...result, mode: "api" }), false);
+  assert.equal(writing.isWritingResult({ ...result, mode: "api", provenance: { ...result.provenance, provider: "gemini" } }), true);
 });

@@ -2,18 +2,14 @@ using EnglishLearning.Api.Contracts;
 
 namespace EnglishLearning.Api.Services;
 
-/// <summary>
-/// Picks who corrects a Writing submission (<c>WritingAi:Provider</c>): <c>local</c> (default) uses the LEWA service for
-/// everything; <c>api</c> keeps the local CEFR estimate and takes corrections from Gemini; <c>auto</c> does the same but
-/// falls back to the local corrections when Gemini fails.
-/// </summary>
-public sealed class WritingAnalysisRouter(WritingAiClient local, WritingApiClient api, IConfiguration configuration,
-    ILogger<WritingAnalysisRouter> logger)
+/// <summary>Submissions always use the local models. External advice is separate and read-only.</summary>
+public sealed class WritingAnalysisRouter(WritingAiClient local, WritingApiClient api, IConfiguration configuration)
 {
-    public const string ApiWarning = "Gợi ý sửa do AI bên ngoài (Gemini) đề xuất, có thể chưa chính xác.";
-    public const string FallbackWarning = "AI bên ngoài chưa khả dụng, đã dùng bộ sửa của LEWA.";
+    public static bool AllowsApi(IConfiguration settings) =>
+        settings.GetValue<bool?>("WritingAi:Api:AllowLearnerChoice") ??
+        (ReadMode(settings) != "local" || !string.IsNullOrWhiteSpace(settings["WritingAi:Api:ApiKey"]));
 
-    public string Mode => ReadMode(configuration);
+    public bool ApiEnabled => AllowsApi(configuration) && api.Available;
 
     public static string ReadMode(IConfiguration settings) => settings["WritingAi:Provider"]?.Trim().ToLowerInvariant() switch
     {
@@ -24,31 +20,14 @@ public sealed class WritingAnalysisRouter(WritingAiClient local, WritingApiClien
 
     public async Task<WritingAnalysis> AnalyzeAsync(SubmitWritingRequest request, CancellationToken ct)
     {
-        var mode = Mode;
-        if (mode == "local" || !request.Corrections) return await local.AnalyzeAsync(request, ct);
+        if (request.Mode is not ("assessment" or "practice") || (!request.Corrections && request.Mode == "practice"))
+            throw new WritingAiException("Vui lòng kiểm tra chế độ nộp bài.", 400);
+        return (await local.AnalyzeAsync(request, ct)) with { Mode = request.Mode };
+    }
 
-        // CEFR stays with the local model so both providers grade on the same scale.
-        var cefr = await local.AnalyzeAsync(new SubmitWritingRequest { OriginalText = request.OriginalText, Corrections = false }, ct);
-        WritingApiCorrection corrections;
-        try { corrections = await api.CorrectAsync(request.OriginalText, cefr.Cefr, ct); }
-        catch (WritingAiException error) when (mode == "auto" && !ct.IsCancellationRequested)
-        {
-            logger.LogWarning("Writing API unavailable ({Status}); falling back to local corrections.", error.StatusCode);
-            var fallback = await local.AnalyzeAsync(request, ct);
-            return fallback with { Warnings = [.. fallback.Warnings.Take(29), FallbackWarning] };
-        }
-        return cefr with
-        {
-            CorrectedText = corrections.CorrectedText,
-            Errors = corrections.Errors,
-            Warnings = [.. cefr.Warnings.Take(29), ApiWarning],
-            GecCoverage = null,
-            Upgrades = corrections.Upgrades,
-            Provenance = (cefr.Provenance ?? new WritingProvenance()) with
-            {
-                GecRun = $"gemini:{corrections.Model}", GecAdapterSha256 = null,
-                ExplanationVersion = WritingApiClient.TemplateVersion, GuardVersion = null, Provider = "gemini"
-            }
-        };
+    public Task<WritingReferenceResponse> ReferenceAsync(string text, string? cefr, CancellationToken ct)
+    {
+        if (!ApiEnabled) throw new WritingAiException("Gợi ý tham khảo chưa được bật.");
+        return api.ReferenceAsync(text, cefr, ct);
     }
 }

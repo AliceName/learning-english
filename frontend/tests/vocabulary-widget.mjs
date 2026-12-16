@@ -59,6 +59,7 @@ async function search(word) {
 }
 try {
   await page.goto(base);
+  await page.getByRole("button", { name: "Mở từ điển", exact: true }).waitFor();
   assert.equal(await page.getByRole("button", { name: "Mở từ điển", exact: true }).count(), 1);
   await open();
   await page.getByRole("link", { name: "Đăng nhập để tra từ" }).waitFor();
@@ -97,21 +98,33 @@ try {
   assert.equal(await page.locator("#dictionary-panel[open]").count(), 0);
   checks.push("navigation and browser Back keep panel collapsed");
   await page.goto(base + "/settings");
+  await page.waitForLoadState("networkidle");
   assert.equal(await page.getByRole("button", { name: "Mở từ điển", exact: true }).count(), 0);
   checks.push("excluded settings route hides widget even on not-found page");
   await page.goto(base);
   await page.setViewportSize({ width: 390, height: 844 });
   await open(); await search("curious");
   await page.getByRole("heading", { name: "curious", exact: true }).waitFor();
-  assert.equal(await page.locator("#dictionary-panel").evaluate(node => node.matches(":modal")), true);
-  for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
-  assert.equal(await page.locator("#dictionary-panel").evaluate(node => node.contains(document.activeElement)), true);
-  const rect = await page.locator("#dictionary-panel").boundingBox();
+  const panel = page.locator("#dictionary-panel");
+  assert.equal(await panel.evaluate(node => node.matches(":modal")), true);
+  const first = panel.getByRole("button", { name: "Phóng to từ điển", exact: true });
+  const last = panel.getByText("Nguồn & giấy phép", { exact: true });
+  await last.focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await first.evaluate(node => node === document.activeElement), true, "Tab from the last control wraps to the first");
+  await page.keyboard.press("Shift+Tab");
+  assert.equal(await last.evaluate(node => node === document.activeElement), true, "Shift+Tab from the first control wraps to the last");
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Tab");
+    assert.equal(await panel.evaluate(node => node.contains(document.activeElement)), true, `Tab ${i + 1} stays within the modal`);
+  }
+  const rect = await panel.boundingBox();
   assert.ok(rect.x >= 0 && rect.x + rect.width <= 391);
   await page.screenshot({ path: path.join(reports, "vocabulary-widget-mobile.png") });
   await page.keyboard.press("Escape");
   await page.locator("#dictionary-panel[open]").waitFor({ state: "hidden" });
-  checks.push("mobile sheet fits viewport and uses native modal keyboard behavior");
+  assert.equal(await page.getByRole("button", { name: "Mở từ điển", exact: true }).evaluate(node => node === document.activeElement), true);
+  checks.push("mobile sheet fits viewport, wraps focus both ways and restores focus on Escape");
   await open();
   await page.getByRole("heading", { name: "curious", exact: true }).waitFor();
   authenticated = false;

@@ -53,6 +53,15 @@ test('new submissions BFF forwards references, rejects supplied snapshots before
  assert.equal(Object.hasOwn(calls[1],"targetCefr"),false);assert.equal(calls[1].requestId,requestId);
  assert.equal((await post({targetCefr:'C1',requestId})).status,400);
  assert.equal((await post({requestId:'bad'})).status,400);
+ assert.equal(calls[0].mode,'assessment');assert.equal(calls[0].externalConsent,undefined);
+ for(const patch of [{mode:'auto'}, {mode:'api'}, {mode:'practice',externalConsent:true},
+   {mode:'api',externalConsent:'true'}, {mode:'api',externalConsent:true,corrections:false}])
+   assert.equal((await post({corrections:true,...patch})).status,400);
+ assert.equal(calls.length,2);
+ assert.equal((await post({corrections:true,mode:'practice'})).status,201);
+ assert.equal(calls[2].mode,'practice');assert.equal(calls[2].externalConsent,undefined);
+ assert.equal((await post({corrections:true,mode:'api',externalConsent:true})).status,400);
+ assert.equal(calls.length,3);
 });
 test('new metadata cannot attach a future parent or mismatched root to a result',()=>{
  const r={submissionId:10,topic:task.title,originalText:'Text',cefrLevel:'B1',correctedText:null,errors:[],warnings:[],createdAt:new Date().toISOString(),task,practiceRootId:1,parentSubmissionId:9};
@@ -109,4 +118,40 @@ test('catalogue proxy rejects a foreign origin without making a request',async()
  const route=load('app/api/writing/tasks/route.ts',{'@/lib/server-auth':{backendUrl:p=>p,isSameOrigin:()=>false},'@/lib/writing':writing},
   {fetch:async()=>{calls++;throw Error('must not run');}});
  assert.equal((await route.GET(new Request('http://localhost/api/writing/tasks'))).status,403);assert.equal(calls,0);
+});
+
+test('reference requires explicit consent and never forwards browser essay or provider grades',async()=>{
+ const calls=[];
+ const route=load('app/api/writing/submissions/[submissionId]/reference/route.ts',{
+   'next/headers':{cookies:async()=>({get:()=>({value:'private-token'})})},
+   '@/lib/server-auth':{SESSION_COOKIE:'session',backendUrl:p=>p,isSameOrigin:()=>true},'@/lib/writing':writing},
+   {fetch:async(url,options)=>{calls.push([url,JSON.parse(options.body)]);return Response.json({provider:'gemini',upgrades:[],cefrLevel:'C2'});}});
+ const post=body=>route.POST(new Request('http://localhost/api/test',{method:'POST',body:JSON.stringify(body)}),
+   {params:Promise.resolve({submissionId:'12'})});
+ for(const bad of [{},{externalConsent:false},{externalConsent:true,originalText:'replacement'}])
+   assert.equal((await post(bad)).status,400);
+ assert.equal(calls.length,0);
+ assert.deepEqual(await (await post({externalConsent:true})).json(),{provider:'gemini',upgrades:[]});
+ assert.deepEqual(calls,[['/api/v1/writing/submissions/12/reference',{externalConsent:true}]]);
+ assert.equal(writing.isWritingReference({provider:'gemini',upgrades:[{original:'wrong'}]},'saved text'),false);
+});
+
+test('legacy API drafts retain the essay but drop the old choice, request ID and consent',()=>{
+ const store=storage();
+ const original={topic:'A trip',text:'My trip was fun.',corrections:true,baseSubmissionId:null};
+ assert.equal(drafts.saveWritingDraft(store,7,original,50),true);
+ const [key,value]=[...store.m][0];
+ store.setItem(key,JSON.stringify({...JSON.parse(value),mode:'api',externalConsent:true,
+   requestId:'26a9eedc-3be4-4c01-8b2b-286965e4b62e'}));
+ const restored=drafts.loadWritingDraft(store,7,null);
+ assert.equal(restored.text,original.text);
+ for(const k of ['mode','externalConsent','requestId'])assert.equal(Object.hasOwn(restored,k),false);
+});
+
+test('reference refuses cross-origin requests before reading authentication',async()=>{
+ const route=load('app/api/writing/submissions/[submissionId]/reference/route.ts',{
+   'next/headers':{cookies:async()=>{throw Error('Unexpected authentication');}},
+   '@/lib/server-auth':{isSameOrigin:()=>false},'@/lib/writing':writing});
+ const response=await route.POST(new Request('http://localhost/api/test',{method:'POST'}),{});
+ assert.equal(response.status,403);
 });

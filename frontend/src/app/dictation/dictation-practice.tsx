@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Icon from "@/components/site-icon";
-import { checkDictation, DICTATION_LEVELS, dictationHint, isDictationProgress, isDictationSet, type DictationCheck,
+import { checkDictation, DICTATION_LEVELS, dictationHint, dictationWords, isDictationProgress, isDictationSet, type DictationCheck,
   type DictationLevel, type DictationLevelProgress, type DictationMode, type DictationSentence, type DictationSet } from "@/lib/dictation";
 import styles from "./dictation.module.css";
 
@@ -15,12 +15,25 @@ const modes: { key: DictationMode; label: string; detail: string }[] = [
 const statusLabel = { correct: "đúng", wrong: "sai", missing: "thiếu" } as const;
 
 const voiceOf = { "en-US": "us", "en-GB": "gb" } as const;
+type SentenceWork = {
+  typed?: string;
+  checked?: DictationCheck;
+  editing?: boolean;
+  hint?: "initials" | "firstWord";
+  saveFailed?: boolean;
+};
+
+function stopPlayback(player: { current: HTMLAudioElement | null }) {
+  const audio = player.current;
+  player.current = null;
+  audio?.pause();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
 
 /** Stored audio when the sentence has it for this voice; otherwise (or if it fails to play) the browser voice. */
 function playSentence(sentence: DictationSentence, slow: boolean, accent: "en-US" | "en-GB", player: { current: HTMLAudioElement | null },
   onError: (message: string) => void) {
-  player.current?.pause();
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  stopPlayback(player);
   const voice = voiceOf[accent];
   if (!sentence.voices.includes(voice)) { speak(sentence.text, slow, accent, onError); return; }
   const audio = new Audio(`/api/dictation/audio/${sentence.id}?voice=${voice}`);
@@ -50,15 +63,16 @@ export default function DictationPractice({ account, initialLevel }: { account: 
   const [accent, setAccent] = useState<"en-US" | "en-GB">("en-US");
   const [set, setSet] = useState<DictationSet | null>(null);
   const [index, setIndex] = useState(0);
-  const [typed, setTyped] = useState("");
-  const [result, setResult] = useState<DictationCheck | null>(null);
-  const [score, setScore] = useState({ done: 0, perfect: 0 });
+  const [furthestIndex, setFurthestIndex] = useState(0);
+  const [answers, setAnswers] = useState<Partial<Record<number, SentenceWork>>>({});
   const [progress, setProgress] = useState<DictationLevelProgress[]>([]);
-  const [saveError, setSaveError] = useState("");
+  const saveQueue = useRef(Promise.resolve());
   const player = useRef<HTMLAudioElement | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const input = useRef<HTMLTextAreaElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   const [round, setRound] = useState(0);
   // State only changes after the request settles; resets happen in the handlers that start a new round.
@@ -77,46 +91,77 @@ export default function DictationPractice({ account, initialLevel }: { account: 
 
   useEffect(() => {
     const controller = new AbortController();
+    const pending = saveQueue.current;
     fetch("/api/dictation/progress", { cache: "no-store", signal: controller.signal })
-      .then(async response => { const value: unknown = await response.json(); if (response.ok && isDictationProgress(value)) setProgress(value); })
+      .then(async response => {
+        const value: unknown = await response.json();
+        if (!controller.signal.aborted && pending === saveQueue.current && response.ok && isDictationProgress(value)) setProgress(value);
+      })
       .catch(() => { /* progress chips are optional */ });
     return () => controller.abort();
   }, [account]);
 
-  // Stop a playing sentence when the learner leaves the page (the player holds a plain Audio object, not a DOM node).
-  useEffect(() => { const audio = player; return () => audio.current?.pause(); }, []);
+  useEffect(() => () => stopPlayback(player), []);
 
   const startRound = useCallback((next: DictationLevel) => {
-    setLoading(true); setError(""); setResult(null); setTyped(""); setIndex(0); setScore({ done: 0, perfect: 0 });
+    stopPlayback(player);
+    setLoading(true); setError(""); setSet(null); setAnswers({}); setIndex(0); setFurthestIndex(0);
     setLevel(next); setRound(value => value + 1);
   }, []);
 
   const sentence = set?.sentences[index];
   const finished = set !== null && index >= set.sentences.length;
+  const work = answers[index];
+  const typed = work?.typed ?? "";
+  const result = work?.editing ? undefined : work?.checked;
+  const checkedAnswers = Object.values(answers).flatMap(answer => answer?.checked ? [answer.checked] : []);
+  const perfect = checkedAnswers.filter(answer => answer.perfect).length;
+  const words = sentence ? dictationWords(sentence.text) : [];
+  const inlineHint = mode === "hint" && !result;
+  const blanks = sentence && inlineHint ? dictationHint(sentence.text, dictationWords(typed).length) : "";
   const play = (slow = false) => sentence && playSentence(sentence, slow, accent, player, setError);
   const levelProgress = (item: DictationLevel) => progress.find(entry => entry.level === item);
 
-  function check(event: FormEvent) {
-    event.preventDefault();
-    if (!sentence || result) return;
-    const checked = checkDictation(sentence.text, typed);
-    setResult(checked);
-    setScore(current => ({ done: current.done + 1, perfect: current.perfect + (checked.perfect ? 1 : 0) }));
-    setSaveError("");
-    // The server records the sentence and the day's listening activity; the check above stands even if saving fails.
-    fetch("/api/dictation/attempts", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sentenceId: sentence.id, correctWords: checked.correct, totalWords: checked.total }) })
-      .then(async response => {
-        const value: unknown = await response.json().catch(() => null);
-        if (response.ok && isDictationProgress(value)) setProgress(value);
-        else setSaveError("Chưa lưu được kết quả câu này vào tiến độ.");
-      })
-      .catch(() => setSaveError("Chưa lưu được kết quả câu này vào tiến độ."));
+  function updateAnswer(update: (answer: SentenceWork) => SentenceWork) {
+    setAnswers(current => {
+      const answer = current[index] ?? {};
+      const updated = update(answer);
+      return updated === answer ? current : { ...current, [index]: updated };
+    });
   }
 
-  function nextSentence() {
-    setIndex(current => current + 1); setResult(null); setTyped("");
+  function check(event: FormEvent) {
+    event.preventDefault();
+    if (!sentence || result || !typed.trim()) return;
+    const checked = checkDictation(sentence.text, typed);
+    updateAnswer(answer => ({ ...answer, checked, editing: false, saveFailed: false }));
+    requestAnimationFrame(() => feedback.current?.focus());
+
+    // Keep progress responses in submission order when the learner moves on before a save finishes.
+    saveQueue.current = saveQueue.current.then(async () => {
+      try {
+        const response = await fetch("/api/dictation/attempts", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sentenceId: sentence.id, correctWords: checked.correct, totalWords: checked.total }) });
+        const value: unknown = await response.json();
+        if (!response.ok || !isDictationProgress(value)) throw new Error("Progress save failed");
+        setProgress(value);
+      } catch {
+        updateAnswer(answer => answer.checked === checked ? { ...answer, saveFailed: true } : answer);
+      }
+    });
+  }
+
+  function editAnswer() {
+    updateAnswer(answer => ({ ...answer, editing: true }));
     requestAnimationFrame(() => input.current?.focus());
+  }
+
+  function goToSentence(next: number) {
+    stopPlayback(player);
+    setError("");
+    setIndex(next);
+    setFurthestIndex(current => Math.max(current, next));
+    requestAnimationFrame(() => (feedback.current ?? input.current ?? heading.current)?.focus());
   }
 
   return <main id="main-content" className={styles.page} tabIndex={-1}>
@@ -147,8 +192,8 @@ export default function DictationPractice({ account, initialLevel }: { account: 
 
     <section className={styles.panel} aria-labelledby="dictation-heading" aria-busy={loading}>
       <div className={styles.toolbar}>
-        <h2 id="dictation-heading">{finished ? "Hoàn thành lượt luyện" : set ? `Câu ${index + 1}/${set.sentences.length}` : "Đang tải…"}</h2>
-        {set && <span className={styles.pill}>Đúng hoàn toàn {score.perfect}/{score.done}</span>}
+        <h2 id="dictation-heading" tabIndex={-1} ref={heading}>{finished ? "Hoàn thành lượt luyện" : set ? `Câu ${index + 1}/${set.sentences.length}` : "Đang tải…"}</h2>
+        {set && <span className={styles.pill}>Đúng hoàn toàn {perfect}/{checkedAnswers.length}</span>}
       </div>
       {error && <p className={styles.error} role="alert">{error}</p>}
       {loading && <p role="status">Đang tải câu…</p>}
@@ -157,33 +202,65 @@ export default function DictationPractice({ account, initialLevel }: { account: 
         <div className={styles.listen}>
           <button type="button" className={styles.primary} onClick={() => play()}><Icon name="volume" />Nghe câu</button>
           <button type="button" className={styles.secondary} onClick={() => play(true)}>Nghe chậm</button>
+          {!result && work?.hint !== "firstWord" && <button type="button" className={styles.secondary}
+            onClick={() => {
+              const hint = work?.hint === "initials" ? "firstWord" : "initials";
+              updateAnswer(answer => ({ ...answer, hint }));
+              if (hint === "firstWord") requestAnimationFrame(() => input.current?.focus());
+            }}>
+            {work?.hint === "initials" ? "Hiện từ đầu" : "Gợi ý"}
+          </button>}
         </div>
-        {mode === "hint" && !result && <p className={styles.hint} aria-label="Gợi ý số từ">{dictationHint(sentence.text)}</p>}
-        <label className={styles.answer}>Gõ lại câu bạn nghe được
-          <textarea ref={input} rows={2} value={typed} maxLength={400} disabled={result !== null} lang="en" spellCheck={false}
-            autoComplete="off" onChange={event => setTyped(event.target.value)}
-            onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} />
-        </label>
-        {!result ? <button className={styles.primary} disabled={!typed.trim()}>Kiểm tra</button> : <>
-          <div className={styles.result} role="status">
+        {!result && work?.hint && <p className={styles.clue} role="status">
+          {work.hint === "initials" ? "Chữ đầu mỗi từ: " : "Từ đầu: "}
+          <span lang="en">{work.hint === "initials" ? words.map(word => `${Array.from(word)[0]}…`).join(" ") : words[0]}</span>
+        </p>}
+        <div className={styles.answer}>
+          <label htmlFor="dictation-answer">Gõ lại câu bạn nghe được</label>
+          {inlineHint && <span id="dictation-word-count" className={styles.srOnly}>Câu có {words.length} từ.</span>}
+          <div className={styles.input} data-inline-hint={inlineHint || undefined}>
+            {inlineHint && <span className={styles.inlineHint} aria-hidden="true">
+              <span>{typed}</span>{blanks && typed && !/\s$/u.test(typed) ? " " : ""}{blanks}
+            </span>}
+            <textarea id="dictation-answer" aria-describedby={inlineHint ? "dictation-word-count" : undefined}
+              ref={input} rows={2} value={typed} maxLength={400} readOnly={!!result} lang="en" spellCheck={false}
+              autoComplete="off" onChange={event => {
+                const value = event.target.value;
+                updateAnswer(answer => ({ ...answer, typed: value }));
+              }}
+              onKeyDown={event => {
+                if (!result && event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }} />
+          </div>
+        </div>
+        {result && <div className={styles.result} role="status" tabIndex={-1} ref={feedback}>
             <p><strong>{result.perfect ? "Chính xác!" : `Đúng ${result.correct}/${result.total} từ`}</strong></p>
             <p className={styles.tokens} lang="en">{result.tokens.map((token, position) => <span key={position} data-status={token.status}
               title={token.status === "wrong" ? `Bạn gõ: ${token.typed}` : statusLabel[token.status]}>
               {token.status === "wrong" && <del>{token.typed}</del>}{token.text}<span className={styles.srOnly}> ({statusLabel[token.status]})</span></span>)}</p>
             {result.extra.length > 0 && <p>Thừa: <span lang="en">{result.extra.join(", ")}</span></p>}
-            {saveError && <p className={styles.error}>{saveError}</p>}
+            {work?.saveFailed && <p className={styles.error}>Chưa lưu được kết quả câu này vào tiến độ.</p>}
             <p className={styles.sentence} lang="en">{sentence.text}</p>
-          </div>
-          <div className={styles.listen}>
-            <button type="button" className={styles.secondary} onClick={() => play()}>Nghe lại</button>
-            <button type="button" className={styles.primary} onClick={nextSentence} autoFocus>{index + 1 < (set?.sentences.length ?? 0) ? "Câu tiếp" : "Xem kết quả"}</button>
-          </div>
-        </>}
+          </div>}
+        <div className={styles.listen}>
+          {index > 0 && <button type="button" className={styles.secondary} onClick={() => goToSentence(index - 1)}>Câu trước</button>}
+          {result && <button type="button" className={styles.secondary} onClick={editAnswer}>Sửa câu trả lời</button>}
+          {!result && <button type="submit" className={styles.primary} disabled={!typed.trim()}>Kiểm tra</button>}
+          {(result || index < furthestIndex) && <button type="button" className={styles.primary} onClick={() => goToSentence(index + 1)}>
+            {index + 1 < (set?.sentences.length ?? 0) ? "Câu tiếp" : "Xem kết quả"}
+          </button>}
+        </div>
       </form>}
 
       {finished && <div className={styles.summary}>
-        <p><strong>{score.perfect}/{score.done}</strong> câu đúng hoàn toàn ở cấp {level}.</p>
-        <button type="button" className={styles.primary} onClick={() => startRound(level)}>Luyện 10 câu mới</button>
+        <p><strong>{perfect}/{checkedAnswers.length}</strong> câu đúng hoàn toàn ở cấp {level}.</p>
+        <div className={styles.listen}>
+          <button type="button" className={styles.secondary} onClick={() => goToSentence(index - 1)}>Câu trước</button>
+          <button type="button" className={styles.primary} onClick={() => startRound(level)}>Luyện 10 câu mới</button>
+        </div>
       </div>}
       {finished && levelProgress(level) && <p>Cấp {level}: đã luyện {levelProgress(level)!.practised}/{levelProgress(level)!.available} câu, đúng hoàn toàn {levelProgress(level)!.perfect} câu. Lượt sau ưu tiên câu bạn chưa gặp hoặc chưa đúng hết.</p>}
       {set && <p className={styles.source}>Nguồn câu: {set.source}. {set.sentences.some(item => item.voices.length > 0)
