@@ -1,7 +1,17 @@
 {
-  "cefrRun": "artifacts/cefr-my-first-run",
-  "gecRun": "artifacts/qwen-gec-dpo-extra-epoch-20261213-v1/checkpoint-18",
-  "gecAdapterSha256": "4bc322ed32be58959b6f19e3cf150d32448fc0e9cbf1ac9dba1a775b6148982e",
-  "previousGecRun": "artifacts/gec-wi24-bea19-base-3ep-20261117",
-  "device": "auto"
+  "gecRun": "artifacts/gec-viet-full-18ep-bs2-ga8-20261111",
+  "approvedProfile": {
+    "bundle": "artifacts/writing-article-jfleg-v1",
+    "manifestSha256": "9af883b882487f0b137a6c988cbfe78fc381589f041303bcbe2550752e97515b",
+    "requestReuse": {
+      "version": "request-reuse-v1",
+      "sourceSha256": "8fc67e308b8c41c2219c6419709b2f4da8acd91faa6a3922611b080038959de7"
+    },
+    "latencyOptimization": {
+      "version": "local-qwen-v8-v1",
+      "sourceSha256": "897c0ad771dfa5bf3d5ee190a2585af132dc82756bc2a2aa982e49f88bfc36ba",
+      "lengthBatchSha256": "c10031ff80cef5265b538b4ae7466c30206a9e212fbdb74898fa7a2957b49347",
+      "bridgeSha256": "901a2116d7fa8ca00bf3a0ca25e2c6c4708364210451d0385347eb58b244de45"
+    }
+  }
 }

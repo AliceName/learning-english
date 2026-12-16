@@ -18,7 +18,7 @@ from modeling import (DEFAULT_MODELS, DEFAULT_LENGTHS, MODEL_REVISIONS, Completi
 from training_state import (check_holdouts, check_warm_start, check_resume, file_hash, run_kind,
                             adapter_tensor_hash, INTEGRITY_VERSION, ARTIFACT_FILES)
 from tokenization_cache import encode_cached, tokenizer_fingerprint
-from lora_expansion import GEC_LORA_PROFILES, gec_profile_modules, validate_gec_adapter, load_gec_adapter
+from lora_expansion import GEC_LORA_PROFILES, GEC_LORA_RANKS, gec_profile_modules, validate_gec_adapter, load_gec_adapter
 from training_preparation import preparation_provenance
 
 os.environ.setdefault("HF_HOME", str(ROOT / ".cache" / "huggingface"))
@@ -62,6 +62,27 @@ def encode_split(rows, task, tokenizer, max_length, target_length, limit, seed, 
                                "over_length_skipped": skipped, "labels": dict(counts)}
 
 
+def build_training_arguments(args, cuda, bf16, seq2seq_factory, standard_factory):
+    kwargs = dict(
+        output_dir=str(args.output), num_train_epochs=args.epochs, max_steps=args.max_steps,
+        learning_rate=args.learning_rate, per_device_train_batch_size=args.batch_size,
+        per_device_eval_batch_size=1, gradient_accumulation_steps=args.gradient_accumulation,
+        gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
+        bf16=bf16, fp16=False, use_cpu=not cuda, optim="adamw_torch", weight_decay=0.01,
+        lr_scheduler_type="linear", warmup_steps=0,
+        eval_strategy="epoch", save_strategy="epoch", save_total_limit=2,
+        logging_steps=10, logging_nan_inf_filter=False, report_to=[], push_to_hub=False,
+        dataloader_num_workers=0, disable_tqdm=not args.progress,
+        dataloader_pin_memory=cuda, seed=args.seed, data_seed=args.seed,
+        load_best_model_at_end=True, label_names=["labels"], remove_unused_columns=False,
+        metric_for_best_model=args.metric_for_best_model,
+        greater_is_better=args.greater_is_better,
+        eval_accumulation_steps=1, group_by_length=True, restore_callback_states_from_checkpoint=True,
+    )
+    return (seq2seq_factory(**kwargs, predict_with_generate=False) if args.task == "gec"
+            else standard_factory(**kwargs))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=list(DEFAULT_MODELS))
@@ -85,6 +106,8 @@ def main():
                         help="Experimental weight on changed target tokens; GEC only")
     parser.add_argument("--gec-lora-profile", choices=tuple(GEC_LORA_PROFILES), default="qv",
                         help="GEC attention LoRA targets; qvo permits explicit qv-parent expansion")
+    parser.add_argument("--gec-lora-rank", type=int, choices=GEC_LORA_RANKS, default=8,
+                        help="GEC LoRA rank (alpha = 2 * rank); 8 is the serving default")
     parser.add_argument("--cefr-class-weighting", choices=("none", "sqrt-inverse"), default="none")
     parser.add_argument("--cefr-class-weight-cap", type=float, default=5.0)
     parser.add_argument("--cefr-input-mode", choices=("essay", "prompt-essay"), default="essay")
@@ -124,8 +147,8 @@ def main():
             args.task != "cefr" or not args.experiment or args.cefr_class_weighting != "none"
             or args.init_run or args.resume_checkpoint):
         parser.error("Boundary weighting requires a fresh CEFR experiment without class weighting or continuation")
-    if args.task != "gec" and args.gec_lora_profile != "qv":
-        parser.error("GEC LoRA profiles apply only to gec")
+    if args.task != "gec" and (args.gec_lora_profile != "qv" or args.gec_lora_rank != 8):
+        parser.error("GEC LoRA profiles and ranks apply only to gec")
     if args.expected_optimizer_steps is not None and args.expected_optimizer_steps <= 0:
         parser.error("Expected optimizer steps must be positive")
     if args.expected_initial_adapter_sha256 and (len(args.expected_initial_adapter_sha256) != 64 or
@@ -173,7 +196,9 @@ def main():
     if parent and args.task == "gec":
         source_profile = parent.get("gec_lora_profile", "qv")
         adapter_source = args.init_run / "best" if args.init_run else args.resume_checkpoint
-        validate_gec_adapter(adapter_source, source_profile, parent["model_id"])
+        validate_gec_adapter(adapter_source, source_profile, parent["model_id"], parent.get("gec_lora_rank", 8))
+        if parent.get("gec_lora_rank", 8) != args.gec_lora_rank:
+            parser.error("GEC LoRA rank differs from the parent run; start a new base run instead")
         if source_profile != args.gec_lora_profile and not (
                 args.init_run and source_profile == "qv" and args.gec_lora_profile == "qvo"):
             parser.error("GEC LoRA profile differs; only a new qv-to-qvo warm start may expand")
@@ -297,6 +322,7 @@ def main():
         manifest["gec_scoring_protocol"] = ERRANT_PROTOCOL
     if args.task == "gec":
         manifest["gec_lora_profile"] = args.gec_lora_profile
+        manifest["gec_lora_rank"] = args.gec_lora_rank
         manifest["gec_lora_target_modules"] = gec_profile_modules(args.gec_lora_profile)
     if args.task == "cefr":
         from cefr_loss import class_weights
@@ -344,30 +370,22 @@ def main():
         model = PeftModel.from_pretrained(base, args.init_run / "best" if args.init_run else args.resume_checkpoint,
                                           is_trainable=True)
     else:
-        model = attach_lora(base, args.task, args.gec_lora_profile)
+        model = attach_lora(base, args.task, args.gec_lora_profile, args.gec_lora_rank)
     loaded_adapter_hash = adapter_tensor_hash(model)
     manifest["initial_adapter_tensor_sha256"] = parent.get("initial_adapter_tensor_sha256", loaded_adapter_hash) if args.resume_checkpoint else loaded_adapter_hash
     if args.expected_initial_adapter_sha256 and manifest["initial_adapter_tensor_sha256"] != args.expected_initial_adapter_sha256:
         raise ValueError("Initial adapter tensor hash differs before the first optimizer update")
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     model.print_trainable_parameters()
-    kwargs = dict(
-        output_dir=str(args.output), num_train_epochs=args.epochs, max_steps=args.max_steps,
-        learning_rate=args.learning_rate, per_device_train_batch_size=args.batch_size,
-        per_device_eval_batch_size=1, gradient_accumulation_steps=args.gradient_accumulation,
-        gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
-        bf16=bf16, fp16=False, use_cpu=not cuda, optim="adamw_torch", weight_decay=0.01,
-        lr_scheduler_type="linear", warmup_steps=0,
-        eval_strategy="epoch", save_strategy="epoch", save_total_limit=2,
-        logging_steps=10, logging_nan_inf_filter=False, report_to=[], push_to_hub=False, dataloader_num_workers=0, disable_tqdm=not args.progress,
-        dataloader_pin_memory=cuda, seed=args.seed, data_seed=args.seed,
-        load_best_model_at_end=True, label_names=["labels"], remove_unused_columns=False,
+    argument_options = argparse.Namespace(
+        output=args.output, epochs=args.epochs, max_steps=args.max_steps, learning_rate=args.learning_rate,
+        batch_size=args.batch_size, gradient_accumulation=args.gradient_accumulation,
+        progress=args.progress, seed=args.seed, task=args.task,
         metric_for_best_model=manifest["selection_metric"],
-        greater_is_better=args.task == "cefr" or bool(args.gec_eval_per_group),
-        eval_accumulation_steps=1, group_by_length=True, restore_callback_states_from_checkpoint=True,
-    )
+        greater_is_better=args.task == "cefr" or bool(args.gec_eval_per_group))
+    training_args = build_training_arguments(argument_options, cuda, bf16,
+                                             Seq2SeqTrainingArguments, TrainingArguments)
     if args.task == "gec":
-        training_args = Seq2SeqTrainingArguments(**kwargs, predict_with_generate=False)
         trainer_class = Seq2SeqTrainer
         collator = DataCollatorForSeq2Seq(tokenizer, model=model, label_pad_token_id=-100)
         if args.gec_edit_weight != 1:
@@ -375,7 +393,6 @@ def main():
             collator = EditCollator(collator)
             trainer_class = edit_trainer_class()
     else:
-        training_args = TrainingArguments(**kwargs)
         trainer_class = Trainer
         if args.task == "cefr" and args.cefr_class_weighting != "none":
             from cefr_loss import weighted_trainer_class

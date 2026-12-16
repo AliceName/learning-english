@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from inference_lifecycle import check_request
-from serve import create_app, WritingRequest
+from serve import create_app, AnalysisRequest
 
 
 class LifecycleTests(unittest.IsolatedAsyncioTestCase):
@@ -43,11 +43,11 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
         request = Request()
         request.app = app
         with self.assertRaises(HTTPException) as error:
-            await endpoint(WritingRequest(text="I read books.", corrections=True), request)
+            await endpoint(AnalysisRequest(text="I read books.", corrections=True), request)
         self.assertEqual(error.exception.status_code, 499)
         self.assertFalse(engine.lock.locked())
         request.disconnected = False
-        result = await endpoint(WritingRequest(text="I read books.", corrections=True), request)
+        result = await endpoint(AnalysisRequest(text="I read books.", corrections=True), request)
         self.assertEqual(result["cefr"], "B1")
         self.assertEqual(engine.calls, 2)
 

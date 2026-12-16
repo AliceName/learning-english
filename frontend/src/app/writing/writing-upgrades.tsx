@@ -5,7 +5,7 @@ import styles from "./writing.module.css";
 
 const kindLabels: Record<WritingUpgrade["kind"], string> = { grammar: "Cấu trúc câu", vocabulary: "Từ vựng", cohesion: "Liên kết ý" };
 
-/** Gemini API suggestions for improving already-correct parts. Advice only — never applied to the draft, never counted as errors. */
+/** Plan B: ways to write already-correct parts better. Advice only — never applied to the draft, never counted as errors. */
 export default function WritingUpgrades({ upgrades }: { upgrades: WritingUpgrade[] }) {
   return <section className={`${styles.feedback} ${styles.writingCards}`} aria-labelledby="writing-upgrades-heading">
     <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="sparkles" /></span>

@@ -45,7 +45,9 @@ test('review is exhausted only for a corrections run with nothing pending', () =
 });
 
 const version = (over) => ({ submissionId: 1, cefrLevel: 'B1', correctedText: 'x', errors: [1, 2, 3], originalText: 'one two three',
-  provenance: { cefrRun: 'cefr', gecRun: 'gec' }, ...over });
+  provenance: { cefrRun: 'cefr', cefrAdapterSha256: 'a'.repeat(64), gecRun: 'gec', gecModelSha256: 'b'.repeat(64) },
+  gecCoverage: { totalBodySentences: 3, changed: over.errors?.length ?? 3, unchanged: 3 - (over.errors?.length ?? 3),
+    rejected: 0, inputOverBudget: 0, incomplete: 0, sentenceLimit: 0 }, ...over });
 
 test('version progress reports fewer suggestions without claiming the essay is better', () => {
   const p = versionProgress(version({}), version({ submissionId: 2, errors: [1] }));
@@ -53,6 +55,18 @@ test('version progress reports fewer suggestions without claiming the essay is b
   assert.deepEqual({ ...p.suggestions }, { before: 3, after: 1 });
   assert.match(p.headline, /giảm từ 3 xuống 1/);
   assert.ok(p.caveats.some(c => /bỏ sót/.test(c)));
+});
+
+test('withhold comparisons for unknown provenance, filtered edits and unchecked sentences', () => {
+  const current = version({ errors: [] });
+  const unknown = versionProgress(version({ provenance: null }), { ...current, provenance: null });
+  assert.equal(unknown.cefr, 'unknown');
+  assert.equal(unknown.suggestions, null);
+  for (const fields of [{ gecCoverage: null }, { gecCoverage: { ...current.gecCoverage, unchanged: 2, rejected: 1 } },
+    { gecCoverage: { ...current.gecCoverage, totalBodySentences: 21, unchanged: 20, sentenceLimit: 1 } },
+    { provenance: { ...current.provenance, gecModelSha256: 'c'.repeat(64) } }]) {
+    assert.equal(versionProgress(version({}), { ...current, ...fields }).suggestions, null);
+  }
 });
 
 test('version progress does not compare across different models or CEFR-only runs', () => {
@@ -196,14 +210,19 @@ test('a sentence whose suggestions were all skipped is not shown as fixed', () =
   assert.deepEqual(shades.map(s => s.state), ['skipped', 'fixed']);
 });
 
-const { improvedSentences } = load('writing-practice');
+const { revisedSentences } = load('writing-practice');
 
-test('sentences rewritten since the previous version that now have no suggestion count as improved', () => {
-  const previous = 'I go home. She go out. It rains.';
-  const current = 'I went home. She go out. It rains. We play.';
-  const shades = [{ start: 13, end: 24, suggestionIndex: 0, state: 'pending' }];
-  const improved = JSON.parse(JSON.stringify(improvedSentences(current, previous, shades)));
-  assert.deepEqual(improved.map(s => current.slice(s.start, s.end)), ['I went home.', 'We play.']);
+test('use the previous suggestion only when the alignment and two correction runs are verified', () => {
+  const previous = version({ originalText: 'We run. I go home. We eat.',
+    errors: [{ original: 'I go home.', suggestion: 'I went home.', sourceStart: 8, sourceEnd: 18 }] });
+  const current = version({ submissionId: 2, parentSubmissionId: 1, originalText: 'We run. I went home. We eat.', errors: [] });
+  const spans = revisedSentences(current, previous);
+  assert.deepEqual([...spans].map(s => current.originalText.slice(s.start, s.end)), ['I went home.']);
+  for (const change of [{ originalText: current.originalText + ' We play.' }, { parentSubmissionId: 0 }, { gecCoverage: null },
+    { originalText: 'We run. I went away. We eat.' }, { errors: [{ sourceStart: 8, sourceEnd: 20 }] },
+    { provenance: { ...current.provenance, guardVersion: 'other' } }]) {
+    assert.equal(revisedSentences({ ...current, ...change }, previous).length, 0);
+  }
 });
 
 const { dictionaryGloss, dictionaryLookupWord } = load('writing-practice');

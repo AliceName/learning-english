@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using EnglishLearning.Api.Contracts;
 using EnglishLearning.Api.Services;
 using Microsoft.Extensions.Configuration;
@@ -24,19 +23,14 @@ public sealed class WritingApiTests
         }
     }
 
-    private static HttpResponseMessage Gemini(object corrections, string cefr = "B1")
+    private static HttpResponseMessage Gemini(object corrections) => new(HttpStatusCode.OK)
     {
-        var result = JsonNode.Parse(JsonSerializer.Serialize(corrections))!.AsObject();
-        result["cefr"] = cefr;
-        return new(HttpStatusCode.OK)
+        Content = JsonContent.Create(new
         {
-            Content = JsonContent.Create(new
-            {
-                candidates = new[] { new { finishReason = "STOP", content = new { parts = new[] { new { text = result.ToJsonString() } } } } },
-                usageMetadata = new { totalTokenCount = 42 }
-            })
-        };
-    }
+            candidates = new[] { new { finishReason = "STOP", content = new { parts = new[] { new { text = JsonSerializer.Serialize(corrections) } } } } },
+            usageMetadata = new { totalTokenCount = 42 }
+        })
+    };
 
     private static readonly object GoodAndBad = new
     {
@@ -76,25 +70,26 @@ public sealed class WritingApiTests
             TimeProvider.System, configuration, NullLogger<WritingApiClient>.Instance);
     }
 
-    [Fact]
-    public async Task Keeps_only_sentences_and_edits_that_quote_the_essay()
+    private static WritingAiClient Local(Handler handler) => new(new HttpClient(handler) { BaseAddress = new Uri("http://127.0.0.1:8000/") });
+
+    private static Handler LocalService(string cefr = "B1") => new(request =>
     {
-        var result = await Api(new Handler(_ => Gemini(GoodAndBad)), Config()).CorrectAsync(Essay, null, default);
+        var body = request.Content!.ReadAsStringAsync().GetAwaiter().GetResult();
+        var corrections = body.Contains("\"corrections\":true");
+        return new(HttpStatusCode.OK)
+        {
+            Content = JsonContent.Create(new WritingAnalysis(cefr, corrections ? Essay.Replace("go to", "goes to") : null,
+                corrections ? [new WritingSuggestion("She go to school every day.", "She goes to school every day.")] : [],
+                ["CEFR là ước lượng thử nghiệm."], new WritingProvenance(CefrRun: "cefr-my-first-run", GecRun: "gec-local")))
+        };
+    });
 
-        Assert.Equal(2, result.Errors.Length);
-        var first = result.Errors[0];
-        Assert.Equal(0, first.SourceStart);
-        Assert.Equal("She go to school every day.".Length, first.SourceEnd);
-        var explanation = Assert.Single(first.Explanations!);
-        Assert.Equal(("VERB:SVA", "go", "goes", WritingApiClient.TemplateVersion),
-            (explanation.Category, explanation.Original, explanation.Suggestion, explanation.TemplateVersion));
-        Assert.Equal(Essay.IndexOf("Yesterday", StringComparison.Ordinal), result.Errors[1].SourceStart);
-        // Words shared on both sides are trimmed so the page can match the edit to its word-level change.
-        var narrowed = Assert.Single(result.Errors[1].Explanations!);
-        Assert.Equal(("eat", "ate"), (narrowed.Original, narrowed.Suggestion));
-        Assert.Equal("She goes to school every day. I like it.\nYesterday we ate rice.", result.CorrectedText);
-        Assert.Equal("gemini-test", result.Model);
+    [Fact]
+    public async Task Only_returns_advice_grounded_in_the_essay_even_if_provider_sends_corrections()
+    {
+        var result = await Api(new Handler(_ => Gemini(GoodAndBad)), Config()).ReferenceAsync(Essay, null, default);
 
+        Assert.Equal("gemini", result.Provider);
         // Upgrades: kept only when they quote the essay, change it and use a known kind; a term must sit in the suggestion.
         Assert.Equal(2, result.Upgrades!.Length);
         var enjoy = result.Upgrades[0];
@@ -105,10 +100,10 @@ public sealed class WritingApiTests
     }
 
     [Fact]
-    public async Task Tells_gemini_the_optional_level_hint_for_upgrades()
+    public async Task Tells_gemini_the_local_cefr_so_upgrades_aim_one_level_up()
     {
         var handler = new Handler(_ => Gemini(new { sentences = Array.Empty<object>(), upgrades = Array.Empty<object>() }));
-        await Api(handler, Config()).CorrectAsync(Essay, "B1", default);
+        await Api(handler, Config()).ReferenceAsync(Essay, "B1", default);
         Assert.Contains("estimated at B1", handler.Bodies.Single());
     }
 
@@ -116,10 +111,10 @@ public sealed class WritingApiTests
     public async Task Sends_only_the_essay_with_the_key_in_a_header()
     {
         string? key = null;
-        var handler = new Handler(request => { key = request.Headers.GetValues("x-goog-api-key").Single(); return Gemini(new { sentences = Array.Empty<object>() }); });
-        var result = await Api(handler, Config()).CorrectAsync(Essay, null, default);
-        Assert.Empty(result.Errors);
-        Assert.Equal(Essay, result.CorrectedText);
+        var handler = new Handler(request => { key = request.Headers.GetValues("x-goog-api-key").Single(); return Gemini(new { upgrades = Array.Empty<object>() }); });
+        var result = await Api(handler, Config()).ReferenceAsync(Essay, null, default);
+        Assert.Empty(result.Upgrades);
+        Assert.DoesNotContain("\"sentences\"", handler.Bodies.Single());
         Assert.Equal("test-key", key);
         Assert.DoesNotContain("test-key", handler.Bodies.Single());
     }
@@ -129,74 +124,98 @@ public sealed class WritingApiTests
     {
         var calls = 0;
         var noKey = Api(new Handler(_ => { calls++; return Gemini(GoodAndBad); }), Config(key: null));
-        Assert.Equal(503, (await Assert.ThrowsAsync<WritingAiException>(() => noKey.CorrectAsync(Essay, null, default))).StatusCode);
+        Assert.Equal(503, (await Assert.ThrowsAsync<WritingAiException>(() => noKey.ReferenceAsync(Essay, null, default))).StatusCode);
         Assert.Equal(0, calls);
 
         var limited = Api(new Handler(_ => Gemini(GoodAndBad)), Config(), callsPerDay: 1);
-        await limited.CorrectAsync(Essay, null, default);
-        await Assert.ThrowsAsync<WritingAiException>(() => limited.CorrectAsync(Essay, null, default));
+        await limited.ReferenceAsync(Essay, null, default);
+        await Assert.ThrowsAsync<WritingAiException>(() => limited.ReferenceAsync(Essay, null, default));
 
         var throttled = Api(new Handler(_ => { calls++; return new HttpResponseMessage(HttpStatusCode.TooManyRequests); }), Config());
-        await Assert.ThrowsAsync<WritingAiException>(() => throttled.CorrectAsync(Essay, null, default));
-        await Assert.ThrowsAsync<WritingAiException>(() => throttled.CorrectAsync(Essay, null, default));
+        await Assert.ThrowsAsync<WritingAiException>(() => throttled.ReferenceAsync(Essay, null, default));
+        await Assert.ThrowsAsync<WritingAiException>(() => throttled.ReferenceAsync(Essay, null, default));
         Assert.Equal(1, calls); // paused after the first 429
 
+        var transient = new Handler(_ => new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
+        await Assert.ThrowsAsync<WritingAiException>(() => Api(transient, Config()).ReferenceAsync(Essay, null, default));
+        Assert.Single(transient.Bodies);
+
         var broken = Api(new Handler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{\"candidates\":[]}") }), Config());
-        Assert.Equal(502, (await Assert.ThrowsAsync<WritingAiException>(() => broken.CorrectAsync(Essay, null, default))).StatusCode);
+        Assert.Equal(502, (await Assert.ThrowsAsync<WritingAiException>(() => broken.ReferenceAsync(Essay, null, default))).StatusCode);
     }
 
     [Fact]
-    public async Task Writing_grading_uses_gemini_for_both_cefr_and_corrections()
+    public async Task Local_mode_is_unchanged_and_never_calls_the_api()
     {
-        var api = new Handler(_ => Gemini(GoodAndBad, "B2"));
-        var router = new WritingAnalysisRouter(Api(api, Config()));
+        var api = new Handler(_ => throw new InvalidOperationException("API must not be called"));
+        var local = LocalService();
+        var router = new WritingAnalysisRouter(Local(local), Api(api, Config()), Config());
         var result = await router.AnalyzeAsync(new SubmitWritingRequest { OriginalText = Essay, Corrections = true }, default);
-        Assert.Single(api.Bodies);
-        Assert.Equal("B2", result.Cefr);
-        Assert.Equal(2, result.Errors.Length);
-        Assert.Equal("gemini", result.Provenance!.Provider);
-        Assert.Equal("gemini:gemini-test", result.Provenance.CefrRun);
-        Assert.Equal("gemini:gemini-test", result.Provenance.GecRun);
-        Assert.Contains(WritingAnalysisRouter.ApiWarning, result.Warnings);
+        Assert.Single(local.Bodies);
+        Assert.Contains("\"corrections\":true", local.Bodies[0]);
+        Assert.Equal("gec-local", result.Provenance!.GecRun);
+        Assert.Null(result.Provenance.Provider);
+    }
+
+    [Theory]
+    [InlineData("local")]
+    [InlineData("auto")]
+    [InlineData("api")]
+    public async Task Assessment_or_missing_mode_never_sends_text_outside(string provider)
+    {
+        var remote = new Handler(_ => throw new InvalidOperationException());
+        var local = LocalService();
+        var router = new WritingAnalysisRouter(Local(local), Api(remote, Config()), Config(provider));
+        var result = await router.AnalyzeAsync(new SubmitWritingRequest { OriginalText = Essay, Corrections = true }, default);
+        Assert.Equal("assessment", result.Mode);
+        Assert.Empty(remote.Bodies);
+        Assert.Single(local.Bodies);
+    }
+
+    [Theory]
+    [InlineData("api", true)]
+    [InlineData("practice", false)]
+    [InlineData("other", true)]
+    public async Task Invalid_mode_cannot_call_either_service(string mode, bool corrections)
+    {
+        var remote = new Handler(_ => throw new InvalidOperationException());
+        var local = LocalService();
+        var router = new WritingAnalysisRouter(Local(local), Api(remote, Config()), Config("auto"));
+        var error = await Assert.ThrowsAsync<WritingAiException>(() => router.AnalyzeAsync(new SubmitWritingRequest
+            { OriginalText = Essay, Mode = mode, Corrections = corrections }, default));
+        Assert.Equal(400, error.StatusCode);
+        Assert.Empty(remote.Bodies);
+        Assert.Empty(local.Bodies);
     }
 
     [Fact]
-    public async Task Api_mode_can_return_cefr_without_corrections()
+    public async Task Practice_only_accepts_local_bounded_hints_without_complete_answers()
     {
-        var api = new Handler(_ => Gemini(new { sentences = Array.Empty<object>(), upgrades = Array.Empty<object>() }, "B2"));
-        var router = new WritingAnalysisRouter(Api(api, Config("api")));
-        var result = await router.AnalyzeAsync(new SubmitWritingRequest { OriginalText = Essay, Corrections = false }, default);
-        Assert.Single(api.Bodies);
-        Assert.Equal("B2", result.Cefr);
-        Assert.Empty(result.Errors);
-        Assert.Null(result.CorrectedText);
-        Assert.Null(result.GecCoverage);
-        Assert.Equal("gemini", result.Provenance!.Provider);
-        Assert.Null(result.Provenance.GecRun);
-        Assert.Equal("gemini:gemini-test", result.Provenance.CefrRun);
-        Assert.Contains(WritingAnalysisRouter.ApiWarning, result.Warnings);
-        Assert.Empty(result.Upgrades!);
+        var remote = new Handler(_ => throw new InvalidOperationException());
+        var hint = new WritingHint("suggest", 0, 27, "Kiểm tra động từ.", "go", "goes", 4, 6);
+        var local = new Handler(_ => new(HttpStatusCode.OK) { Content = JsonContent.Create(
+            new WritingAnalysis("B1", null, [], [], Guidance: new([[hint]], 3, 3))) });
+        var router = new WritingAnalysisRouter(Local(local), Api(remote, Config()), Config("auto"));
+        var req = new SubmitWritingRequest { OriginalText = Essay, Corrections = true, Mode = "practice" };
+        var result = await router.AnalyzeAsync(req, default);
+        Assert.Equal("practice", result.Mode);
+        Assert.NotNull(result.Guidance);
+        Assert.Contains("\"guided\":true", Assert.Single(local.Bodies));
+        hint = hint with { TargetEnd = 7 };
+        await Assert.ThrowsAsync<WritingAiException>(() => router.AnalyzeAsync(req, default));
+        await Assert.ThrowsAsync<WritingAiException>(() => Local(LocalService()).AnalyzeAsync(req, default));
+        Assert.Empty(remote.Bodies);
     }
 
     [Fact]
-    public async Task Api_failure_does_not_fall_back_to_the_local_model()
+    public async Task Server_can_disable_learner_api_even_with_a_key_and_consent()
     {
-        var calls = 0;
-        var down = new Handler(_ => { calls++; return new HttpResponseMessage(HttpStatusCode.Forbidden); });
-        var apiOnly = new WritingAnalysisRouter(Api(down, Config()));
-        await Assert.ThrowsAsync<WritingAiException>(() => apiOnly.AnalyzeAsync(
-            new SubmitWritingRequest { OriginalText = Essay, Corrections = true }, default));
-        Assert.Equal(1, calls);
-    }
-
-    [Fact]
-    public async Task Preflight_checks_short_input_without_calling_gemini()
-    {
-        var apiCalls = 0;
-        var router = new WritingAnalysisRouter(Api(new Handler(_ => { apiCalls++; return Gemini(GoodAndBad); }), Config()));
-        var result = await router.PreflightAsync(new WritingPreflightRequest { OriginalText = "Hi.", Corrections = true }, default);
-        Assert.Equal("insufficient", result.InputAssessment!.Status);
-        Assert.Contains("tooShort", result.InputAssessment.Reasons);
-        Assert.Equal(0, apiCalls);
+        var remote = new Handler(_ => throw new InvalidOperationException());
+        var cfg = Config("api");
+        cfg["WritingAi:Api:AllowLearnerChoice"] = "false";
+        var router = new WritingAnalysisRouter(Local(LocalService()), Api(remote, cfg), cfg);
+        Assert.False(router.ApiEnabled);
+        await Assert.ThrowsAsync<WritingAiException>(() => router.ReferenceAsync(Essay, "A2", default));
+        Assert.Empty(remote.Bodies);
     }
 }

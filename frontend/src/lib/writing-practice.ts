@@ -3,7 +3,9 @@
 // feedback first, and an explicit "no more suggestions" state. See
 // reports/thiet-ke-lewa-writing-cho-nguoi-hoc-2026-11-20.md.
 
-export const WRITING_PRACTICE_POLICY = "writing-practice-p0-v1";
+import { sameWritingTask, writingRequirementReview, type WritingResult } from "./writing";
+
+export const WRITING_PRACTICE_POLICY = "writing-practice-p0-v2";
 
 const cefrOrder = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
@@ -59,15 +61,41 @@ export const revisionChecklist = [
   "Đối chiếu lại checklist yêu cầu đề: đã trả lời đủ mọi ý chưa?",
 ] as const;
 
-type ProgressInput = {
-  submissionId: number; cefrLevel: string; correctedText: string | null; errors: readonly unknown[];
-  originalText: string; versionNumber?: number | null;
-  provenance?: { cefrRun: string | null; gecRun: string | null } | null;
-};
+type ProgressInput = Pick<WritingResult, "submissionId" | "parentSubmissionId" | "cefrLevel" | "correctedText"
+  | "errors" | "originalText" | "provenance" | "gecCoverage" | "task" | "feedback">;
+
+function fullyChecked(result: Pick<WritingResult, "correctedText" | "gecCoverage">) {
+  const c = result.gecCoverage;
+  return result.correctedText != null && c != null && c.totalBodySentences > 0
+    && !c.rejected && !c.inputOverBudget && !c.incomplete && !c.sentenceLimit
+    && c.changed + c.unchanged === c.totalBodySentences;
+}
+
+function sameCorrectionModel(previous: ProgressInput, current: ProgressInput) {
+  const a = previous.provenance, b = current.provenance;
+  return !!a?.gecRun && a.gecRun === b?.gecRun && !!(a.gecAdapterSha256 || a.gecModelSha256)
+    && a.gecAdapterSha256 === b.gecAdapterSha256 && a.gecModelSha256 === b.gecModelSha256
+    && a.provider === b.provider && a.guardVersion === b.guardVersion;
+}
+
+function requirementChanges(previous: ProgressInput, current: ProgressInput) {
+  const a = previous.feedback, b = current.feedback;
+  if (!sameWritingTask(previous.task, current.task) || !a?.modelSha256 || a.modelSha256 !== b?.modelSha256
+    || !a.promptVersion || a.promptVersion !== b.promptVersion) return null;
+  const before = writingRequirementReview(previous), after = writingRequirementReview(current);
+  if (!before || !after) return null;
+  const changes = { newlyMet: 0, needsReview: 0 };
+  after.items.forEach((item, i) => {
+    if (before.items[i].status !== "met" && item.status === "met") changes.newlyMet++;
+    if (before.items[i].status === "met" && item.status !== "met") changes.needsReview++;
+  });
+  return changes;
+}
 
 export type VersionProgress = {
   cefr: "up" | "same" | "down" | "unknown"; from: string; to: string;
   suggestions: { before: number; after: number } | null; wordsBefore: number; wordsAfter: number;
+  requirements: ReturnType<typeof requirementChanges>;
   headline: string; caveats: string[];
 };
 
@@ -77,25 +105,28 @@ const wordCount = (text: string) => text.trim() ? text.trim().split(/\s+/u).leng
 export function versionProgress(previous: ProgressInput, current: ProgressInput): VersionProgress {
   const a = cefrOrder.indexOf(previous.cefrLevel as typeof cefrOrder[number]);
   const b = cefrOrder.indexOf(current.cefrLevel as typeof cefrOrder[number]);
-  const sameCefrModel = (previous.provenance?.cefrRun ?? null) === (current.provenance?.cefrRun ?? null);
+  const prev = previous.provenance, next = current.provenance;
+  const sameCefrModel = !!prev?.cefrRun && prev.cefrRun === next?.cefrRun
+    && !!prev.cefrAdapterSha256 && prev.cefrAdapterSha256 === next.cefrAdapterSha256
+    && prev.inputPolicyVersion === next.inputPolicyVersion;
   const cefr = a < 0 || b < 0 || !sameCefrModel ? "unknown" : b > a ? "up" : b < a ? "down" : "same";
   const bothCorrected = previous.correctedText !== null && current.correctedText !== null;
-  const sameGecModel = (previous.provenance?.gecRun ?? null) === (current.provenance?.gecRun ?? null);
-  const suggestions = bothCorrected && sameGecModel ? { before: previous.errors.length, after: current.errors.length } : null;
+  const comparable = sameCorrectionModel(previous, current) && fullyChecked(previous) && fullyChecked(current);
+  const suggestions = comparable ? { before: previous.errors.length, after: current.errors.length } : null;
   const caveats: string[] = [];
-  if (!sameCefrModel) caveats.push("Hai phiên bản được chấm bằng mô hình CEFR khác nhau nên không so trực tiếp mức CEFR.");
-  if (bothCorrected && !sameGecModel) caveats.push("Hai phiên bản dùng mô hình gợi ý sửa lỗi khác nhau nên không so số gợi ý.");
-  if (!bothCorrected) caveats.push("Một trong hai lần nộp không bật gợi ý sửa lỗi nên không so số gợi ý.");
-  caveats.push("AI có thể bỏ sót lỗi: ít gợi ý hơn chưa chắc nghĩa là bài tốt hơn.");
+  if (!sameCefrModel) caveats.push("Chưa xác nhận được hai lần chấm dùng cùng phiên bản ước lượng CEFR.");
+  if (!bothCorrected) caveats.push("Có lần nộp không bật gợi ý sửa lỗi.");
+  else if (!comparable) caveats.push("Chỉ so số gợi ý khi cùng bộ sửa lỗi đã kiểm tra trọn phần thân của cả hai bản và không loại gợi ý nào.");
+  caveats.push("AI có thể bỏ sót lỗi. Ít gợi ý hơn chưa chắc nghĩa là bài tốt hơn.");
 
   let headline: string;
-  if (cefr === "up") headline = `Tốt lắm! Mức CEFR ước lượng tăng từ ${previous.cefrLevel} lên ${current.cefrLevel}.`;
-  else if (suggestions && suggestions.after < suggestions.before)
-    headline = `Bạn đã sửa được bài: số câu AI còn gợi ý giảm từ ${suggestions.before} xuống ${suggestions.after}.`;
-  else if (cefr === "same") headline = `Mức CEFR ước lượng giữ ở ${current.cefrLevel}. Sửa vài lỗi thường chưa làm đổi bậc CEFR — tiến bộ đến từng bước nhỏ.`;
+  if (cefr === "up") headline = `Mức CEFR ước lượng tăng từ ${previous.cefrLevel} lên ${current.cefrLevel}.`;
   else if (cefr === "down") headline = `Mức CEFR ước lượng là ${current.cefrLevel} (lần trước ${previous.cefrLevel}). Hãy xem lại các câu đã thay đổi.`;
+  else if (suggestions && suggestions.after < suggestions.before)
+    headline = `Số câu có gợi ý giảm từ ${suggestions.before} xuống ${suggestions.after}. Hãy kiểm tra xem bài còn đủ ý không.`;
+  else if (cefr === "same") headline = `Mức CEFR ước lượng giữ ở ${current.cefrLevel}.`;
   else headline = "Đã lưu phiên bản mới. Hãy so sánh thay đổi bên dưới.";
-  return { cefr, from: previous.cefrLevel, to: current.cefrLevel, suggestions,
+  return { cefr, from: previous.cefrLevel, to: current.cefrLevel, suggestions, requirements: requirementChanges(previous, current),
     wordsBefore: wordCount(previous.originalText), wordsAfter: wordCount(current.originalText), headline, caveats };
 }
 
@@ -186,20 +217,30 @@ export function sentenceShades(originalText: string,
   return shades.sort((a, b) => a.start - b.start);
 }
 
-/**
- * Sentences of the current version that are not in the previous version (rewritten or added)
- * and have no suggestion now: shown as "improved", like Write & Improve after a re-check.
- */
-export function improvedSentences(current: string, previous: string, shades: readonly { start: number; end: number }[]) {
+/** Conservatively highlight exact applications of earlier sentence suggestions.
+ * Reconstruct the new text from unchanged passages and replacements. Abstain if
+ * there were any other edits or the sentence alignment cannot be verified. */
+export function revisedSentences(current: ProgressInput, previous: ProgressInput) {
   const spans: { start: number; end: number }[] = [];
-  for (const match of current.matchAll(/[^.!?\n]+[.!?]*/gu)) {
-    const text = match[0].trim();
-    if (!text || !/[A-Za-z]/u.test(text)) continue;
-    const start = (match.index ?? 0) + match[0].indexOf(text), end = start + text.length;
-    if (previous.includes(text) || shades.some(shade => start < shade.end && shade.start < end)) continue;
-    spans.push({ start, end });
+  if (current.parentSubmissionId !== previous.submissionId || !sameWritingTask(previous.task, current.task)
+    || !sameCorrectionModel(previous, current) || !fullyChecked(previous) || !fullyChecked(current)
+    || previous.gecCoverage?.totalBodySentences !== current.gecCoverage?.totalBodySentences
+    || current.errors.some(e => e.sourceStart == null || e.sourceEnd == null)) return [];
+  let from = 0, to = 0;
+  for (const error of previous.errors) {
+    const { sourceStart: start, sourceEnd: end, original, suggestion } = error;
+    if (start == null || end == null || start < from || previous.originalText.slice(start, end) !== original) return [];
+    const gap = previous.originalText.slice(from, start);
+    if (!current.originalText.startsWith(gap, to)) return [];
+    to += gap.length;
+    const accepted = !!suggestion.trim() && suggestion !== original && current.originalText.startsWith(suggestion, to);
+    if (!accepted && !current.originalText.startsWith(original, to)) return [];
+    const stop = to + (accepted ? suggestion : original).length;
+    if (accepted && !current.errors.some(e => to < e.sourceEnd! && e.sourceStart! < stop)) spans.push({ start: to, end: stop });
+    from = end;
+    to = stop;
   }
-  return spans;
+  return previous.originalText.slice(from) === current.originalText.slice(to) ? spans : [];
 }
 
 type DictionaryLike = { entries?: { translations?: { text?: string }[]; meanings?: { partOfSpeech?: string; definitions?: { definition?: string }[] }[] }[] };
@@ -258,20 +299,19 @@ const stepGroups: { key: string; categories: string[]; title: string; detail: st
  * Up to three concrete next steps, built only from what LEWA measured: error kinds, prompt
  * relevance and word count. It is a practice plan, not a score.
  */
-export function nextSteps(result: {
-  errors: { explanations?: { category: string }[] | null }[];
-  correctedText: string | null; originalText: string;
-  relevance?: { offTopic: boolean; points: { point: string; covered: boolean }[] } | null;
-  task?: { wordMode: string; minWords: number; maxWords: number } | null;
-}): NextStep[] {
+export function nextSteps(result: Pick<WritingResult, "errors" | "correctedText" | "originalText"
+  | "relevance" | "task" | "feedback" | "gecCoverage">): NextStep[] {
   const steps: NextStep[] = [];
   const relevance = result.relevance;
   if (relevance?.offTopic) steps.push({ key: "topic", title: "Bám sát đề bài",
     detail: "Bài có vẻ chưa trả lời đúng đề. Đọc lại đề, gạch chân câu hỏi chính và viết ít nhất một câu trả lời trực tiếp cho từng ý." });
-  else {
-    const missing = relevance?.points.filter(point => !point.covered) ?? [];
-    if (missing.length) steps.push({ key: "points", title: "Trả lời đủ các ý của đề", count: missing.length,
-      detail: `Chưa thấy rõ trong bài: ${missing.map(point => `“${point.point}”`).join("; ")}. Viết thêm một câu cho mỗi ý.` });
+  const review = writingRequirementReview(result);
+  if (review && (review.missing || review.partial)) {
+    const missing = review.items.find(item => item.status === "missing");
+    const partial = review.items.find(item => item.status === "partial");
+    steps.push({ key: "points", title: "Rà lại các ý của đề", count: review.missing + review.partial,
+      detail: missing ? `AI chưa tìm thấy câu trả lời cho “${missing.requirement}”. Nếu còn thiếu, hãy bổ sung ý này.`
+        : `Ý “${partial?.requirement}” còn chưa rõ. Đọc lại câu được trích rồi bổ sung chi tiết nếu cần.` });
   }
   const task = result.task, words = wordCount(result.originalText);
   if (task && task.wordMode !== "metadata" && words < task.minWords) steps.push({ key: "length", title: "Viết đủ độ dài",
@@ -286,7 +326,13 @@ export function nextSteps(result: {
   const ranked = stepGroups.filter(group => counts.has(group.key))
     .sort((a, b) => counts.get(b.key)! - counts.get(a.key)!);
   for (const group of ranked) steps.push({ key: group.key, title: group.title, detail: group.detail, count: counts.get(group.key), categories: group.categories });
-  if (!steps.length && result.correctedText !== null) steps.push({ key: "stretch", title: "Thử mở rộng bài",
-    detail: "AI không trả về gợi ý sửa, nhưng điều đó không có nghĩa bài không còn lỗi. Hãy tự đọc lại một lượt, rồi thêm từ nối (however, as a result) và một ví dụ cụ thể cho mỗi ý trước khi nộp lại." });
+  if (!steps.length && result.correctedText !== null) {
+    if (!fullyChecked(result)) steps.push({ key: "check", title: "Tự rà lại ngữ pháp",
+      detail: "Chưa có kết quả đầy đủ cho từng câu. Hãy đọc lại cả bài, nhất là các câu dài và phần cuối." });
+    else if (task && !review) steps.push({ key: "self", title: "Tự đối chiếu với đề",
+      detail: "Đọc từng yêu cầu và tìm câu trả lời tương ứng trong bài trước khi nộp lại." });
+    else steps.push({ key: "review", title: "Đọc lại bài một lượt",
+      detail: "Kiểm tra xem từng câu có diễn đạt đúng ý và các đoạn có nối tiếp nhau tự nhiên không." });
+  }
   return steps.slice(0, 3);
 }

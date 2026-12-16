@@ -25,7 +25,7 @@ public sealed class WritingLocalRouterTests
         var api=new WritingApiClient(new HttpClient(apiHandler),options,new WritingApiBudget(TimeProvider.System,options),
             TimeProvider.System,config,NullLogger<WritingApiClient>.Instance);
         var local=new WritingAiClient(new HttpClient(localHandler) { BaseAddress=new Uri("http://local-writing/") });
-        return new WritingAnalysisRouter(api,local,config);
+        return new WritingAnalysisRouter(local,api,config);
     }
 
     [Fact]
@@ -43,14 +43,13 @@ public sealed class WritingLocalRouterTests
                 new(GecRun:"qwen-gec-dpo-extra-epoch-20261213-v1/checkpoint-18",GecAdapterSha256:new string('a',64),Provider:"local"),
                 GecCoverage:new(1,1,0,0,0,0,0,60))) });
         var router=Router(api,local);
-        Assert.Equal("local",router.Mode);
+        Assert.False(router.ApiEnabled);
         Assert.Equal(60,(await router.CapabilitiesAsync(default)).GecSentenceLimit);
-        Assert.True((await router.PreflightAsync(new() { OriginalText=text,Corrections=true },default)).CanAnalyze);
         var result=await router.AnalyzeAsync(new() { OriginalText=text,Corrections=true },default);
         Assert.Equal(corrected,result.CorrectedText);
         Assert.Equal("local",result.Provenance!.Provider);
         Assert.Equal(0,api.Calls);
-        Assert.Equal(3,local.Calls);
+        Assert.Equal(2,local.Calls);
     }
 
     [Fact]

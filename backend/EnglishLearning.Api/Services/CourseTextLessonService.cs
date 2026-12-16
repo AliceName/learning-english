@@ -72,11 +72,7 @@ public sealed class CourseTextLessonService(EnglishLearningDbContext db, CourseR
         var submissionRequest = new SubmitWritingRequest {
             OriginalText = request.OriginalText, Topic = content.Prompt, Corrections = request.Corrections
         };
-        var analysisContext = JsonSerializer.Serialize(new
-        {
-            content.Prompt, content.Rubric, content.MinWords, content.MaxWords, content.TaskType
-        }, AiCourseStore.Json);
-        var analysis = await writing.AnalyzeAsync(submissionRequest, analysisContext, ct);
+        var analysis = await writing.AnalyzeAsync(submissionRequest, ct);
         var (_, current) = await RequireAsync(user, courseId, lessonId, "writing", ct);
         if (ListeningGradingService.ContentVersion(current) != request.ContentVersion)
             throw new CourseTextLessonException(409, "Đề viết đã thay đổi trong lúc phân tích. Bản nháp vẫn được giữ; hãy tải lại bài.");

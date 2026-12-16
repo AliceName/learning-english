@@ -1,6 +1,8 @@
 # LEWA — Learning English With AI
 
-Ứng dụng học tiếng Anh với khóa học 5 kỹ năng, bộ thẻ từ vựng và lộ trình cá nhân tạo từ tài liệu. Hướng dẫn này dùng **Windows PowerShell** để chạy nhánh **`Viet`** trên máy cá nhân.
+Ứng dụng học tiếng Anh với khóa học 5 kỹ năng, bộ thẻ từ vựng và lộ trình cá nhân tạo từ tài liệu. Hướng dẫn này dùng **Windows PowerShell**, dành cho người lấy mã nguồn ở nhánh **`Dat`** về chạy trên máy cá nhân.
+
+Xem hướng dẫn [Speaking](SPEAKING.md), [Writing Studio](docs/handoff-ai-writing/00_READ_ME_FIRST.md), [Hồ sơ](PROFILE.md) và [từ điển](MONGODB_SCHEMA.md).
 
 ## Tính năng hiện có
 
@@ -50,7 +52,7 @@ Cài riêng SDK được yêu cầu trong `global.json`; chỉ có SDK thuộc n
 ## 2. Clone code và cài dependencies
 
 ```powershell
-git clone --branch Viet --single-branch https://github.com/AliceName/learning-english.git
+git clone --branch nga --single-branch https://github.com/AliceName/learning-english.git
 cd learning-english
 
 dotnet restore EnglishLearningSystem.sln --locked-mode
@@ -94,6 +96,7 @@ $sqlServerInstance = '.\SQLEXPRESS'
 sqlcmd -S $sqlServerInstance -d master -E -C -b -f 65001 -i backend/database/001_initial_schema.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/002_add_user_role.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/003_add_grammar_lesson_type.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_profile_details_and_security.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
@@ -105,6 +108,7 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `001_initial_schema.sql` | Tạo `EnglishLearningDB` và các bảng còn thiếu |
 | `002_add_user_role.sql` | Bổ sung role `admin` / `user` |
 | `003_add_grammar_lesson_type.sql` | Cho phép bài học Grammar |
+| `004_profile_details_and_security.sql` | Thông tin cá nhân, mục tiêu học và thu hồi phiên bảo mật |
 | `004_add_translation_practice.sql` | Tạo kho câu, kho đáp án và lịch sử phát đề cho Luyện phiên dịch |
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
 | `006_add_learning_activity.sql` | Tạo bảng lưu loại hoạt động theo ngày và tài khoản cho chuỗi ngày học |
@@ -112,7 +116,7 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 
 Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007.
 
-Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Không dùng `dotnet ef database update` hoặc `EnsureCreated` thay cho các script này. Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
+Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Dùng các script trên cho quy trình cài mới; không dùng `EnsureCreated` thay migration. Máy đã quản lý lịch sử bằng EF có migration `ProfileDetailsAndSecurity` tương ứng để đồng bộ các thay đổi 003–004; xem [PROFILE.md](PROFILE.md). Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
 
 ## 5. Cấu hình MongoDB cho từ điển
 
@@ -189,7 +193,7 @@ Mỗi máy hoặc database MongoDB mới cần nhập riêng. Các lần khởi 
 
 ## 6. Cấu hình Cloudinary nếu sử dụng ảnh/audio
 
-API khởi động được khi `Cloudinary:Enabled=false` như cấu hình mẫu. Tuy nhiên, upload ảnh/audio mới và chuẩn bị audio từ điển cần Cloudinary; khi tắt, ứng dụng **không tự chuyển sang ghi file local**.
+API khởi động được khi `Cloudinary:Enabled=false`. Trong Development, cấu hình rõ `MediaStorage:EnableDevelopmentLocalStorage=true` giữ chức năng ảnh/audio khóa học local của Dat; health media báo `local-development`. Nếu bật Cloudinary, media luôn dùng cloud và không tự quay về local khi cloud lỗi. Ngoài Development, chế độ cloud của nga vẫn được giữ. Audio từ điển cần Cloudinary riêng, không dùng chế độ media khóa học local.
 
 Để bật các chức năng media, lấy **Cloud Name**, **API Key**, **API Secret** từ tài khoản Cloudinary của bạn rồi chạy:
 
@@ -313,6 +317,9 @@ Mở [http://localhost:3000](http://localhost:3000). Frontend cũng cho phép đ
 | `/login` | Đăng nhập |
 | `/account` | Tài khoản học viên, cần đăng nhập |
 | `/courses` | Danh sách khóa học, cần đăng nhập |
+| `/courses/[courseId]/speaking/[lessonId]` | Luyện nói theo cụm/câu và xem kết quả phát âm |
+| `/courses/[courseId]/lessons/[lessonId]/listening` | Luyện nghe và xem kết quả/lịch sử |
+| `/account#profile` | Hồ sơ, mục tiêu học tập và ảnh đại diện |
 | `/courses/create-ai` | Tạo khóa học cá nhân từ PDF/DOCX bằng Gemini, cần đăng nhập |
 | `/courses/{courseId}` | Chi tiết khóa học và đường dẫn vào từng bài |
 | `/courses/{courseId}/lessons/{lessonId}/reading` | Bài đọc có ảnh, câu hỏi và công cụ ghi chú |
@@ -374,17 +381,17 @@ Nội dung AI được kiểm tra cấu trúc và có một lần yêu cầu sin
 
 Khởi động SQL Server và MongoDB nếu dùng từ điển, sau đó chạy lại hai terminal ở bước 7 và 8. Không cần tạo lại database, JWT hoặc admin mỗi lần mở dự án.
 
-Để cập nhật từ GitHub, trước hết lưu các thay đổi riêng bằng commit hoặc stash. Từ thư mục gốc repository, khi đang ở nhánh `Viet` và không có thay đổi chưa lưu:
+Để cập nhật từ GitHub, trước hết lưu các thay đổi riêng bằng commit hoặc stash. Từ thư mục gốc repository, khi đang ở nhánh `nga` và không có thay đổi chưa lưu:
 
 ```powershell
 git fetch origin
-git switch Viet
-git pull --ff-only origin Viet
+git switch nga
+git pull --ff-only origin nga
 dotnet restore EnglishLearningSystem.sln --locked-mode
 npm --prefix frontend ci
 ```
 
-Nếu clone cũ chưa có nhánh `Viet`, sau `git fetch origin`, dùng `git switch --track origin/Viet` thay cho `git switch Viet`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin Viet` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
+Nếu clone cũ chưa có nhánh `nga`, sau `git fetch origin`, dùng `git switch --track origin/nga` thay cho `git switch nga`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin nga` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
 
 **Cập nhật từ luồng từ điển API sang MongoDB:** thực hiện [bước 5](#5-cấu-hình-mongodb-cho-từ-điển) để nhập vào cặp collection mới, lưu hai tên vào User Secrets rồi khởi động lại backend. Cache song ngữ của bản cũ chỉ chứa các từ đã từng tra; bộ dữ liệu đã nhập cần được xác minh bằng `health/dictionary`. Những lần pull sau có thể tiếp tục dùng bộ này nếu nguồn dữ liệu và định dạng import tương thích.
 
@@ -535,7 +542,9 @@ $source = Join-Path $env:USERPROFILE 'Downloads\write-and-improve-corpus-2024-v2
 
 ### Phục vụ local và đánh giá
 
-Trang Writing dùng Gemini API trực tiếp để ước lượng CEFR, sửa lỗi, nhận xét và kiểm tra độ bám đề; không cần khởi chạy model Writing local. Cấu hình `WritingAi:Api:ApiKey` trong .NET User Secrets, hoặc dùng khóa `TranslationAi:ApiKey` đã có trên máy. `scripts/dev.cjs` chỉ khởi chạy API và frontend.
+Cài dependency phục vụ riêng nếu cần bằng Python trong đúng environment: `ai/writing/.venv/Scripts/python.exe -m pip install -r ai/writing/requirements-service.txt`. Cả hai cách khởi động đọc mặc định GEC `gec-viet-full-18ep-bs2-ga8-20261111` từ `ai/writing/model-defaults.json`. CEFR mặc định là `cefr-my-first-run`, feedback mặc định tắt. Cần có artifacts local và base models trong HF cache trước khi khởi động. Model weights không đi kèm Git.
+
+Với cả hai cách chạy, đặt `WRITING_CEFR_RUN` hoặc `WRITING_GEC_RUN` trước khi khởi động để trỏ đến run đã có. Dùng đường dẫn tuyệt đối nếu run nằm ngoài checkout và đặt `HF_HOME` nếu cache nằm ngoài `ai/writing/.cache/huggingface`. Để dùng lại baseline, đặt `$env:WRITING_GEC_RUN = 'artifacts/gec-expanded-v1'` hoặc truyền `-GecRun artifacts/gec-expanded-v1` khi chủ động chạy riêng `Start-Writing.ps1`. Bỏ override GEC để dùng lại mặc định mới. Kiểm tra `gecRun` ở `http://127.0.0.1:8000/health` và SHA adapter trong `provenance` của kết quả phân tích.
 
 Để cài dependency evaluator, chạy `ai/writing/.venv/Scripts/python.exe -m pip install -r ai/writing/requirements-evaluation.txt`. Đánh giá GEC offline:
 
@@ -587,7 +596,7 @@ Các model/checkpoint, dữ liệu, cache, báo cáo riêng và environment loca
 | Hiện tượng | Kiểm tra/cách xử lý |
 | --- | --- |
 | Không tìm được .NET SDK phù hợp | Cài SDK đúng nhánh trong `global.json`, kiểm tra bằng `dotnet --list-sdks` |
-| `sqlcmd` không được nhận diện | Cài công cụ vào `PATH`, hoặc chạy đủ 5 script SQL theo thứ tự bằng SSMS |
+| `sqlcmd` không được nhận diện | Cài công cụ vào `PATH`, hoặc chạy đủ 6 script SQL theo thứ tự bằng SSMS |
 | SQL health trả `503`, đăng ký/đăng nhập lỗi | Kiểm tra instance SQL đang chạy, connection string trên máy mới và quyền của tài khoản kết nối |
 | Lỗi cột `Role` hoặc không lưu được Grammar | Kiểm tra đã chạy script 002 và 003 trên đúng database |
 | Bộ thẻ khóa học không tải được / `Invalid column name 'CourseId'` | Chạy script 005 trên database mà backend đang kết nối; database cũ đã có 001–004 chỉ cần bổ sung 005 |

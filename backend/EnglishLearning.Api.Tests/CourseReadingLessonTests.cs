@@ -82,9 +82,11 @@ public sealed class CourseReadingLessonTests
     {
         var options = Options.Create(new WritingApiOptions());
         var time = TimeProvider.System;
+        var configuration = new ConfigurationBuilder().Build();
         var api = new WritingApiClient(new HttpClient(), options, new WritingApiBudget(time, options), time,
-            new ConfigurationBuilder().Build(), NullLogger<WritingApiClient>.Instance);
-        return new(db, new(new ListeningGradingService(new EphemeralDataProtectionProvider())), new(api));
+            configuration, NullLogger<WritingApiClient>.Instance);
+        var writing = new WritingAnalysisRouter(new WritingAiClient(new HttpClient()), api, configuration);
+        return new(db, new(new ListeningGradingService(new EphemeralDataProtectionProvider())), writing);
     }
     private static async Task<Lesson> Seed(EnglishLearningDbContext db, ReadingContent content)
     {

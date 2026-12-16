@@ -292,7 +292,7 @@
 .builderToolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 0 24px; }
 .builderToolbar h2 { font-size: 20px; font-weight: 750; letter-spacing: -.5px; margin: 6px 0 0; }
 .builderGrid { display: grid; grid-template-columns: 245px minmax(0,1fr); gap: 24px; align-items: start; }
-.lessonSidebar { background: white; border: 1px solid #eeedf6; border-radius: 13px; padding: 18px 14px; }
+.lessonSidebar { min-width: 0; background: white; border: 1px solid #eeedf6; border-radius: 13px; padding: 18px 14px; }
 .lessonSidebarHeading { display: flex; align-items: center; gap: 7px; padding: 0 5px 20px; color: #6b7b97; font-size: 12px; }
 .lessonSidebarHeading > span { margin-left: auto; padding: 2px 6px; background: #eef2fc; border-radius: 5px; font-size: 10px; }
 .lessonSidebar nav { display: grid; gap: 10px; }
@@ -306,7 +306,7 @@
 .addLesson { display: grid; gap: 10px; margin-top: 20px; }
 .addLesson a { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 10px; font-size: 11px; color: #8499bf; border: 1px dashed #dbe3f2; border-radius: 7px; text-decoration: none; }
 .addLesson a svg { width: 13px; height: 13px; }
-.lessonForm { min-width: 0; display: grid; gap: 22px; }
+.lessonForm { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .lessonTitleRow { display: flex; align-items: center; gap: 20px; }
 .lessonTitleRow > .field { flex: 1; }
 .checkboxLine { display: flex; align-items: center; gap: 9px; color: #8995ac; font-size: 11px; line-height: 1.8; margin: 15px 0; }
@@ -471,6 +471,8 @@
 .authoring .checklist li { flex-wrap: wrap; color: #526a8a; font-size: var(--authoring-label); font-weight: 600; }
 .authoring .checklist li > span { color: #667b98; font-size: 13px; font-weight: 600; }
 @media (max-width: 700px) {
+  .builderGrid { grid-template-columns: minmax(0, 1fr); }
+  .builderGrid .formFooter > div > :is(button, a) { min-height: 44px; }
   .authoring .pageHeader h1 { font-size: 28px; }
   .authoring .builderToolbar h2 { font-size: 23px; }
   .authoring .sectionHeader h2, .authoring .studioHeading h2 { font-size: 18px; }

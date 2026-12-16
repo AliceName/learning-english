@@ -170,7 +170,7 @@ try {
         '--train-file',(Join-Path $taskData ($ModelTask + '-train.jsonl')),'--dev-file',(Join-Path $taskData ($ModelTask + '-dev.jsonl')),
         '--output',$taskOutput,'--epochs',$Epochs.ToString([Globalization.CultureInfo]::InvariantCulture),
         '--learning-rate',$LearningRate.ToString('R',[Globalization.CultureInfo]::InvariantCulture),
-        '--gradient-accumulation',([string]$GradientAccumulation),'--early-stopping-patience','2','--progress')
+        '--gradient-accumulation',($(if ($Smoke) { '1' } else { [string]$GradientAccumulation })),'--early-stopping-patience','2','--progress')
     if ($Experiment) {
         $taskArguments += '--experiment'
         $taskArguments[$taskArguments.IndexOf('--early-stopping-patience') + 1] = '0'

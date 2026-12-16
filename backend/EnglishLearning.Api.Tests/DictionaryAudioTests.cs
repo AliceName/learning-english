@@ -176,6 +176,30 @@ public sealed class DictionaryAudioTests : IDisposable
         Assert.Equal("dictionaryApi", audio.Attribution.Provider); Assert.DoesNotContain("127.0.0.1", hosts);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Source_backoff_is_preserved_when_no_recording_can_be_downloaded(bool hasFallback)
+    {
+        var factory = new AudioTestFactory((request, _) =>
+        {
+            if (request.RequestUri!.Host == "commons.wikimedia.org") return Task.FromResult(JsonMetadata());
+            if (request.RequestUri.Host == "api.dictionaryapi.dev") return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+            var throttled = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+            throttled.Headers.RetryAfter = new(TimeSpan.FromSeconds(47));
+            return Task.FromResult(throttled);
+        });
+        var settings = Options.Create(Settings());
+        var download = new DictionaryAudioDownload(factory, new(factory, settings), settings, NullLogger<DictionaryAudioDownload>.Instance);
+        var phonetic = hasFallback ? AudioFixture.Phonetic() : AudioFixture.Phonetic(audio: null);
+
+        var error = await Assert.ThrowsAsync<VocabularyException>(() => download.DownloadAsync(WikimediaAudioResolver.Identify(phonetic)!, default));
+
+        Assert.Equal(503, error.StatusCode);
+        Assert.Equal("audio_source_busy", error.Code);
+        Assert.Equal(47, error.RetryAfterSeconds);
+    }
+
     [Fact]
     public async Task Empty_oversized_and_plain_text_bodies_are_rejected()
     {

@@ -7,6 +7,21 @@ from gec_safety import correction_rejection_reason
 
 
 class CorrectionSafetyTests(unittest.TestCase):
+    def test_dropped_middle_and_initial_segments_are_blocked(self):
+        for source, proposed in (
+            ("We tested it yesterday, the battery lost half its charge, and we filed a report.",
+             "We tested it yesterday, and we filed a report."),
+            ("The first train left before dawn, the second train was full and we waited outside.",
+             "The second train was full and we waited outside."),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(correction_rejection_reason(source, proposed), "segment_deletion")
+
+    def test_grammar_changes_across_clause_boundaries_are_allowed(self):
+        self.assertIsNone(correction_rejection_reason(
+            "She go to school, and she study English there every day.",
+            "She goes to school, and she studies English there every day."))
+
     def test_valid_grammar_and_contractions_are_not_blocked(self):
         for original, proposed in (
             ("She go to school.", "She goes to school."),
@@ -53,6 +68,24 @@ class CorrectionSafetyTests(unittest.TestCase):
         for original, proposed, reason in cases:
             with self.subTest(original=original):
                 self.assertEqual(correction_rejection_reason(original, proposed), reason)
+
+    def test_suggestions_that_invent_words_are_blocked(self):
+        # Real outputs from the 50-prompt end-to-end run.
+        for original, proposed in (("His father try to find him.", "His father trys to find him."),
+                                   ("Volunteering teach students.", "Volunteering teachs students."),
+                                   ("I can now understand it.", "I cannow understand it.")):
+            with self.subTest(proposed=proposed):
+                self.assertEqual(correction_rejection_reason(original, proposed), "nonword")
+
+    def test_real_words_and_american_spellings_are_not_blocked_as_nonwords(self):
+        for original, proposed in (("His father try to find him.", "His father tries to find him."),
+                                   ("I like the colours.", "I like the colors."),
+                                   ("We was traveling.", "We were traveling."),
+                                   ("I practice every day.", "I am practicing every day."),
+                                   ("My favorite film.", "My favorite film is Frozen."),
+                                   ("I like youtube.", "I like YouTube.")):
+            with self.subTest(proposed=proposed):
+                self.assertNotEqual(correction_rejection_reason(original, proposed), "nonword")
 
     def test_empty_layout_changes_and_large_deletion_are_blocked(self):
         self.assertEqual(correction_rejection_reason("I like books.", " "), "empty")

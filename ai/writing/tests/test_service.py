@@ -1,8 +1,10 @@
 import sys
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from inference import InputBudgetError, IncompleteGenerationError, EngineBusyError
@@ -15,11 +17,84 @@ if SERVICE_AVAILABLE:
 
 @unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")
 class ServiceTests(unittest.TestCase):
+    def test_service_default_and_explicit_gec_override(self):
+        from serve import ROOT
+        baseline = ROOT / "artifacts/gec-expanded-v1"
+        for env, expected in (
+            ({"WRITING_GEC_RUN": str(baseline)}, baseline),
+            ({"WRITING_GEC_RUN": " "}, None),
+        ):
+            with self.subTest(env=env), patch.dict("os.environ", env, clear=True), \
+                    patch("serve.WritingEngine", return_value=SimpleNamespace(gec=None)) as engine:
+                with TestClient(create_app()) as client:
+                    self.assertEqual(client.get("/health").status_code, 200)
+                engine.assert_called_once_with(ROOT / "artifacts/cefr-my-first-run", expected, "auto")
+
+    def test_default_profile_warms_feedback_before_serving(self):
+        from serve import ROOT
+        from writing_candidate_models import digest
+
+        engine = SimpleNamespace(gec=SimpleNamespace(run_name="approved"), cefr=SimpleNamespace(run_name="deberta"))
+        original, feedback = Mock(), Mock()
+        feedback.health.return_value = {"feedbackEnabled": True, "feedbackStatus": "ready"}
+        pin = {"version": "local-qwen-v8-v1",
+               "sourceSha256": digest(ROOT / "approved_article/local_decode.py")}
+        defaults = {"gecRun": "artifacts/legacy", "approvedProfile": {"bundle": "artifacts/approved",
+                    "requestReuse": {"version": "request-reuse-v1"}, "latencyOptimization": pin}}
+        with patch.dict("os.environ", {}, clear=True), \
+                patch("serve.Path.read_text", return_value=json.dumps(defaults)), \
+                patch("serve.configure_request_reuse") as reuse, \
+                patch("writing_approved.load_profile", return_value=(engine, original)) as load, \
+                patch("approved_article.local_decode.install", return_value=feedback) as optimize:
+            def install_before_reuse(*args):
+                reuse.assert_not_called()
+                return feedback
+
+            optimize.side_effect = install_before_reuse
+            with TestClient(create_app()) as client:
+                feedback.warmup.assert_called_once_with(timeout=120)
+                self.assertEqual(client.get("/health").json()["gecRun"], "approved+len-v1")
+            load.assert_called_once()
+            reuse.assert_called_once_with(engine, defaults["approvedProfile"]["requestReuse"])
+            optimize.assert_called_once_with(engine, original, ROOT / "artifacts/approved", pin)
+            original.warmup.assert_not_called()
+            feedback.close.assert_called_once_with()
+
     def test_scoring_contract_does_not_accept_or_silently_ignore_topic(self):
         with TestClient(create_app(lambda: SimpleNamespace(gec=None))) as client:
             response = client.post("/internal/writing/analyze", json={
                 "text": "A short essay.", "corrections": False, "topic": "A different topic"})
             self.assertEqual(response.status_code, 422)
+
+    def test_missing_practice_selector_does_not_return_full_assessment(self):
+        analyze = Mock()
+        with TestClient(create_app(lambda: SimpleNamespace(gec=None, analyze=analyze))) as client:
+            url = "/internal/writing/analyze"
+            body = {"text": "She go home.", "guided": True}
+            self.assertEqual(client.post(url, json=body).status_code, 422)
+            self.assertEqual(client.post(url, json={**body, "corrections": True}).status_code, 503)
+        analyze.assert_not_called()
+
+    def test_practice_only_exposes_selected_hints(self):
+        def analyze(text, corrections, *, guide):
+            self.assertTrue(corrections)
+            return guide({"cefr": "B1", "correctedText": "She goes home.",
+                          "errors": [{"suggestion": "She goes home."}], "warnings": [],
+                          "gecCoverage": {"totalBodySentences": 1, "changed": 1, "unchanged": 0}})
+
+        from guided_runtime import GuidedSelector
+        selector = GuidedSelector.__new__(GuidedSelector)
+        selector.visible = Mock(return_value=[[{"mode": "review", "message": "Check the verb.", "start": 0, "end": 12}]])
+        with TestClient(create_app(lambda: SimpleNamespace(gec=None, analyze=analyze))) as client:
+            client.app.state.guide = selector
+            response = client.post("/internal/writing/analyze", json={"text": "She go home.", "guided": True, "corrections": True})
+            self.assertEqual(response.status_code, 200)
+            data = response.json()
+            self.assertEqual(data["guidance"]["checked"], 1)
+            self.assertEqual(data["guidance"]["groups"][0][0]["mode"], "review")
+            self.assertNotIn("goes", response.text)
+            self.assertIsNone(data["correctedText"])
+            self.assertEqual(data["errors"], [])
 
     def test_validation_and_real_request_flow_without_loading_weights(self):
         received = []
@@ -242,7 +317,7 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(len(result["errors"]), 1)
         self.assertEqual(result["errors"][0]["suggestion"], "She goes home.")
         self.assertEqual(result["correctedText"], original.replace("She go home.", "She goes home.", 1))
-        self.assertEqual(result["provenance"]["guardVersion"], "gec-safety-v3")
+        self.assertEqual(result["provenance"]["guardVersion"], "gec-safety-v5")
 
     def test_coverage_for_twenty_twenty_one_and_twenty_two_repeated_sentences(self):
         for count in (20, 21, 22):
@@ -369,6 +444,14 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(result["correctedText"], "I bought 12 books.\n\nShe goes to school.")
         self.assertEqual(len(result["errors"]), 1)
 
+    def test_dropped_segment_does_not_emit_a_suggestion(self):
+        engine, _ = self.engine(lambda text: "We tested it yesterday, and we filed a report.")
+        source = "We tested it yesterday, the battery lost half its charge, and we filed a report."
+        result = engine.analyze(source, True)
+        self.assertEqual(result["correctedText"], source)
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["gecCoverage"]["rejected"], 1)
+
     def test_new_model_line_breaks_are_blocked_instead_of_changing_layout(self):
         engine, _ = self.engine(lambda text: "I like\nbooks.")
         result = engine.analyze("I likes books.", True)
@@ -411,6 +494,44 @@ class EngineTests(unittest.TestCase):
                 self.assertEqual(received, [body])
                 self.assertEqual(len(result["errors"]), 1)
 
+    def test_informal_sign_offs_titles_and_headings_are_not_sent_to_model(self):
+        received = []
+        def correct(text):
+            received.append(text)
+            return text.replace("I likes", "I like") + ("" if text.endswith((".", "!", "?")) else ".")
+        engine, _ = self.engine(correct)
+        original = ("My Plans and Goals\n\nIntroduction\nI likes books.\n\nWhat I liked\nI likes films.\n\n"
+                    "Can You Imagine Life Without Music?\nI likes songs.\nLove,\nMinh")
+        result = engine.analyze(original, True)
+        self.assertEqual(received, ["I likes books.", "I likes films.", "I likes songs."])
+        self.assertEqual(result["correctedText"], original.replace("I likes", "I like"))
+        for closing in ("See you soon,", "Write back soon,", "Thanks a lot,", "Take care!", "Bye,"):
+            with self.subTest(closing=closing):
+                received.clear()
+                engine.analyze("Hi Sam,\nI likes books.\n" + closing + "\nAn", True)
+                self.assertEqual(received, ["I likes books."])
+
+    def test_rule_fix_is_suggested_when_the_model_changes_nothing(self):
+        engine, _ = self.engine(lambda text: text)
+        result = engine.analyze("After that we drinked some juice.", True)
+        self.assertEqual(result["correctedText"], "After that we drank some juice.")
+        self.assertEqual(result["gecCoverage"]["changed"], 1)
+
+    def test_invented_word_is_dropped_but_other_edits_in_the_sentence_stay(self):
+        engine, _ = self.engine(lambda text: text.replace("a animation", "an animation").replace("try", "trys"))
+        result = engine.analyze("It is a animation film and his father try hard.", True)
+        self.assertEqual(result["correctedText"], "It is an animation film and his father try hard.")
+        self.assertEqual(result["gecCoverage"]["rejected"], 0)
+        self.assertTrue(any("rủi ro" in warning for warning in result["warnings"]))
+
+    def test_prose_line_missing_its_full_stop_is_still_corrected(self):
+        received = []
+        engine, _ = self.engine(lambda text: received.append(text) or text)
+        engine.analyze("I like Hue.\nLast year I went to Hue\nIt was nice.", True)
+        engine.analyze("Sometimes I play games\nI also read.", True)
+        self.assertIn("Last year I went to Hue", received)
+        self.assertIn("Sometimes I play games", received)
+
     def test_name_role_and_contact_signature_tail_is_protected(self):
         for tail in ("Catherine", "Linh Nguyen\nsoftware developer\nEmail: linh@example.com",
                      "Dr. Linh Nguyen\nPhone: +84 912 345 678\nhttps://example.com"):
@@ -428,3 +549,43 @@ class EngineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")
+class RelevanceServiceTests(unittest.TestCase):
+    def app(self, scorer):
+        return create_app(lambda: SimpleNamespace(gec=None, lock=SimpleNamespace(locked=lambda: False),
+                                                  processing_limits=lambda: {}), relevance_factory=lambda: scorer)
+
+    def test_relevance_scores_essay_against_the_prompt_and_reports_capability(self):
+        calls = []
+        scorer = SimpleNamespace(score=lambda text, prompt: calls.append((text, prompt)) or {"score": 4, "offTopic": False})
+        with TestClient(self.app(scorer)) as client:
+            self.assertTrue(client.get("/internal/writing/capabilities").json()["relevanceEnabled"])
+            response = client.post("/internal/writing/relevance", json={"text": "Hi Ken, thanks.", "prompt": "Write to Ken."})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["score"], 4)
+        self.assertEqual(calls, [("Hi Ken, thanks.", "Write to Ken.")])
+
+    def test_relevance_rejects_extra_fields_and_reports_disabled_scorer(self):
+        with TestClient(self.app(None)) as client:
+            self.assertFalse(client.get("/internal/writing/capabilities").json()["relevanceEnabled"])
+            self.assertEqual(client.post("/internal/writing/relevance", json={"text": "x", "prompt": "y"}).status_code, 503)
+            self.assertEqual(client.post("/internal/writing/relevance", json={"text": "x", "prompt": "y", "extra": 1}).status_code, 422)
+
+    def test_relevance_errors_do_not_echo_details(self):
+        def boom(text, prompt):
+            raise RuntimeError("secret detail")
+        with TestClient(self.app(SimpleNamespace(score=boom))) as client:
+            response = client.post("/internal/writing/relevance", json={"text": "x", "prompt": "y"})
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("secret", response.text)
+
+
+@unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")
+class HealthReportsOptionalPartsTests(unittest.TestCase):
+    def test_health_names_explanation_mode_and_relevance(self):
+        with TestClient(create_app(lambda: SimpleNamespace(gec=None), relevance_factory=lambda: None)) as client:
+            body = client.get("/health").json()
+        self.assertIn(body["explanations"], ("v2-errant", "v1-only (install requirements-service.txt)"))
+        self.assertFalse(body["relevanceEnabled"])

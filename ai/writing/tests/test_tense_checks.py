@@ -107,7 +107,7 @@ class TenseChecksTests(unittest.TestCase):
         tense = [row for error in result["errors"] for row in error["explanations"] if row["category"] == "VERB:TENSE"]
         self.assertEqual([(row["original"], row["suggestion"]) for row in tense], [("go", "went"), ("eat", "ate")])
         self.assertTrue(all("Last weekend" in row["message"] for row in tense))
-        self.assertEqual(result["provenance"]["guardVersion"], "gec-safety-v3")
+        self.assertEqual(result["provenance"]["guardVersion"], "gec-safety-v5")
 
     def test_previous_time_does_not_cross_a_paragraph_break(self):
         engine = self.engine(lambda text: text)

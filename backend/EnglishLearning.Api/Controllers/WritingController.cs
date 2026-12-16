@@ -18,12 +18,13 @@ namespace EnglishLearning.Api.Controllers;
 [Authorize]
 [Route("api/v1/writing/submissions")]
 [Tags("Writing")]
-public sealed class WritingController(EnglishLearningDbContext db, WritingAnalysisRouter analyzer,
+public sealed class WritingController(EnglishLearningDbContext db, WritingAiClient ai, WritingAnalysisRouter analyzer,
     WritingTaskLibrary tasks, ILogger<WritingController> logger) : ControllerBase
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private static readonly ConcurrentDictionary<(int UserId, int SubmissionId), byte> FeedbackRequests = new();
     private static readonly SemaphoreSlim NonSqlSubmissionLock = new(1);
+    private static readonly ConcurrentDictionary<(int UserId, int SubmissionId), byte> ExternalRequests = new();
 
     [HttpPost, LearningActivity(LearningKind.Writing, 201)]
     [RequestSizeLimit(65536)]
@@ -31,94 +32,116 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAnalys
         WithUser<WritingSubmissionResponse>(async userId =>
         {
             if (request.RequestId == Guid.Empty) return BadRequest(new { detail = "Mã yêu cầu nộp bài không hợp lệ." });
-            var requestId = request.RequestId?.ToString("D");
-            var requestHash = requestId is null ? null : RequestHash(request);
-            if (requestId is not null && await FindRequest(userId, requestId, cancellationToken) is { } replay)
-                return ReplayResponse(replay, request, requestHash);
-
-            WritingTaskSnapshot? task = null;
-            var topic = string.IsNullOrWhiteSpace(request.Topic) ? null : request.Topic.Trim();
-            var practice = new WritingPractice(null, null);
-            if (request.ParentSubmissionId is { } parentId)
-            {
-                var parent = await db.WritingSubmissions.AsNoTracking().SingleOrDefaultAsync(
-                    s => s.SubmissionId == parentId && s.UserId == userId, cancellationToken);
-                if (parent is null) return NotFound();
-                var previous = ReadAnalysis(parent);
-                task = previous.Task;
-                if ((request.TaskId is not null && request.TaskId != task?.Id)
-                    || (request.TaskVersion is not null && request.TaskVersion != task?.Version)
-                    || (topic is not null && topic != parent.Topic))
-                    return BadRequest(new { detail = "Đổi đề cần bắt đầu lượt luyện mới." });
-                topic = parent.Topic;
-                practice = new(previous.Practice?.RootSubmissionId ?? parent.SubmissionId, parent.SubmissionId);
-                if (practice.RootSubmissionId is <= 0 || practice.RootSubmissionId > parentId || (practice.RootSubmissionId != parentId &&
-                    await VersionRank(userId, practice.RootSubmissionId!.Value, practice.RootSubmissionId.Value, cancellationToken) != 1))
-                    return Conflict(new { detail = "Không xác định được lịch sử của phiên bản nguồn." });
-            }
-            else if (request.TaskId is not null)
-            {
-                if (topic is not null) return BadRequest(new { detail = "Chọn đề thư viện hoặc nhập đề riêng." });
-                try { task = tasks.Load().Items.SingleOrDefault(t => t.Id == request.TaskId); }
-                catch (Exception e) when (e is IOException or InvalidDataException or InvalidOperationException or JsonException)
-                { return Problem(statusCode: 503, detail: "Chưa tải được thư viện. Bản nháp vẫn được giữ."); }
-                if (task is null) return BadRequest(new { detail = "Đề không tồn tại trong thư viện khả dụng." });
-                if (task.Version != request.TaskVersion) return Problem(statusCode: 409,
-                    detail: "Đề đã đổi phiên bản. Hãy tải lại thư viện; bản nháp vẫn được giữ.");
-                topic = task.Title;
-            }
-            else if (request.TaskVersion is not null)
-                return BadRequest(new { detail = "Thiếu mã đề thư viện." });
-            var analysisContext = task is null ? request.Topic : JsonSerializer.Serialize(new
-            {
-                task.Prompt, task.Level, task.Genre, task.MinWords, task.MaxWords, task.Requirements
-            }, JsonOptions);
-            var analysis = await analyzer.AnalyzeAsync(request, analysisContext, cancellationToken);
-            // Relevance is calibrated on the library prompts only; custom topics are not scored.
-            var relevance = task is null ? null : await analyzer.RelevanceAsync(request.OriginalText, task.Prompt, cancellationToken);
-            var sqlServer = db.Database.IsSqlServer();
-            if (!sqlServer) await NonSqlSubmissionLock.WaitAsync(cancellationToken);
-            try
-            {
-                await using var transaction = sqlServer && db.Database.CurrentTransaction is null
-                    ? await db.Database.BeginTransactionAsync(cancellationToken) : null;
-                if (sqlServer)
-                {
-                    // Both the request key and the version number are allocated under the same owner lock.
-                    var resource = $"writing-submit:{userId}";
-                    await db.Database.ExecuteSqlInterpolatedAsync($"""
-                        DECLARE @status int;
-                        EXEC @status = sys.sp_getapplock @Resource = {resource}, @LockMode = 'Exclusive',
-                            @LockOwner = 'Transaction', @LockTimeout = 5000;
-                        IF @status < 0 THROW 51000, 'Writing submission lock unavailable.', 1;
-                        """, cancellationToken);
-                }
-                if (requestId is not null && await FindRequest(userId, requestId, cancellationToken) is { } duplicate)
-                    return ReplayResponse(duplicate, request, requestHash);
-                var target = await db.Users.Where(user => user.UserId == userId)
-                    .Select(user => user.TargetLevel).SingleAsync(cancellationToken);
-                var version = 1;
-                int? parentVersion = null;
-                if (practice.RootSubmissionId is { } root && practice.ParentSubmissionId is { } source)
-                {
-                    version = checked(1 + await VersionRank(userId, root, int.MaxValue, cancellationToken));
-                    parentVersion = await VersionRank(userId, root, source, cancellationToken);
-                }
-                analysis = analysis with { Task = task, Relevance = relevance, Practice = practice with
-                    { VersionNumber = version, ParentVersionNumber = parentVersion, TargetCefr = target, RequestId = requestId, RequestHash = requestHash } };
-                var submission = new WritingSubmission
-                {
-                    UserId = userId, Topic = topic,
-                    OriginalText = request.OriginalText, CefrLevel = analysis.Cefr, CorrectedText = analysis.CorrectedText,
-                    ErrorsJson = JsonSerializer.Serialize(analysis, JsonOptions)
-                };
-                db.WritingSubmissions.Add(submission);
-                await db.SaveChangesAsync(cancellationToken);
-                if (transaction is not null) await transaction.CommitAsync(cancellationToken);
-                return CreatedAtAction(nameof(Get), new { submissionId = submission.SubmissionId }, ToResponse(submission, analysis));
-            }
-            finally { if (!sqlServer) NonSqlSubmissionLock.Release(); }
+            return await AnalyzeAndSave(userId, request, cancellationToken);
         }, cancellationToken);
+
+    [HttpPost("{submissionId:int:min(1)}/reference")]
+    [RequestSizeLimit(1024)]
+    public Task<ActionResult<WritingReferenceResponse>> Reference(
+        int submissionId, WritingReferenceRequest request, CancellationToken cancellationToken) =>
+        WithUser<WritingReferenceResponse>(async userId =>
+        {
+            if (!request.ExternalConsent) return BadRequest(new { detail = "Cần xác nhận trước khi gửi bài cho Gemini." });
+            var saved = await db.WritingSubmissions.AsNoTracking().SingleOrDefaultAsync(
+                s => s.SubmissionId == submissionId && s.UserId == userId, cancellationToken);
+            if (saved is null) return NotFound();
+            var analysis = ReadAnalysis(saved);
+            if (analysis.Mode == "api" || analysis.Provenance?.Provider == "gemini")
+                return BadRequest(new { detail = "Chỉ hỗ trợ bài được chấm cục bộ." });
+            var key = (userId, submissionId);
+            if (!ExternalRequests.TryAdd(key, 0))
+                return Conflict(new { detail = "Gợi ý đang được xử lý. Vui lòng chờ kết quả." });
+            try { return Ok(await analyzer.ReferenceAsync(saved.OriginalText, saved.CefrLevel, cancellationToken)); }
+            finally { ExternalRequests.TryRemove(key, out _); }
+        }, cancellationToken);
+
+    private async Task<ActionResult<WritingSubmissionResponse>> AnalyzeAndSave(
+        int userId, SubmitWritingRequest request, CancellationToken cancellationToken)
+    {
+        var requestId = request.RequestId?.ToString("D");
+        var requestHash = requestId is null ? null : RequestHash(request);
+        if (requestId is not null && await FindRequest(userId, requestId, cancellationToken) is { } replay)
+            return ReplayResponse(replay, request, requestHash);
+
+        WritingTaskSnapshot? task = null;
+        var topic = string.IsNullOrWhiteSpace(request.Topic) ? null : request.Topic.Trim();
+        var practice = new WritingPractice(null, null);
+        if (request.ParentSubmissionId is { } parentId)
+        {
+            var parent = await db.WritingSubmissions.AsNoTracking().SingleOrDefaultAsync(
+                s => s.SubmissionId == parentId && s.UserId == userId, cancellationToken);
+            if (parent is null) return NotFound();
+            var previous = ReadAnalysis(parent);
+            task = previous.Task;
+            if ((request.TaskId is not null && request.TaskId != task?.Id)
+                || (request.TaskVersion is not null && request.TaskVersion != task?.Version)
+                || (topic is not null && topic != parent.Topic))
+                return BadRequest(new { detail = "Đổi đề cần bắt đầu lượt luyện mới." });
+            topic = parent.Topic;
+            practice = new(previous.Practice?.RootSubmissionId ?? parent.SubmissionId, parent.SubmissionId);
+            if (practice.RootSubmissionId is <= 0 || practice.RootSubmissionId > parentId || (practice.RootSubmissionId != parentId &&
+                await VersionRank(userId, practice.RootSubmissionId!.Value, practice.RootSubmissionId.Value, cancellationToken) != 1))
+                return Conflict(new { detail = "Không xác định được lịch sử của phiên bản nguồn." });
+        }
+        else if (request.TaskId is not null)
+        {
+            if (topic is not null) return BadRequest(new { detail = "Chọn đề thư viện hoặc nhập đề riêng." });
+            try { task = tasks.Load().Items.SingleOrDefault(t => t.Id == request.TaskId); }
+            catch (Exception e) when (e is IOException or InvalidDataException or InvalidOperationException or JsonException)
+            { return Problem(statusCode: 503, detail: "Chưa tải được thư viện. Bản nháp vẫn được giữ."); }
+            if (task is null) return BadRequest(new { detail = "Đề không tồn tại trong thư viện khả dụng." });
+            if (task.Version != request.TaskVersion) return Problem(statusCode: 409,
+                detail: "Đề đã đổi phiên bản. Hãy tải lại thư viện; bản nháp vẫn được giữ.");
+            topic = task.Title;
+        }
+        else if (request.TaskVersion is not null)
+            return BadRequest(new { detail = "Thiếu mã đề thư viện." });
+        var analysis = await analyzer.AnalyzeAsync(request, cancellationToken);
+        // Relevance is calibrated on the library prompts only; custom topics are not scored.
+        var relevance = task is null ? null : await ai.RelevanceAsync(request.OriginalText, task.Prompt, cancellationToken);
+        var sqlServer = db.Database.IsSqlServer();
+        if (!sqlServer) await NonSqlSubmissionLock.WaitAsync(cancellationToken);
+        try
+        {
+            await using var transaction = sqlServer && db.Database.CurrentTransaction is null
+                ? await db.Database.BeginTransactionAsync(cancellationToken) : null;
+            if (sqlServer)
+            {
+                // Both the request key and the version number are allocated under the same owner lock.
+                var resource = $"writing-submit:{userId}";
+                await db.Database.ExecuteSqlInterpolatedAsync($"""
+                    DECLARE @status int;
+                    EXEC @status = sys.sp_getapplock @Resource = {resource}, @LockMode = 'Exclusive',
+                        @LockOwner = 'Transaction', @LockTimeout = 5000;
+                    IF @status < 0 THROW 51000, 'Writing submission lock unavailable.', 1;
+                    """, cancellationToken);
+            }
+            if (requestId is not null && await FindRequest(userId, requestId, cancellationToken) is { } duplicate)
+                return ReplayResponse(duplicate, request, requestHash);
+            var target = await db.Users.Where(user => user.UserId == userId)
+                .Select(user => user.TargetLevel).SingleAsync(cancellationToken);
+            var version = 1;
+            int? parentVersion = null;
+            if (practice.RootSubmissionId is { } root && practice.ParentSubmissionId is { } source)
+            {
+                version = checked(1 + await VersionRank(userId, root, int.MaxValue, cancellationToken));
+                parentVersion = await VersionRank(userId, root, source, cancellationToken);
+            }
+            analysis = analysis with { Task = task, Relevance = relevance, Practice = practice with
+                { VersionNumber = version, ParentVersionNumber = parentVersion, TargetCefr = target, RequestId = requestId, RequestHash = requestHash } };
+            var submission = new WritingSubmission
+            {
+                UserId = userId, Topic = topic,
+                OriginalText = request.OriginalText, CefrLevel = analysis.Cefr, CorrectedText = analysis.CorrectedText,
+                ErrorsJson = JsonSerializer.Serialize(analysis, JsonOptions)
+            };
+            db.WritingSubmissions.Add(submission);
+            await db.SaveChangesAsync(cancellationToken);
+            if (transaction is not null) await transaction.CommitAsync(cancellationToken);
+            return CreatedAtAction(nameof(Get), new { submissionId = submission.SubmissionId }, ToResponse(submission, analysis));
+        }
+        finally { if (!sqlServer) NonSqlSubmissionLock.Release(); }
+    }
 
     [HttpPost("{submissionId:int:min(1)}/feedback")]
     [RequestSizeLimit(1024)]
@@ -135,9 +158,11 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAnalys
                     s => s.SubmissionId == submissionId && s.UserId == userId, cancellationToken);
                 if (item is null) return NotFound();
                 var analysis = ReadAnalysis(item);
+                if (analysis.Mode == "practice") return BadRequest(new { detail = "Hãy chọn chấm toàn bài để nhận nhận xét mở rộng." });
                 if (analysis.Feedback?.Status == "ready") return Ok(await ReadResponse(item, analysis, cancellationToken));
                 var snapshot = item.ErrorsJson;
-                var feedback = await analyzer.FeedbackAsync(item.OriginalText, analysis.Task?.Prompt ?? item.Topic, analysis.Errors, cancellationToken);
+                var feedback = await ai.FeedbackAsync(item.OriginalText, analysis.Task?.Prompt ?? item.Topic,
+                    analysis.Errors, cancellationToken, analysis.Task?.Requirements);
                 var updated = analysis with { Feedback = feedback };
                 var updatedJson = JsonSerializer.Serialize(updated, JsonOptions);
                 var now = DateTime.UtcNow;
@@ -180,7 +205,7 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAnalys
     [HttpPost("/api/v1/writing/preflight")]
     [RequestSizeLimit(65536)]
     public Task<ActionResult<WritingPreflight>> Preflight(WritingPreflightRequest request, CancellationToken cancellationToken) =>
-        WithUser<WritingPreflight>(async _ => Ok(await analyzer.PreflightAsync(request, cancellationToken)), cancellationToken);
+        WithUser<WritingPreflight>(async _ => Ok(await ai.PreflightAsync(request, cancellationToken)), cancellationToken);
 
     [HttpGet]
     public Task<ActionResult<WritingHistory>> History([FromQuery] int? beforeId = null, [FromQuery] int limit = 10,
@@ -378,6 +403,13 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAnalys
 
     private static string RequestHash(SubmitWritingRequest request, bool legacy = false, string? target = null, bool specified = false)
     {
+        // Keep legacy retry hashes compatible only for the default local mode.
+        if (request.Mode != "assessment")
+        {
+            var scoped = new { request.ParentSubmissionId, request.Topic, request.TaskId, request.TaskVersion,
+                request.OriginalText, request.Corrections, request.Mode, ExternalConsent = false };
+            return Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(scoped, JsonOptions)));
+        }
         object payload = legacy
             ? new { request.ParentSubmissionId, request.Topic, request.TaskId, request.TaskVersion, request.OriginalText,
                 request.Corrections, TargetCefr = target, TargetSpecified = specified }
@@ -390,6 +422,8 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAnalys
     {
         var analysis = ReadAnalysis(item);
         var savedHash = analysis.Practice?.RequestHash;
+        if (analysis.Provenance?.Provider == "gemini")
+            return Conflict(new { detail = "Mã yêu cầu này thuộc một bài đã gửi cho Gemini." });
         // Old retry keys included the removed target field even when it was omitted.
         if (savedHash != requestHash && savedHash != RequestHash(request, legacy: true)
             && savedHash != RequestHash(request, legacy: true, target: analysis.Practice?.TargetCefr, specified: true))
@@ -403,7 +437,7 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAnalys
             analysis?.GecCoverage, analysis?.Task, analysis?.Practice?.RootSubmissionId ?? item.SubmissionId,
             analysis?.Practice?.ParentSubmissionId, analysis?.Practice?.VersionNumber, analysis?.Practice?.ParentVersionNumber,
             analysis?.Practice?.TargetCefr, targetRecorded ?? (analysis?.Practice?.VersionNumber is not null), analysis?.Relevance,
-            analysis?.Upgrades);
+            analysis?.Upgrades, analysis?.Mode, analysis?.Guidance);
 
     private async Task<ActionResult<T>> WithUser<T>(
         Func<int, Task<ActionResult<T>>> action, CancellationToken cancellationToken)

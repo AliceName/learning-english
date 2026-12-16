@@ -4,12 +4,18 @@ using System.Text.Json.Serialization;
 namespace EnglishLearning.Api.Contracts;
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record WritingReferenceRequest(bool ExternalConsent);
+public sealed record WritingReferenceResponse(string Provider, WritingUpgrade[] Upgrades);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed class SubmitWritingRequest
 {
     [StringLength(100)] public string? TaskId { get; init; }
     [StringLength(64)] public string? TaskVersion { get; init; }
     [Range(1, int.MaxValue)] public int? ParentSubmissionId { get; init; }
     public Guid? RequestId { get; init; }
+    [Required, RegularExpression("^(assessment|practice)$")]
+    public string Mode { get; init; } = "assessment";
     [StringLength(500)]
     public string? Topic { get; init; }
 
@@ -26,7 +32,8 @@ public sealed record WritingSuggestion(string Original, string Suggestion, Writi
     int? SourceStart = null, int? SourceEnd = null);
 public sealed record WritingProvenance(string? CefrRun = null, string? CefrAdapterSha256 = null,
     string? GecRun = null, string? GecAdapterSha256 = null, string? ExplanationVersion = null,
-    string? GuardVersion = null, string? InputPolicyVersion = null, string? Provider = null);
+    string? GuardVersion = null, string? InputPolicyVersion = null, string? Provider = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? GecModelSha256 = null);
 public sealed record WritingGecCoverage(
     [property: JsonRequired] int TotalBodySentences,
     [property: JsonRequired] int Changed,
@@ -38,19 +45,26 @@ public sealed record WritingGecCoverage(
     int? SentenceProcessingLimit = null);
 public sealed record WritingFeedbackItem(string Criterion, string Quote, string Comment, string Action,
     int? SuggestionIndex = null);
+public sealed record WritingTaskCoverage(string Requirement, string Status, string? Evidence);
 public sealed record WritingFeedback(string Status, WritingFeedbackItem[] Items, string Message,
-    string? ModelId = null, string? ModelSha256 = null, string? PromptVersion = null);
-/// <summary>Prompt relevance (0-5) from Gemini; only for library tasks.</summary>
+    string? ModelId = null, string? ModelSha256 = null, string? PromptVersion = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] WritingTaskCoverage[]? TaskCoverage = null);
+/// <summary>Prompt relevance (0-5) from the local embedding model; only for library tasks.</summary>
 public sealed record WritingRelevancePoint(string Point, bool Covered, string? Evidence);
 public sealed record WritingRelevance(int Score, bool OffTopic, double TopicSimilarity, int? PointsCovered, int? PointsTotal,
     WritingRelevancePoint[] Points, string[] Keywords, string ThresholdsVersion, string Model);
+public sealed record WritingHint(string Mode, [property: JsonRequired] int Start, [property: JsonRequired] int End,
+    string Message, string? Original = null, string? Suggestion = null, int? TargetStart = null, int? TargetEnd = null);
+public sealed record WritingGuidance(WritingHint[][] Groups, [property: JsonRequired] int Checked, [property: JsonRequired] int Total);
 public sealed record WritingAnalysis(string Cefr, string? CorrectedText,
     WritingSuggestion[] Errors, string[] Warnings, WritingProvenance? Provenance = null,
     WritingFeedback? Feedback = null, WritingGecCoverage? GecCoverage = null,
     WritingTaskSnapshot? Task = null, WritingPractice? Practice = null, WritingRelevance? Relevance = null,
-    WritingUpgrade[]? Upgrades = null);
+    WritingUpgrade[]? Upgrades = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Mode = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] WritingGuidance? Guidance = null);
 /// <summary>
-/// Gemini API advice for writing an already-correct part better (grammar range, vocabulary, cohesion). Never
+/// Plan B: a way to write an already-correct part better (grammar range, vocabulary, cohesion). Advice only — never
 /// applied to the essay and never counted as an error. <c>Term</c> is the word or phrase worth learning (vocabulary only).
 /// </summary>
 public sealed record WritingUpgrade(string Original, string Suggestion, string Kind, string? Level, string? Term,
@@ -61,7 +75,9 @@ public sealed record WritingSubmissionResponse(int SubmissionId, string? Topic, 
     WritingGecCoverage? GecCoverage = null, WritingTaskSnapshot? Task = null,
     int? PracticeRootId = null, int? ParentSubmissionId = null, int? VersionNumber = null,
     int? ParentVersionNumber = null, string? TargetCefr = null, bool TargetRecorded = false,
-    WritingRelevance? Relevance = null, WritingUpgrade[]? Upgrades = null);
+    WritingRelevance? Relevance = null, WritingUpgrade[]? Upgrades = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Mode = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] WritingGuidance? Guidance = null);
 
 public sealed record WritingTaskSnapshot(string Id, string Version, string Title, string Prompt,
     string Level, string Genre, string Topic, int MinWords, int MaxWords, string WordMode,
@@ -97,7 +113,10 @@ public sealed record WritingCapabilities(
     [property: JsonRequired] int? GecSentenceLimit,
     [property: JsonRequired] bool Busy,
     // Sent by AI services that load the relevance model; older services omit it.
-    bool? RelevanceEnabled = null);
+    bool? RelevanceEnabled = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? FeedbackMinWords = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? FeedbackMaxWords = null,
+    bool PracticeEnabled = false, bool ApiEnabled = false);
 public sealed record WritingPreflightSentence(
     [property: JsonRequired] int Index, [property: JsonRequired] int Start,
     [property: JsonRequired] int End, [property: JsonRequired] int Tokens, [property: JsonRequired] string Status);

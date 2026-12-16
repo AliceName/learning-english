@@ -160,11 +160,16 @@ builder.Services.AddHttpClient<WritingApiClient>(client => client.Timeout = Time
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 builder.Services.AddHttpClient<WritingAiClient>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["WritingAi:LocalBaseUrl"] ?? "http://127.0.0.1:8000/");
+    client.BaseAddress = new Uri(builder.Configuration["WritingAi:LocalBaseUrl"] ?? builder.Configuration["WritingAi:BaseUrl"] ?? "http://127.0.0.1:8000/");
     client.Timeout = TimeSpan.FromMinutes(5);
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 builder.Services.AddScoped<WritingAnalysisRouter>();
-builder.Services.AddDataProtection();
+if (builder.Environment.IsDevelopment() && Assembly.GetEntryAssembly() == typeof(Program).Assembly &&
+    string.IsNullOrEmpty(Environment.GetEnvironmentVariable("CI")) &&
+    builder.Configuration.GetValue("WritingAi:AutoStart", true))
+{
+    builder.Services.AddHostedService<WritingAiStartup>();
+}
 builder.Services.AddScoped<TranslationPracticeService>();
 builder.Services.AddScoped<TranslationBankCommand>();
 builder.Services.AddSingleton<TranslationRequestReplay>();
@@ -422,7 +427,12 @@ if (builder.Configuration.GetValue<bool>("bootstrap-admin"))
     return;
 }
 
-app.UseExceptionHandler();
+app.UseExceptionHandler(new ExceptionHandlerOptions
+{
+    StatusCodeSelector = error => error is BadHttpRequestException requestError
+        ? requestError.StatusCode
+        : StatusCodes.Status500InternalServerError
+});
 
 if (app.Environment.IsDevelopment())
 {

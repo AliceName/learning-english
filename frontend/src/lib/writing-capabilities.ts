@@ -5,7 +5,11 @@ export type WritingCapabilities = {
   busy: boolean;
   correctionsEnabled: boolean;
   feedbackEnabled: boolean;
+  practiceEnabled?: boolean;
+  apiEnabled?: boolean;
   feedbackStatus: "enabled" | "disabled" | "unavailable";
+  feedbackMinWords?: number | null;
+  feedbackMaxWords?: number | null;
   cefrLimit: number | null;
   gecInputLimit: number | null;
   gecSentenceLimit: number | null;
@@ -63,9 +67,14 @@ const record = (value: unknown): value is Record<string, unknown> => Boolean(val
 
 export function isWritingCapabilities(value: unknown): value is WritingCapabilities {
   if (!record(value) || (value.status !== "ready" && value.status !== "unavailable")
+    || (value.practiceEnabled !== undefined && typeof value.practiceEnabled !== "boolean")
+    || (value.apiEnabled !== undefined && typeof value.apiEnabled !== "boolean")
     || typeof value.busy !== "boolean" || typeof value.correctionsEnabled !== "boolean" || typeof value.feedbackEnabled !== "boolean"
     || (value.feedbackStatus !== "enabled" && value.feedbackStatus !== "disabled" && value.feedbackStatus !== "unavailable")
     || value.feedbackEnabled !== (value.feedbackStatus === "enabled")) return false;
+  const { feedbackMinWords, feedbackMaxWords } = value;
+  if ((feedbackMinWords != null || feedbackMaxWords != null) && (!value.feedbackEnabled
+    || !integer(feedbackMinWords, 1, 500) || !integer(feedbackMaxWords, feedbackMinWords, 500))) return false;
   if (value.status === "unavailable") return value.feedbackStatus === "unavailable" && !value.busy && !value.correctionsEnabled && !value.feedbackEnabled
     && value.cefrLimit === null && value.gecInputLimit === null && value.gecSentenceLimit === null;
   return integer(value.cefrLimit, 1, 12000) && integer(value.gecSentenceLimit, 20, 12000)

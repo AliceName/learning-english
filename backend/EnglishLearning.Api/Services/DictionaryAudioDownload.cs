@@ -16,22 +16,30 @@ public sealed class DictionaryAudioDownload(IHttpClientFactory factory, Wikimedi
 {
     public async Task<DownloadedDictionaryAudio> DownloadAsync(DictionaryAudioReference reference, CancellationToken token)
     {
+        VocabularyException? originalBusy = null;
         try
         {
             var original = await resolver.ResolveAsync(reference, token);
             if (original is not null) return await FetchAsync(original, token);
         }
         catch (Exception error) when (!token.IsCancellationRequested && error is VocabularyException or HttpRequestException or IOException or OperationCanceledException or System.Text.Json.JsonException or InvalidOperationException or FormatException)
-        { logger.LogDebug("Wikimedia audio unavailable ({ErrorType}); trying allowed dictionary audio.", error.GetType().Name); }
-        if (reference.FallbackUrl is null) throw new VocabularyException(503, "audio_unavailable", "Chưa chuẩn bị được âm thanh. Vui lòng thử lại.");
+        {
+            if (error is VocabularyException { Code: "audio_source_busy" } throttled) originalBusy = throttled;
+            logger.LogDebug("Wikimedia audio unavailable ({ErrorType}); trying allowed dictionary audio.", error.GetType().Name);
+        }
+        if (reference.FallbackUrl is null)
+            throw originalBusy ?? new VocabularyException(503, "audio_unavailable", "Chưa chuẩn bị được âm thanh. Vui lòng thử lại.");
         try
         {
             var url = reference.FallbackUrl;
             return await FetchAsync(new(url, new("dictionaryApi", reference.SourceUrl, url.AbsoluteUri, null,
                 reference.License?.Name, reference.License?.Url, WikimediaAudioResolver.Locale(url.AbsolutePath))), token);
         }
+        catch (VocabularyException error) when (originalBusy is not null && !token.IsCancellationRequested &&
+            (error.RetryAfterSeconds ?? 0) < (originalBusy.RetryAfterSeconds ?? 0))
+        { throw originalBusy; }
         catch (Exception error) when (!token.IsCancellationRequested && error is HttpRequestException or IOException or OperationCanceledException)
-        { throw new VocabularyException(503, "audio_unavailable", "Nguồn âm thanh tạm thời chưa sẵn sàng. Vui lòng thử lại."); }
+        { throw originalBusy ?? new VocabularyException(503, "audio_unavailable", "Nguồn âm thanh tạm thời chưa sẵn sàng. Vui lòng thử lại."); }
     }
 
     private async Task<DownloadedDictionaryAudio> FetchAsync(ResolvedDictionaryAudio source, CancellationToken token)
@@ -52,7 +60,7 @@ public sealed class DictionaryAudioDownload(IHttpClientFactory factory, Wikimedi
                 continue;
             }
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
-                throw new VocabularyException(503, "audio_source_busy", "Nguồn âm thanh đang bận. Vui lòng thử lại sau.", 10);
+                throw new VocabularyException(503, "audio_source_busy", "Nguồn âm thanh đang bận. Vui lòng thử lại sau.", DictionaryRetryAfter.Seconds(response));
             if (response.StatusCode != HttpStatusCode.OK) throw InvalidAudio();
             var mime = response.Content.Headers.ContentType?.MediaType?.ToLowerInvariant();
             if (mime is null || !(mime.StartsWith("audio/", StringComparison.Ordinal) || mime == "application/ogg")) throw InvalidAudio();

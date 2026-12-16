@@ -8,7 +8,9 @@ import { flushSync } from "react-dom";
 import Icon from "@/components/site-icon";
 import BookmarkButton from "@/components/bookmarks/bookmark-button";
 import { InfoTip } from "./info-tip";
-import { isCefrLevel, isWritingResult, sameWritingCoverage, writingFeedbackEligible, taskWordGuidance, type WritingResult, type WritingTask } from "@/lib/writing";
+import { GuidancePanel, WritingModes, WritingReference, modeLabels } from "./writing-modes";
+import type { WritingMode, WritingHint } from "@/lib/writing";
+import { isCefrLevel, isWritingResult, sameWritingCoverage, sameWritingTask, writingFeedbackEligible, taskWordGuidance, type WritingResult, type WritingTask } from "@/lib/writing";
 import { diffWritingText } from "@/lib/writing-diff";
 import { applyWritingEdits, currentEditPosition, editInDraft, writingEdits } from "@/lib/writing-revision";
 import { isWritingCapabilities, writingInputIssue, type WritingCapabilities } from "@/lib/writing-capabilities";
@@ -17,7 +19,7 @@ import { clearWritingDraft, loadPreviousWritingDraft, loadWritingDraft, restoreP
 import { writingAuthHref } from "@/lib/writing-return";
 import { restoreWritingReview, writingCategoryLabels, writingReviewItems, writingReviewStatuses, writingReviewTypes, writingReviewView,
   type WritingReviewDecision, type WritingReviewItem, type WritingReviewStatus, type WritingReviewType } from "@/lib/writing-review";
-import { hideAnswerFirst, locateSentence, nextSteps, practiceOrder, progressiveReview, revealLimit, reviewExhausted, improvedSentences, sentenceShades, suggestedMinutes, targetAboveTask } from "@/lib/writing-practice";
+import { hideAnswerFirst, locateSentence, nextSteps, practiceOrder, progressiveReview, revealLimit, reviewExhausted, revisedSentences, sentenceShades, suggestedMinutes, targetAboveTask, versionProgress } from "@/lib/writing-practice";
 import { checkWritingPreflight, useWritingPreflight } from "./use-writing-preflight";
 import { RevisionChecklistPanel, SelfCheck, TaskPrompt, VersionProgressCard } from "./writing-practice-panels";
 import WritingComparison, { DiffText, visibleEdit, WritingSummary } from "./writing-comparison";
@@ -32,6 +34,7 @@ import styles from "./writing.module.css";
 
 const criterionLabels = { content: "Nội dung & bám đề", organization: "Tổ chức & mạch lạc",
   vocabulary: "Từ vựng & văn phong", grammar: "Giải thích chỉnh sửa ngữ pháp" };
+
 const taskBands: Record<string, string> = { Beginner: "A1–A2", Intermediate: "B1–B2", Advanced: "C1–C2" };
 
 const standingWarning = /^(CEFR là ước lượng thử nghiệm|CEFR không xét độ bám đề|Bản sửa là gợi ý thử nghiệm|Chưa có gợi ý thay đổi không có nghĩa|Một số gợi ý sửa rủi ro|Gợi ý sửa do AI bên ngoài)/u;
@@ -47,7 +50,9 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const [topic, setTopic] = useState(initialResult?.topic ?? initialTask?.title ?? "");
   const [text, setText] = useState(initialResult?.originalText ?? "");
   // New essays ask for grammar suggestions by default; a saved essay keeps the mode it was checked with.
-  const [corrections, setCorrections] = useState(initialResult ? initialResult.correctedText != null : true);
+  const [mode, setMode] = useState<WritingMode>(initialResult?.mode === "practice" ? "practice" : "assessment");
+  // Consent never lives in a draft or a saved submission.
+  const [corrections, setCorrections] = useState(!initialResult || !!initialResult.guidance || initialResult.correctedText != null);
   const [continued, setContinued] = useState(false);
   const [requestId, setRequestId] = useState<string>();
   const [pending, setPending] = useState(false);
@@ -86,10 +91,11 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const activeRequest = useRef<AbortController | null>(null);
   const comparisonRequest = useRef<AbortController | null>(null);
   const composing = !result || continued;
-  const preflight = useWritingPreflight(text, corrections, authenticated && draftReady && composing && !pending);
+  const localCorrections = corrections;
+  const preflight = useWritingPreflight(text, localCorrections, authenticated && draftReady && composing && !pending);
   const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
   const changed = result !== null && (result.originalText !== text || (result.topic ?? "") !== topic.trim()
-    || (result.correctedText != null) !== corrections);
+    || (result.correctedText != null || !!result.guidance) !== corrections);
   const editMap = useMemo(() => result ? writingEdits(result) : { edits: [], unmapped: 0 }, [result]);
   const reviewItems = useMemo(() => writingReviewItems(result?.errors ?? [], editMap.edits), [result, editMap]);
   const review = useMemo(() => writingReviewView(reviewItems, decisions, typeFilter, statusFilter), [reviewItems, decisions, typeFilter, statusFilter]);
@@ -134,11 +140,16 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const returnTarget = baseId ? `/writing?submissionId=${baseId}` : taskScope ? `/writing?taskId=${taskScope}` : custom ? "/writing?custom=1" : "/writing";
   const principal = authenticated ? userId : null;
   // The experimental qualitative-feedback column is hidden while the runtime has it switched off.
-  const showFeedbackPanel = Boolean(result?.feedback) || capabilities?.feedbackStatus !== "disabled";
+  const showFeedbackPanel = !result?.guidance && (Boolean(result?.feedback) || capabilities?.feedbackStatus !== "disabled");
+  const apiEnabled = capabilities?.status === "ready" && capabilities.apiEnabled === true;
+  const practiceEnabled = capabilities?.status === "ready" && capabilities.practiceEnabled === true && capabilities.correctionsEnabled;
+  const modeBlocked = mode === "practice" && !practiceEnabled;
+  const feedbackMinWords = capabilities?.feedbackMinWords ?? 80;
+  const feedbackMaxWords = capabilities?.feedbackMaxWords ?? 150;
   // Limits are only shown when something needs the learner's attention.
   const preflightProblem = !authenticated || Boolean(preflight.current?.error) || (checked != null && (!checked.canAnalyze
     || Boolean(inputIssue) || (checked.inputAssessment?.warnings.length ?? 0) > 0
-    || (corrections && !checked.correctionsEnabled) || partialSentences.length > 0));
+    || (localCorrections && !checked.correctionsEnabled) || partialSentences.length > 0));
   const preflightBlocksSubmit =!requestId && (checked?.canAnalyze === false || !!inputIssue || (partialSentences.length > 0 && !partialAccepted));
 
   useEffect(() => {
@@ -158,7 +169,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     queueMicrotask(() => {
       if (disposed) return;
       if (restored) {
-        setTopic(restored.topic); setText(restored.text); setCorrections(restored.corrections);
+        setTopic(restored.topic); setText(restored.text); setCorrections(restored.corrections); setMode(restored.mode ?? "assessment");
         setTask(restored.task ?? null); setCheckedRequirements(restored.checkedRequirements ?? []);
         setContinued(Boolean(restored.continued || (result && restored.text !== result.originalText)));
         setRequestId(restored.requestId);
@@ -185,7 +196,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         clearWritingDraft(storage, principal, baseId, taskScope);
         setDraftStatus(matchesSaved ? `Đang xem bài #${baseId} đã lưu trong tài khoản.` : "Chưa có bản nháp.");
       } else {
-        const saved = saveWritingDraft(storage, principal, { topic, text, corrections, task, checkedRequirements, baseSubmissionId: baseId,
+        const saved = saveWritingDraft(storage, principal, { topic, text, corrections, mode, task, checkedRequirements, baseSubmissionId: baseId,
           review: decisions, shownAnswers, requestId, continued });
         setDraftStatus(saved ? "Bản nháp đã lưu trong phiên trình duyệt này; sẽ giữ khi đăng nhập hoặc tải lại."
           : "Không lưu được nháp trong trình duyệt. Hãy sao chép bài trước khi rời trang.");
@@ -194,7 +205,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     const timer = setTimeout(persist, 0);
     window.addEventListener("pagehide", persist);
     return () => { clearTimeout(timer); window.removeEventListener("pagehide", persist); };
-  }, [draftReady, unavailable, principal, baseId, topic, text, corrections, result, changed, task, checkedRequirements, taskScope, editing, decisions, shownAnswers, continued, requestId]);
+  }, [draftReady, unavailable, principal, baseId, topic, text, corrections, mode, result, changed, task, checkedRequirements, taskScope, editing, decisions, shownAnswers, continued, requestId]);
 
   useEffect(() => {
     if (!authenticated) return;
@@ -213,9 +224,9 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   // CEFR-only instead of blocking the first submission.
   const correctionsUnavailable = capabilities?.correctionsEnabled === false;
   useEffect(() => {
-    if (!correctionsUnavailable) return;
+    if (!correctionsUnavailable || mode !== "assessment") return;
     queueMicrotask(() => setCorrections(false));
-  }, [correctionsUnavailable]);
+  }, [correctionsUnavailable, mode]);
 
   // Reopening a later version loads the version it came from, for the progress card.
   const parentId = result?.parentSubmissionId ?? null;
@@ -235,8 +246,32 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   function persistBeforeNavigation() { saveDraft(requestId); }
 
   function saveDraft(key?: string) {
-    if (!unavailable && draftReady && editing) saveWritingDraft(writingDraftStorage(), principal, { topic, text, corrections, task,
+    if (!unavailable && draftReady && editing) saveWritingDraft(writingDraftStorage(), principal, { topic, text, corrections, mode, task,
       checkedRequirements, baseSubmissionId: baseId, review: decisions, shownAnswers, requestId: key, continued });
+  }
+
+  function chooseMode(next: WritingMode) {
+    setMode(next);
+    setRequestId(undefined);
+    setPartialConsent(null);
+    setNotice("");
+    setCorrections(next !== "assessment" || !correctionsUnavailable);
+  }
+
+  function editHint(hint: WritingHint) {
+    if (!result || !canReview) return;
+    const sentence = result.originalText.slice(hint.start, hint.end);
+    const start = text === result.originalText ? hint.start : text.indexOf(sentence);
+    setContinued(true);
+    if (start < 0 || (text !== result.originalText && start !== text.lastIndexOf(sentence))) {
+      setNotice("Câu này đã thay đổi hoặc xuất hiện nhiều lần. Hãy kiểm tra lại trong bản nháp.");
+      requestAnimationFrame(() => editor.current?.focus());
+      return;
+    }
+    const shift = start - hint.start;
+    const from = hint.mode === "suggest" ? hint.targetStart : hint.start;
+    const to = hint.mode === "suggest" ? hint.targetEnd : hint.end;
+    requestAnimationFrame(() => locate(from + shift, to + shift));
   }
 
   function continueVersion() {
@@ -250,7 +285,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       setNotice("Không xóa được nháp trong trình duyệt. Bài hiện tại vẫn được giữ; hãy kiểm tra quyền lưu trữ trước khi thử lại."); return;
     }
     setTopic(result?.topic ?? task?.title ?? ""); setText(result?.originalText ?? ""); setCheckedRequirements([]);
-    setCorrections(result ? result.correctedText != null : true); setDecisions([]); setShownAnswers([]);
+    setMode(result?.guidance ? "practice" : "assessment");
+    setCorrections(!result || !!result.guidance || result.correctedText != null); setDecisions([]); setShownAnswers([]);
     setContinued(false); setRequestId(undefined);
     setDraftStatus("Đã bỏ bản nháp. Các bài đã lưu tài khoản vẫn được giữ.");
   }
@@ -259,7 +295,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     if (principal === null || unavailable) return;
     const restored = restorePreviousWritingDraft(writingDraftStorage(), principal, baseId, taskScope);
     if (!restored) { setNotice("Chưa khôi phục được nháp cũ. Bài đang soạn vẫn được giữ."); return; }
-    setTopic(restored.topic); setText(restored.text); setCorrections(restored.corrections);
+    setTopic(restored.topic); setText(restored.text); setCorrections(restored.corrections); setMode(restored.mode ?? "assessment");
     setTask(restored.task ?? null); setCheckedRequirements(restored.checkedRequirements ?? []);
     setContinued(Boolean(restored.continued || (result && restored.text !== result.originalText)));
     setRequestId(restored.requestId);
@@ -339,7 +375,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     event.preventDefault();
     if (inFlight.current) return;
     if (!text.trim()) { setNotice("Hãy viết bài trước khi nộp."); return; }
-    if (!authenticated || !draftReady || !composing) return;
+    if (!authenticated || !draftReady || !composing || modeBlocked) return;
     persistBeforeNavigation();
     const controller = new AbortController();
     activeRequest.current = controller;
@@ -350,13 +386,13 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     setNotice("");
     try {
       if (!requestId) {
-        const capacity = preflight.current?.value ?? await checkWritingPreflight(text, corrections, controller.signal);
+        const capacity = preflight.current?.value ?? await checkWritingPreflight(text, localCorrections, controller.signal);
         if (!mounted.current || controller.signal.aborted) return;
-        preflight.remember({ text, corrections, value: capacity, error: "" });
+        preflight.remember({ text, corrections: localCorrections, value: capacity, error: "" });
         const issue = writingInputIssue(capacity.inputAssessment);
         if (issue) { setNotice(issue); return; }
         if (!capacity.canAnalyze) { setNotice("Bài vượt khả năng chấm CEFR hiện tại. Hãy rút ngắn bài; bản nháp vẫn được giữ."); return; }
-        if (corrections && !capacity.correctionsEnabled) { setNotice("Gợi ý sửa lỗi chưa được bật. Bạn có thể chọn chỉ ước lượng CEFR."); return; }
+        if (localCorrections && !capacity.correctionsEnabled) { setNotice("Gợi ý sửa lỗi chưa được bật. Bạn có thể chọn chỉ ước lượng CEFR."); return; }
         if (capacity.sentences.some(sentence => sentence.status !== "ready") && !partialAccepted) {
           setNotice("Một số câu chưa thể được sửa. Hãy xem kiểm tra giới hạn và xác nhận xử lý một phần, hoặc rút ngắn bài."); return;
         }
@@ -367,7 +403,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       saveDraft(submissionKey);
       const response = await fetch("/api/writing/submissions", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic: task ? undefined : topic, originalText: text, corrections,
+        body: JSON.stringify({ topic: task ? undefined : topic, originalText: text, corrections, mode,
           taskId: task?.id, taskVersion: task?.version, parentSubmissionId: result?.submissionId,
           requestId: submissionKey }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(315_000)]),
@@ -380,7 +416,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
           : typeof problem.title === "string" ? problem.title : "Chưa thể chấm bài. Hãy thử lại sau.");
         return;
       }
-      if (!isWritingResult(data) || !data.cefrLevel || (data.parentSubmissionId ?? null) !== (result?.submissionId ?? null)
+      if (!isWritingResult(data) || data.mode === "api" || data.provenance?.provider === "gemini" || !data.cefrLevel || (mode === "practice") !== !!data.guidance || (data.parentSubmissionId ?? null) !== (result?.submissionId ?? null)
         || data.originalText !== text || (result && data.practiceRootId !== (result.practiceRootId ?? result.submissionId))
         || data.targetRecorded !== true) {
         setNotice("AI trả về kết quả chưa hợp lệ. Bài viết vẫn được giữ để bạn thử lại.");
@@ -414,7 +450,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   }
 
   async function requestFeedback() {
-    if (inFlight.current || !result || changed || !writingFeedbackEligible(result) || !capabilities?.feedbackEnabled) return;
+    if (inFlight.current || !result || changed
+      || !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords) || !capabilities?.feedbackEnabled) return;
     const saved = result;
     const controller = new AbortController();
     activeRequest.current = controller;
@@ -439,6 +476,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         || data.practiceRootId !== saved.practiceRootId || data.parentSubmissionId !== saved.parentSubmissionId
         || data.versionNumber !== saved.versionNumber || data.parentVersionNumber !== saved.parentVersionNumber
         || data.targetCefr !== saved.targetCefr || data.targetRecorded !== saved.targetRecorded
+        || !sameWritingTask(data.task, saved.task)
         || !sameWritingCoverage(data.gecCoverage, saved.gecCoverage)
         || data.errors.length !== saved.errors.length
         || data.errors.some((error, index) => error.original !== saved.errors[index].original
@@ -477,7 +515,13 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       <div className={styles.count} id="writing-count"><span><strong>{words}</strong> từ</span><span>{text.length.toLocaleString("vi-VN")} / 12.000 ký tự</span></div>
       {task && <p id="writing-hint" className={styles.hint}>{taskWordGuidance(task)}.</p>}
       {task && (((task.wordMode === "minimum" || task.wordMode === "range") && words < task.minWords) || (task.wordMode === "range" && words > task.maxWords)) && <p className={styles.hint}>Số từ hiện chưa theo yêu cầu đề.</p>}
-      <label className={styles.checkbox}><input type="checkbox" checked={corrections} onChange={event => { setRequestId(undefined); setCorrections(event.target.checked); }} /><span>Gợi ý sửa lỗi ngữ pháp <small>Bỏ chọn nếu chỉ muốn ước lượng CEFR</small></span></label>
+      <WritingModes mode={mode} onChange={chooseMode} practiceEnabled={practiceEnabled} />
+      {mode !== "practice" && capabilities?.feedbackEnabled && words > 0 && (words < feedbackMinWords || words > feedbackMaxWords)
+        && <p className={styles.hint} id="writing-feedback-length">
+          {task?.wordMode === "minimum" && words >= task.minWords && "Bài đã đủ số từ tối thiểu của đề. "}
+          Nhận xét mở rộng là tùy chọn, chỉ hỗ trợ bài dài {feedbackMinWords}–{feedbackMaxWords} từ. Hãy ưu tiên độ dài đề yêu cầu.
+        </p>}
+      {mode === "assessment" && <label className={styles.checkbox}><input type="checkbox" checked={corrections} onChange={event => { setRequestId(undefined); setCorrections(event.target.checked); }} /><span>Gợi ý sửa lỗi ngữ pháp <small>Bỏ chọn nếu chỉ muốn ước lượng CEFR</small></span></label>}
       {!corrections && <p className={styles.modeSummary}>Lần nộp này chỉ ước lượng CEFR, không có gợi ý sửa lỗi.</p>}
       <div className={styles.draftStatus} id="writing-draft-status"><span role="status">{unavailable ? "Nháp hiện chỉ nằm trên trang này." : !draftReady ? "Đang kiểm tra bản nháp…" : draftStatus || "Nháp sẽ được lưu trong phiên trình duyệt hiện tại."}</span>
         <div className={styles.editActions}><button type="button" disabled={!draftReady || unavailable} onClick={discardDraft}>{result ? "Bỏ nháp, trở lại bài đã lưu" : "Xóa bản nháp"}</button>
@@ -492,8 +536,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             {!checked.canAnalyze && <p>Bài quá dài để chấm CEFR. Hãy rút ngắn bài trước khi nộp.</p>}
             {inputIssue && <p className={styles.error} role="status">{inputIssue}</p>}
             {checked.inputAssessment?.warnings.map(warning => <p key={warning} className={styles.hint}>{warning}</p>)}
-            {checked.canAnalyze && corrections && !checked.correctionsEnabled && <p>Gợi ý sửa lỗi chưa được bật. Hãy bỏ chọn sửa lỗi nếu bạn muốn chấm CEFR.</p>}
-            {checked.canAnalyze && corrections && checked.correctionsEnabled && partialSentences.length > 0 && <p>Có thể sửa {checked.sentences.filter(sentence => sentence.status === "ready").length}/{checked.sentences.length} câu thân bài. Tối đa {checked.gecSentenceLimit} câu mỗi lượt.</p>}
+            {checked.canAnalyze && localCorrections && !checked.correctionsEnabled && <p>Gợi ý sửa lỗi chưa được bật. Hãy bỏ chọn sửa lỗi nếu bạn muốn chấm CEFR.</p>}
+            {checked.canAnalyze && localCorrections && checked.correctionsEnabled && partialSentences.length > 0 && <p>Có thể sửa {checked.sentences.filter(sentence => sentence.status === "ready").length}/{checked.sentences.length} câu thân bài. Tối đa {checked.gecSentenceLimit} câu mỗi lượt.</p>}
             {partialSentences.length > 0 && <>
               <ul>{partialSentences.map(sentence => <li key={sentence.index}>
                 Câu {sentence.index + 1}: {sentence.status === "sentenceLimit" ? "ngoài giới hạn số câu" : "quá dài để sửa"}.
@@ -503,11 +547,11 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
                 <span>Tôi hiểu các câu trên sẽ được giữ nguyên; tiếp tục chấm và sửa phần còn lại.</span></label>
             </>}
             <details><summary>Chi tiết giới hạn xử lý</summary><p>CEFR: {checked.cefrTokens}/{checked.cefrLimit} token. Token là đơn vị xử lý văn bản, không phải số từ.</p>
-              {corrections && checked.gecInputLimit && <p>Sửa lỗi: tối đa {checked.gecInputLimit} token cho một câu. Các giới hạn được kiểm trên nội dung hiện tại, không cắt bài âm thầm.</p>}</details>
+              {localCorrections && checked.gecInputLimit && <p>Sửa lỗi: tối đa {checked.gecInputLimit} token cho một câu. Các giới hạn được kiểm trên nội dung hiện tại, không cắt bài âm thầm.</p>}</details>
           </> : null}
       </section>}
       {notice && !restart && <p className={styles.error} role="alert">{notice}</p>}
-      <div className={styles.actions}><span><Icon name="shield" />{result ? "Bài nộp lại được lưu trong cùng lượt luyện." : "Nộp thành công để lưu bài vào tài khoản."}</span><button className={styles.submit} type="submit" disabled={!authenticated || !draftReady || !text.trim() || feedbackPending || preflightBlocksSubmit}>{pending ? phase === "checking" ? "Đang kiểm tra…" : "AI đang đọc bài…" : result ? "Nộp lại bài viết" : corrections ? "Nộp để nhận phản hồi" : "Nộp & ước lượng CEFR"}<Icon name="arrow" /></button></div>
+      <div className={styles.actions}><span><Icon name="shield" />{result ? "Bài nộp lại được lưu trong cùng lượt luyện." : "Nộp thành công để lưu bài vào tài khoản."}</span><button className={styles.submit} type="submit" disabled={!authenticated || !draftReady || !text.trim() || feedbackPending || preflightBlocksSubmit || modeBlocked}>{pending ? phase === "checking" ? "Đang kiểm tra…" : "AI đang đọc bài…" : mode === "practice" ? "Kiểm tra để tự sửa" : result ? "Nộp lại bài viết" : corrections ? "Nộp để nhận phản hồi" : "Nộp & ước lượng CEFR"}<Icon name="arrow" /></button></div>
     </fieldset>
   </form>;
   if (!editing) return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated}>
@@ -516,7 +560,10 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   </main>;
 
   const displayedTask = result ? result.task : task;
-  const hasAnnotations = editMap.edits.length > 0;
+  const otherProgress = comparison && result && comparison.submissionId !== result.parentSubmissionId
+    ? versionProgress(comparison, result) : null;
+  const revised = comparison && result ? revisedSentences(result, comparison) : [];
+  const hasAnnotations = editMap.edits.length > 0 || revised.length > 0 || shades.length > 0;
   return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated}>
     <header className={styles.heading}>
       <div className={styles.toolbar}>
@@ -526,6 +573,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         {displayedTask && <span className={styles.pill} title="Gồm lập ý, viết và tự soát lại; chỉ là gợi ý, không giới hạn thời gian.">
           <Icon name="clock" /> Gợi ý khoảng {suggestedMinutes(displayedTask)} phút</span>}
         {result && <span className={`${styles.pill} ${styles.savedPill}`}><Icon name="check" /> {result.versionNumber ? `Đang xem phiên bản ${result.versionNumber}` : `Đã lưu bài #${result.submissionId}`}</span>}
+        {result && <span className={styles.pill}>{modeLabels[result.mode ?? (result.provenance?.provider === "gemini" ? "api" : "assessment")]}</span>}
         {result && continued && <span className={styles.pill}>Bản nháp từ {result.versionNumber ? `phiên bản ${result.versionNumber}` : `bài #${result.submissionId}`}</span>}
         {authenticated && (isCefrLevel(targetLevel)
           ? <span className={styles.pill}>Mục tiêu {targetLevel}</span>
@@ -574,9 +622,10 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     {capabilities?.busy && <p className={styles.hint} role="status" data-print-hide>AI đang xử lý một yêu cầu khác. Bạn vẫn có thể soạn và kiểm tra giới hạn.</p>}
     {pending && <div className={styles.pending} role="status"><strong>{phase === "checking" ? "Đang kiểm tra giới hạn" : "Đang phân tích bài viết"} · {elapsed} giây</strong><p>Máy chủ sẽ xác nhận khi lưu bài thành công.</p></div>}
     {result ? <>
-      <WritingSummary result={result} />
-      {steps.length > 0 && <section className={styles.nextSteps} aria-labelledby="writing-next-steps-heading">
-        <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="bulb" /></span><h2 id="writing-next-steps-heading">Nên làm tiếp<InfoTip label="Các bước này dựa trên gì?">Dựa trên loại lỗi, độ bám đề và độ dài bài. Không phải điểm số.</InfoTip></h2></div>
+      <WritingSummary result={result} canRequestFeedback={Boolean(!result.guidance && authenticated && capabilities?.feedbackEnabled
+        && !changed && result.feedback?.status !== "ready" && writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords))} />
+      {!result.guidance && steps.length > 0 && <section className={styles.nextSteps} aria-labelledby="writing-next-steps-heading">
+        <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="bulb" /></span><h2 id="writing-next-steps-heading">Nên làm tiếp<InfoTip label="Các bước này dựa trên gì?">Gợi ý dựa trên ngữ pháp, chủ đề, độ dài và nhận xét từng ý nếu có.</InfoTip></h2></div>
         <ol>{steps.map(step => <li key={step.key}>
           <h3>{step.title}{step.count ? <span className={styles.pill}>{step.count} {step.key === "points" ? "ý" : "chỗ"}</span> : null}</h3>
           <p>{step.detail}</p>
@@ -625,7 +674,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       </section>}
       <WritingComparison result={result} draft={text}
         draftPositionsKnown={draftPositionsKnown} edits={editMap.edits} accepted={accepted} visibleIds={shownIds} shades={shades} statusById={statusById}
-        improved={comparison && comparison.submissionId === result.parentSubmissionId ? improvedSentences(result.originalText, comparison.originalText, shades) : []}
+        revised={revised}
         onSentence={index => { setSentenceFocus(index); requestAnimationFrame(() => document.getElementById("writing-sentence-why")?.focus()); }}
         showAnnotations={showAnnotations} onSelect={openSuggestion}
         onEdit={continueVersion} continued={continued} editDisabled={pending || feedbackPending || !draftReady} />
@@ -644,7 +693,10 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
           </li>; })}</ul>
         <button type="button" onClick={() => setSentenceFocus(null)}>Đóng</button>
       </section>}
-      <div className={`${styles.reviewGrid} ${showFeedbackPanel ? "" : styles.reviewSingle}`}>
+      {result.guidance && <GuidancePanel key={result.submissionId} text={result.originalText} guidance={result.guidance}
+        disabled={!canReview} printing={printing} onEdit={editHint}
+        onAssess={() => { chooseMode("assessment"); continueVersion(); }} />}
+      {!result.guidance && <div className={`${styles.reviewGrid} ${showFeedbackPanel ? "" : styles.reviewSingle}`}>
         <section className={styles.review} aria-labelledby="writing-suggestions-heading">
           <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="writing" /></span><h2 id="writing-suggestions-heading">Chi tiết gợi ý sửa bài
             {practice.shown.length > 0 && <InfoTip kind="help" label="Cách xử lý gợi ý">
@@ -653,8 +705,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
               <span>Lựa chọn được lưu cùng bản nháp trong trình duyệt.</span></InfoTip>}
             {generalWarnings.length > 0 && <InfoTip kind="warn" label="Lưu ý về kết quả AI">
               {generalWarnings.map(warning => <span key={warning}>{warning}</span>)}</InfoTip>}</h2>
-            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Chấm bằng Gemini API</span>}
-            {result.provenance?.provider === "local" && <span className={styles.pill}>{result.provenance.gecRun?.startsWith("qwen-") ? "Qwen · sửa ngữ pháp" : "AI local"}</span>}</div>
+            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Gợi ý sửa: Gemini</span>}</div>
           {stepFocus && !printing && <div className={styles.revealNotice} role="status">
             <p>Đang xem {practice.shown.length} gợi ý thuộc bước “{stepFocus.title}”.</p>
             <button type="button" onClick={() => setStepFocus(null)}>Xem mọi gợi ý</button></div>}
@@ -670,7 +721,9 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             <h3>Đối chiếu với bài #{comparison.submissionId}<InfoTip label="Đọc kết quả đối chiếu thế nào?">{comparison.submissionId === result.parentSubmissionId
               ? "Tóm tắt CEFR và số gợi ý nằm ở thẻ “So với phiên bản trước” phía trên."
               : "Số gợi ý không phải điểm chất lượng; sửa vài lỗi có thể không đổi mức CEFR. Hai bài có thể khác đề."}</InfoTip></h3>
-            {comparison.submissionId !== result.parentSubmissionId && <p>CEFR: <strong>{comparison.cefrLevel} → {result.cefrLevel}</strong>. Số câu có gợi ý: <strong>{comparison.errors.length} → {result.errors.length}</strong>.</p>}
+            {otherProgress && <p>CEFR <strong>{otherProgress.cefr === "unknown" ? "không so trực tiếp" : `${otherProgress.from} → ${otherProgress.to}`}</strong>.
+              {" "}Số câu có gợi ý <strong>{otherProgress.suggestions
+                ? `${otherProgress.suggestions.before} → ${otherProgress.suggestions.after}` : "không so được"}</strong>.</p>}
             {comparisonDiff && <details><summary>Xem thay đổi giữa hai bài</summary><p lang="en" className={styles.diffText}><DiffText diff={comparisonDiff} /></p>
               {!comparisonDiff.detailed && <p lang="en" className={styles.diffText}>{result.originalText}</p>}</details>}
             <button type="button" onClick={() => { comparisonRequest.current?.abort(); setComparison(null); }}>Đóng đối chiếu</button>
@@ -727,15 +780,18 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
           <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="sparkles" /></span><h2 id="writing-feedback-heading">Nhận xét & gợi ý cải thiện<InfoTip label="Về phần nhận xét">Nhận xét tiếng Việt đang thử nghiệm, dùng bài đã lưu #{result.submissionId}. Không cho điểm hay chứng nhận trình độ.</InfoTip></h2></div>
           {result.feedback?.status === "ready" ? <>
             <p className={styles.feedbackMessage}>{result.feedback.message}</p>
+            {Boolean(result.feedback.taskCoverage?.length) && <a href="#writing-requirements">Xem lại từng yêu cầu của đề</a>}
             {result.feedback.items.map(item => <div className={styles.feedbackItem} key={item.criterion}>
               <h4>{criterionLabels[item.criterion]}</h4><blockquote lang="en">{item.quote}</blockquote>
               <p>{item.comment}</p><p><strong>Bước tiếp theo:</strong> {item.action}</p>
             </div>)}
           </> : <>
             {result.feedback?.status === "unavailable" && <p className={styles.feedbackMessage}>{result.feedback.message}</p>}
-            {!writingFeedbackEligible(result) && <p className={styles.hint}>Nhận xét mở rộng hiện hỗ trợ bài đã lưu từ 80–150 từ. Bạn có thể chỉnh sửa rồi nộp thành một bài mới.</p>}
+            {capabilities?.feedbackEnabled && !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords) && <p className={styles.hint}>
+              Nhận xét mở rộng chỉ hỗ trợ bài đã lưu dài {feedbackMinWords}–{feedbackMaxWords} từ. Giới hạn này chỉ áp dụng cho phần nhận xét.
+            </p>}
             {capabilities?.feedbackEnabled ? <button type="button" onClick={requestFeedback}
-              disabled={!authenticated || pending || feedbackPending || changed || !writingFeedbackEligible(result)}>
+              disabled={!authenticated || pending || feedbackPending || changed || !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords)}>
               {feedbackPending ? "Đang nhận xét · tối đa 30 giây…" : result.feedback ? "Thử nhận xét lại" : "Nhận xét & gợi ý cải thiện"}
             </button> : <p className={styles.feedbackMessage}>{capabilities?.feedbackStatus === "disabled" ? "Nhận xét mở rộng chưa được bật. Bạn vẫn dùng được gợi ý và giải thích đang hiển thị." : "Chưa xác nhận được khả năng nhận xét. Bài đã lưu vẫn được giữ."}
               {capabilities?.feedbackStatus !== "disabled" && <button type="button" disabled={capabilityCheck === "checking"}
@@ -747,7 +803,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
           {feedbackPending && <p className={styles.hint} role="status">CEFR và bài viết đã được lưu. Phần nhận xét đang được xử lý riêng.</p>}
           {feedbackNotice && <p className={styles.error} role="alert">{feedbackNotice}</p>}
         </aside>}
-      </div>
+      </div>}
       {continued && form}
     </> : <div className={styles.reviewGrid}>
       {form}
@@ -758,6 +814,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         <WritingTaskVocabulary compact authenticated={authenticated} text={task ? `${task.topic} ${task.prompt}` : topic} genre={task?.genre} />
       </aside>
     </div>}
+    {authenticated && apiEnabled && result && !continued && result.mode !== "api" && result.provenance?.provider !== "gemini"
+      && !result.upgrades?.length && <WritingReference key={result.submissionId} id={result.submissionId} text={result.originalText} />}
     {!!result?.upgrades?.length && <WritingUpgrades upgrades={result.upgrades} />}
     {result && <section className={`${styles.feedback} ${styles.taskVocabulary}`} aria-labelledby="writing-words-heading" data-print-hide>
       <div className={styles.toolbar}>

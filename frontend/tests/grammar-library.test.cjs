@@ -15,7 +15,7 @@ const load = file => {
   return { mod: mod.exports, source: fs.readFileSync(filename, "utf8") };
 };
 const { mod: lib } = load("grammar-library.ts");
-const { source: practice } = load("writing-practice.ts");
+const practice = fs.readFileSync(path.join(__dirname, "..", "src", "lib", "writing-practice.ts"), "utf8");
 
 const point = (lessonId, level, tags, mastery = "new") => ({ lessonId, title: `P${lessonId}`, level, topic: "", tags, questionCount: 10,
   mastery, attempts: mastery === "new" ? 0 : 1, bestScore: null, lastAttemptAt: null });

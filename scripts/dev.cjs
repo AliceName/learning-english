@@ -9,14 +9,38 @@ const root = path.resolve(__dirname, '..');
 
 function servicesFor(projectRoot) {
   const next = path.join(projectRoot, 'frontend/node_modules/next/dist/bin/next');
-  if (!fs.existsSync(next)) throw new Error('Run npm ci in frontend first.');
+  const writingRoot = path.join(projectRoot, 'ai/writing');
+  const cefrRun = process.env.WRITING_CEFR_RUN?.trim() || 'artifacts/cefr-my-first-run';
+  const configuredGec = process.env.WRITING_GEC_RUN?.trim();
+  const useApproved = configuredGec === undefined && defaults.approvedProfile
+    && path.resolve(writingRoot, cefrRun) === path.resolve(writingRoot, 'artifacts/cefr-my-first-run');
+  const gecRun = configuredGec ?? defaults.gecRun;
+  for (const [file, hint] of [
+    [next, 'Run npm ci in frontend first.'],
+    [path.join(writingRoot, '.venv/Scripts/python.exe'), 'Set up the Writing Python environment first.'],
+    [path.resolve(writingRoot, cefrRun, 'run.json'), 'Missing trained CEFR model.'],
+  ]) {
+    if (!fs.existsSync(file)) throw new Error(hint);
+  }
+  if (useApproved && !fs.existsSync(path.resolve(writingRoot, defaults.approvedProfile.bundle, 'manifest.json'))) {
+    throw new Error('Missing the approved Writing bundle. Follow the Writing setup instructions.');
+  }
+  if (!useApproved && gecRun && !['run.json', 'adapter_config.json'].some(file =>
+    fs.existsSync(path.resolve(writingRoot, gecRun, file)))) {
+    throw new Error('Missing serving GEC model.');
+  }
+  const gpuLock = path.join(writingRoot, '.cache/locks/writing-gpu.lock');
+  if (fs.existsSync(gpuLock)) {
+    try { fs.readFileSync(gpuLock); }
+    catch { throw new Error('Writing GPU lock is busy. Wait for the current training/evaluation to finish.'); }
+  }
   const sdk = spawnSync('dotnet', ['--version'], { cwd: projectRoot, windowsHide: true, encoding: 'utf8' });
   if (sdk.error || sdk.status !== 0) throw new Error('Install the .NET SDK required by global.json first.');
   const powershell = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
   return [
     { name: 'AI', port: 8000, url: 'http://127.0.0.1:8000/health', status: 'ready', cwd: projectRoot,
       command: 'powershell.exe', args: [...powershell, path.join(projectRoot, 'ai/writing/Start-Writing.ps1'),
-        '-CefrRun', defaults.cefrRun, '-GecRun', defaults.gecRun] },
+        '-CefrRun', cefrRun, ...(useApproved ? [] : ['-GecRun', gecRun || ' '])] },
     { name: 'API', port: 5000, url: 'http://127.0.0.1:5000/api/v1/health', status: 'healthy', cwd: projectRoot,
       env: { WritingAi__AutoStart: 'false' },
       command: 'powershell.exe', args: [...powershell, path.join(projectRoot, 'backend/scripts/Start-Development.ps1')] },

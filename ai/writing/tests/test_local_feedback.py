@@ -9,7 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import local_feedback as feedback
@@ -38,7 +38,7 @@ class TemplatesTests(unittest.TestCase):
                  ("a habit of learn English", "a habit of learning English", "VERB:FORM"),
                  ("She go home.", "She goes home.", "VERB:SVA"),
                  ("I like books becuase they help.", "I like books because they help.", "SPELL"),
-                 ("I study in home.", "I study at home.", "OTHER"),
+                 ("I study in home.", "I study at home.", "PREP"),
                  ("I read book.", "I read a book.", "ARTICLE")]
         for original, suggestion, category in cases:
             with self.subTest(original=original):
@@ -47,10 +47,14 @@ class TemplatesTests(unittest.TestCase):
                 for row in rows:
                     self.assertIn(row["original"], original)
                     self.assertIn(row["suggestion"], suggestion)
-                    self.assertEqual(row["templateVersion"], TEMPLATE_VERSION)
+                    # v1 whitelist rules keep v1; other changes are typed by ERRANT as v2 (kind only, hedged).
+                    self.assertEqual(row["templateVersion"], "vi-edit-templates-v2" if category == "PREP" else TEMPLATE_VERSION)
 
     def test_no_context_does_not_claim_plural_rule_and_whitespace_is_noop(self):
-        self.assertEqual(explain_accepted_change("month", "months")[0]["category"], "OTHER")
+        # Without context the v1 plural rule is not claimed; v2 may only name the kind of change.
+        row = explain_accepted_change("month", "months")[0]
+        self.assertTrue(row["category"] == "OTHER" or row["templateVersion"] == "vi-edit-templates-v2")
+        self.assertNotEqual(row["templateVersion"] if row["category"] == "NOUN:NUM" else "", TEMPLATE_VERSION)
         self.assertEqual(explain_accepted_change("Same.\r\n", " Same. \n"), [])
 
     def test_only_real_whitelisted_inflections_get_rule_templates(self):
@@ -115,6 +119,103 @@ class ValidationTests(unittest.TestCase):
         context = json.loads(messages[1]["content"])
         self.assertEqual(context["topic"], injection)
         self.assertTrue(context["originalEssay"].endswith(injection))
+
+
+class VerifiedCoverageTests(unittest.TestCase):
+    def test_day_proposal_distinguishes_exact_alternative_from_vague_or_original(self):
+        from writing_candidate import VerifiedChecklistFeedback
+        from writing_candidate_models import qwen_request
+
+        rubric = {"R1": "Suggest a different day for the meeting."}
+        runtime = Mock()
+        checker = VerifiedChecklistFeedback(runtime, configured=True)
+        for sentence, initial, expected in (
+            ("Could we meet on Tuesday instead?", "partial", "met"),
+            ("How about tomorrow instead?", "partial", "met"),
+            ("Can we do the day after tomorrow?", "partial", "met"),
+            ("Can we meet on Saturday?", "partial", "partial"),
+            ("Or could we meet each other next week ?", "met", "partial"),
+        ):
+            with self.subTest(sentence=sentence):
+                _, data, schema, evidence = qwen_request(
+                    {"text": sentence, "prompt": "You cannot meet on Saturday."}, rubric, True)
+                coverage = {"R1": {"status": initial, "evidence_id": "S1"}}
+                runtime.generate.return_value = {"R1": {"status": "met", "evidence_id": "S1"}}
+                result = checker.verify_coverage(coverage, rubric, data, evidence,
+                                                 schema["properties"]["coverage"]["properties"], sentence, 10)
+                self.assertEqual(result["R1"], {"status": expected, "evidence_id": "S1"})
+
+    def test_audits_fully_marked_choice_and_day_only(self):
+        from writing_candidate import VerifiedChecklistFeedback
+        from writing_candidate_models import qwen_request
+
+        requirements = {"R1": "Chọn tập trong phòng gym hoặc ngoài trời và giải thích.",
+                        "R2": "Suggest a different day for the meeting.",
+                        "R3": "Describe a leisure activity."}
+        text = "I exercise at home because it is quiet. We could meet next week."
+        _, data, schema, evidence = qwen_request(
+            {"text": text, "prompt": "Give your choices."}, requirements, True)
+        runtime = Mock()
+        runtime.generate.return_value = {key: {"status": "partial", "evidence_id": evidence_id}
+                                         for key, evidence_id in (("R1", "S1"), ("R2", "S2"))}
+        checker = VerifiedChecklistFeedback(runtime, configured=True)
+        coverage = {key: {"status": "met", "evidence_id": "S1"} for key in requirements}
+        result = checker.verify_coverage(coverage, requirements, data, evidence,
+                                         schema["properties"]["coverage"]["properties"], text, 10)
+        self.assertEqual([result[key]["status"] for key in requirements], ["partial", "partial", "met"])
+        self.assertEqual(list(runtime.generate.call_args.kwargs["schema"]["properties"]), ["R1", "R2"])
+
+    def test_unknown_fee_and_denied_activity_are_eligible_for_audit(self):
+        from writing_candidate import VerifiedChecklistFeedback
+        from writing_candidate_models import qwen_request
+
+        requirements = {"R1": "State the admission fee.", "R2": "Say the month when you attended."}
+        runtime = Mock()
+        checker = VerifiedChecklistFeedback(runtime, configured=True)
+        for text, expected in (
+            ("My sister attended in May. I did not attend. The charge was never stated.", ["R1", "R2"]),
+            ("I attended in March. There was no charge.", []),
+        ):
+            with self.subTest(text=text):
+                runtime.reset_mock()
+                _, data, schema, evidence = qwen_request(
+                    {"text": text, "prompt": "Describe the visit."}, requirements, True)
+                coverage = {key: {"status": "met", "evidence_id": "S1"} for key in requirements}
+                runtime.generate.return_value = {key: {"status": "missing", "evidence_id": ""} for key in expected}
+                result = checker.verify_coverage(coverage, requirements, data, evidence,
+                                                 schema["properties"]["coverage"]["properties"], text, 10)
+                self.assertEqual([key for key in requirements if result[key]["status"] == "missing"], expected)
+                if expected:
+                    self.assertEqual(list(runtime.generate.call_args.kwargs["schema"]["properties"]), expected)
+                else:
+                    runtime.generate.assert_not_called()
+
+    def test_rechecks_only_claimed_coverage_and_rejects_an_unmet_paragraph_count(self):
+        from writing_candidate import VerifiedChecklistFeedback
+        from writing_candidate_models import qwen_request
+
+        text = "I liked the market. My friend did not say whether she liked it."
+        requirements = {
+            "R1": "Write at least two paragraphs.",
+            "R2": "Say whether your friend liked the market.",
+            "R3": "State what you bought and the price.",
+        }
+        _, data, schema, evidence = qwen_request(
+            {"text": text, "prompt": "Describe a market visit."}, requirements, True)
+        coverage = {
+            "R1": {"status": "met", "evidence_id": "S1"},
+            "R2": {"status": "met", "evidence_id": "S2"},
+            "R3": {"status": "partial", "evidence_id": "S1"},
+        }
+        runtime = Mock()
+        runtime.generate.return_value = {"R2": {"status": "missing", "evidence_id": ""}}
+        checker = VerifiedChecklistFeedback(runtime, configured=True)
+        result = checker.verify_coverage(coverage, requirements, data, evidence,
+                                         schema["properties"]["coverage"]["properties"], text, 10)
+
+        self.assertEqual([item["status"] for item in result.values()], ["missing", "missing", "partial"])
+        self.assertEqual(list(runtime.generate.call_args.kwargs["schema"]["properties"]), ["R2"])
+        self.assertEqual(result["R1"]["evidence_id"], "")
 
 
 class ManifestTests(unittest.TestCase):
@@ -265,6 +366,55 @@ class EngineTests(unittest.TestCase):
 
 
 class TransportTests(unittest.TestCase):
+    def test_candidate_reuses_worker_only_when_native_slot_confirms_idle(self):
+        import httpx
+
+        real_client = httpx.Client
+        for slots, should_close in (([{"is_processing": False}], False), ([], True)):
+            with self.subTest(slots=slots):
+                runtime = feedback.LlamaRuntime(FakeRuntime.manifest, retain_on_cancel=True)
+                runtime.base_url = "http://127.0.0.1:12345"
+                runtime.cancellation = threading.Event()
+                paths = []
+
+                def reply(request):
+                    paths.append(request.url.path)
+                    if request.url.path == "/slots" and paths.count("/slots") == 1:
+                        raise httpx.ReadTimeout("first probe timed out", request=request)
+                    data = {"/apply-template": {"prompt": "Rendered"}, "/tokenize": {"tokens": [1]},
+                            "/slots": slots}
+                    return httpx.Response(200, json=data[request.url.path])
+
+                with (patch.object(runtime, "ensure_started"), patch.object(runtime, "close") as close,
+                      patch.object(runtime, "_cancellable_completion",
+                                   side_effect=feedback.FeedbackCancelled("cancelled")),
+                      patch("httpx.Client", side_effect=lambda **kw:
+                            real_client(transport=httpx.MockTransport(reply), **kw))):
+                    with self.assertRaises(feedback.FeedbackCancelled):
+                        runtime.generate([], time.monotonic() + .25)
+                self.assertEqual(close.called, should_close)
+                self.assertEqual(paths[:3], ["/apply-template", "/tokenize", "/slots"])
+                self.assertGreaterEqual(paths.count("/slots"), 2)
+
+    def test_cancellation_between_requests_stops_use_of_closed_worker(self):
+        import httpx
+
+        real_client = httpx.Client
+        paths = []
+        runtime = feedback.LlamaRuntime(FakeRuntime.manifest)
+        runtime.base_url = "http://127.0.0.1:12345"
+
+        def handler(request):
+            paths.append(request.url.path)
+            runtime.close()
+            return httpx.Response(200, json={"prompt": "Rendered"})
+
+        with patch.object(runtime, "ensure_started"), patch("httpx.Client", side_effect=lambda **kw:
+                real_client(transport=httpx.MockTransport(handler), **kw)):
+            with self.assertRaisesRegex(feedback.FeedbackUnavailable, "^runtime_closed$"):
+                runtime.generate([], time.monotonic() + 2)
+        self.assertEqual(paths, ["/apply-template"])
+
     def test_context_is_counted_and_complete_schema_output_parsed(self):
         import httpx
         real_client = httpx.Client

@@ -1,5 +1,45 @@
 # Speaking: ghi âm và chấm điểm trong LinguaAI
 
+Bản gộp Viet–Dat giữ khả năng nghe các bản WAV đã lưu cục bộ trước khi bật Cloudinary. API vẫn kiểm tra chủ sở hữu trong SQL trước khi đọc tệp; bản ghi mới được lưu lên Cloudinary khi tính năng này bật. Việc bật lưu cloud không tự di chuyển hoặc công khai các bản ghi cũ.
+
+## Hiệu chỉnh điểm câu và phát hiện lỗi phụ âm · 13/12/2026
+
+Phiên bản `qa1` dùng lại Wav2Vec2 và MLP chấm âm. [Bộ ước lượng mới](backend/speaking-ai/pronunciation_quality.py) đọc [trọng số đã học](backend/speaking-ai/configs/quality-v1.json) khi khởi động. Máy chạy ứng dụng chỉ cần các tệp này cùng môi trường Speaking sẵn có. Dữ liệu huấn luyện và nhãn chuyên gia không tham gia chấm bản ghi mới.
+
+- Điểm câu dùng hồi quy với trọng số không âm, học từ nhãn phát âm `accuracy` của SpeechOcean762 quy về 100. Ba đầu vào là căn bậc hai của mức hụt điểm âm trung bình, mức hụt điểm âm thấp nhất và độ bất định trung bình của tín hiệu ở các âm hỗ trợ. Điểm nằm trong khoảng 0 đến trung bình điểm âm nhân 50. Khi phải thu lại, ứng dụng tiếp tục ẩn điểm.
+- API .NET đọc cùng tệp trọng số được nhúng lúc build, tính lại điểm từ danh sách âm và trường `sentenceUncertainty` rồi mới nhận kết quả. Lịch sử trước `qa1` vẫn dùng cách diễn giải cũ. Chỉ so sánh trực tiếp các lần đọc cùng phiên bản.
+- Trong **Chi tiết từng từ**, mở **Gợi ý thêm cho người Việt** nếu có. Mô hình hồi quy logistic học từ nhãn thay và bỏ phụ âm của HQTV và PNV trên L2-ARCTIC. Cờ `detectorReview` cho biết người học có thể nghe lại âm đó. Gợi ý này không đổi điểm, màu từ hay mức ưu tiên. Mô hình chỉ được học từ hai giọng nên có thể báo nhầm.
+- Nạp lại dịch vụ Python và build lại API .NET cùng nhau khi thay phiên bản. `GET http://127.0.0.1:8001/health` trả `modelVersion` kết thúc bằng `-qa1-641ce645e3803970` cho bản này. Không cần đổi cơ sở dữ liệu.
+
+### Huấn luyện lại khi có dữ liệu
+
+Chạy từ gốc kho mã với môi trường huấn luyện Speaking có NumPy, SciPy và scikit-learn. Sau khi có kết quả mới, kiểm tra độc lập trước khi thay tệp trọng số và cập nhật phiên bản được kiểm thử. Lệnh chỉ tạo tệp ứng viên mới, không ghi đè tệp đang dùng.
+
+```powershell
+$root = 'D:\EnglishPronunciationTraining\EnglishPronunciationTraining'
+& "$root\.venv\Scripts\python.exe" -B backend/scripts/train_speaking_quality.py --training-root $root --corpus D:\L2-ARCTIC --output reports/speaking-accuracy/new-candidate.json
+```
+
+Lệnh đọc âm thanh trong các tệp kê khai `train`, `validation`, nhãn `speechocean762-main/resource/scores.json` và hai tệp ZIP của nhóm phát triển. Bộ huấn luyện bỏ qua bản ghi không có điểm, đối chiếu chéo theo người nói để chọn ngưỡng và dùng tập xác thực để kiểm tra số cảnh báo mới trên phụ âm tốt. THV, TLV và SpeechOcean762 test được giữ riêng để đánh giá. Xem báo cáo cục bộ tại `reports/speaking-accuracy/calibration-v3/REPORT.md`.
+
+## Nhận diện câu và điều chỉnh điểm phụ âm — 13/12/2026
+
+Bản `match2` giữ khoảng cách âm vị gốc để kiểm tra lại. Khi khoảng cách trên 0,40 đến 0,60, bộ chấm có thể chấp nhận câu có ít nhất bảy âm nếu tìm thấy đủ âm trùng, phân bố đúng thứ tự và có bằng chứng ở cả hai đầu. Việc chấp nhận câu không cấp điểm cho từng âm. Câu thiếu một đoạn lớn ở đầu hoặc cuối có thể cần thu lại ngay cả khi phần giữa rất giống. Bản thu méo tiếng vẫn cần thu lại.
+
+Khi nhận được rất ít tín hiệu của một phụ âm, bộ chấm kiểm tra thêm các biến thể được phép trong vùng lân cận. Nếu có bằng chứng mạnh trái với điểm cao ban đầu, quy tắc thử nghiệm giới hạn âm đó ở 1,40/2, thuộc vùng vàng **Nên nghe lại**. Trường `rawScore` giữ điểm gốc, `evidenceLimited` đánh dấu điểm đã điều chỉnh. Điểm từ và cả câu được tính lại từ điểm âm sau điều chỉnh. Gợi ý nhẹ hơn dùng `consonantReview` và không trừ điểm. Cả hai đều không kết luận chính xác người học đã thay âm nào.
+
+Luyện nói theo bài và luyện tự do đều nêu từ cần chú ý bên cạnh điểm phát âm. Khi trạng thái là `record_again`, màn hình kết quả và lịch sử ẩn điểm tổng. Với các lần nộp mới, API vẫn lưu chi tiết để xem lại nhưng để trống `SpeakingAttempts.OverallScore` để loại điểm tạm khỏi thống kê. Dữ liệu đã lưu trước đây giữ nguyên.
+
+`modelVersion` chứa `-match2-` kèm mã kiểm tra của [quy tắc đối chiếu](backend/speaking-ai/match_evidence.py). Xem kết quả thực nghiệm cục bộ của lần thay đổi này trong `reports/speaking-accuracy/match-score-v2/REPORT.md`.
+
+## Nghe kỹ phụ âm và chấm câu có từ nối âm
+
+Trong **Chi tiết từng từ**, mở **Nghe kỹ phụ âm** để xem từ và âm cần chú ý, nghe mẫu, đối chiếu đoạn đã thu nếu còn bản ghi và luyện lại từ. Gợi ý thử nghiệm chỉ xuất hiện khi điểm âm vẫn cao nhưng tín hiệu của phụ âm đó rất yếu. Điểm và màu của từ được giữ nguyên. Bản ghi cần thu lại và từ chỉ chấm được một phần không nhận gợi ý này.
+
+Khi cách tách từ cũ thất bại, bộ chấm thử thêm biến thể của `the`, `been`, `have`, `for` và `were`. Bộ chấm cần tìm được một cách chia duy nhất, giữ nguyên chuỗi âm. Biến thể dùng để tìm ranh giới không tự tạo điểm. Phiên bản này thêm hậu tố `-connected1-consonants1` vào `modelVersion`. Lịch sử cũ vẫn xem được. Để dùng bản mới, cần nạp lại dịch vụ Speaking và API .NET nếu chúng đang chạy bản cũ.
+
+Để đánh giá ngoại tuyến, dùng [công cụ so sánh L2-ARCTIC](backend/scripts/evaluate_l2_arctic.py) với môi trường Python của Speaking. Trên máy đã chuẩn bị, bốn tệp ZIP được giữ bên ngoài kho mã trong `D:\L2-ARCTIC`. Lệnh `score` đọc âm thanh và câu mẫu. Lệnh `compare` đối chiếu hai lần chạy với nhãn thủ công. Dùng hai thư mục đầu ra riêng, giữ nguyên dữ liệu và tách người nói giữa hai nhóm `dev` và `heldout`. Báo cáo cục bộ nằm trong `reports/speaking-accuracy/l2-arctic-vi/`.
+
 ## Luyện cụm ngắn và tự dừng — 2026-10-31
 
 Các bài mặc định mở **Đọc cả câu** để học viên đọc từ đầu đến cuối trong một bản ghi. Khi chọn **Luyện từng cụm**, giao diện dùng các cụm 3–6 từ do máy chủ tạo theo dấu câu và ranh giới giới từ hoặc liên từ. Câu không quá 6 từ giữ một cụm.
@@ -40,7 +80,7 @@ Kiểm tra và ảnh bố cục: [báo cáo trải nghiệm luyện tập](backe
 
 Kết quả hiển thị số âm đã chấm/tổng âm tham chiếu, nhắc rõ điểm /100 không phải phần trăm phát âm đúng. Coverage <80% có ghi chú phạm vi. Bản ghi bị méo do quá lớn hoặc chưa khớp rõ câu mẫu có cảnh báo ghi âm lại. Phản hồi từng từ chỉ hiện khi âm thanh ở vị trí tương ứng có đủ tín hiệu. Có nút ghi âm lại ngay trong phần phản hồi. Các quy tắc chất lượng bản ghi/coverage là kiểm tra kỹ thuật, chưa phải ngưỡng độ tin cậy đã hiệu chuẩn.
 
-Artifact `backend/speaking-ai/configs/scoring-calibration.json` khóa theo checkpoint, mapping và feature signature; modelVersion hiện tại là `gop-ctc-mlp-68505cc756b1fbf8-ref2-470077d127db-cal1-f38fe9a705ac1e16`. Trường tùy chọn `rawScore`/`interpretation` lưu trong JSON hiện có, không thay đổi schema. Lịch sử cũ vẫn dùng ngưỡng hiển thị cũ có ghi chú. Chi tiết thí nghiệm, giới hạn và xác minh tại [báo cáo hiệu chỉnh](backend/reports/speaking-score-calibration/REPORT.md).
+Artifact `backend/speaking-ai/configs/scoring-calibration.json` khóa theo checkpoint, mapping và feature signature. Phiên bản khi hiệu chỉnh là `gop-ctc-mlp-68505cc756b1fbf8-ref2-470077d127db-cal1-f38fe9a705ac1e16`. Trường tùy chọn `rawScore`/`interpretation` lưu trong JSON hiện có, không thay đổi schema. Lịch sử cũ vẫn dùng ngưỡng hiển thị cũ có ghi chú. Chi tiết thí nghiệm, giới hạn và xác minh tại [báo cáo hiệu chỉnh](backend/reports/speaking-score-calibration/REPORT.md).
 
 ## Mapping tham chiếu phiên bản ref2
 
@@ -184,7 +224,7 @@ Giao diện có thông báo bản ghi được lưu riêng tư trên dịch vụ
 
 Giao diện kết quả gợi ý tối đa ba từ dựa trên âm đã chấm có điểm thấp nhất: dưới 1,10/2 là ưu tiên luyện màu cam, từ 1,10 đến dưới 1,50/2 là nên nghe lại màu nhạt. Hiển thị vị trí từ/âm đã chấm, điểm thực tế, cách đặt môi/lưỡi tham khảo và nút đọc từ/cả câu bằng giọng tổng hợp của trình duyệt. Đây là gợi ý luyện tập, chưa được hiệu chuẩn để chẩn đoán lỗi. Không xem từ chưa hỗ trợ là phát âm sai. Nhận xét không khẳng định thay âm/bỏ âm chỉ từ điểm thấp. Tất cả điểm từ/âm vẫn có trong bảng chi tiết; bản ghi có cảnh báo chất lượng cần ghi lại trước khi nhận xét phát âm.
 
-- Điểm âm vị nằm trong 0–2. Điểm hiển thị /100 là trung bình điểm các âm được hỗ trợ nhân 50, mang tính tham khảo.
+- Điểm âm vị nằm trong 0–2. Điểm hiển thị /100 của bản `qa1` được hiệu chỉnh theo điểm mẫu của chuyên gia. Điểm của các phiên bản trước là trung bình điểm âm được hỗ trợ nhân 50.
 - CMUdict và G2P văn bản cung cấp âm đích khi chấm bản ghi mới; chỉ các đối chiếu một-một không mơ hồ mới được chấm. Từ/âm gộp chưa hỗ trợ hiển thị “chưa đánh giá được”. Coverage đi kèm điểm để thể hiện phần đã chấm.
 - Chưa xác định chính xác học viên thay âm nào bằng âm nào, chưa chấm trọng âm, ngữ điệu, độ trôi chảy hoặc CEFR. Kết quả benchmark trước đó chỉ phủ 65,16% âm vị test, không đại diện toàn bộ benchmark hay người học Việt Nam.
 - Từ chối im lặng dựa trên năng lượng tín hiệu và đối chiếu chuỗi token nhận diện với câu mẫu bằng khoảng cách chỉnh sửa. Đây là kiểm tra kỹ thuật ban đầu, chưa phải bộ phát hiện giọng nói/sai câu đã hiệu chuẩn; cần thử thêm bằng bản ghi thật của nhóm.

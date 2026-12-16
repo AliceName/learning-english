@@ -183,7 +183,8 @@ public sealed partial class RegistrationSqlServerTests : IAsyncLifetime
             Assert.Equal(column.Type.ToLowerInvariant(), type);
             Assert.Equal(column.Nullable, reader.GetBoolean(6));
             Assert.Equal(column.Identity, reader.GetBoolean(7));
-            Assert.Equal(ApprovedSchema.NormalizeDefault(column.Default), ApprovedSchema.NormalizeDefault(reader.IsDBNull(8) ? null : reader.GetString(8)));
+            Assert.Equal(ApprovedSchema.NormalizeDefault(column.Default, column.Type),
+                ApprovedSchema.NormalizeDefault(reader.IsDBNull(8) ? null : reader.GetString(8), column.Type));
             count++;
         }
         Assert.Equal(schema.Values.Sum(columns => columns.Count), count);

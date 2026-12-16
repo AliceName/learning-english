@@ -55,6 +55,7 @@ public sealed class WritingStudioSqlTests
             var users = db.Users.Where(user => user.Email == owner || user.Email == other);
             await db.FlashcardDecks.Where(deck => users.Any(user => user.UserId == deck.UserId)).ExecuteDeleteAsync();
             await db.WritingSubmissions.Where(row => users.Any(user => user.UserId == row.UserId)).ExecuteDeleteAsync();
+            await db.UserLearningDays.Where(day => users.Any(user => user.UserId == day.UserId)).ExecuteDeleteAsync();
             await users.ExecuteDeleteAsync();
             await cleanup.CommitAsync();
         }

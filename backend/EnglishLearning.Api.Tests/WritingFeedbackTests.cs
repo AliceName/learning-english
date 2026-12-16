@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using EnglishLearning.Api.Contracts;
 using EnglishLearning.Api.Services;
+using Microsoft.Extensions.Configuration;
 
 namespace EnglishLearning.Api.Tests;
 
@@ -40,6 +41,24 @@ public sealed class WritingFeedbackTests
         var result = await new WritingAiClient(http).FeedbackAsync(Original, "Saved topic", Errors, default);
         Assert.Equal("ready", result.Status);
         Assert.Equal(0, Assert.Single(result.Items).SuggestionIndex);
+    }
+
+    [Theory]
+    [InlineData("First requirement", "met", "original", "ready")]
+    [InlineData("Wrong requirement", "met", "original", "unavailable")]
+    [InlineData("First requirement", "partial", "absent quote", "unavailable")]
+    [InlineData("First requirement", "missing", "original", "unavailable")]
+    public async Task Preview_feedback_accepts_only_the_saved_rubric_and_grounded_quotes(
+        string requirement, string status, string evidence, string expected)
+    {
+        var config = new ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?> { ["WritingAi:RubricFeedback"] = "true" }).Build();
+        var feedback = Ready(new WritingFeedbackItem("organization", "original", "Nhận xét.", "Thử lại."))
+            with { TaskCoverage = [new(requirement, status, evidence)] };
+        using var http = Client(feedback);
+        var reply = await new WritingAiClient(http, config).FeedbackAsync(Original, "Saved task", Errors,
+            default, ["First requirement"]);
+        Assert.Equal(expected, reply.Status);
     }
 
     public static IEnumerable<object[]> InvalidFeedback()

@@ -13,6 +13,25 @@ const word = (index, score, status = "scored") => ({ index, text: "playing", sta
 const assessment = (words = [], overrides = {}) => ({ coverage: 1, words,
   interpretation: { practiceThreshold: 1.1, reviewThreshold: 1.5, feedbackMode: "normal" }, ...overrides });
 
+test("calibrated results explain a different score scale while old and retry entries stay distinct", () => {
+  const describe = sandbox.exports.scoreExplanation;
+  assert.equal(typeof describe, "function");
+  assert.match(describe(assessment([], { sentenceUncertainty: 0 })), /hiệu chỉnh/);
+  assert.match(describe(assessment()), /trung bình/);
+  assert.equal(describe(assessment([], { interpretation: { feedbackMode: "record_again" } })), null);
+});
+
+test("an experimental detector cue stays out of grade bands and primary advice", () => {
+  const sample = assessment([word(0, 1.92)]);
+  sample.words[0].phones[0].detectorReview = true;
+  assert.equal(sandbox.exports.consonantReviews(sample, "detectorReview").length, 1);
+  assert.equal(sandbox.exports.consonantReviews(sample).length, 0);
+  assert.equal(sandbox.exports.primaryWordAdvice(sample), null);
+  assert.equal(wordFeedback(sample.words[0], sample).tone, "good");
+  sample.interpretation.feedbackMode = "record_again";
+  assert.equal(sandbox.exports.consonantReviews(sample, "detectorReview").length, 0);
+});
+
 test("weak phones and borderline phones produce different suggestions", () => {
   const targets = practiceTargets([word(0, 1.3), word(1, .9), word(2, 1.9), word(3, 0, "unsupported")], 1.1, 1.5);
   assert.deepEqual(Array.from(targets, t => [t.word.index, t.band]), [[1, "practice"], [0, "listen"]]);
@@ -28,6 +47,24 @@ test("rerecord policy is separate from low coverage and legacy results have a sa
   assert.equal(feedbackMode({ coverage: 1, interpretation: { feedbackMode: "record_again" } }), "record_again");
   assert.equal(feedbackMode({ coverage: .7 }), "limited_coverage");
   assert.equal(feedbackMode({ coverage: 1 }), "normal");
+});
+
+test("lesson results and history withhold a provisional score even when it is near perfect", () => {
+  const item = assessment([], { overallScore: 99.8 });
+  assert.equal(sandbox.exports.reportableScore(item), 99.8);
+  item.interpretation.feedbackMode = "record_again";
+  assert.equal(sandbox.exports.reportableScore(item), null);
+  item.interpretation.feedbackMode = "limited_coverage";
+  assert.equal(sandbox.exports.reportableScore(item), 99.8);
+});
+
+test("the main score points to the lowest phone and never diagnoses a retry", () => {
+  const item = assessment([word(0, 1.4), { ...word(1, .79), text: "love" }]);
+  const advice = sandbox.exports.primaryWordAdvice(item);
+  assert.equal(advice.band, "practice");
+  assert.match(advice.text, /love/);
+  item.interpretation.feedbackMode = "record_again";
+  assert.equal(sandbox.exports.primaryWordAdvice(item), null);
 });
 
 test("every word color follows exact phoneme thresholds, including equality boundaries", () => {
@@ -47,6 +84,21 @@ test("a high word average cannot hide its weakest supported phoneme", () => {
   const value = wordFeedback(mixed, assessment());
   assert.equal(value.tone, "practice");
   assert.ok(value.description.includes("0.80/2"));
+});
+
+test("consonant review groups repeated words by position without changing the grade", () => {
+  const flagged = word(1, 1.9);
+  flagged.phones[0].consonantReview = true;
+  flagged.phones.push({ sourcePhone: "L", symbol: "l", score: 1.8, consonantReview: true });
+  const value = assessment([word(0, 2), flagged, { ...flagged, index: 2, reason: "partial" }]);
+  const items = sandbox.exports.consonantReviews(value);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].word.index, 1);
+  assert.deepEqual(Array.from(items[0].phones, p => p.symbol), ["p", "l"]);
+  assert.equal(wordFeedback(flagged, value).tone, "good");
+  assert.equal(practiceTargets(value.words, 1.1, 1.5).length, 0);
+  value.interpretation.feedbackMode = "record_again";
+  assert.equal(sandbox.exports.consonantReviews(value).length, 0);
 });
 
 test("all low-score words are colored even when detailed advice is capped at three", () => {

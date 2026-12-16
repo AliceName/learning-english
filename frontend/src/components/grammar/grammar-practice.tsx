@@ -45,6 +45,7 @@ export default function GrammarPractice({ lesson, userId }: { lesson: GrammarLes
   const review = result?.review.find(item => item.questionId === question.questionId);
   const answered = lesson.questions.filter(item => grammarAnswered(item, answers[item.questionId])).length;
   const locked = !ready || paused || busy || invalidSession || !!result;
+  const advanceOnSelect = question.type === "multiple_choice" && !result && current < lesson.questions.length - 1;
   const unit = lesson.lessons.findIndex(item => item.lessonId === lesson.lessonId) + 1;
   const nextLesson = lesson.lessons[unit];
 
@@ -113,6 +114,7 @@ export default function GrammarPractice({ lesson, userId }: { lesson: GrammarLes
     void recordLearningInteraction("grammar");
     setAnswers(previous => ({ ...previous, [question.questionId]: value }));
     setError("");
+    if (advanceOnSelect) navigate(current + 1);
   }
   function openModal(value: "handbook" | "submit" | "pause") {
     if (value === "pause") setPaused(true);
@@ -187,7 +189,7 @@ export default function GrammarPractice({ lesson, userId }: { lesson: GrammarLes
             <span className={styles.accuracy}>Độ chính xác: <strong>{result ? `${result.result.score}%` : "Chưa chấm"}</strong></span>
           </div>
           {question.tag && <span className={styles.topicTag}><Icon name="bookmark" />{tagLabel(question.tag)}</span>}
-          <div className={styles.promptCard}><p>{instructions[question.type]}</p>
+          <div className={styles.promptCard}><p>{advanceOnSelect ? "Chọn một đáp án để sang câu tiếp theo." : instructions[question.type]}</p>
             <h2 id="grammar-question-heading" tabIndex={-1} ref={questionHeading} className={styles.prompt}>{question.prompt.split("[blank]").map((part, index) => <span key={index}>{index > 0 && <span className={styles.blank}>{blankValue || "…"}</span>}{part}</span>)}</h2>
           </div>
           <fieldset className={styles.answerField} disabled={locked}>
@@ -198,12 +200,18 @@ export default function GrammarPractice({ lesson, userId }: { lesson: GrammarLes
             </label> : <div className={styles.options}>{question.options.map((option, index) => {
               const selected = answer?.optionIndex === index;
               const state = review ? review.correctOptionIndex === index ? "correct" : selected ? "incorrect" : undefined : undefined;
-              return <label key={index} className={styles.option} data-selected={selected || undefined} data-result={state}>
-                <input type="radio" name={`grammar-${question.questionId}`} checked={selected}
-                  onChange={() => updateAnswer({ questionId: question.questionId, optionIndex: index })} />
+              const optionProps = { className: styles.option, "data-selected": selected || undefined, "data-result": state };
+              const choose = () => updateAnswer({ questionId: question.questionId, optionIndex: index });
+              const content = <>
                 <span className={styles.optionLetter}>{String.fromCharCode(65 + index)}</span><span className={styles.optionText}>{option}</span>
                 <span className={styles.optionMark} aria-hidden="true">{selected && <Icon name="check" />}</span>
-              </label>;
+              </>;
+              return question.type === "multiple_choice"
+                ? <button key={index} type="button" {...optionProps} aria-pressed={selected} onClick={choose}>{content}</button>
+                : <label key={index} {...optionProps}>
+                  <input type="radio" name={`grammar-${question.questionId}`} checked={selected} onChange={choose} />
+                  {content}
+                </label>;
             })}</div>}
           </fieldset>
           {review && <div className={styles.feedback} data-correct={review.correct}>
