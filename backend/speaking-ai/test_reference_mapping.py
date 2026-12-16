@@ -66,6 +66,31 @@ class ReferenceMappingTests(unittest.TestCase):
         self.assertIsNone(restore_boundaries(words, [['w', 'w'], ['w', 'w']], [['w']] * 3, self.mapping))
         self.assertIsNone(restore_boundaries([[['IH0']], [['DH']]], [['ɪ', 's']], [['ɪ'], ['ð']], self.mapping))
 
+    def test_connected_forms_locate_boundaries_without_granting_new_phone_scores(self):
+        from engine import resolve_word_boundaries
+        cases = [
+            ('has been', [['HH', 'AE', 'Z'], ['B', 'IH', 'N']], [['h','æ','z'], ['b','iː','n']]),
+            ('in the', [['IH','N'], ['DH','AH']], [['ɪ','n'], ['ð','ɪ']]),
+            ('must have', [['M','AH','S','T'], ['HH','AE','V']], [['m','ʌ','s','t'], ['ɐ','v']]),
+            ('for a', [['F','ER'], ['AH']], [['f','ɚ','ɹ'], ['ə']]),
+            ('there were', [['DH','EH','R'], ['W','ER']], [['ð','ɛɹ'], ['w','ɜː','ɹ']]),
+        ]
+        for words, phones, expected in cases:
+            with self.subTest(words=words):
+                lexical = [[p.copy()] for p in phones]
+                actual = resolve_word_boundaries(words.split(), lexical, [sum(expected, [])], [[], []], self.mapping)
+                self.assertEqual(actual, expected)
+                self.assertEqual(lexical, [[p] for p in phones])
+                changed = 0 if words == 'for a' else 1
+                self.assertEqual(map_word_consensus(lexical[changed], actual[changed], self.mapping), [])
+
+    def test_connected_cues_cannot_rescue_ambiguous_or_unrelated_merges(self):
+        from engine import resolve_word_boundaries
+        self.assertIsNone(resolve_word_boundaries(['we', 'them'], [[['W','IY']], []],
+            [['w','iː','ð','ɪ']], [['w','iː'], ['ð','ɛ','m']], self.mapping))
+        self.assertIsNone(resolve_word_boundaries(['the']*3, [[['DH','AH']]]*3,
+            [['ð','ɪ','ð','ɪ']]*2, [['ð','ə']]*3, self.mapping))
+
 
 if __name__ == '__main__':
     unittest.main()

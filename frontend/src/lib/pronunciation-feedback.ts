@@ -53,6 +53,41 @@ export function feedbackMode(assessment: SpeakingAssessment) {
   return assessment.interpretation?.feedbackMode ?? (assessment.coverage < .8 ? "limited_coverage" : "normal");
 }
 
+export function reportableScore(assessment: SpeakingAssessment) {
+  return feedbackMode(assessment) === "record_again" ? null : assessment.overallScore;
+}
+
+export function scoreExplanation(assessment: SpeakingAssessment) {
+  if (feedbackMode(assessment) === "record_again") return null;
+  return assessment.sentenceUncertainty != null
+    ? "Điểm đã hiệu chỉnh theo đánh giá của chuyên gia, dựa trên điểm trung bình, âm thấp nhất và độ rõ của các âm đã chấm."
+    : "Điểm trung bình của các âm đã chấm.";
+}
+
+/** Keep the main result and the history badge consistent with the word colors. */
+export function primaryWordAdvice(assessment: SpeakingAssessment) {
+  if (feedbackMode(assessment) === "record_again") return null;
+  const { practice, review } = feedbackThresholds(assessment);
+  const target = practiceTargets(assessment.words, practice, review)[0];
+  if (target) {
+    const action = target.band === "practice" ? "Ưu tiên luyện" : "Nên nghe lại";
+    return { band: target.band, text: `${action} từ “${target.word.text}”.` };
+  }
+  const cue = consonantReviews(assessment)[0];
+  return cue ? { band: "listen" as const, text: `Nghe lại phụ âm trong từ “${cue.word.text}”.` } : null;
+}
+
+/** Supplemental listening cues are independent of the calibrated score bands. */
+export function consonantReviews(assessment: SpeakingAssessment, source: "consonantReview" | "detectorReview" = "consonantReview") {
+  if (feedbackMode(assessment) === "record_again") return [];
+  const { review } = feedbackThresholds(assessment);
+  return assessment.words
+    .filter(word => word.status === "scored" && !word.reason?.trim())
+    .map(word => ({ word, phones: word.phones.filter(phone =>
+      phone[source] === true && phone.score >= review && phone.score <= 2) }))
+    .filter(item => item.phones.length > 0);
+}
+
 const guides: Record<string, string> = {
   P: "Khép hai môi, giữ hơi trong chốc lát rồi bật ra; không rung cổ và không thêm nguyên âm /ə/ phía sau.",
   B: "Khép hai môi rồi bật ra, có rung cổ; tránh thêm nguyên âm sau phụ âm cuối.",

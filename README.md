@@ -1,6 +1,8 @@
 # LEWA — Learning English With AI
 
-Ứng dụng học tiếng Anh với khóa học 5 kỹ năng, bộ thẻ từ vựng và lộ trình cá nhân tạo từ tài liệu. Hướng dẫn này dùng **Windows PowerShell** để chạy nhánh **`Viet`** trên máy cá nhân.
+Ứng dụng học tiếng Anh với khóa học 5 kỹ năng, bộ thẻ từ vựng và lộ trình cá nhân tạo từ tài liệu. Hướng dẫn này dùng **Windows PowerShell**, dành cho người lấy mã nguồn ở nhánh **`Dat`** về chạy trên máy cá nhân.
+
+Xem hướng dẫn [Speaking](SPEAKING.md), [Writing Studio](docs/handoff-ai-writing/00_READ_ME_FIRST.md), [Hồ sơ](PROFILE.md) và [từ điển](MONGODB_SCHEMA.md).
 
 ## Tính năng hiện có
 
@@ -31,10 +33,10 @@
 | SQL Server | Instance đang chạy, tài khoản có quyền tạo/truy cập database | Lưu tài khoản, khóa học và kết quả học tập |
 | `sqlcmd` hoặc SQL Server Management Studio (SSMS) | Kết nối được SQL Server của bạn | Chạy các script tạo schema |
 | MongoDB | MongoDB local hoặc MongoDB Atlas; cần cho chức năng từ điển | Lưu các mục từ và cache nghĩa |
-| Cloudinary | Tài khoản và thông tin API riêng; cần cho chức năng upload ảnh/audio và audio từ điển | Lưu media của ứng dụng |
+| Cloudinary | Cần cho media trên cloud và audio từ điển; Development có chế độ media khóa học local rõ ràng | Lưu media của ứng dụng |
 | Gemini API | API key có quyền dùng model văn bản; cần thêm model TTS nếu tạo Listening | Tạo khóa học AI; không cần cho các bài học được Admin biên soạn sẵn |
 
-Python **không bắt buộc** để chạy giao diện, tài khoản, Reading, Grammar, Flashcards hoặc tạo khóa học qua Gemini. Chấm Speaking và hỗ trợ Writing bằng mô hình local cần Python cùng checkpoint riêng; xem [SPEAKING.md](SPEAKING.md) và mục 12. Cần Internet để tải dependencies và gọi các dịch vụ ngoài như Gemini, nguồn từ điển, Cloudinary.
+Chấm Speaking và hỗ trợ Writing bằng mô hình local cần Python cùng checkpoint riêng; xem [SPEAKING.md](SPEAKING.md) và mục 12. `npm run dev` / `npm start` tự khởi động bộ chấm Speaking. Khi phát triển trên máy chưa cài model, đặt `$env:SPEAKING_AUTO_START='0'` trong terminal frontend để bỏ qua bước này. Cần Internet để tải dependencies và gọi các dịch vụ ngoài như Gemini, nguồn từ điển, Cloudinary.
 
 Kiểm tra các công cụ đã vào `PATH`:
 
@@ -50,7 +52,7 @@ Cài riêng SDK được yêu cầu trong `global.json`; chỉ có SDK thuộc n
 ## 2. Clone code và cài dependencies
 
 ```powershell
-git clone --branch Viet --single-branch https://github.com/AliceName/learning-english.git
+git clone --branch Dat --single-branch https://github.com/AliceName/learning-english.git
 cd learning-english
 
 dotnet restore EnglishLearningSystem.sln --locked-mode
@@ -60,7 +62,7 @@ npm --prefix frontend ci
 
 `npm ci` sử dụng `frontend/package-lock.json`; không cần cài từng package thủ công. `dotnet tool restore` cài các công cụ trong `.config/dotnet-tools.json`, không tự tạo database.
 
-Kiểm tra nhánh hiện tại bằng `git branch --show-current`. Nếu đã có repository trên máy, xem mục 10 để cập nhật.
+Lệnh clone chọn trực tiếp nhánh `Dat`. Kiểm tra bằng `git branch --show-current`. Nếu đã có repository trên máy, xem mục 10 để cập nhật.
 
 GitHub chỉ cung cấp mã nguồn và tài nguyên được commit. Database, tài khoản đã tạo trên máy khác, .NET User Secrets, `.env.local`, cache và media trên Cloudinary **không được sao chép theo khi clone**. Các bước sau thiết lập chúng cho máy của bạn.
 
@@ -94,6 +96,7 @@ $sqlServerInstance = '.\SQLEXPRESS'
 sqlcmd -S $sqlServerInstance -d master -E -C -b -f 65001 -i backend/database/001_initial_schema.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/002_add_user_role.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/003_add_grammar_lesson_type.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_profile_details_and_security.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/004_add_translation_practice.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
@@ -105,6 +108,7 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `001_initial_schema.sql` | Tạo `EnglishLearningDB` và các bảng còn thiếu |
 | `002_add_user_role.sql` | Bổ sung role `admin` / `user` |
 | `003_add_grammar_lesson_type.sql` | Cho phép bài học Grammar |
+| `004_profile_details_and_security.sql` | Thông tin cá nhân, mục tiêu học và thu hồi phiên bảo mật |
 | `004_add_translation_practice.sql` | Tạo kho câu, kho đáp án và lịch sử phát đề cho Luyện phiên dịch |
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
 | `006_add_learning_activity.sql` | Tạo bảng lưu loại hoạt động theo ngày và tài khoản cho chuỗi ngày học |
@@ -112,7 +116,7 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 
 Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007.
 
-Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Không dùng `dotnet ef database update` hoặc `EnsureCreated` thay cho các script này. Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
+Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Dùng các script trên cho quy trình cài mới; không dùng `EnsureCreated` thay migration. Máy đã quản lý lịch sử bằng EF có migration `ProfileDetailsAndSecurity` tương ứng để đồng bộ các thay đổi 003–004; xem [PROFILE.md](PROFILE.md). Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
 
 ## 5. Cấu hình MongoDB cho từ điển
 
@@ -140,7 +144,7 @@ Nếu chỉ cần xem giao diện hoặc dùng phần tài khoản/khóa học, 
 
 ## 6. Cấu hình Cloudinary nếu sử dụng ảnh/audio
 
-API khởi động được khi `Cloudinary:Enabled=false` như cấu hình mẫu. Tuy nhiên, upload ảnh/audio mới và chuẩn bị audio từ điển cần Cloudinary; khi tắt, ứng dụng **không tự chuyển sang ghi file local**.
+API khởi động được khi `Cloudinary:Enabled=false`. Trong Development, cấu hình rõ `MediaStorage:EnableDevelopmentLocalStorage=true` giữ chức năng ảnh/audio khóa học local của Dat; health media báo `local-development`. Nếu bật Cloudinary, media luôn dùng cloud và không tự quay về local khi cloud lỗi. Ngoài Development, chế độ cloud của nga vẫn được giữ. Audio từ điển cần Cloudinary riêng, không dùng chế độ media khóa học local.
 
 Để bật các chức năng media, lấy **Cloud Name**, **API Key**, **API Secret** từ tài khoản Cloudinary của bạn rồi chạy:
 
@@ -202,7 +206,7 @@ dotnet user-secrets set 'WritingAi:Api:ApiKey' 'THAY_BANG_GEMINI_API_KEY_CUA_BAN
 
 ## 7. Chạy ứng dụng local
 
-Chạy `.\Start-Dev.cmd` từ thư mục gốc để khởi động frontend, backend và AI Writing. Launcher đợi cả ba dịch vụ sẵn sàng. Nhấn Ctrl+C trong terminal của launcher để dừng các tiến trình do nó khởi tạo. Nếu muốn chạy frontend và backend ở hai terminal riêng, làm theo phần dưới.
+Sau khi chuẩn bị môi trường Python và các adapter Writing theo [hướng dẫn Windows](docs/handoff-ai-writing/02_SETUP_WINDOWS.md), chạy `.\Start-Dev.cmd` từ thư mục gốc để khởi động frontend, backend và AI Writing. Nhấn Ctrl+C trong terminal của launcher để dừng các tiến trình do nó khởi tạo. Máy chưa có adapter Writing có thể chạy frontend và backend ở hai terminal riêng theo phần dưới.
 
 ### Chạy backend riêng
 
@@ -263,6 +267,9 @@ Mở [http://localhost:3000](http://localhost:3000). Frontend cũng cho phép đ
 | `/login` | Đăng nhập |
 | `/account` | Tài khoản học viên, cần đăng nhập |
 | `/courses` | Danh sách khóa học, cần đăng nhập |
+| `/courses/[courseId]/speaking/[lessonId]` | Luyện nói theo cụm/câu và xem kết quả phát âm |
+| `/courses/[courseId]/lessons/[lessonId]/listening` | Luyện nghe và xem kết quả/lịch sử |
+| `/account#profile` | Hồ sơ, mục tiêu học tập và ảnh đại diện |
 | `/courses/create-ai` | Tạo khóa học cá nhân từ PDF/DOCX bằng Gemini, cần đăng nhập |
 | `/courses/{courseId}` | Chi tiết khóa học và đường dẫn vào từng bài |
 | `/courses/{courseId}/lessons/{lessonId}/reading` | Bài đọc có ảnh, câu hỏi và công cụ ghi chú |
@@ -324,17 +331,17 @@ Nội dung AI được kiểm tra cấu trúc và có một lần yêu cầu sin
 
 Khởi động SQL Server và MongoDB nếu dùng từ điển, sau đó chạy lại hai terminal ở bước 7 và 8. Không cần tạo lại database, JWT hoặc admin mỗi lần mở dự án.
 
-Để cập nhật từ GitHub, trước hết lưu các thay đổi riêng bằng commit hoặc stash. Từ thư mục gốc repository, khi đang ở nhánh `Viet` và không có thay đổi chưa lưu:
+Để cập nhật từ GitHub, trước hết lưu các thay đổi riêng bằng commit hoặc stash. Từ thư mục gốc repository, khi đang ở nhánh `Dat` và không có thay đổi chưa lưu:
 
 ```powershell
 git fetch origin
-git switch Viet
-git pull --ff-only origin Viet
+git switch Dat
+git pull --ff-only origin Dat
 dotnet restore EnglishLearningSystem.sln --locked-mode
 npm --prefix frontend ci
 ```
 
-Nếu clone cũ chưa có nhánh `Viet`, sau `git fetch origin`, dùng `git switch --track origin/Viet` thay cho `git switch Viet`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin Viet` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
+Nếu clone cũ chưa có nhánh `Dat`, sau `git fetch origin`, dùng `git switch --track origin/Dat` thay cho `git switch Dat`. Nếu clone ban đầu chỉ lấy một nhánh khác bằng `--single-branch`, dùng `git remote set-branches --add origin Dat` trước khi fetch. `--ff-only` dừng khi lịch sử local và remote đã tách, để bạn xử lý thay đổi riêng trước.
 
 **Nâng cấp database đã có:** nếu database mới có script 001–003, chạy tiếp 004 rồi 005. Nếu đã chạy 004, chỉ cần chạy 005. Dùng instance và tên database mà backend đang kết nối:
 
@@ -506,7 +513,7 @@ Các model/checkpoint, dữ liệu, cache, báo cáo riêng và environment loca
 | Hiện tượng | Kiểm tra/cách xử lý |
 | --- | --- |
 | Không tìm được .NET SDK phù hợp | Cài SDK đúng nhánh trong `global.json`, kiểm tra bằng `dotnet --list-sdks` |
-| `sqlcmd` không được nhận diện | Cài công cụ vào `PATH`, hoặc chạy đủ 5 script SQL theo thứ tự bằng SSMS |
+| `sqlcmd` không được nhận diện | Cài công cụ vào `PATH`, hoặc chạy đủ 6 script SQL theo thứ tự bằng SSMS |
 | SQL health trả `503`, đăng ký/đăng nhập lỗi | Kiểm tra instance SQL đang chạy, connection string trên máy mới và quyền của tài khoản kết nối |
 | Lỗi cột `Role` hoặc không lưu được Grammar | Kiểm tra đã chạy script 002 và 003 trên đúng database |
 | Bộ thẻ khóa học không tải được / `Invalid column name 'CourseId'` | Chạy script 005 trên database mà backend đang kết nối; database cũ đã có 001–004 chỉ cần bổ sung 005 |

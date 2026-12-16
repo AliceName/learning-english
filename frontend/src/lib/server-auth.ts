@@ -27,7 +27,7 @@ export type PublicUser = {
 
 export function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  if (!origin) return true;
+  if (origin === null) return true;
   const target = new URL(request.url);
   const host = request.headers.get("host")?.toLowerCase();
   const port = target.port ? `:${target.port}` : "";

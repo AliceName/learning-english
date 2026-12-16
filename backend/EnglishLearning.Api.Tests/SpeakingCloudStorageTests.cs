@@ -143,6 +143,56 @@ public sealed class SpeakingCloudStorageTests
         Assert.Equal(40, remote.Items.Count);
     }
 
+    [Fact]
+    public async Task Existing_local_recording_remains_owner_only_after_enabling_cloud_writes()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "speaking-legacy-merge-" + Guid.NewGuid().ToString("N"));
+        var database = Guid.NewGuid().ToString();
+        await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder
+            .UseEnvironment("Development").ConfigureAppConfiguration((_, configuration) =>
+                configuration.AddInMemoryCollection(new Dictionary<string, string?> {
+                    ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "test-only",
+                    ["SpeakingStorage:RootPath"] = root, ["Cloudinary:Enabled"] = "true",
+                    ["Cloudinary:AllowLegacyReads"] = "false", ["WritingAi:AutoStart"] = "false"
+                }))
+            .ConfigureServices(services => {
+                services.RemoveAll<EnglishLearningDbContext>();
+                services.AddScoped(_ => new EnglishLearningDbContext(new DbContextOptionsBuilder<EnglishLearningDbContext>()
+                    .UseInMemoryDatabase(database).Options));
+                services.RemoveAll<ICloudMediaStore>();
+                services.AddSingleton<ICloudMediaStore>(_ => throw new InvalidOperationException("Legacy audio must not need a cloud request."));
+            }));
+        var fileName = Guid.NewGuid().ToString("N") + ".wav";
+        var url = "/api/speaking/recordings/" + fileName;
+        var wav = AudioFixture.Wave();
+        try
+        {
+            Directory.CreateDirectory(root);
+            await File.WriteAllBytesAsync(Path.Combine(root, fileName), wav);
+            using var client = factory.CreateClient();
+            User owner = new() { Email = "legacy-owner@example.test", FullName = "Owner" };
+            User other = new() { Email = "legacy-other@example.test", FullName = "Other" };
+            using (var scope = factory.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
+                db.Users.AddRange(owner, other); await db.SaveChangesAsync();
+                db.SpeakingAttempts.Add(new SpeakingAttempt { UserId = owner.UserId, LessonId = 1, AudioUrl = url });
+                await db.SaveChangesAsync();
+            }
+            var endpoint = "/api/v1/speaking/recordings/" + fileName;
+            Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync(endpoint)).StatusCode);
+            void SignIn(User user) => client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
+                factory.Services.GetRequiredService<JwtTokenService>().CreateToken(user).AccessToken);
+            SignIn(owner);
+            var response = await client.GetAsync(endpoint);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal(wav, await response.Content.ReadAsByteArrayAsync());
+            SignIn(other);
+            Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(endpoint)).StatusCode);
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
     private static MultipartFormDataContent Form(int lesson)
     {
         var form = new MultipartFormDataContent();

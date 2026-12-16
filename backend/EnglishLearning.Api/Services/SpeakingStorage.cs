@@ -8,7 +8,8 @@ namespace EnglishLearning.Api.Services;
 /// <summary>
 /// Learner recordings. With Cloudinary enabled they are stored as authenticated assets under
 /// {prefix}/speaking/recordings/{guid} and streamed through the API; otherwise (local development)
-/// they stay on disk. The URL stored in SpeakingAttempts.AudioUrl is the same in both modes.
+/// they stay on disk. Existing local recordings remain readable after enabling cloud writes.
+/// The URL stored in SpeakingAttempts.AudioUrl is the same in both modes.
 /// Cloud names never contain user data: only SQL links a recording to its owner.
 /// </summary>
 public sealed class SpeakingStorage(IConfiguration configuration, IWebHostEnvironment environment,
@@ -62,6 +63,15 @@ public sealed class SpeakingStorage(IConfiguration configuration, IWebHostEnviro
     public async Task<CourseMediaPlayback?> OpenAsync(string url, string? range, CancellationToken ct)
     {
         if (Reference(url) is not { } reference) return null;
+        // Dat stored existing attempts locally. Their immutable GUID URLs still
+        // identify those files; enabling cloud writes must not hide old audio.
+        // The controller verifies SQL ownership before reaching this method.
+        var path = Resolve(url)!;
+        if (File.Exists(path))
+        {
+            var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 81920, true);
+            return new(stream, "audio/wav", stream.Length, EnableRangeProcessing: true);
+        }
         if (CloudEnabled)
         {
             try
@@ -69,13 +79,9 @@ public sealed class SpeakingStorage(IConfiguration configuration, IWebHostEnviro
                 var read = await cloud().OpenAsync(CloudMediaKind.SpeakingRecording, reference, range, ct);
                 return new(read.Body, read.ContentType, read.Length, read.Status, read.ContentRange);
             }
-            catch (CloudMediaException error) when (error.Status == 404 && settings.Value.AllowLegacyReads) { }
             catch (CloudMediaException error) when (error.Status == 404) { return null; }
         }
-        var path = Resolve(url)!;
-        if (!File.Exists(path)) return null;
-        var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 81920, true);
-        return new(stream, "audio/wav", stream.Length, EnableRangeProcessing: true);
+        return null;
     }
 
     /// <summary>Best-effort delete; returns false (and logs) when the recording may still exist.</summary>

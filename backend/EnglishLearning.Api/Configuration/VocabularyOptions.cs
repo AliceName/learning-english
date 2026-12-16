@@ -15,6 +15,7 @@ public sealed class MongoDbSettings
 
 public sealed class MinhqndDictionarySettings
 {
+    public string? OfflineDatabasePath { get; set; } = "App_Data/dictionary/dictionary.db";
     [Range(1, 15)] public int TimeoutSeconds { get; set; } = 5;
     [Range(1024, 2097152)] public int MaxResponseBytes { get; set; } = 1048576;
 }

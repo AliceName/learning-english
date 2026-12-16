@@ -11,6 +11,7 @@
     <PackageReference Include="CloudinaryDotNet" Version="1.29.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.21" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.21" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.21" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.21">
       <PrivateAssets>all</PrivateAssets>
@@ -27,6 +28,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\Pronunciation\en_US.txt.gz" />
+    <EmbeddedResource Include="..\speaking-ai\configs\quality-v1.json" LogicalName="Speaking.Quality.v1.json" />
     <EmbeddedResource Include="Resources\Vocabulary\schema.json" />
     <EmbeddedResource Include="Resources\Vocabulary\schema-en-vi.json" />
     <EmbeddedResource Include="Resources\Vocabulary\schema-vi-en.json" />

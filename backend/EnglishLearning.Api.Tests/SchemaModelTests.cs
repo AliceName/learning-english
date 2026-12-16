@@ -45,7 +45,7 @@ public sealed class SchemaModelTests
                 var literalDefault = property.FindAnnotation(RelationalAnnotationNames.DefaultValue)?.Value;
                 var actualDefault = property.GetDefaultValueSql() ?? (literalDefault is null
                     ? null : Convert.ToString(literalDefault, CultureInfo.InvariantCulture));
-                Assert.Equal(ApprovedSchema.NormalizeDefault(column.Default), ApprovedSchema.NormalizeDefault(actualDefault));
+                Assert.Equal(ApprovedSchema.NormalizeDefault(column.Default, column.Type), ApprovedSchema.NormalizeDefault(actualDefault, column.Type));
             }
         }
 
@@ -81,7 +81,15 @@ internal static class ApprovedSchema
         return result;
     }
 
-    public static string? NormalizeDefault(string? value) => value?
-        .Replace("(", "").Replace(")", "").Replace("N'", "'").Replace("'", "")
-        .Replace("True", "1").Replace("False", "0").ToLowerInvariant();
+    public static string? NormalizeDefault(string? value, string columnType)
+    {
+        var normalized = value?.Replace("(", "").Replace(")", "").Replace("N'", "'").Replace("'", "")
+            .Replace("True", "1").Replace("False", "0").ToLowerInvariant();
+        // EF emits CONVERT([bit], (0|1)) for literal SQL Server bit defaults.
+        if (columnType == "BIT" && (normalized is "convert[bit],0" or "convert[bit],1")) return normalized[^1..];
+        if (columnType.StartsWith("DECIMAL(", StringComparison.Ordinal) &&
+            decimal.TryParse(normalized, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number))
+            return number.ToString("G29", CultureInfo.InvariantCulture);
+        return normalized;
+    }
 }

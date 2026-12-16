@@ -107,6 +107,8 @@ public sealed class DefinitionAudioService(IBilingualVocabularyService lookup, I
         using var response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, deadline.Token);
         if (response.StatusCode == HttpStatusCode.TooManyRequests)
             throw new VocabularyException(503, "tts_busy", "Nguồn giọng đọc đang bận. Hãy thử lại sau.", DictionaryRetryAfter.Seconds(response));
+        if (response.StatusCode == HttpStatusCode.PaymentRequired)
+            throw new VocabularyException(503, "tts_unavailable", "Nguồn giọng đọc đang tạm ngưng.");
         if (response.StatusCode != HttpStatusCode.OK || response.Content.Headers.ContentType?.MediaType != "audio/mpeg")
             throw new VocabularyException(502, "invalid_audio", "Nguồn giọng đọc trả dữ liệu chưa hợp lệ.");
         var bytes = await DictionaryAudioDownload.ReadLimitedAsync(response.Content, configured.Value.MaxFileBytes, deadline.Token);

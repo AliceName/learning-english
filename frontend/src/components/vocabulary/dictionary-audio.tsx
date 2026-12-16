@@ -63,6 +63,7 @@ export function usePreparedDictionaryAudio(result: VocabularyResponse, onUnautho
       if (key && !selections.has(key)) selections.set(key, { key, entry: entryIndex, phonetic: phoneticIndex });
     }));
     const controller = new AbortController();
+    const retryTimes = new Map<string, number>();
     const urls = new Map<string, { url: string; size: number }>();
     const queue = [...selections.values()].slice(0, maxTracks);
     const queued = new Set(queue.map(selection => selection.key));
@@ -77,6 +78,10 @@ export function usePreparedDictionaryAudio(result: VocabularyResponse, onUnautho
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ word: result.word, entry: selection.entry, phonetic: selection.phonetic }) });
       signal.throwIfAborted();
       if (response.status === 401) onUnauthorized();
+      const retryAfter = response.headers.get("retry-after");
+      if (!response.ok && retryAfter && /^\d+$/.test(retryAfter)) {
+        retryTimes.set(selection.key, Date.now() + Number(retryAfter) * 1000);
+      }
       if (!response.ok) throw await problem(response);
       const ready = await response.json();
       signal.throwIfAborted();
@@ -111,7 +116,8 @@ export function usePreparedDictionaryAudio(result: VocabularyResponse, onUnautho
     };
     retryRef.current = key => {
       const selection = selections.get(key);
-      if (!selection || [...selections.keys()].indexOf(key) >= maxTracks || queued.has(key) || disposed) return;
+      if (!selection || [...selections.keys()].indexOf(key) >= maxTracks || queued.has(key) || disposed ||
+          (retryTimes.get(key) ?? 0) > Date.now()) return;
       release(key); setAssets(values => ({ ...values, [key]: { status: "preparing" } }));
       queued.add(key); queue.push(selection); pump();
     };

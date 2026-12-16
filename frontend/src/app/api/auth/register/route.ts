@@ -1,10 +1,11 @@
 import { backendRequestSignal, isBackendTimeout } from "@/lib/backend-request";
-import { backendUrl } from "@/lib/server-auth";
+import { backendUrl, isSameOrigin } from "@/lib/server-auth";
 import { InvalidBody, readJsonBody } from "@/lib/read-json-body";
 
 const headers = { "Cache-Control": "no-store" };
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return Response.json({ title: "Yêu cầu không hợp lệ." }, { status: 403, headers });
   let body: Record<string, unknown>;
   try {
     body = await readJsonBody(request, 16 * 1024);

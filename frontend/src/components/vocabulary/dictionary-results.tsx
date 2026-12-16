@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { bilingualPronunciations, safeDictionaryUrl, type DictionaryEntry, type DictionaryLicense, type VocabularyResponse } from "@/lib/vocabulary";
 import { dictionaryAudioKey, PreparedDictionaryAudio, usePreparedDictionaryAudio } from "./dictionary-audio";
+import DictionaryBrowserSpeech from "./dictionary-browser-speech";
 import styles from "./dictionary.module.css";
 import { DefinitionAudioButton, useDefinitionAudio } from "./definition-audio";
 
@@ -23,8 +24,13 @@ function Entry({ entry, index, prepared, result, definitionPlayer }: { entry: Di
     seen.add(key); return true;
   });
   const visiblePronunciations = bilingual && !expandedPronunciations ? pronunciations.slice(0, 2) : pronunciations;
+  const availableRecording = !bilingual && pronunciations.some(item => {
+    const key = dictionaryAudioKey(item);
+    return key && prepared.get(key).status !== "error";
+  });
   return <article className={styles.entry}>
     <div className={styles.wordHeading}><h3>{entry.word}</h3><span>{index > 0 ? `Mục ${index + 1}` : result.language === "vi" ? "TIẾNG VIỆT" : "ENGLISH"}</span></div>
+    {showPronunciation && !availableRecording && <DictionaryBrowserSpeech text={entry.word} language="en-US" label="Nghe từ bằng giọng trình duyệt" />}
     {showPronunciation && !bilingual && entry.phonetic && !pronunciations.some(item => item.text === entry.phonetic) && <p className={styles.phonetic}>{entry.phonetic}</p>}
     {visiblePronunciations.map((phonetic, i) => {
       const key = !result.direction || result.direction === "en-en" ? dictionaryAudioKey(phonetic) : null;

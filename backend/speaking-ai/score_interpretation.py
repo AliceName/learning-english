@@ -56,6 +56,27 @@ class ScoreCalibration:
                 'evidenceScope': self.document['evidence_scope']}
 
 
+def mark_consonant_reviews(words, aligned, log_probs, consonant_variants, interpretation):
+    """Attach optional listening cues, never a point penalty or a diagnosis.
+
+    A forced CTC path can place a phone with almost no supporting signal.
+    Require weak evidence even after pooling variants (e.g. T and its flap)
+    and allowing two frames of timing uncertainty on either side (~40 ms).
+    """
+    if interpretation['feedbackMode'] == 'record_again':
+        return
+    scored = ((word, phone) for word in words for phone in word['phones'])
+    for (word, phone), span in zip(scored, aligned, strict=True):
+        ids = consonant_variants.get(span['base_phone'])
+        if not ids or word['reason'] or phone['score'] < interpretation['reviewThreshold']:
+            continue
+        start = max(0, span['start_frame'] - 2)
+        end = span['end_frame_exclusive'] + 2
+        mass = np.exp(log_probs[start:end, ids]).sum(axis=1)
+        if mass.max() < .01:
+            phone['consonantReview'] = True
+
+
 def build_feedback(words, coverage, interpretation):
     if interpretation['feedbackMode'] == 'record_again':
         if any(word.get('feedbackEligible') for word in words):
@@ -65,9 +86,15 @@ def build_feedback(words, coverage, interpretation):
     targets = sorted((w for w in words if w['phones'] and min(p['score'] for p in w['phones']) < threshold),
                      key=lambda w: min(p['score'] for p in w['phones']))[:3]
     listen = [w for w in words if w['phones'] and threshold <= min(p['score'] for p in w['phones']) < 1.5]
-    advice = ('Ưu tiên nghe mẫu và luyện lại: ' + ', '.join(w['text'] for w in targets) + '.') if targets else (
-        'Có âm ở vùng cần nghe lại và so sánh với mẫu, chưa đủ căn cứ kết luận sai.' if listen else
-        'Chưa có âm đã chấm nào dưới ngưỡng gợi ý luyện lại. Bạn có thể nghe mẫu và đọc lại cả câu.')
+    if targets:
+        advice = 'Ưu tiên nghe mẫu và luyện lại: ' + ', '.join(w['text'] for w in targets) + '.'
+    elif listen:
+        advice = 'Có âm ở vùng cần nghe lại và so sánh với mẫu, chưa đủ căn cứ kết luận sai.'
+    elif first_review := next((w for w in words if any(p.get('consonantReview') for p in w['phones'])), None):
+        advice = (f'Bạn thử nghe lại phụ âm trong từ “{first_review["text"]}” và so sánh với mẫu. '
+                  'Âm này có điểm cao nhưng tín hiệu chưa rõ. Gợi ý thử nghiệm này không làm giảm điểm.')
+    else:
+        advice = 'Chưa có âm đã chấm nào dưới ngưỡng gợi ý luyện lại. Bạn có thể nghe mẫu và đọc lại cả câu.'
     if interpretation['feedbackMode'] == 'limited_coverage':
         advice = f'Chỉ đánh giá được {coverage:.0%} số âm tham chiếu; chưa đủ phần được chấm để nhận xét toàn câu. ' + advice
     return advice + ' Phần chưa hỗ trợ không được xem là phát âm sai; điểm không xác định lỗi thay âm cụ thể.'

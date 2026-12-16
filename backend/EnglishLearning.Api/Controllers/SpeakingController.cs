@@ -46,7 +46,9 @@ public sealed class SpeakingController(EnglishLearningDbContext db, SpeakingLess
         try { url = await storage.SaveAsync(wav, ct); }
         catch (CloudMediaException error) { logger.LogWarning("Speaking recording not stored for user {UserId} ({Code}).", uid, error.Code); }
         var attempt = new SpeakingAttempt { UserId = uid, LessonId = lesson.LessonId, AudioUrl = url,
-            OverallScore = (decimal)assessment.OverallScore, DurationSeconds = (int)Math.Ceiling(assessment.DurationSeconds),
+            // Preserve the diagnostic result in JSON, but exclude retries from score averages.
+            OverallScore = assessment.Interpretation?.FeedbackMode == "record_again" ? null : (decimal)assessment.OverallScore,
+            DurationSeconds = (int)Math.Ceiling(assessment.DurationSeconds),
             Feedback = assessment.Feedback, CreatedAt = time.GetUtcNow().UtcDateTime,
             PhonemeScores = JsonSerializer.Serialize(new StoredSpeakingResult(1, request.SentenceIndex, text, assessment, scope), SpeakingLessonService.JsonOptions) };
         try { db.SpeakingAttempts.Add(attempt); await db.SaveChangesAsync(ct); }
@@ -58,7 +60,9 @@ public sealed class SpeakingController(EnglishLearningDbContext db, SpeakingLess
     [HttpPost("free/score"), LearningActivity(LearningKind.Speaking), RequestSizeLimit(SpeakingStorage.MaxBytes + 65536), RequestFormLimits(MultipartBodyLengthLimit = SpeakingStorage.MaxBytes)]
     public Task<IActionResult> ScoreFree([FromForm] ScoreFreeSpeakingRequest request, CancellationToken ct) => Execute(async _ =>
     {
-        var (_, assessment) = await AssessAsync(request.File, request.Text.Trim(), ct);
+        var text = request.Text.Trim();
+        var scope = SpeakingReviewContext.CreateScope(text, request.SentenceText, request.StartWordIndex);
+        var (_, assessment) = await AssessAsync(request.File, text, ct, scope);
         return Ok(assessment);
     }, ct);
 
@@ -147,7 +151,11 @@ public sealed class SpeakingController(EnglishLearningDbContext db, SpeakingLess
             if (!await db.Users.AsNoTracking().AnyAsync(u => u.UserId == uid && u.IsActive, ct)) return Unauthorized();
             return await action(uid);
         }
-        catch (SpeakingException e) { return Problem(statusCode: e.Status, title: e.Message); }
+        catch (SpeakingException e)
+        {
+            return Problem(statusCode: e.Status, title: e.Message, extensions: e.RecordingIssue is null ? null
+                : new Dictionary<string, object?> { ["recordingIssue"] = e.RecordingIssue });
+        }
         catch (CloudMediaException e) when (!ct.IsCancellationRequested)
         {
             logger.LogWarning("Speaking recording storage failed for user {UserId} ({Code}).", uid, e.Code);

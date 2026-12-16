@@ -51,3 +51,19 @@ test("progress keeps the best score and counts attempts", () => {
   const twice = addSoundProgress(once, "r", 0.9);
   assert.deepEqual({ ...twice.r }, { best: 1.2, attempts: 2 });
 });
+
+test("a retry cannot set a best sound score, and partial phones cannot prove a final consonant", () => {
+  const scored = word("tent", [["T", 1.9]]);
+  const value = { words: [scored], interpretation: { feedbackMode: "record_again" } };
+  assert.equal(soundScore(value, findSound("final-t")).score, null);
+  value.interpretation.feedbackMode = "limited_coverage";
+  scored.reason = "Partial scoring";
+  assert.equal(soundScore(value, findSound("final-t")).score, null);
+  assert.equal(soundScore(value, findSound("t")).score, 1.9);
+});
+
+test("an unassessed sound does not create a zero best score or replace existing progress", () => {
+  assert.equal(addSoundProgress({}, "r", null).r, undefined);
+  const previous = addSoundProgress({}, "r", 1.5);
+  assert.deepEqual({ ...addSoundProgress(previous, "r", null).r }, { best: 1.5, attempts: 1 });
+});
