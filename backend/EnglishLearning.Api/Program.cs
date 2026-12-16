@@ -158,6 +158,11 @@ builder.Services.Configure<WritingApiOptions>(builder.Configuration.GetSection("
 builder.Services.AddSingleton<WritingApiBudget>();
 builder.Services.AddHttpClient<WritingApiClient>(client => client.Timeout = Timeout.InfiniteTimeSpan)
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
+builder.Services.AddHttpClient<WritingAiClient>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["WritingAi:LocalBaseUrl"] ?? "http://127.0.0.1:8000/");
+    client.Timeout = TimeSpan.FromMinutes(5);
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 builder.Services.AddScoped<WritingAnalysisRouter>();
 builder.Services.AddDataProtection();
 builder.Services.AddScoped<TranslationPracticeService>();

@@ -2,30 +2,46 @@ using EnglishLearning.Api.Contracts;
 
 namespace EnglishLearning.Api.Services;
 
-/// <summary>Routes Writing grading to the configured Gemini API. There is no local-model fallback.</summary>
-public sealed class WritingAnalysisRouter(WritingApiClient api)
+/// <summary>Uses the explicitly configured provider; never silently switches providers.</summary>
+public sealed class WritingAnalysisRouter
 {
     public const string ApiWarning = "Bài viết được đánh giá bằng Gemini API.";
+    private readonly WritingApiClient api;
+    private readonly WritingAiClient? local;
 
-    public string Mode => "api";
+    public WritingAnalysisRouter(WritingApiClient api) { this.api = api; }
 
-    // Kept for admin status and older integrations; the Writing feature always uses the API.
-    public static string ReadMode(IConfiguration _) => "api";
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public WritingAnalysisRouter(WritingApiClient api, WritingAiClient local, IConfiguration settings) : this(api)
+    {
+        this.local = local;
+        Mode = ReadMode(settings);
+    }
+
+    public string Mode { get; } = "api";
+
+    public static string ReadMode(IConfiguration settings) => settings["WritingAi:Provider"]?.Trim().ToLowerInvariant() switch
+    {
+        null or "" or "api" or "gemini" => "api",
+        "local" => "local",
+        _ => throw new InvalidOperationException("WritingAi:Provider must be api or local.")
+    };
 
     public Task<WritingAnalysis> AnalyzeAsync(SubmitWritingRequest request, CancellationToken ct) =>
-        api.AnalyzeAsync(request, request.Topic, ct);
+        AnalyzeAsync(request, request.Topic, ct);
 
     public Task<WritingAnalysis> AnalyzeAsync(SubmitWritingRequest request, string? context, CancellationToken ct) =>
-        api.AnalyzeAsync(request, context, ct);
+        Mode == "local" ? local!.AnalyzeAsync(request, ct) : api.AnalyzeAsync(request, context, ct);
 
     public Task<WritingFeedback> FeedbackAsync(string text, string? topic, WritingSuggestion[] errors, CancellationToken ct) =>
-        api.FeedbackAsync(text, topic, errors, ct);
+        Mode == "local" ? local!.FeedbackAsync(text, topic, errors, ct) : api.FeedbackAsync(text, topic, errors, ct);
 
     public Task<WritingRelevance?> RelevanceAsync(string text, string prompt, CancellationToken ct) =>
-        api.RelevanceAsync(text, prompt, ct);
+        Mode == "local" ? local!.RelevanceAsync(text, prompt, ct) : api.RelevanceAsync(text, prompt, ct);
 
-    public Task<WritingCapabilities> CapabilitiesAsync(CancellationToken _) => Task.FromResult(api.Capabilities());
+    public Task<WritingCapabilities> CapabilitiesAsync(CancellationToken ct) =>
+        Mode == "local" ? local!.CapabilitiesAsync(ct) : Task.FromResult(api.Capabilities());
 
-    public Task<WritingPreflight> PreflightAsync(WritingPreflightRequest request, CancellationToken _) =>
-        Task.FromResult(api.Preflight(request));
+    public Task<WritingPreflight> PreflightAsync(WritingPreflightRequest request, CancellationToken ct) =>
+        Mode == "local" ? local!.PreflightAsync(request, ct) : Task.FromResult(api.Preflight(request));
 }

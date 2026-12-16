@@ -187,7 +187,7 @@ def main():
     cuda = not args.cpu and torch.cuda.is_available()
     if not cuda and not args.cpu:
         parser.error("CUDA is unavailable. Install the CUDA torch wheel or explicitly use --cpu.")
-    bf16 = cuda and torch.cuda.is_bf16_supported()
+    bf16 = cuda and torch.cuda.is_bf16_supported(including_emulation=False)
     if args.require_bf16 and not bf16:
         parser.error("This run requires CUDA BF16; precision was not changed")
     dtype = torch.bfloat16 if bf16 else torch.float32

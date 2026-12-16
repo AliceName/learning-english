@@ -9,6 +9,7 @@ import { aiJson, aiRequest } from "@/lib/ai-courses";
 import { courseWordCount, textLessonPath, type CourseWritingResult, type WritingLesson } from "@/lib/course-text";
 import { notifyLearningActivity, recordLearningInteraction } from "@/lib/learning-activity";
 import LessonHeader from "./lesson-header";
+import CourseWritingResultView from "./writing-result";
 import { useLessonSession } from "./lesson-session";
 import workspaceStyles from "./lesson-workspace.module.css";
 import styles from "./writing-practice.module.css";
@@ -17,11 +18,17 @@ export default function CourseWritingPractice({ lesson }: { lesson: WritingLesso
   const { signal, invalid } = useLessonSession();
   const [text, setText] = useState(lesson.latestResult?.originalText ?? "");
   const [result, setResult] = useState<CourseWritingResult | null>(lesson.latestResult);
-  const [corrections, setCorrections] = useState(false);
+  const [corrections, setCorrections] = useState(lesson.latestResult?.correctedText != null);
+  const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const sending = useRef(false);
+  const activeAnalysis = useRef<AbortController | null>(null);
   const resultPanel = useRef<HTMLElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const reviewDraft = useRef(text);
+  const reviewCorrections = useRef(corrections);
   const id = useId();
   const words = courseWordCount(text);
   const { minWords, maxWords } = lesson;
@@ -38,25 +45,48 @@ export default function CourseWritingPractice({ lesson }: { lesson: WritingLesso
     if (result && result.submissionId !== lesson.latestResult?.submissionId) resultPanel.current?.focus();
   }, [result, lesson.latestResult?.submissionId]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const requestSignal = signal.current?.signal;
-    if (!meetsLength || sending.current || requestSignal?.aborted) return;
+  useEffect(() => {
+    if (editing) editor.current?.focus();
+  }, [editing]);
+
+  useEffect(() => () => activeAnalysis.current?.abort(), []);
+
+  function cancelAnalysis() {
+    activeAnalysis.current?.abort();
+    setNotice("Đã dừng lượt chấm. Nội dung bài viết vẫn được giữ để bạn sửa hoặc nộp lại.");
+  }
+
+  async function submit(event?: FormEvent<HTMLFormElement>, content = text) {
+    event?.preventDefault();
+    const sessionSignal = signal.current?.signal;
+    const contentWords = courseWordCount(content);
+    if (contentWords < minWords || contentWords > maxWords || sending.current || sessionSignal?.aborted) {
+      if (contentWords < minWords || contentWords > maxWords) {
+        setError(`Bản nháp có ${contentWords} từ. Hãy chọn “Sửa bài” và điều chỉnh về ${wordRange}.`);
+      }
+      return;
+    }
     sending.current = true;
+    const controller = new AbortController();
+    activeAnalysis.current = controller;
+    const requestSignal = sessionSignal ? AbortSignal.any([sessionSignal, controller.signal]) : controller.signal;
     setBusy(true);
     setError("");
+    setNotice("");
     try {
       const value = await aiRequest<CourseWritingResult>(textLessonPath(lesson.courseId, lesson.lessonId, "writing") + "/submissions", {
-        ...aiJson("POST", { contentVersion: lesson.contentVersion, originalText: text, corrections }),
+        ...aiJson("POST", { contentVersion: lesson.contentVersion, originalText: content, corrections }),
         signal: requestSignal,
       });
       if (!requestSignal?.aborted) {
         notifyLearningActivity();
         setResult(value);
+        setEditing(false);
       }
     } catch (failure) {
       if (!requestSignal?.aborted) setError(failure instanceof Error ? failure.message : "Chưa nộp được bài viết. Hãy thử lại.");
     } finally {
+      if (activeAnalysis.current === controller) activeAnalysis.current = null;
       sending.current = false;
       setBusy(false);
     }
@@ -68,6 +98,8 @@ export default function CourseWritingPractice({ lesson }: { lesson: WritingLesso
   </main>;
 
   return <main id="main-content" tabIndex={-1} className={workspaceStyles.page}>
+    {notice && <p className={styles.processingNotice} role="status">{notice}</p>}
+    {(!result || editing) && <>
     <LessonHeader lesson={lesson} skill="Writing" latestResult={result?.cefrLevel ? `CEFR ${result.cefrLevel}` : undefined}
       details={<>
         {taskLabel && <span><Icon name="clipboard" />{taskLabel}</span>}
@@ -108,7 +140,7 @@ export default function CourseWritingPractice({ lesson }: { lesson: WritingLesso
             <h2><label htmlFor={`${id}-answer`} id={`${id}-label`}>Bài viết của bạn</label></h2>
             <span className={styles.wordCount} data-over-limit={words > maxWords}><strong>{words}</strong> từ</span>
           </div>
-          <textarea id={`${id}-answer`} aria-describedby={`${id}-length`} required rows={10} maxLength={12000}
+          <textarea ref={editor} id={`${id}-answer`} aria-describedby={`${id}-length`} required rows={10} maxLength={12000}
             lang="en" placeholder="Write your answer here…" value={text} onChange={event => {
               const value = event.target.value;
               setText(value);
@@ -121,30 +153,26 @@ export default function CourseWritingPractice({ lesson }: { lesson: WritingLesso
         </fieldset>
       </div>
       {error && <p role="alert" className={`${workspaceStyles.error} ${styles.submitError}`}>{error}</p>}
+      {busy && <p role="status" className={styles.processingNotice}>AI đang chấm bài. Bài dài có thể mất vài phút; bạn có thể dừng chấm và giữ lại bản nháp.</p>}
       <footer className={`${workspaceStyles.footer} ${styles.footer}`}>
         <p id={`${id}-length`} className={styles.lengthHint} data-ready={meetsLength} data-over-limit={words > maxWords} role="status">
           <Icon name={meetsLength ? "check" : "file"} />{lengthHint}
         </p>
+        {result && <button type="button" className={workspaceStyles.secondary} disabled={busy} onClick={() => {
+          setText(reviewDraft.current); setCorrections(reviewCorrections.current); setError(""); setEditing(false);
+        }}>Hủy chỉnh sửa</button>}
+        {busy && <button type="button" className={workspaceStyles.secondary} onClick={cancelAnalysis}>Dừng chấm</button>}
         <button type="submit" disabled={busy || !meetsLength} className={workspaceStyles.primary}>
           <Icon name="check" />{busy ? "Đang phân tích bài viết…" : "Nộp bài & phân tích CEFR"}
         </button>
       </footer>
     </form>
+    </>}
 
-    {result && <section ref={resultPanel} tabIndex={-1} className={`${workspaceStyles.workspace} ${styles.result}`} aria-labelledby={`${id}-result`}>
-      <div className={styles.resultHeader}>
-        <span className={styles.resultIcon}><Icon name="check" /></span>
-        <div><h2 id={`${id}-result`}>Kết quả bài viết</h2><p>Đã lưu bài. Bạn có thể sửa và nộp lại.</p></div>
-        <div className={styles.resultLevel}><span>Ước lượng CEFR</span><strong>{result.cefrLevel || "Chưa có kết quả"}</strong></div>
-      </div>
-      {(result.warnings.length > 0 || result.correctedText || result.errors.length > 0) && <div className={styles.resultBody}>
-        {result.warnings.length > 0 && <ul className={styles.warnings}>{result.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul>}
-        {result.correctedText && <div><h3>Bản gợi ý chỉnh sửa</h3><p className={styles.correctedText} lang="en">{result.correctedText}</p></div>}
-        {result.errors.length > 0 && <div>
-          <h3>Gợi ý sửa lỗi</h3>
-          <ul className={styles.errorList}>{result.errors.map((item, index) => <li key={index} lang="en">{item.original} → <strong>{item.suggestion}</strong></li>)}</ul>
-        </div>}
-      </div>}
+    {result && <section ref={resultPanel} tabIndex={-1} hidden={editing} className={styles.resultView} aria-label="Kết quả bài viết">
+      <CourseWritingResultView key={result.submissionId} lesson={lesson} result={result} busy={busy} error={error} onCancel={cancelAnalysis}
+        onEdit={draft => { reviewDraft.current = draft; reviewCorrections.current = corrections; setText(draft); setError(""); setEditing(true); }}
+        onResubmit={draft => { setText(draft); void submit(undefined, draft); }} />
     </section>}
   </main>;
 }

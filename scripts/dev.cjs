@@ -14,6 +14,9 @@ function servicesFor(projectRoot) {
   if (sdk.error || sdk.status !== 0) throw new Error('Install the .NET SDK required by global.json first.');
   const powershell = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
   return [
+    { name: 'AI', port: 8000, url: 'http://127.0.0.1:8000/health', status: 'ready', cwd: projectRoot,
+      command: 'powershell.exe', args: [...powershell, path.join(projectRoot, 'ai/writing/Start-Writing.ps1'),
+        '-CefrRun', defaults.cefrRun, '-GecRun', defaults.gecRun] },
     { name: 'API', port: 5000, url: 'http://127.0.0.1:5000/api/v1/health', status: 'healthy', cwd: projectRoot,
       env: { WritingAi__AutoStart: 'false' },
       command: 'powershell.exe', args: [...powershell, path.join(projectRoot, 'backend/scripts/Start-Development.ps1')] },
@@ -55,7 +58,7 @@ function stopChild(child) {
   }
 }
 
-async function startStack(services, { log = console.log, timeoutMs = 120000, signals = false } = {}) {
+async function startStack(services, { log = console.log, timeoutMs = 240000, signals = false } = {}) {
   const owned = [];
   let stopping = false;
   const stop = () => {

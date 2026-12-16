@@ -10,6 +10,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $taskPython = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
 if (-not (Test-Path -LiteralPath $taskPython)) { throw 'Run Install-Training.ps1 and install requirements-service.txt first.' }
+$taskDefaultsPath = Join-Path $PSScriptRoot 'model-defaults.json'
+if (Test-Path -LiteralPath $taskDefaultsPath) {
+    $taskDefaults = Get-Content -LiteralPath $taskDefaultsPath -Raw | ConvertFrom-Json
+    if (-not $PSBoundParameters.ContainsKey('GecRun')) { $GecRun = $taskDefaults.gecRun }
+}
 $env:WRITING_CEFR_RUN = if ([IO.Path]::IsPathRooted($CefrRun)) { $CefrRun } else { Join-Path $PSScriptRoot $CefrRun }
 $env:WRITING_GEC_RUN = if ($GecRun) { if ([IO.Path]::IsPathRooted($GecRun)) { $GecRun } else { Join-Path $PSScriptRoot $GecRun } } else { '' }
 $env:WRITING_DEVICE = $Device
@@ -82,6 +87,8 @@ if ($EnableFeedback) {
 }
 $env:OMP_NUM_THREADS = '2'
 $env:MKL_NUM_THREADS = '2'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
 # Windows PowerShell 5 converts redirected native stderr into error records.
 # Uvicorn writes ordinary INFO messages there; fail on its exit code instead.
 # Keep Stop for every validation above and restore it before reporting failure.

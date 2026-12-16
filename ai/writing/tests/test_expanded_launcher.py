@@ -167,6 +167,21 @@ function Start-Process {
         self.assertNotIn('--preparation-report', args)
         self.assertNotIn('verified-data', self.events.read_text().splitlines())
 
+    def test_external_prepared_root_and_gradient_accumulation_reach_trainer(self):
+        prepared = self.root / 'prepared outside source'
+        result = self.run_launcher('-DataProfile', 'verified-unicode-train',
+                                   '-PreparedDataRoot', str(prepared), '-GradientAccumulation', '8',
+                                   '-BatchSize', '2', '-RunName', 'external-prepared')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args = self.captured()
+        self.assertEqual(args[args.index('--gradient-accumulation') + 1], '8')
+        self.assertEqual(Path(args[args.index('--train-file') + 1]),
+                         prepared / 'prepared-verified-unicode-train-v2/gec-train.jsonl')
+        legacy = self.legacy_capture.read_text(encoding='utf-8-sig').splitlines()
+        self.assertEqual(Path(legacy[legacy.index('--output') + 1]), prepared / 'prepared-first-final')
+        repair = self.prep_capture.read_text(encoding='utf-8-sig').splitlines()
+        self.assertEqual(Path(repair[repair.index('--prepared') + 1]), prepared / 'prepared-first-final')
+
     def test_verified_profile_bootstraps_legacy_then_checks_new_data_and_passes_report(self):
         source = str(self.root / 'corpus source with spaces')
         result = self.run_launcher('-DataProfile', 'verified-unicode-train', '-Source', source,

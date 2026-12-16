@@ -46,7 +46,7 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
     if (method === "GET") target.search = new URL(request.url).search;
     const response = await fetch(target, { method, body, headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
       cache: "no-store", signal: text?.[3] === "writing" && method === "POST"
-        ? AbortSignal.any([request.signal, AbortSignal.timeout(120_000)]) : backendRequestSignal(request.signal) });
+        ? AbortSignal.any([request.signal, AbortSignal.timeout(310_000)]) : backendRequestSignal(request.signal) });
     return new Response(response.body, { status: response.status, headers: { ...headers, "Content-Type": response.headers.get("content-type") ?? "application/json" } });
   } catch (error) {
     if (request.signal.aborted) return new Response(null, { status: 499, headers });

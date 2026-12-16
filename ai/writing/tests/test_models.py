@@ -56,6 +56,28 @@ class SupervisionTests(unittest.TestCase):
 @unittest.skipUnless(all(importlib.util.find_spec(p) for p in ("torch", "transformers", "peft")),
                      "Install writing training requirements for offline model checks")
 class AdapterTests(unittest.TestCase):
+    def test_direct_device_loading_preserves_checkpoint_parameters_and_predictions(self):
+        import torch
+        from transformers import T5Config, T5ForConditionalGeneration
+        from modeling import load_base
+        torch.set_num_threads(2)
+        torch.manual_seed(17)
+        original = T5ForConditionalGeneration(T5Config(
+            vocab_size=32, d_model=16, d_ff=24, num_layers=1, num_decoder_layers=1,
+            num_heads=2, d_kv=8, decoder_start_token_id=0, pad_token_id=0, eos_token_id=1)).eval()
+        ids = torch.tensor([[3, 4, 5, 1]])
+        with torch.no_grad():
+            expected = original(input_ids=ids, decoder_input_ids=ids).logits
+        with tempfile.TemporaryDirectory() as directory:
+            original.save_pretrained(directory)
+            restored = load_base(directory, "gec", torch.float32, device="cpu").eval()
+            self.assertTrue(all(parameter.device.type == "cpu" for parameter in restored.parameters()))
+            for key, value in original.state_dict().items():
+                self.assertTrue(torch.equal(value, restored.state_dict()[key]), key)
+            with torch.no_grad():
+                actual = restored(input_ids=ids, decoder_input_ids=ids).logits
+            torch.testing.assert_close(expected, actual, rtol=0, atol=0)
+
     def test_all_three_architectures_backpropagate_and_adapter_roundtrips(self):
         import torch
         from transformers import (DebertaV2Config, DebertaV2ForSequenceClassification,

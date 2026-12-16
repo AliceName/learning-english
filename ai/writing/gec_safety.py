@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections import Counter
 import re
 
-GUARD_VERSION = "gec-safety-v1"
+GUARD_VERSION = "gec-safety-v3"
 
 
 _WORDS = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
@@ -17,7 +17,10 @@ _GREETING = re.compile(r"(?:dear|hi|hello)\b[^!?\r\n]{0,100}[,:]\s*", re.IGNOREC
 _CLOSING = re.compile(
     r"(?:yours?(?:\s+(?:sincerely|faithfully|truly))?|sincerely(?:\s+yours)?|"
     r"best(?:\s+(?:wishes|regards))?|kind\s+regards|warm\s+regards|regards|"
-    r"thanks|thank\s+you|respectfully)[,.!]?", re.IGNORECASE)
+    r"thanks|thank\s+you|respectfully|cheers|take\s+care|all\s+the\s+best|"
+    r"(?:please\s+)?write(?:\s+back)?\s+soon|see\s+you\s+soon|"
+    r"(?:talk|speak)\s+to\s+you\s+soon|"
+    r"(?:looking\s+forward|I\s+look\s+forward)\s+to\s+hearing\s+from\s+you)[,.!]?", re.IGNORECASE)
 _NEGATIVE = re.compile(r"\b(?:cannot|not|never|no|neither|nor|without|nothing|nobody|nowhere)\b|n['’]t\b", re.IGNORECASE)
 _NAME_PARTICLES = {"de", "van", "von", "da", "del", "la", "of"}
 _ROLE_WORDS = {
@@ -67,20 +70,28 @@ def body_sentence_spans(text: str, nlp):
     """
     lines = [(match.start(), match.group()) for match in re.finditer(r"[^\r\n]+", text)
              if match.group().strip()]
+    sentence_lines = [tuple(nlp(line).sents) for _, line in lines]
     protected = set()
+    protected_sentences = set()
     for index, (_, line) in enumerate(lines):
         stripped = line.strip()
         if _GREETING.fullmatch(stripped):
             protected.add(index)
         if _CLOSING.fullmatch(stripped):
             protected.add(index)
-            tail = lines[index + 1:]
-            if len(tail) <= 3 and all(_signature_line(value) for _, value in tail):
-                protected.update(range(index + 1, len(lines)))
+        elif sentence_lines[index] and _CLOSING.fullmatch(sentence_lines[index][-1].text.strip()):
+            # A farewell can end the same physical line as the final body sentence.
+            # Protect that span without hiding grammar errors earlier in the line.
+            protected_sentences.add((index, len(sentence_lines[index]) - 1))
+        else:
+            continue
+        tail = lines[index + 1:]
+        if len(tail) <= 3 and all(_signature_line(value) for _, value in tail):
+            protected.update(range(index + 1, len(lines)))
     for index, (offset, line) in enumerate(lines):
         if index not in protected:
-            for sentence in nlp(line).sents:
-                if sentence.text.strip():
+            for sentence_index, sentence in enumerate(sentence_lines[index]):
+                if sentence.text.strip() and (index, sentence_index) not in protected_sentences:
                     yield offset + sentence.start_char, offset + sentence.end_char
 
 

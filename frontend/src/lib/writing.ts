@@ -22,6 +22,7 @@ export type WritingGecCoverage = {
   inputOverBudget: number;
   incomplete: number;
   sentenceLimit: number;
+  sentenceProcessingLimit?: number | null;
 };
 
 export type WritingFeedback = {
@@ -196,7 +197,9 @@ function validCoverage(value: unknown, correctedText: unknown, errors: unknown[]
     && Number(coverage.totalBodySentences) <= 12000
     && counts.every(count => Number.isInteger(count) && Number(count) >= 0 && Number(count) <= 12000)
     && counts.reduce<number>((sum, count) => sum + Number(count), 0) === coverage.totalBodySentences
-    && coverage.sentenceLimit === Math.max(0, Number(coverage.totalBodySentences) - 20)
+    && (coverage.sentenceProcessingLimit == null || Number.isInteger(coverage.sentenceProcessingLimit))
+    && [20, 60].includes(Number(coverage.sentenceProcessingLimit ?? 20))
+    && coverage.sentenceLimit === Math.max(0, Number(coverage.totalBodySentences) - Number(coverage.sentenceProcessingLimit ?? 20))
     && coverage.changed === errors.length;
 }
 
@@ -212,7 +215,8 @@ export function sameWritingCoverage(a: WritingGecCoverage | null | undefined, b:
   if (a == null || b == null) return a == null && b == null;
   return a.totalBodySentences === b.totalBodySentences && a.changed === b.changed && a.unchanged === b.unchanged
     && a.rejected === b.rejected && a.inputOverBudget === b.inputOverBudget
-    && a.incomplete === b.incomplete && a.sentenceLimit === b.sentenceLimit;
+    && a.incomplete === b.incomplete && a.sentenceLimit === b.sentenceLimit
+    && (a.sentenceProcessingLimit ?? 20) === (b.sentenceProcessingLimit ?? 20);
 }
 
 function validSuggestion(value: unknown): value is WritingSuggestion {

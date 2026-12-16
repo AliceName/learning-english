@@ -142,6 +142,7 @@ details[open] > summary .chevron { transform: rotate(90deg); }
 
 .corrections input { width: 16px; height: 16px; margin: 0; accent-color: #528048; flex-shrink: 0; }
 .submitError { margin: 0 24px 14px; }
+.processingNotice { margin: 12px 16px; padding: 12px 16px; border: 1px solid #ded5fa; border-radius: 9px; background: #f6f2ff; color: #574378; font-size: 13px; }
 
 .lengthHint {
   display: flex;
@@ -155,64 +156,8 @@ details[open] > summary .chevron { transform: rotate(90deg); }
 .lengthHint[data-ready="true"] { color: #386446; }
 .lengthHint[data-over-limit="true"] { color: #8a4f29; }
 .footer button { flex-shrink: 0; }
-
-.result {
-  margin-top: 20px;
-  scroll-margin-block: 16px;
-  overflow-wrap: anywhere;
-}
-
-.resultHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 24px;
-  background: #edf5e8;
-}
-
-.resultIcon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  background: #dcebd5;
-  color: #436a4d;
-}
-
-.resultHeader h2 { margin: 0; color: #32583b; font-size: 16px; }
-.resultHeader p { margin: 2px 0 0; color: #526b51; font-size: 12px; }
-.resultLevel {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  margin-left: auto;
-  color: #405f43;
-  font-size: 12px;
-}
-
-.resultLevel strong {
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: #dcebd5;
-  color: #305b36;
-  font-size: 15px;
-}
-
-.resultBody { display: grid; gap: 16px; padding: 20px 24px; }
-.resultBody h3 { color: #354a3a; font-size: 14px; margin: 0 0 6px; }
-.correctedText { white-space: pre-wrap; margin: 0; }
-.warnings, .errorList { margin: 0; padding-left: 20px; list-style: disc; }
-.warnings {
-  padding: 10px 14px 10px 32px;
-  border: 1px solid #f1e3cc;
-  border-radius: 8px;
-  background: #fff8ec;
-  color: #734f27;
-}
+.resultView { scroll-margin-block: 20px; }
+.resultView[hidden] { display: none; }
 
 @media (max-width: 1000px) {
   .split { grid-template-columns: minmax(0, 1fr); }
@@ -220,10 +165,9 @@ details[open] > summary .chevron { transform: rotate(90deg); }
 }
 
 @media (max-width: 600px) {
-  .prompt, .editor, .resultHeader, .resultBody { padding: 18px 16px; }
+  .prompt, .editor { padding: 18px 16px; }
   .editor textarea { min-height: 230px; padding: 12px; font-size: 16px; }
   .footer { flex-wrap: wrap; }
   .footer button { width: 100%; }
   .submitError { margin: 0 16px 14px; }
-  .resultLevel { width: 100%; margin-left: 0; }
 }

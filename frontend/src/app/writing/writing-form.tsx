@@ -370,7 +370,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         body: JSON.stringify({ topic: task ? undefined : topic, originalText: text, corrections,
           taskId: task?.id, taskVersion: task?.version, parentSubmissionId: result?.submissionId,
           requestId: submissionKey }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(105_000)]),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(315_000)]),
       });
       const data: unknown = await response.json();
       if (!mounted.current || controller.signal.aborted) return;
@@ -485,7 +485,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       </div>
       {composing && text.trim() && preflightProblem && <section className={styles.preflight} aria-labelledby="writing-preflight-heading">
         <h3 id="writing-preflight-heading">Cần xem trước khi nộp<InfoTip label="Kiểm tra này làm gì?">Chỉ kiểm tra giới hạn xử lý; không xác nhận bài đúng tiếng Anh, đúng đề hay có chất lượng tốt.</InfoTip></h3>
-        {!authenticated ? <p>Đăng nhập để kiểm tra khả năng chấm bài qua Gemini API. Bản nháp của bạn được giữ trong phiên.</p>
+        {!authenticated ? <p>Đăng nhập để kiểm tra khả năng chấm bài. Bản nháp của bạn được giữ trong phiên.</p>
           : !preflight.current ? <p role="status">Đang kiểm tra giới hạn của bài hiện tại…</p>
           : preflight.current.error ? <p className={styles.error}>{preflight.current.error} <button type="button" onClick={preflight.retry}>Kiểm tra lại</button></p>
           : checked ? <>
@@ -653,7 +653,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
               <span>Lựa chọn được lưu cùng bản nháp trong trình duyệt.</span></InfoTip>}
             {generalWarnings.length > 0 && <InfoTip kind="warn" label="Lưu ý về kết quả AI">
               {generalWarnings.map(warning => <span key={warning}>{warning}</span>)}</InfoTip>}</h2>
-            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Chấm bằng Gemini API</span>}</div>
+            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Chấm bằng Gemini API</span>}
+            {result.provenance?.provider === "local" && <span className={styles.pill}>{result.provenance.gecRun?.startsWith("qwen-") ? "Qwen · sửa ngữ pháp" : "AI local"}</span>}</div>
           {stepFocus && !printing && <div className={styles.revealNotice} role="status">
             <p>Đang xem {practice.shown.length} gợi ý thuộc bước “{stepFocus.title}”.</p>
             <button type="button" onClick={() => setStepFocus(null)}>Xem mọi gợi ý</button></div>}
@@ -740,7 +741,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
               {capabilities?.feedbackStatus !== "disabled" && <button type="button" disabled={capabilityCheck === "checking"}
                 onClick={() => { setCapabilityCheck("checking"); setCapabilityRetry(n => n + 1); }}>
                 {capabilityCheck === "checking" ? "Đang kiểm tra…" : "Kiểm tra trạng thái nhận xét"}</button>}
-              {capabilityCheck === "done" && capabilities?.feedbackStatus !== "disabled" && <span role="status"> Đã kiểm tra lại: Gemini API chưa sẵn sàng. Hãy kiểm tra API key, model và hạn mức.</span>}</p>}
+              {capabilityCheck === "done" && capabilities?.feedbackStatus !== "disabled" && <span role="status"> Đã kiểm tra lại: phần nhận xét chưa sẵn sàng. Hãy kiểm tra dịch vụ AI đang dùng.</span>}</p>}
             {changed && capabilities?.feedbackEnabled && <p className={styles.hint}>Hãy nộp bản nháp mới trước khi yêu cầu nhận xét, để tránh nhận xét nhầm bài cũ.</p>}
           </>}
           {feedbackPending && <p className={styles.hint} role="status">CEFR và bài viết đã được lưu. Phần nhận xét đang được xử lý riêng.</p>}

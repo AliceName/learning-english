@@ -139,11 +139,15 @@ def attach_lora(model, task: str, gec_lora_profile: str = "qv"):
                                            bias="none", **options[task]))
 
 
-def load_base(model_id: str, task: str, dtype, revision: str | None = None):
+def load_base(model_id: str, task: str, dtype, revision: str | None = None, *, device: str | None = None):
+    """Keep training on CPU initially; inference can load directly onto its target."""
     from transformers import (AutoModelForCausalLM, AutoModelForSeq2SeqLM,
                               AutoModelForSequenceClassification)
     kwargs = dict(dtype=dtype, trust_remote_code=False,
                   revision=revision or MODEL_REVISIONS.get(model_id))
+    if device is not None:
+        # Avoid retaining a full CPU model while copying it to a small GPU.
+        kwargs["device_map"] = {"": device}
     if task == "cefr":
         return AutoModelForSequenceClassification.from_pretrained(
             model_id, num_labels=len(LEVELS), id2label=dict(enumerate(LEVELS)),

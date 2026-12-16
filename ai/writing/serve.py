@@ -4,14 +4,19 @@ import asyncio
 import logging
 import os
 from pathlib import Path
+import json
 import threading
+import time
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from data import ROOT
 from inference import WritingEngine, InputBudgetError, EngineBusyError
+from inference_lifecycle import InferenceCancelledError, InferenceTimeoutError
 from local_feedback import FeedbackEngine, FeedbackBusyError
+
+ANALYSIS_TIMEOUT_SECONDS = 240
 
 
 class WritingRequest(BaseModel):
@@ -63,8 +68,9 @@ def create_app(engine_factory=None, feedback_factory=None):
         if engine_factory:
             app.state.engine = engine_factory()
         else:
-            cefr = Path(os.getenv("WRITING_CEFR_RUN", str(ROOT / "artifacts/cefr-my-first-run")))
-            gec = os.getenv("WRITING_GEC_RUN")
+            defaults = json.loads((ROOT / "model-defaults.json").read_text(encoding="utf-8"))
+            cefr = Path(os.getenv("WRITING_CEFR_RUN", str(ROOT / defaults["cefrRun"])))
+            gec = os.getenv("WRITING_GEC_RUN", str(ROOT / defaults["gecRun"]))
             app.state.engine = WritingEngine(cefr, Path(gec) if gec else None,
                                              os.getenv("WRITING_DEVICE", "auto"))
         app.state.feedback_engine = feedback_factory() if feedback_factory else FeedbackEngine.from_env()
@@ -72,6 +78,9 @@ def create_app(engine_factory=None, feedback_factory=None):
             yield
         finally:
             app.state.feedback_engine.close()
+            close = getattr(app.state.engine, "close", None)
+            if close:
+                close()
             app.state.engine = None
 
     app = FastAPI(title="Local Writing AI", lifespan=lifespan)
@@ -125,9 +134,31 @@ def create_app(engine_factory=None, feedback_factory=None):
             raise
 
     @app.post("/internal/writing/analyze")
-    def analyze(body: WritingRequest, request: Request):
+    async def analyze(body: WritingRequest, request: Request):
+        engine = request.app.state.engine
+        cancelled = threading.Event()
+        options = dict(cancelled=cancelled, deadline=time.monotonic() + ANALYSIS_TIMEOUT_SECONDS) if getattr(engine, "supports_cancellation", False) else {}
+        task = asyncio.create_task(asyncio.to_thread(engine.analyze, body.text, body.corrections, **options))
         try:
-            return request.app.state.engine.analyze(body.text, body.corrections)
+            while not task.done():
+                if await request.is_disconnected():
+                    cancelled.set()
+                    await asyncio.shield(task)
+                    raise HTTPException(status_code=499, detail="Đã dừng lượt chấm vì kết nối đã đóng.")
+                await asyncio.wait({task}, timeout=0.05)
+            return await task
+        except asyncio.CancelledError:
+            cancelled.set()
+            task.add_done_callback(lambda completed: completed.exception() if not completed.cancelled() else None)
+            raise
+        except InferenceCancelledError as error:
+            logging.getLogger(__name__).info("Writing request cancelled")
+            raise HTTPException(status_code=499, detail=str(error)) from error
+        except InferenceTimeoutError as error:
+            logging.getLogger(__name__).warning("Writing request exceeded its inference deadline")
+            raise HTTPException(status_code=504, detail=str(error)) from error
+        except HTTPException:
+            raise
         except InputBudgetError as error:
             raise HTTPException(status_code=422, detail=str(error)) from error
         except EngineBusyError as error:

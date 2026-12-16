@@ -1,0 +1,7 @@
+{
+  "cefrRun": "artifacts/cefr-my-first-run",
+  "gecRun": "artifacts/qwen-gec-dpo-extra-epoch-20261213-v1/checkpoint-18",
+  "gecAdapterSha256": "4bc322ed32be58959b6f19e3cf150d32448fc0e9cbf1ac9dba1a775b6148982e",
+  "previousGecRun": "artifacts/gec-wi24-bea19-base-3ep-20261117",
+  "device": "auto"
+}
