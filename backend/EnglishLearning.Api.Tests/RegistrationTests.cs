@@ -112,6 +112,7 @@ public sealed partial class RegistrationSqlServerTests : IAsyncLifetime
         var context = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
         var user = await context.Users.SingleAsync(item => item.Email == email);
         Assert.Equal(result.GetProperty("userId").GetInt32(), user.UserId);
+        Assert.NotNull(user.PasswordHash);
         Assert.InRange(user.PasswordHash.Length, 50, 255);
         var hasher = new PasswordHasher<User>();
         Assert.NotEqual(PasswordVerificationResult.Failed, hasher.VerifyHashedPassword(user, user.PasswordHash, "Learning@2026"));
@@ -139,6 +140,7 @@ public sealed partial class RegistrationSqlServerTests : IAsyncLifetime
         var context = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
         Assert.Equal(1, await context.Users.CountAsync(item => item.Email == email));
         var user = await context.Users.SingleAsync(item => item.Email == email);
+        Assert.NotNull(user.PasswordHash);
         Assert.NotEqual(PasswordVerificationResult.Failed, new PasswordHasher<User>().VerifyHashedPassword(user, user.PasswordHash, "Learning@2026"));
     }
 

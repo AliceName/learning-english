@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { isProfileAvatar } from "@/lib/profile-avatar";
+import ProfileAvatar from "@/components/profile-avatar";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DAY_MS, LEARNING_ACTIVITY_CHANGED, VIETNAM_OFFSET } from "@/lib/learning-activity";
@@ -26,9 +25,7 @@ const links: { label: string; icon: SiteIconName; href?: string }[] = [
   { label: "Ngữ pháp", icon: "book", href: "/grammar" },
   { label: "Tạo khóa học AI", icon: "sparkles", href: "/courses/create-ai" },
   { label: "Flashcards", icon: "cards", href: "/flashcards" },
-  { label: "Ôn tập lỗi sai", icon: "replay" },
   { label: "Dấu trang", icon: "bookmark", href: "/bookmarks" },
-  { label: "Chuỗi ngày học", icon: "trend", href: "/account#learning-streak" },
   { label: "Hồ sơ", icon: "person", href: "/account#profile" },
 ];
 
@@ -70,9 +67,7 @@ export default function MemberNavbar({ user, variant = "workspace" }: { user?: P
       window.removeEventListener("focus", refresh);
     };
   }, [userId, variant]);
-  const initials = user?.fullName.trim().split(/\s+/).slice(-2).map(part => Array.from(part)[0]).join("").toUpperCase() || "?";
-  const avatar = user?.avatarUrl && isProfileAvatar(user.avatarUrl)
-    ? <Image src={user.avatarUrl} alt="" width={35} height={35} unoptimized style={{ borderRadius: "50%" }} /> : initials;
+  const avatar = <ProfileAvatar value={user?.avatarUrl} name={user?.fullName ?? ""} size={35} />;
   if (variant === "compact") return <NavbarShell links={[{ href: "/", label: "Trang chủ" }, { href: "/courses", label: "Khóa học" }]}>
     <Link href="/account" className={publicStyles.account}><span className={publicStyles.avatar}>{avatar}</span><span className={publicStyles.accountName}>{user?.fullName ?? "Tài khoản của bạn"}</span></Link><LogoutButton />
   </NavbarShell>;

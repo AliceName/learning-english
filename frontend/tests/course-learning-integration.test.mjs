@@ -39,7 +39,8 @@ function load(file, imports = {}) {
     };
     if (name === "@/components/navigation/member-shell") return { default: ({ children }) => children };
     if (name === "@/components/courses/course-cover") return { default: empty };
-    if (name === "@/components/courses/course-card") return { default: empty };
+    if (name === "@/components/courses/course-card") return card;
+    if (name === "@/components/courses/course-progress" || name === "./course-progress") return progress;
     if (name === "@/components/courses/course-filters") return { default: empty };
     if (name === "@/components/courses/catalog-state") return { default: empty };
     if (name === "@/lib/server-auth") return { getCurrentUser: async () => ({ status: "authenticated", user }) };
@@ -50,6 +51,10 @@ function load(file, imports = {}) {
 }
 
 const catalog = load("src/lib/course-catalog.ts");
+const progress = load("src/components/courses/course-progress.tsx", { "@/lib/course-catalog": catalog });
+const card = load("src/components/courses/course-card.tsx", {
+  "@/lib/course-catalog": catalog, "./course-cover": { default: empty },
+});
 const listening = load("src/lib/listening.ts");
 const grammar = load("src/lib/grammar.ts");
 const courseFlashcards = load("src/components/courses/course-flashcards-entry.tsx", {
@@ -73,6 +78,38 @@ async function renderPage(file, props, data) {
   const content = suspense.props.children;
   return renderToStaticMarkup(await content.type(content.props));
 }
+
+test("course cards and the lesson page show the same progress with Vietnamese percentages", async () => {
+  const item = { ...course, enrollmentCount: 1, lessonCount: 7,
+    enrollment: { status: "in_progress", completedLessons: 2, progressPercent: 28.57 } };
+  const list = await renderPage("src/app/courses/page.tsx", { searchParams: Promise.resolve({}) }, {
+    items: [item], totalCount: 1, page: 1, pageSize: 6, totalPages: 1, summary: { totalCourses: 1, inProgress: 1, completed: 0 },
+  });
+  const detail = await renderPage("src/app/courses/[courseId]/page.tsx", { params: Promise.resolve({ courseId: "23" }) }, {
+    course: item, lessons: Array.from({ length: 7 }, (_, index) => ({
+      lessonId: index + 1, title: "Bài nói", skillType: "speaking", hasAttempted: index < 2,
+    })),
+  });
+  for (const html of [list, detail]) {
+    assert.match(html, /Đã học 2\/7 bài/);
+    assert.match(html, /<strong>28,57%<\/strong>/);
+    assert.match(html, /<progress value="28.57" max="100"/);
+  }
+});
+
+test("progress distinguishes a completed course, a legacy percentage and no enrollment", () => {
+  const render = enrollment => renderToStaticMarkup(React.createElement(card.default, {
+    course: { ...course, enrollmentCount: 1, enrollment },
+  }));
+  const complete = render({ status: "completed", completedLessons: 2, progressPercent: 100 });
+  assert.match(complete, /Đã hoàn thành/);
+  assert.match(complete, /Đã học 2\/2 bài/);
+  assert.match(complete, /data-complete="true"/);
+  assert.doesNotMatch(render(null), /<progress/);
+  const legacy = render({ status: "in_progress", progressPercent: 45 });
+  assert.match(legacy, /45%/);
+  assert.doesNotMatch(legacy, /Đã học/);
+});
 
 test("a mixed course labels new lessons consistently while preserving routes and listening progress", async () => {
   const html = await renderPage("src/app/courses/[courseId]/page.tsx", { params: Promise.resolve({ courseId: "23" }) }, {

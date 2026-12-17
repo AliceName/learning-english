@@ -101,6 +101,8 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/005_link_flashcard_decks_to_courses.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/006_add_learning_activity.sql
 sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/database/007_add_dictation.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -I -b -f 65001 -i backend/database/008_google_subject.sql
+sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -I -b -f 65001 -i backend/database/009_google_password.sql
 ```
 
 | Script | Mục đích |
@@ -113,10 +115,29 @@ sqlcmd -S $sqlServerInstance -d EnglishLearningDB -E -C -b -f 65001 -i backend/d
 | `005_link_flashcard_decks_to_courses.sql` | Thêm `FlashcardDecks.CourseId INT NULL` và khóa ngoại tới `Courses` cho bộ thẻ trong khóa học; giữ các bộ thẻ cũ |
 | `006_add_learning_activity.sql` | Tạo bảng lưu loại hoạt động theo ngày và tài khoản cho chuỗi ngày học |
 | `007_add_dictation.sql` | Tạo `DictationAttempts` (tiến độ Chép chính tả theo tài khoản) và `DictationAudio` (giọng đọc tạo sẵn cho từng câu) |
+| `008_google_subject.sql` | Thêm định danh Google phân biệt hoa thường và duy nhất khi có giá trị |
+| `009_google_password.sql` | Cho phép tài khoản chỉ dùng Google, bắt buộc có ít nhất một cách đăng nhập |
 
-Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 007.
+Các lệnh trên dùng Windows Authentication (`-E`). Nếu chỉ dùng SSMS, mở và chạy lần lượt các file trong [backend/database](backend/database). Chọn database `EnglishLearningDB` cho script 002 đến 009. Khi ghi vào `Users` qua sqlcmd, dùng `-I` để bật `QUOTED_IDENTIFIER` cho chỉ mục có bộ lọc.
 
 Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Dùng các script trên cho quy trình cài mới; không dùng `EnsureCreated` thay migration. Máy đã quản lý lịch sử bằng EF có migration `ProfileDetailsAndSecurity` tương ứng để đồng bộ các thay đổi 003–004; xem [PROFILE.md](PROFILE.md). Với database đã có cấu trúc khác, cần đối chiếu [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) trước khi áp dụng.
+
+### Đăng nhập Google cho học viên
+
+Với máy đang chạy bản cũ, sao lưu và áp dụng 008 trước khi cập nhật API, kể cả khi chưa bật Google. Chỉ áp dụng 009 khi tất cả tiến trình đọc được `PasswordHash = NULL`. Hai script giữ nguyên tài khoản cũ. Không quay lại phiên bản bắt buộc mật khẩu sau khi đã tạo học viên chỉ dùng Google.
+
+1. Trong [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients), dùng OAuth client loại **Web application** riêng cho mỗi môi trường. Theo [hướng dẫn Google](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid), thêm `http://localhost` và `http://localhost:3000` vào **Authorized JavaScript origins** của client local. Với bản triển khai, dùng origin HTTPS chính thức, không thêm đường dẫn. Popup dùng callback JavaScript, không cần Client Secret.
+2. Ở thư mục gốc, đặt Web Client ID thật vào User Secrets của API rồi khởi động lại API. Thay giá trị trong ngoặc nhọn trước khi chạy.
+
+   ```powershell
+   dotnet user-secrets set "GoogleAuth:ClientId" "<WEB_CLIENT_ID>" --project backend/EnglishLearning.Api
+   dotnet user-secrets set "GoogleAuth:Mode" "Full" --project backend/EnglishLearning.Api
+   ```
+
+3. Next.js đọc `APP_ORIGIN` và `API_BASE_URL` ở máy chủ. Xem [frontend/.env.example](frontend/.env.example). Mặc định ở Development là `http://localhost:3000` và `http://localhost:5000`. Đặt rõ hai biến khi deploy. Nếu bật CSP, cho phép script, iframe, kết nối và style của Google Identity Services theo hướng dẫn trên.
+4. Với email đã có, đăng nhập bằng mật khẩu rồi chọn **Hồ sơ → Bảo mật tài khoản → Liên kết Google** và xác minh lại mật khẩu. Chỉ liên kết khi email đã xác minh trùng nhau. Ở chế độ Full, học viên mới có thể tạo tài khoản bằng Gmail hoặc Google Workspace. Chọn **Đặt mật khẩu lần đầu** trong Hồ sơ để có cách đăng nhập dự phòng. Việc đặt mật khẩu, liên kết hoặc gỡ Google thu hồi các phiên hiện có. Nếu mất quyền truy cập trước khi có mật khẩu dự phòng, dùng [khôi phục tài khoản Google](https://accounts.google.com/signin/recovery) và liên hệ hỗ trợ LEWA.
+
+Khi triển khai, cấu hình `GoogleAuth__ClientId` và `GoogleAuth__Mode` ở API. `Off` là mặc định, `LinkedOnly` cho đăng nhập bằng liên kết cũ, `Link` cho phép thêm liên kết, `Full` cho phép tạo mới. Có thể giới hạn nhóm thử bằng `GoogleAuth__AllowedUserIds__0`, `GoogleAuth__AllowedUserIds__1` theo UserId. Khi danh sách có giá trị, API chặn tạo mới. Thiếu Client ID hợp lệ thì nút được ẩn. Chỉ chạy một tiến trình API khi phiên và thử thách dùng một lần còn lưu trong bộ nhớ. Kiểm thử đăng nhập bằng tài khoản thật trên HTTPS, gia hạn phiên và phương thức dự phòng trước khi mở rộng. Hạ về `Link` khi cần dừng đăng ký mới. Tắt hẳn Google sẽ khiến học viên chưa đặt mật khẩu tạm thời không thể đăng nhập.
 
 ## 5. Cấu hình MongoDB cho từ điển
 

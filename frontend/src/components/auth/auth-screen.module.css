@@ -24,9 +24,6 @@
 .formHeading { margin-bottom: 24px; }
 .formHeading h1 { margin: 0 0 6px; font-size: 24px; font-weight: 750; line-height: 1.35; letter-spacing: -.6px; }
 .formHeading p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
-.google { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; padding: 11px 16px; border: 0; border-radius: 8px; background: #f2f3ff; color: var(--muted); font: inherit; font-weight: 550; cursor: not-allowed; }
-.google svg { width: 17px; height: 17px; }
-.google small { font-size: 10px; color: #737686; font-weight: 400; }
 .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; color: #737686; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
 .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: #e2e7ff; }
 .fields { display: grid; gap: 16px; min-width: 0; border: 0; padding: 0; margin: 0; }

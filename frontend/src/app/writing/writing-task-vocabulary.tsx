@@ -1,11 +1,24 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import Icon from "@/components/site-icon";
 import type { Deck, DeckDetail } from "@/lib/flashcards";
 import { planThemeDecks, sameCardFront, vocabularyFor, type VocabularyItem } from "@/lib/writing-vocabulary";
 import { InfoTip } from "./info-tip";
 import styles from "./writing.module.css";
+
+export function VocabularyExample({ text, term }: { text: string; term: string }) {
+  const phrase = term.split(" (")[0].trim();
+  const index = text.toLowerCase().indexOf(phrase.toLowerCase());
+  if (!phrase) return <>{text}</>;
+  // Examples can use a different verb form or only one alternative from the phrase.
+  if (index < 0) {
+    const words = new Set(phrase.toLowerCase().match(/[a-z]{4,}/g));
+    return <>{text.split(/([a-z]+)/i).map((word, i) =>
+      words.has(word.toLowerCase()) ? <strong key={i}>{word}</strong> : word)}</>;
+  }
+  return <>{text.slice(0, index)}<strong>{text.slice(index, index + phrase.length)}</strong>{text.slice(index + phrase.length)}</>;
+}
 
 type SaveState = "saved" | "exists" | "error";
 
@@ -20,10 +33,10 @@ async function flashcards<T>(path: string, signal: AbortSignal, body?: object): 
 }
 
 /** Topic phrases for the current task, with an optional save into one of the learner's own decks. */
-export default function WritingTaskVocabulary({ text, genre, authenticated, compact = false, embedded = false }: {
+export default function WritingTaskVocabulary({ text, genre, authenticated, compact = false, embedded = false, personal }: {
   /** English topic, title and prompt of the task, or the learner's own topic. */
   text: string; genre?: string; authenticated: boolean; compact?: boolean;
-  /** Inside the result page's "Từ vựng" section: a sub-heading instead of its own card. */ embedded?: boolean;
+  /** Inside the result page's "Từ vựng" section: a sub-heading instead of its own card. */ embedded?: boolean; personal?: ReactNode;
 }) {
   const vocabulary = useMemo(() => vocabularyFor(text, genre), [text, genre]);
   const groups = [...vocabulary.themes, ...(vocabulary.genre ? [vocabulary.genre] : [])];
@@ -36,7 +49,10 @@ export default function WritingTaskVocabulary({ text, genre, authenticated, comp
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const active = useRef<AbortController | null>(null);
-  if (!groups.length) return null;
+  const [groupKey, setGroupKey] = useState<string | null>(null);
+  if (!groups.length) return embedded ? personal : null;
+  const current = groups.find(group => group.key === groupKey) ?? groups[0];
+  const personalVisible = !!personal && groupKey === "personal";
   const all = groups.flatMap(group => group.items);
 
   async function openSaving() {
@@ -89,26 +105,20 @@ export default function WritingTaskVocabulary({ text, genre, authenticated, comp
   const source = <InfoTip kind="help" label="Danh sách này lấy từ đâu?">
     <span>Cụm từ thông dụng do LEWA soạn theo chủ đề và dạng bài, chọn theo từ khóa trong đề.</span>
     <span>Không phải bắt buộc: chỉ dùng cụm nào hợp với ý bạn muốn viết.</span></InfoTip>;
-  const Wrapper = embedded ? "div" : "section";
-  return <Wrapper className={embedded ? styles.vocabularyPart : `${styles.feedback} ${styles.taskVocabulary}`} aria-labelledby="writing-vocabulary-heading" aria-busy={busy}>
-    {embedded ? <h3 id="writing-vocabulary-heading">Gợi ý cho chủ đề này{source}</h3> : <div className={styles.toolbar}>
-      <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="book" /></span>
-        <h2 id="writing-vocabulary-heading">Từ vựng cho đề này{source}</h2></div>
-      {authenticated && <Link href="/flashcards" prefetch={false}>Mở Flashcards</Link>}
-    </div>}
-    {groups.map(group => <details key={group.key} open={!compact}>
-      <summary>{group.label} <span className={styles.pill}>{group.items.length}</span></summary>
+  const list = (group: typeof current) => (
       <ul className={styles.vocabularyList}>{group.items.map(entry => <li key={entry.term}>
-        {authenticated && decks !== null && states[entry.term] !== "saved" && states[entry.term] !== "exists"
+        <div>{authenticated && decks !== null && states[entry.term] !== "saved" && states[entry.term] !== "exists"
           ? <label className={styles.checkbox}><input type="checkbox" disabled={busy} checked={selected.includes(entry.term)}
             onChange={event => setSelected(old => event.target.checked ? [...old, entry.term] : old.filter(term => term !== entry.term))} />
             <strong lang="en">{entry.term}</strong></label>
           : <strong lang="en">{entry.term}</strong>}
         {states[entry.term] && <span className={styles.pill}>{stateLabel[states[entry.term]]}</span>}
-        <span> — {entry.meaning}</span>
-        <p lang="en" className={styles.hint}>{entry.example}</p>
+        </div>
+        <span>{entry.meaning}</span>
+        <p lang="en" className={styles.hint}><VocabularyExample term={entry.term} text={entry.example} /></p>
       </li>)}</ul>
-    </details>)}
+  );
+  const saving = <>
     {authenticated && (decks === null
       ? <button type="button" className={styles.secondaryButton} disabled={busy} onClick={() => void openSaving()}><Icon name="cards" /> {busy ? "Đang tải bộ thẻ…" : "Chọn cụm để lưu vào Flashcards"}</button>
       : <><div className={styles.editActions}>
@@ -126,5 +136,35 @@ export default function WritingTaskVocabulary({ text, genre, authenticated, comp
       </>)}
     {error && <p className={styles.error} role="alert">{error}</p>}
     {message && <p className={styles.hint} role="status">{message}</p>}
-  </Wrapper>;
+  </>;
+  if (!embedded) return <section className={`${styles.feedback} ${styles.taskVocabulary}`} aria-labelledby="writing-vocabulary-heading" aria-busy={busy}>
+    <div className={styles.toolbar}>
+      <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="book" /></span>
+        <h2 id="writing-vocabulary-heading">Từ vựng cho đề này{source}</h2></div>
+      {authenticated && <Link href="/flashcards" prefetch={false}>Mở Flashcards</Link>}
+    </div>
+    {groups.map(group => <details key={group.key} open={!compact}>
+      <summary>{group.label} <span className={styles.pill}>{group.items.length}</span></summary>
+      {list(group)}
+    </details>)}
+    {saving}
+  </section>;
+
+  return <div className={styles.wordLayout}>
+    <aside className={styles.wordOptions} aria-label="Nhóm từ vựng">
+      <h3><Icon name="filter" /> Nhóm từ vựng</h3>
+      {personal && <button type="button" aria-pressed={personalVisible} onClick={() => setGroupKey("personal")}><Icon name="writing" /> Từ bài của bạn</button>}
+      <h4>Gợi ý cho chủ đề này{source}</h4>
+      {groups.map(group => <button type="button" key={group.key} aria-pressed={!personalVisible && current.key === group.key}
+        onClick={() => setGroupKey(group.key)}>{group.label}<span>{group.items.length}</span></button>)}
+    </aside>
+    <div hidden={!personalVisible}>{personal}</div>
+    <section hidden={personalVisible} aria-labelledby="writing-vocabulary-heading" aria-busy={busy}>
+      <div className={styles.wordHeading}>
+        <h3 id="writing-vocabulary-heading">{current.label} ({current.items.length})</h3>
+        {authenticated && saving}
+      </div>
+      {list(current)}
+    </section>
+  </div>;
 }

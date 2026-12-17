@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Configuration.UserSecrets;
 using Microsoft.IdentityModel.Tokens;
@@ -126,8 +127,15 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "Configure ConnectionStrings:DefaultConnection before starting the API.");
 }
 
-builder.Services.AddDbContext<EnglishLearningDbContext>(options =>
-    options.UseSqlServer(connectionString, sql => sql.CommandTimeout(10)));
+builder.Services.AddDbContext<EnglishLearningDbContext>((services, options) =>
+{
+    options.UseSqlServer(connectionString, sql => sql.CommandTimeout(10));
+    if (builder.Environment.IsDevelopment() && !EF.IsDesignTime &&
+        services.GetRequiredService<IOptions<GoogleAuthOptions>>().Value.Mode == "Off")
+    {
+        options.ReplaceService<IModelCustomizer, PasswordOnlyModelCustomizer>();
+    }
+});
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<RegistrationService>();
 builder.Services.AddScoped<LearningActivityService>();
@@ -215,6 +223,10 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddSingleton<RefreshSessions>();
 builder.Services.AddSingleton<LoginAttemptLimiter>();
+builder.Services.AddSingleton<GoogleChallenges>();
+builder.Services.AddScoped<GoogleAccounts>();
+builder.Services.AddSingleton<IGoogleIdentityVerifier, GoogleIdentityVerifier>();
+builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection("GoogleAuth"));
 builder.Services.AddOptions<JwtOptions>()
     .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
     .ValidateDataAnnotations()
@@ -344,6 +356,13 @@ builder.Services.AddSingleton<IDictionaryAudioStorage>(services => new Cloudinar
 builder.Services.AddSingleton<DictionaryAudioService>();
 builder.Services.AddRateLimiter(options =>
 {
+    options.AddPolicy("GoogleAuth", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? "anonymous",
+        key => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = key == "anonymous" ? 1200 : 30,
+            Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true
+        }));
     foreach (var (name, limit) in new[] { ("TranslationNext", 45), ("TranslationGrade", 20) })
         options.AddPolicy(name, context => RateLimitPartition.GetFixedWindowLimiter(
             context.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? "anonymous",

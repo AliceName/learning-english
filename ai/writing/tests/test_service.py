@@ -12,7 +12,32 @@ from inference_lifecycle import InferenceCancelledError, InferenceTimeoutError, 
 SERVICE_AVAILABLE = all(importlib.util.find_spec(p) for p in ("fastapi", "httpx"))
 if SERVICE_AVAILABLE:
     from fastapi.testclient import TestClient
-    from serve import create_app
+    from serve import create_app, load_approved_profile
+
+
+@unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")
+class ProfileStartupTests(unittest.IsolatedAsyncioTestCase):
+    async def test_retries_after_safetensors_commit_limit(self):
+        profile, cefr = {}, Path("cefr")
+        loaded = (Mock(), Mock())
+        with patch("writing_approved.load_profile", side_effect=[OSError("(os error 1455)"), loaded]) as load, \
+                patch("serve.asyncio.sleep") as wait, patch("serve.gc.collect"):
+            self.assertIs(await load_approved_profile(profile, cefr), loaded)
+            self.assertEqual(load.call_count, 2)
+            load.assert_called_with(profile, cefr)
+            wait.assert_awaited_once_with(5)
+
+    async def test_stops_after_one_retry_and_propagates_other_errors_immediately(self):
+        memory_error = OSError("Windows commit limit")
+        memory_error.winerror = 1455
+        for error, attempts in ((memory_error, 2), (FileNotFoundError("missing weights"), 1)):
+            with self.subTest(error=error), patch("writing_approved.load_profile", side_effect=error) as load, \
+                    patch("serve.asyncio.sleep") as wait, patch("serve.gc.collect"):
+                with self.assertRaises(type(error)) as raised:
+                    await load_approved_profile({}, Path("cefr"))
+                self.assertIs(raised.exception, error)
+                self.assertEqual(load.call_count, attempts)
+                self.assertEqual(wait.await_count, attempts - 1)
 
 
 @unittest.skipUnless(SERVICE_AVAILABLE, "Install requirements-service.txt for API tests")

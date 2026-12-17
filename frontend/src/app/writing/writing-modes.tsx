@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import WritingUpgrades from "./writing-upgrades";
 import { isWritingReference, type WritingUpgrade, type WritingMode, type WritingGuidance, type WritingHint } from "@/lib/writing";
 import styles from "./writing.module.css";
@@ -20,21 +20,22 @@ export function WritingModes({ mode, onChange, practiceEnabled }: {
   mode: WritingMode; onChange: (value: WritingMode) => void;
   practiceEnabled: boolean;
 }) {
-  return <fieldset className={styles.modePicker}>
-    <legend>Chọn cách nhận phản hồi</legend>
-    <div className={styles.modeOptions}>
-      {(["practice", "assessment"] as const).map(key => {
+  return <details className={styles.modePicker}>
+    <summary>Cách nhận phản hồi · {modeLabels[mode]}</summary>
+    <fieldset>
+      <legend className={styles.srOnly}>Chọn cách nhận phản hồi</legend>
+      {(["assessment", "practice"] as const).map(key => {
         const disabled = key === "practice" && !practiceEnabled;
-        return <label key={key} className={styles.modeOption}>
+        return <label key={key} className={styles.checkbox}>
           <input type="radio" name="writing-mode" value={key} checked={mode === key} disabled={disabled}
             onChange={() => onChange(key)} />
-          <span><strong>{modeLabels[key]}</strong>
+          <span>{modeLabels[key]}
             <small>{disabled ? "Chưa sẵn sàng trên máy chủ." : descriptions[key]}</small>
           </span>
         </label>;
       })}
-    </div>
-  </fieldset>;
+    </fieldset>
+  </details>;
 }
 
 export function WritingReference({ id, text }: { id: number; text: string }) {
@@ -79,20 +80,34 @@ export function WritingReference({ id, text }: { id: number; text: string }) {
   </details>;
 }
 
-export function GuidancePanel({ text, guidance, disabled, onEdit, onAssess, printing }: {
+export function GuidancePanel({ text, guidance, disabled, onEdit, onAssess, printing, renderEssays }: {
   text: string; guidance: WritingGuidance; disabled: boolean; printing: boolean;
+  renderEssays: (visible: WritingHint[], notes: Map<string, ReactNode>) => ReactNode;
   onEdit: (hint: WritingHint) => void; onAssess: () => void;
 }) {
   const [group, setGroup] = useState(0);
   const [all, setAll] = useState(false);
   const groups = guidance.groups;
   const visible = all || printing ? groups.flat().sort((a,b) => a.start - b.start) : groups[group] ?? [];
-  return <section className={styles.feedback} aria-labelledby="writing-guidance">
+  const advice = (hint: WritingHint) => <>
+      <p>{hint.message}</p>
+      {hint.mode === "suggest" && <details open={printing}><summary>Xem gợi ý thay từ</summary>
+        <span lang="en">{hint.original} → <strong>{hint.suggestion}</strong></span></details>}
+      <button className={styles.secondaryButton} type="button" disabled={disabled} data-finish onClick={() => onEdit(hint)} data-print-hide>Tự sửa trong bài</button>
+  </>;
+  const notes = new Map(visible.map(hint => [String(hint.start), <>
+      <strong>Gợi ý luyện viết</strong>
+      {hint.mode === "suggest" && <p lang="en"><mark>{hint.original}</mark></p>}
+      {advice(hint)}
+    </>]));
+  return <>
+    {renderEssays(visible, notes)}
+    <section className={styles.feedback} aria-labelledby="writing-guidance">
     <div className={styles.panelHeading}>
       <h2 id="writing-guidance">Luyện viết từng bước</h2>
       <span className={styles.pill}>Đã kiểm tra {guidance.checked}/{guidance.total} câu</span>
     </div>
-    {groups.length === 0 ? <p>Chưa có gợi ý phù hợp. Hãy đọc lại bài hoặc thử chấm toàn bài.</p>
+    {groups.length === 0 ? <p>Không có gợi ý chỉnh sửa. AI có thể bỏ sót lỗi, hãy tự kiểm tra lại bài viết.</p>
       : <p className={styles.hint}>Các góp ý dựa trên bản đã nộp. Thử tự sửa trước khi mở gợi ý và nộp lại để kiểm tra.</p>}
     {groups.length > 1 && <div className={styles.toolbar} data-print-hide>
       {!all && <>
@@ -102,14 +117,11 @@ export function GuidancePanel({ text, guidance, disabled, onEdit, onAssess, prin
       </>}
       <button className={styles.secondaryButton} type="button" onClick={() => setAll(!all)}>{all ? "Xem theo nhóm" : "Xem tất cả"}</button>
     </div>}
-    {visible.map(hint => <article className={styles.practiceHint} key={hint.start}>
+    {visible.map(hint => <article className={styles.practiceHint} key={hint.start} id={`writing-suggestion-${hint.start}`} tabIndex={-1}>
       <p lang="en">{hint.mode === "suggest" ? <>{text.slice(hint.start, hint.targetStart)}
         <mark>{hint.original}</mark>{text.slice(hint.targetEnd, hint.end)}</> : text.slice(hint.start, hint.end)}</p>
-      <p>{hint.message}</p>
-      {hint.mode === "suggest" && <details><summary>Xem gợi ý thay từ</summary>
-        <span lang="en">{hint.original} → <strong>{hint.suggestion}</strong></span></details>}
-      <button className={styles.secondaryButton} type="button" disabled={disabled} onClick={() => onEdit(hint)} data-print-hide>Tự sửa trong bài</button>
+      {advice(hint)}
     </article>)}
     <button type="button" className={styles.secondaryButton} onClick={onAssess} disabled={disabled} data-print-hide>Chuyển sang chấm toàn bài</button>
-  </section>;
+  </section></>;
 }

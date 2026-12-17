@@ -29,7 +29,7 @@ public sealed class CourseListQuery
     public int PageSize { get; init; } = 6;
 }
 
-public sealed record CourseEnrollment(string Status, decimal ProgressPercent);
+public sealed record CourseEnrollment(string Status, decimal ProgressPercent, int? CompletedLessons = null);
 public sealed record CourseSummary(int TotalCourses, int InProgress, int Completed);
 public sealed record CourseListItem(
     int CourseId, string Title, string? Description, string SourceType, string? CoverImageUrl,

@@ -12,6 +12,16 @@ namespace EnglishLearning.Api.Authentication;
 public sealed class JwtTokenService(IOptions<JwtOptions> options, TimeProvider timeProvider)
 {
     public const string VersionClaim = "auth_ver";
+
+    public LoginResponse? StartSession(User user, RefreshSessions sessions, string? previousRefreshToken)
+    {
+        var session = sessions.Create(user.UserId, user.AuthVersion);
+        if (session is null) return null;
+        var result = CreateToken(user, session);
+        if (previousRefreshToken is not null) sessions.Revoke(previousRefreshToken);
+        return result;
+    }
+
     public LoginResponse CreateToken(User user, RefreshGrant? session = null)
     {
         var settings = options.Value;

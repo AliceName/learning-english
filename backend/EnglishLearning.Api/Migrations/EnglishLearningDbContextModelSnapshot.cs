@@ -578,8 +578,12 @@ namespace EnglishLearning.Api.Migrations
                         .HasColumnType("int")
                         .HasDefaultValue(0);
 
+                    b.Property<string>("GoogleSubject")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
@@ -611,8 +615,15 @@ namespace EnglishLearning.Api.Migrations
 
                     b.HasAlternateKey("Email");
 
+                    b.HasIndex("GoogleSubject")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Users_GoogleSubject")
+                        .HasFilter("[GoogleSubject] IS NOT NULL");
+
                     b.ToTable("Users", "dbo", t =>
                         {
+                            t.HasCheckConstraint("CK_Users_LoginMethod", "NULLIF([PasswordHash], N'') IS NOT NULL OR NULLIF([GoogleSubject], N'') IS NOT NULL");
+
                             t.HasCheckConstraint("CK_Users_Role", "[Role] COLLATE Latin1_General_100_BIN2 IN (N'admin', N'user')");
 
                             t.HasCheckConstraint("CK_Users_TargetLevel", "[TargetLevel] IN (N'A1', N'A2', N'B1', N'B2', N'C1', N'C2')");

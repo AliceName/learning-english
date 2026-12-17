@@ -1,8 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { notifySessionChanged } from "@/lib/session-events";
+import Icon from "@/components/site-icon";
+import GoogleSettings, { type GoogleStatus } from "./google-settings";
+import { googlePost } from "@/components/auth/google-button";
 import styles from "./profile.module.css";
 
 export default function SecuritySettings({ disabled }: { disabled: boolean }) {
@@ -14,6 +17,17 @@ export default function SecuritySettings({ disabled }: { disabled: boolean }) {
   const [success, setSuccess] = useState("");
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const sessionDialog = useRef<HTMLDialogElement>(null);
+  const [google, setGoogle] = useState<GoogleStatus | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    googlePost("/api/account/google/status").then(async response => {
+      if (!response.ok) return;
+      const result: GoogleStatus = await response.json();
+      if (active) setGoogle(result);
+    }).catch(() => { /* Security settings still work when Google is disabled. */ });
+    return () => { active = false; };
+  }, []);
 
   async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (disabled || inFlight.current) return;
@@ -48,18 +62,21 @@ export default function SecuritySettings({ disabled }: { disabled: boolean }) {
     finally { inFlight.current = false; setBusy(false); }
   }
   return <section className={`${styles.card} ${styles.security}`} aria-labelledby="security-heading" aria-busy={busy}>
-    <div className={styles.sectionHeading}><span className={`${styles.sectionNumber} ${styles.purpleNumber}`}>03</span><div><h2 id="security-heading">Bảo mật tài khoản</h2><p>Chủ động bảo vệ tài khoản của bạn.</p></div></div>
+    <div className={styles.sectionHeading}><div><h2 id="security-heading">Bảo mật tài khoản</h2><p>Chủ động bảo vệ tài khoản của bạn.</p></div></div>
     {disabled && <p className={styles.hint}>Lưu hoặc hủy chỉnh sửa hồ sơ trước khi thay đổi bảo mật.</p>}
     <fieldset className={styles.formFields} disabled={disabled || busy}>
       <legend className={styles.srOnly}>Cài đặt bảo mật</legend>
-      <div className={styles.securityRow}><div><h3>Mật khẩu đăng nhập</h3><p>Đổi mật khẩu sẽ đăng xuất tất cả các phiên. Bạn sẽ đăng nhập lại.</p></div><button type="button" aria-expanded={expanded} aria-controls="password-form" onClick={() => { setExpanded(!expanded); setErrors({}); setNotice(""); }}>{expanded ? "Đóng" : "Đổi mật khẩu"}</button></div>
+      {google?.hasPassword !== false && <>
+      <div className={styles.securityRow}><Icon name="lock" /><div><h3>Mật khẩu đăng nhập</h3><p>Đổi mật khẩu sẽ đăng xuất tất cả các phiên. Bạn sẽ đăng nhập lại.</p></div><button type="button" aria-expanded={expanded} aria-controls="password-form" onClick={() => { setExpanded(!expanded); setErrors({}); setNotice(""); }}>{expanded ? "Đóng" : "Đổi mật khẩu"}</button></div>
       {expanded && <form id="password-form" className={styles.passwordForm} onSubmit={changePassword} noValidate>
         <p className={styles.hint}>Mật khẩu mới từ 8 đến 128 ký tự, khác mật khẩu hiện tại.</p>
         <div className={styles.inputGrid}>
           {([ ["CurrentPassword", "currentPassword", "Mật khẩu hiện tại", "current-password"], ["NewPassword", "newPassword", "Mật khẩu mới", "new-password"], ["ConfirmPassword", "confirmPassword", "Nhập lại mật khẩu mới", "new-password"] ] as const).map(([key, name, label, autocomplete]) => <div key={key} className={styles.field}><label htmlFor={`security-${key}`}>{label}</label><input id={`security-${key}`} type="password" name={name} autoComplete={autocomplete} maxLength={128} required aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `${key}-error` : undefined} />{errors[key] && <p id={`${key}-error`} className={styles.fieldError}>{errors[key].join(" ")}</p>}</div>)}
         </div><button type="submit" className={styles.primary}>{busy ? "Đang cập nhật…" : "Cập nhật mật khẩu"}</button>
       </form>}
-      <div className={styles.securityRow}><div><h3>Phiên đăng nhập khác</h3><p>Đăng xuất tài khoản trên các trình duyệt và thiết bị khác.</p></div><button type="button" onClick={() => sessionDialog.current?.showModal()}>Đăng xuất phiên khác</button></div>
+      </>}
+      {google && <GoogleSettings status={google} disabled={disabled || busy} onBusyChange={setBusy} />}
+      <div className={styles.securityRow}><Icon name="logout" /><div><h3>Phiên đăng nhập khác</h3><p>Đăng xuất tài khoản trên các trình duyệt và thiết bị khác.</p></div><button type="button" onClick={() => sessionDialog.current?.showModal()}>Đăng xuất phiên khác</button></div>
     </fieldset>
     {notice && <p className={styles.error} role="alert">{notice}</p>}{success && <p className={styles.success} role="status">✓ {success}</p>}
     <dialog ref={sessionDialog} className={styles.dialog} aria-labelledby="sessions-title" aria-describedby="sessions-description"><h2 id="sessions-title">Đăng xuất các phiên khác?</h2><p id="sessions-description">Các phiên khác sẽ cần đăng nhập lại. Trình duyệt hiện tại vẫn tiếp tục sử dụng được.</p><div className={styles.dialogActions}><button type="button" onClick={() => sessionDialog.current?.close()} autoFocus>Hủy</button><button type="button" className={styles.primary} onClick={revokeOthers}>Đăng xuất phiên khác</button></div></dialog>

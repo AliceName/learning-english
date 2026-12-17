@@ -15,11 +15,16 @@ internal static class EnglishLearningModel
             {
                 table.HasCheckConstraint("CK_Users_TargetLevel", "[TargetLevel] IN (N'A1', N'A2', N'B1', N'B2', N'C1', N'C2')");
                 table.HasCheckConstraint("CK_Users_Role", "[Role] COLLATE Latin1_General_100_BIN2 IN (N'admin', N'user')");
+                table.HasCheckConstraint("CK_Users_LoginMethod", "NULLIF([PasswordHash], N'') IS NOT NULL OR NULLIF([GoogleSubject], N'') IS NOT NULL");
             });
             entity.HasKey(item => item.UserId);
             entity.Property(item => item.UserId).HasColumnType("int").IsRequired(true).UseIdentityColumn(1, 1);
             entity.Property(item => item.Email).HasColumnType("nvarchar(255)").HasMaxLength(255).IsRequired(true);
-            entity.Property(item => item.PasswordHash).HasColumnType("nvarchar(255)").HasMaxLength(255).IsRequired(true);
+            entity.Property(item => item.PasswordHash).HasColumnType("nvarchar(255)").HasMaxLength(255).IsRequired(false);
+            entity.Property(item => item.GoogleSubject).HasColumnType("nvarchar(255)").HasMaxLength(255)
+                .UseCollation("Latin1_General_100_BIN2").IsRequired(false);
+            entity.HasIndex(item => item.GoogleSubject).HasDatabaseName("UX_Users_GoogleSubject")
+                .IsUnique().HasFilter("[GoogleSubject] IS NOT NULL");
             entity.Property(item => item.FullName).HasColumnType("nvarchar(150)").HasMaxLength(150).IsRequired(true);
             entity.Property(item => item.Role).HasColumnType("nvarchar(20)").HasMaxLength(20).IsRequired(true).HasDefaultValue(UserRoles.User);
             entity.Property(item => item.AvatarUrl).HasColumnType("nvarchar(500)").HasMaxLength(500).IsRequired(false);

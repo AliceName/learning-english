@@ -97,6 +97,8 @@ public sealed class AdminUserService(EnglishLearningDbContext db, RefreshSession
         var user = await db.Users.SingleOrDefaultAsync(item => item.UserId == id, ct)
             ?? throw new AdminUserException(404, "Không tìm thấy người dùng.");
         if (user.Role == role) return await GetAsync(actorId, id, ct);
+        if (role == UserRoles.Admin && string.IsNullOrWhiteSpace(user.PasswordHash))
+            throw new AdminUserException(409, "Học viên cần đặt mật khẩu LEWA trước khi được cấp quyền quản trị.");
         if (user.Role == UserRoles.Admin)
         {
             if (id == actorId) throw new AdminUserException(409, "Bạn không thể tự bỏ quyền quản trị của mình.");

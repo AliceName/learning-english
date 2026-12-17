@@ -21,6 +21,9 @@ const filters = [
   ["flashcard", "Flashcards"], ["course", "Khóa học"], ["other", "Khác"],
 ] as const;
 type Filter = typeof filters[number][0];
+const filterIcons: Record<Exclude<Filter, "all">, SiteIconName> = {
+  speaking: "headphones", listening: "volume", writing: "writing", flashcard: "cards", course: "book", other: "dashboard",
+};
 const dateFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeZone: "Asia/Bangkok" });
 
 type SavedSentence = Pick<PracticeSentence, "id" | "text" | "updatedAt" | "bookmarkNote">;
@@ -207,10 +210,12 @@ export default function BookmarkList({ account }: { account?: string }) {
           value={query} onChange={event => setQuery(event.target.value)} />
       </label>
       <div className={styles.filters} role="group" aria-label="Lọc theo nội dung">
-        {filters.map(([key, label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}
+        {filters.map(([key, label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>
+          {key !== "all" && <Icon name={filterIcons[key]} />}{label}
+        </button>)}
       </div>
     </div>}
-    {loading && <div className={styles.state}><p role="status">Đang tải dấu trang…</p></div>}
+    {loading && <p className={styles.loading} role="status">Đang tải dấu trang…</p>}
     {loadError && <div className={styles.state}>
       <p role="alert">{loadError}</p>
       <button type="button" onClick={store.reload}>Thử tải lại</button>
@@ -221,6 +226,7 @@ export default function BookmarkList({ account }: { account?: string }) {
     </div>}
     {removeError && <div className={styles.state}><p role="alert">{removeError}</p></div>}
     {visible.length === 0 && !loading && !loadError && !speaking?.failed && <div className={styles.state}>
+      <span className={styles.itemIcon}><Icon name={filtering ? "search" : "bookmark"} /></span>
       {filtering ? <>
         <p>Chưa tìm thấy dấu trang phù hợp.</p>
         <button type="button" onClick={() => { setQuery(""); setFilter("all"); }}>Xóa bộ lọc</button>

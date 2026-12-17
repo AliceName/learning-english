@@ -101,10 +101,9 @@ public sealed class AuthController(
                     title: "Đăng nhập không thành công.", detail: "Email hoặc mật khẩu không chính xác.");
             if (!request.UseRefreshSession) return Ok(tokenService.CreateToken(user));
 
-            var session = refreshSessions.Create(user.UserId, user.AuthVersion);
+            var session = tokenService.StartSession(user, refreshSessions, request.PreviousRefreshToken);
             if (session is null) return Problem(statusCode: 503, title: "Chưa thể mở phiên đăng nhập. Vui lòng thử lại sau.");
-            if (request.PreviousRefreshToken is not null) refreshSessions.Revoke(request.PreviousRefreshToken);
-            return Ok(tokenService.CreateToken(user, session));
+            return Ok(session);
         }
         catch (AccountLockedException)
         {

@@ -1,5 +1,6 @@
 using EnglishLearning.Api.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 namespace EnglishLearning.Api.Data;
@@ -43,5 +44,17 @@ public sealed class EnglishLearningDbContext(
             table.HasCheckConstraint("CK_UserLearningDays_Kind", "[Kind] BETWEEN 1 AND 8"));
         activity.HasKey(item => new { item.UserId, item.StudyDate, item.Kind });
         activity.HasOne<User>().WithMany().HasForeignKey(item => item.UserId).OnDelete(DeleteBehavior.NoAction);
+    }
+}
+
+// Local databases before script 008 have no GoogleSubject. Keep this runtime model
+// separate from the full model used by migrations and by Google sign-in.
+internal sealed class PasswordOnlyModelCustomizer(ModelCustomizerDependencies dependencies)
+    : RelationalModelCustomizer(dependencies)
+{
+    public override void Customize(ModelBuilder modelBuilder, DbContext context)
+    {
+        base.Customize(modelBuilder, context);
+        modelBuilder.Entity<User>().Ignore(user => user.GoogleSubject);
     }
 }

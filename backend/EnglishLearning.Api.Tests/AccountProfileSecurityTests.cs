@@ -100,6 +100,20 @@ public sealed class AccountProfileSecurityTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Background_choice_survives_a_new_login_without_replacing_the_avatar()
+    {
+        Authorize((await Login()).AccessToken);
+        foreach (var avatarUrl in new[] { "#bg=green", "/avatars/profile-purple.svg#bg=orange", "/avatars/mascot-bear-teal.svg" })
+        {
+            var response = await client.PutAsJsonAsync("/api/v1/auth/me", new { fullName = owner.FullName, avatarUrl });
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Authorize((await Login()).AccessToken);
+            var profile = await client.GetFromJsonAsync<CurrentUserResponse>("/api/v1/auth/me");
+            Assert.Equal(avatarUrl, profile!.AvatarUrl);
+        }
+    }
+
+    [Fact]
     public async Task Invalid_optional_details_and_avatar_paths_are_rejected_without_partial_saves()
     {
         Authorize((await Login()).AccessToken);
@@ -118,7 +132,8 @@ public sealed class AccountProfileSecurityTests : IAsyncLifetime
             new { learningPurpose = "work", preferredSkill = "speaking", dailyGoalMinutes = 4 },
             new { learningPurpose = "work", preferredSkill = "speaking", dailyGoalMinutes = 181 }
         }) Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsJsonAsync("/api/v1/auth/me", new { fullName = "Must not save", targetLevel = "A1", avatarUrl = (string?)null, learningPreferences = preferences })).StatusCode);
-        foreach (var avatar in new[] { "/avatars/mascot-dog-blue.svg", "/avatars/mascot-cat-red.svg", "/avatars/mascot-cat-blue.svg?x=1", "/avatars/../mascot-cat-blue.svg", "https://example.invalid/picture.svg" })
+        foreach (var avatar in new[] { "/avatars/mascot-dog-blue.svg", "/avatars/mascot-cat-red.svg", "/avatars/mascot-cat-blue.svg?x=1", "/avatars/../mascot-cat-blue.svg", "https://example.invalid/picture.svg",
+            "#bg=red", "/avatars/profile-blue.svg#bg=teal\n", "/avatars/mascot-cat-green.svg#bg=blue", "https://example.invalid/picture.svg#bg=green" })
             Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsJsonAsync("/api/v1/auth/me", new { fullName = "Bad", targetLevel = "A1", avatarUrl = avatar })).StatusCode);
         Assert.Equal(owner.FullName, (await client.GetFromJsonAsync<CurrentUserResponse>("/api/v1/auth/me"))!.FullName);
     }

@@ -18,7 +18,7 @@ public sealed class LoginService(EnglishLearningDbContext dbContext, IPasswordHa
     public async Task<User?> AuthenticateAsync(LoginRequest request, CancellationToken cancellationToken)
     {
         var user = await dbContext.Users.SingleOrDefaultAsync(item => item.Email == request.Email, cancellationToken);
-        if (user is null)
+        if (string.IsNullOrEmpty(user?.PasswordHash))
         {
             passwordHasher.VerifyHashedPassword(DummyUser, DummyHash, request.Password);
             return null;

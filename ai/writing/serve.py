@@ -1,6 +1,7 @@
 """Run with uvicorn serve:app --app-dir ai/writing --host 127.0.0.1 --port 8000 --workers 1."""
 from contextlib import asynccontextmanager
 import asyncio
+import gc
 import json
 import logging
 import os
@@ -104,6 +105,22 @@ def configure_request_reuse(engine, pin):
     engine.guard_version += "+" + version
 
 
+async def load_approved_profile(approved, cefr):
+    from writing_approved import load_profile
+
+    try:
+        return load_profile(approved, cefr)
+    except OSError as error:
+        # safetensors can expose Windows' commit limit only in the Rust error text.
+        if getattr(error, "winerror", None) != 1455 and "(os error 1455)" not in str(error).lower():
+            raise
+    # Drop the traceback and partially loaded models before waiting for page file growth.
+    logging.getLogger("uvicorn.error").warning("Writing hit Windows memory limit 1455. Retrying once in 5s.")
+    gc.collect()
+    await asyncio.sleep(5)
+    return load_profile(approved, cefr)
+
+
 def create_app(engine_factory=None, feedback_factory=None, relevance_factory=None):
     @asynccontextmanager
     async def lifespan(app):
@@ -121,8 +138,7 @@ def create_app(engine_factory=None, feedback_factory=None, relevance_factory=Non
                         approved = defaults.get("approvedProfile")
                     gec = defaults["gecRun"]
                 if approved:
-                    from writing_approved import load_profile
-                    app.state.engine, feedback = load_profile(approved, cefr)
+                    app.state.engine, feedback = await load_approved_profile(approved, cefr)
                     pin = approved.get("latencyOptimization")
                     if pin is not None:
                         from writing_candidate_models import digest

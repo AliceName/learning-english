@@ -3,6 +3,7 @@ import type { Deck } from "@/lib/flashcards";
 import { dictionaryGloss, dictionaryLookupWord } from "@/lib/writing-practice";
 import { cardMeaning, cleanExample, ownDeckNamed, WRITING_DECK_TITLE } from "@/lib/writing-vocabulary";
 import { InfoTip } from "./info-tip";
+import { VocabularyExample } from "./writing-task-vocabulary";
 import styles from "./writing.module.css";
 
 type Candidate = { term: string; context: string; source: "correction" | "original" | "upgrade"; reason: string; similarCardId: number | null; example?: string | null };
@@ -140,7 +141,7 @@ export default function WritingFlashcards({ submissionId, versionNumber, targetC
       {targetCefr ? ` · CEFR mục tiêu ${targetCefr}` : ""}</p>
     {cards === null && <button type="button" disabled={busy} onClick={() => void load()}>{busy ? "Đang tìm…" : "Tìm gợi ý từ bài đã lưu"}</button>}
     {error && <p className={styles.error} role="alert">{error}</p>}
-    {cards?.length === 0 && <p role="status">Bài này chưa có từ nào để làm thẻ. {emptyReason} Bạn có thể lưu cụm từ ở phần “Gợi ý cho chủ đề này” bên dưới.</p>}
+    {cards?.length === 0 && <p role="status">Bài này chưa có từ nào để làm thẻ. {emptyReason} Bạn có thể lưu cụm từ ở phần “Gợi ý cho chủ đề này”.</p>}
     {!!cards?.length && <>
       <div className={styles.writingCardGrid}>
         {cards.map(card => <article className={styles.change} key={card.term}>
@@ -148,7 +149,8 @@ export default function WritingFlashcards({ submissionId, versionNumber, targetC
             <span className={styles.pill}>{card.saved ?? (card.similarCardId ? "Có thẻ tương tự" : "Chưa lưu")}</span></div>
           <p className={styles.hint}>{card.reason}</p>
           <p className={styles.hint}>Câu trong bài đã nộp</p>
-          <blockquote lang="en">{card.context}</blockquote>
+          <blockquote lang="en"><VocabularyExample text={card.context} term={card.term} /></blockquote>
+          {card.backText.trim() && <p>{card.backText}</p>}
           {!card.saved && <>
             <label className={styles.checkbox}><input type="checkbox" disabled={busy} checked={card.selected}
               onChange={event => update(card.term, { selected: event.target.checked })} /> Chọn lưu {card.term}</label>

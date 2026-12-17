@@ -297,6 +297,24 @@ if (process.env.WRITING_LOCAL_REPLAY) {
   });
 }
 
+test("the compact mode picker keeps both workflows and topic scores stay separate from requirements", () => {
+  const { React, renderToStaticMarkup, form, comparison } = writingRenderer();
+  const editor = renderToStaticMarkup(React.createElement(form, { authenticated: true, custom: true }));
+  assert.match(editor, /<summary[^>]*>[^<]*Chấm toàn bài/u);
+  assert.match(editor, /name="writing-mode"[^>]*value="practice"/u);
+  assert.ok(editor.includes("Gợi ý sửa lỗi ngữ pháp"));
+  const summary = relevance => renderToStaticMarkup(React.createElement(comparison.WritingSummary,
+    { result: { ...result, task: taskFixture(), relevance }, canRequestFeedback: false }));
+  assert.doesNotMatch(summary(null), /Mức tương đồng chủ đề/u);
+  for (const score of [0, 3, 5]) {
+    const html = summary({ score, offTopic: score === 0, points: [], keywords: [] });
+    assert.ok(html.includes(`aria-label="Mức tương đồng chủ đề ${score} trên 5"`));
+    assert.equal((html.match(/aria-current="step"/gu) || []).length, 1);
+    assert.ok(html.includes("Yêu cầu của đề"));
+    assert.doesNotMatch(html, /Bám đề tốt/u);
+  }
+});
+
 test("saved feedback renders evidence as text without auto-requesting or changing the original essay", () => {
   const { React, renderToStaticMarkup, form, practice, revision, comparison, requestCount } = writingRenderer();
   const html = renderToStaticMarkup(React.createElement(form, { authenticated: true, unavailable: false, targetLevel: "B2", initialResult: result }));

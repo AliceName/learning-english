@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import Icon from "@/components/site-icon";
 import { activityLabels, DAY_MS, LEARNING_ACTIVITY_CHANGED, type LearningCalendar } from "@/lib/learning-activity";
 import styles from "./streak-calendar.module.css";
@@ -129,7 +129,7 @@ function Calendar({ data, chooseYear }: { data: LearningCalendar; chooseYear: (y
   </>;
 }
 
-export default function StreakCalendar() {
+export default memo(function StreakCalendar() {
   const [year, setYear] = useState<number>();
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<{ viewedYear: number | undefined; data: LearningCalendar | null }>();
@@ -167,4 +167,4 @@ export default function StreakCalendar() {
           : <p role="status">Đang tải lịch học…</p>}
       </div>}
   </section>;
-}
+});

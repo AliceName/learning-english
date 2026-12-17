@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import Icon from "@/components/site-icon";
 import FreeSpeakingDialog, { playSample } from "@/components/speaking/free-speaking-dialog";
 import type { PracticeResult, PracticeSentence } from "@/lib/free-speaking-history";
 import { phoneGuidance } from "@/lib/pronunciation-feedback";
-import { addSoundProgress, findSound, readSoundProgress, soundKindLabels, soundLevelLabels, soundProgressKey, soundScore,
+import { addSoundProgress, findSound, readSoundProgress, soundProgressKey, soundScore,
   type SoundScore } from "@/lib/pronunciation-sounds";
+import { SoundBanner, SoundTabs } from "./sound-ui";
 import styles from "./sounds.module.css";
 
 const toneText: Record<SoundScore["tone"], string> = {
@@ -33,48 +33,73 @@ export default function SoundPractice({ slug, account }: { slug: string; account
     return { ...sentence, result };
   }
 
-  const groups: [string, string[]][] = [["Từ", sound.words], ["Cụm từ", sound.phrases], ["Câu", sound.sentences]];
-  return <main id="main-content" className={styles.page} tabIndex={-1}>
-    <header className={styles.heading}>
-      <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link href="/speaking">Luyện nói</Link><Icon name="chevron" />
-        <Link href="/speaking/sounds">Phát âm theo âm</Link><Icon name="chevron" /><span aria-current="page">/{sound.ipa}/</span></nav>
-      <div className={styles.soundTitle}>
-        <span className={styles.bigIpa}>/{sound.ipa}/</span>
-        <div><h1>Âm /{sound.ipa}/</h1>
-          <p>{soundKindLabels[sound.kind]} · {soundLevelLabels[sound.level]} với người Việt</p></div>
-      </div>
-      <div className={styles.keyword}>
-        <button type="button" className={styles.secondary} onClick={() => playSample(sound.keyword, setError)} aria-label={`Nghe từ ${sound.keyword}`}><Icon name="volume" /></button>
-        <span lang="en"><strong>{sound.keyword}</strong> {sound.keywordIpa}</span><span>{sound.keywordVi}</span>
-      </div>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-    </header>
+  const groups = [
+    { label: "Từ", icon: <Icon name="headphones" />, items: sound.words },
+    { label: "Cụm từ", icon: <Icon name="cards" />, items: sound.phrases },
+    { label: "Câu", icon: <svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" fill="none" aria-hidden="true">
+      <path d="M3 20.5 4.5 16A9 8.5 0 1 1 8 19.1L3 20.5Z M8 11.5h.1m3.9 0h.1m3.9 0h.1" />
+    </svg>, items: sound.sentences },
+  ];
+  function listen(text: string) {
+    setError("");
+    playSample(text, setError);
+  }
 
-    <section className={styles.panel} aria-labelledby="pairs-heading">
-      <h2 id="pairs-heading">Cặp dễ nhầm</h2>
-      <ul className={styles.pairs}>{sound.pairs.map(([a, b]) => <li key={a + b} lang="en">
-        <button type="button" onClick={() => playSample(a, setError)}>{a}</button><span aria-hidden="true">≠</span>
-        <button type="button" onClick={() => playSample(b, setError)}>{b}</button></li>)}</ul>
-      <h2>Cách đọc</h2>
-      <p>{phoneGuidance(sound.cmu)}</p>
-      <p className={styles.mistake}><strong>Người Việt hay nhầm:</strong> {sound.mistake}</p>
-    </section>
+  return <main id="main-content" className={styles.page} tabIndex={-1}>
+    <SoundBanner sound={sound}>
+      <div className={styles.keyword}>
+        <button type="button" className={styles.play} onClick={() => listen(sound.keyword)} aria-label={`Nghe từ ${sound.keyword}`}>
+          <Icon name="play" fill="currentColor" />
+        </button>
+        <strong lang="en">{sound.keyword}</strong>
+        <span lang="en">{sound.keywordIpa}</span>
+        <span className={styles.meaning}>{sound.keywordVi}</span>
+      </div>
+    </SoundBanner>
+    {error && <p className={styles.error} role="alert">{error}</p>}
+
+    <div className={styles.guides}>
+      <section className={styles.panel} aria-labelledby="pairs-heading">
+        <h2 id="pairs-heading"><Icon name="book" />Cặp dễ nhầm</h2>
+        <ul className={styles.pairs}>{sound.pairs.map(([a, b]) => <li key={a + b}>
+          <button type="button" aria-label={`Nghe ${a}`} onClick={() => listen(a)}><span lang="en">{a}</span></button>
+          <svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
+            <path d="M3 12h18m-5-5 5 5-5 5M8 7l-5 5 5 5" />
+          </svg>
+          <button type="button" aria-label={`Nghe ${b}`} onClick={() => listen(b)}><span lang="en">{b}</span></button>
+        </li>)}</ul>
+      </section>
+      <section className={styles.panel} aria-labelledby="guide-heading">
+        <h2 id="guide-heading"><Icon name="bulb" />Cách đọc</h2>
+        <p className={styles.guidance}>{phoneGuidance(sound.cmu)}</p>
+        <div className={styles.mistake}><span aria-hidden="true">i</span>
+          <p><strong>Người Việt hay nhầm</strong> · {sound.mistake}</p>
+        </div>
+      </section>
+    </div>
 
     <section className={styles.panel} aria-labelledby="practice-heading">
-      <h2 id="practice-heading">Luyện và chấm</h2>
-      <p className={styles.note}>Bấm “Luyện” để ghi âm. Điểm bên dưới chỉ tính riêng âm /{sound.ipa}/{sound.kind === "final" ? " ở cuối từ" : ""} trong bản ghi.</p>
-      {groups.map(([label, items]) => <div key={label} className={styles.group}>
-        <h3>{label}</h3>
-        <ul className={styles.items}>{items.map(text => {
+      <div className={styles.sectionHeading}>
+        <Icon name="headphones" />
+        <div>
+          <h2 id="practice-heading">Luyện và chấm</h2>
+          <p>Bấm “Luyện” để ghi âm. Điểm bên dưới chỉ tính riêng âm /{sound.ipa}/{sound.kind === "final" ? " ở cuối từ" : ""} trong bản ghi.</p>
+        </div>
+      </div>
+      <SoundTabs label="Dạng bài luyện" practice tabs={groups.map(({ label, icon, items }) => ({
+        label, icon,
+        panel: <ul className={styles.items}>{items.map(text => {
           const result = scores[text];
           return <li key={text}>
-            <span lang="en">{text}</span>
-            {result && <span className={styles.score} data-tone={result.tone}>{result.score?.toFixed(2) ?? "—"} · {toneText[result.tone]}</span>}
-            <button type="button" className={styles.secondary} onClick={() => playSample(text, setError)} aria-label={`Nghe: ${text}`}><Icon name="volume" /></button>
-            <button type="button" className={styles.primary} onClick={() => practise(text)}><Icon name="mic" />Luyện</button>
+            <div className={styles.exercise}>
+              <span lang="en">{text}</span>
+              {result && <span className={styles.score} data-tone={result.tone}>{result.score?.toFixed(2) ?? "—"} · {toneText[result.tone]}</span>}
+            </div>
+            <button type="button" className={styles.secondary} onClick={() => listen(text)} aria-label={`Nghe: ${text}`}><Icon name="volume" /></button>
+            <button type="button" className={styles.primary} onClick={() => practise(text)} aria-label={`Luyện: ${text}`}><Icon name="mic" />Luyện</button>
           </li>;
-        })}</ul>
-      </div>)}
+        })}</ul>,
+      }))} />
     </section>
     {dialog && <FreeSpeakingDialog initialSentence={dialog} onCreate={text => ({ ...dialog, text })} onScore={score} onClose={() => setDialog(null)} />}
   </main>;

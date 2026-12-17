@@ -60,6 +60,41 @@ test("all mascot/color pairs are local allowed assets; external and traversal pa
     assert.equal(avatars.isProfileAvatar(url), false);
 });
 
+test("all six backgrounds round trip without changing the chosen avatar or profile details", () => {
+  for (const initial of avatars.avatarColors) {
+    const legacy = `/avatars/profile-${initial.value}.svg`;
+    for (const url of [null, legacy, ...avatars.avatarCharacters.map(item => avatars.mascotAvatar(item.value, initial.value))]) {
+      const previous = profile.profileDraft({ ...user, avatarUrl: url, personalDetails: { address: "Hà Nội" } });
+      for (const color of avatars.avatarColors) {
+        const avatarUrl = avatars.withAvatarColor(previous.avatarUrl, color.value);
+        const changed = { ...previous, avatarUrl };
+        assert.deepEqual(plain(profile.validateProfile(changed)), {});
+        const reloaded = profile.profileDraft({ ...user, ...profile.profilePayload(changed) });
+        assert.deepEqual(plain(reloaded), plain(changed));
+        const parts = avatars.avatarParts(reloaded.avatarUrl);
+        assert.equal(parts.palette.hex, color.hex);
+        if (url === null || url === legacy) assert.equal(parts.src, url ?? "");
+        else {
+          assert.equal(parts.character, avatars.avatarParts(url).character);
+          const svg = fs.readFileSync(path.join(root, "public", avatarUrl), "utf8");
+          assert.ok(svg.includes(`rx="28" fill="${color.hex}"`));
+          assert.equal(svg.replace(color.hex, ""), fs.readFileSync(path.join(root, "public", url), "utf8").replace(initial.hex, ""));
+        }
+        assert.equal(avatars.withAvatarColor(avatarUrl, avatars.avatarParts(url).color), url);
+      }
+    }
+  }
+});
+
+test("background keys cannot be appended to arbitrary URLs or contain custom styles", () => {
+  for (const url of ["#bg=red", "#bg=blue#bg=teal", "/avatars/profile-red.svg#bg=pink", "/avatars/profile-green.svg#bg=blue;",
+    "/avatars/mascot-cat-blue.svg#bg=green", "https://example.invalid/evil.svg#bg=teal"]) {
+    assert.equal(avatars.isProfileAvatar(url), false);
+    assert.equal(avatars.avatarParts(url).src, "");
+    assert.ok(profile.validateProfile({ ...draft(), avatarUrl: url }).AvatarUrl);
+  }
+});
+
 function setup(reply = () => Response.json(user), token = "fixture-access") {
   const calls = [];
   const auth = { SESSION_COOKIE: "linguaai_session", sessionCookieOptions: { httpOnly: true, sameSite: "lax", path: "/" },

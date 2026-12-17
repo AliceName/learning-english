@@ -50,6 +50,7 @@ public sealed partial class RegistrationSqlServerTests
         Assert.Equal(UserRoles.Admin, admin.Role);
         Assert.True(admin.IsActive);
         Assert.NotEqual(options.Password, admin.PasswordHash);
+        Assert.NotNull(admin.PasswordHash);
         Assert.Equal(PasswordVerificationResult.Success, hasher.VerifyHashedPassword(admin, admin.PasswordHash, options.Password));
         var originalHash = admin.PasswordHash;
         var originalUpdatedAt = admin.UpdatedAt;
