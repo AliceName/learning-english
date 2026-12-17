@@ -48,12 +48,14 @@ export async function POST(request: Request) {
     body = await request.json();
     if (!body || typeof body.originalText !== "string" || !body.originalText.trim()
       || body.originalText.length > 12000 || typeof body.corrections !== "boolean"
+      || (body.mode !== undefined && !["assessment", "practice"].includes(body.mode))
+      || (body.mode === "practice" && !body.corrections)
       || (body.topic != null && (typeof body.topic !== "string" || body.topic.length > 500))
       || (body.taskId != null && (typeof body.taskId !== "string" || !/^[a-f0-9-]{36}$/u.test(body.taskId)))
       || (body.taskVersion != null && (typeof body.taskVersion !== "string" || !/^[a-f0-9]{64}$/u.test(body.taskVersion)))
       || (body.parentSubmissionId != null && (!Number.isInteger(body.parentSubmissionId) || body.parentSubmissionId < 1 || body.parentSubmissionId > 2147483647))
       || (body.requestId !== undefined && !isWritingRequestId(body.requestId))
-      || Object.keys(body).some(k => !["topic", "originalText", "corrections", "taskId", "taskVersion", "parentSubmissionId", "requestId"].includes(k))) throw new Error("Invalid writing request");
+      || Object.keys(body).some(k => !["topic", "originalText", "corrections", "mode", "taskId", "taskVersion", "parentSubmissionId", "requestId"].includes(k))) throw new Error("Invalid writing request");
   } catch {
     return Response.json({ title: "Vui lòng kiểm tra đề bài và nội dung bài viết." }, { status: 400, headers });
   }
@@ -62,6 +64,7 @@ export async function POST(request: Request) {
       method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ topic: body.topic, originalText: body.originalText, corrections: body.corrections,
         taskId: body.taskId, taskVersion: body.taskVersion, parentSubmissionId: body.parentSubmissionId,
+        mode: body.mode ?? "assessment",
         requestId: body.requestId }),
       cache: "no-store", signal: AbortSignal.any([request.signal, AbortSignal.timeout(100_000)]),
     });

@@ -83,15 +83,21 @@ class Adapter:
 
 
 class WritingEngine:
-    def __init__(self, cefr_run: Path, gec_run: Path | None = None, device: str = "auto"):
+    edit_guard = None
+    guard_version = GUARD_VERSION
+
+    def __init__(self, cefr_run: Path, gec_run: Path | None = None, device: str = "auto", *, gec_factory=None,
+                 cefr_factory=None, edit_guard=None, guard_version=GUARD_VERSION):
         import torch
         import spacy
         if device == "auto":
             device = "cuda" if torch.cuda.is_available() else "cpu"
         if device not in ("cpu", "cuda"):
             raise ValueError("WRITING_DEVICE must be auto, cpu, or cuda")
-        self.cefr = Adapter(cefr_run, "cefr", device)
-        self.gec = Adapter(gec_run, "gec", device) if gec_run else None
+        self.cefr = cefr_factory() if cefr_factory else Adapter(cefr_run, "cefr", device)
+        self.gec = gec_factory() if gec_factory else Adapter(gec_run, "gec", device) if gec_run else None
+        self.edit_guard = edit_guard
+        self.guard_version = guard_version
         self.nlp = spacy.blank("en")
         self.nlp.add_pipe("sentencizer")
         self.lock = threading.Lock()
@@ -108,7 +114,9 @@ class WritingEngine:
         sentences = []
         if corrections and self.gec is not None:
             for index, (start, end) in enumerate(body_sentence_spans(text, self.nlp)):
-                tokens = len(self.gec.tokenizer(text[start:end].strip(), truncation=False)["input_ids"])
+                original = text[start:end].strip()
+                count_tokens = getattr(self.gec, "count_tokens", None)
+                tokens = count_tokens(original) if count_tokens else len(self.gec.tokenizer(original, truncation=False)["input_ids"])
                 status = ("sentenceLimit" if index >= limits["gecSentenceLimit"] else
                           "inputOverBudget" if tokens > limits["gecInputLimit"] else "ready")
                 sentences.append({"index": index, "start": utf16_offset(text, start),
@@ -117,7 +125,7 @@ class WritingEngine:
                 "canAnalyze": cefr_tokens <= limits["cefrLimit"], "sentences": sentences,
                 "inputAssessment": assess_input(text)}
 
-    def analyze(self, text: str, corrections: bool = False):
+    def analyze(self, text: str, corrections: bool = False, *, guide=None):
         assessment=assess_input(text)
         if assessment['status']=='insufficient':
             raise InputBudgetError(assessment_message(assessment))
@@ -137,6 +145,8 @@ class WritingEngine:
                 warnings.append("Bản sửa là gợi ý thử nghiệm. Hãy kiểm tra lại ý nghĩa trước khi sử dụng.")
                 pieces, cursor = [], 0
                 spans = list(body_sentence_spans(text, self.nlp))
+                correct_batch = getattr(self.gec, "correct_batch", None)
+                batch = correct_batch([text[start:end].strip() for start, end in spans[:20]]) if correct_batch else None
                 coverage = {"totalBodySentences": len(spans), "changed": 0, "unchanged": 0,
                             "rejected": 0, "inputOverBudget": 0, "incomplete": 0, "sentenceLimit": 0}
                 for index, (start, end) in enumerate(spans):
@@ -150,7 +160,14 @@ class WritingEngine:
                         continue
                     try:
                         # Train pairs contain raw English; keep punctuation and contractions attached.
-                        proposed = self.gec.correct(original.strip())
+                        if batch is None:
+                            proposed = self.gec.correct(original.strip())
+                        else:
+                            proposed, status = batch[index]
+                            if status == "over_budget":
+                                raise InputBudgetError("GEC input exceeds token limit")
+                            if status != "ok":
+                                raise IncompleteGenerationError("GEC did not return a complete sentence")
                         core = proposed.strip()
                         # spaCy keeps leading paragraph whitespace inside sentence spans.
                         core = re.sub(
@@ -162,7 +179,7 @@ class WritingEngine:
                         # rejected as before; single risky edits are dropped and the rest kept.
                         reason = correction_rejection_reason(original.strip(), core)
                         if reason in (None, "nonword"):
-                            core, dropped = keep_safe_edits(original.strip(), core)
+                            core, dropped = (self.edit_guard or keep_safe_edits)(original.strip(), core)
                             core = add_rule_fixes(core)
                             if dropped:
                                 warnings.append("Một số gợi ý sửa rủi ro (từ không tồn tại, xóa “the”, xóa nội dung…) đã được bỏ; các gợi ý khác trong câu vẫn được giữ.")
@@ -199,16 +216,19 @@ class WritingEngine:
                 corrected = "".join(pieces)
                 if not errors:
                     warnings.append("Chưa có gợi ý thay đổi không có nghĩa là bài viết không còn lỗi.")
-            return {"cefr": level, "correctedText": corrected, "errors": errors,
+            analysis = {"cefr": level, "correctedText": corrected, "errors": errors,
                     "gecCoverage": coverage,
                     "warnings": list(dict.fromkeys(warnings)),
                     "provenance": {"cefrRun": getattr(self.cefr, "run_name", None),
                         "cefrAdapterSha256": getattr(self.cefr, "adapter_sha256", None),
                         "gecRun": getattr(self.gec, "run_name", None),
                         "gecAdapterSha256": getattr(self.gec, "adapter_sha256", None),
+                        **({"gecModelSha256": self.gec.model_sha256} if getattr(self.gec, "model_sha256", None) else {}),
                         "explanationVersion": TEMPLATE_VERSION,
-                        "guardVersion": GUARD_VERSION if coverage is not None else None,
+                        "guardVersion": self.guard_version if coverage is not None else None,
                         "inputPolicyVersion": POLICY_VERSION}}
+            # Keep the model lock until the optional second pass has finished.
+            return guide(analysis) if guide is not None else analysis
         finally:
             self.lock.release()
 

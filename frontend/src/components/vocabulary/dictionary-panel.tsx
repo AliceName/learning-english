@@ -5,7 +5,7 @@ import { recordLearningInteraction } from "@/lib/learning-activity";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { DictionaryDirection, VocabularyResponse } from "@/lib/vocabulary";
 import DictionaryResults from "./dictionary-results";
 import styles from "./dictionary.module.css";
@@ -121,9 +121,31 @@ export default function DictionaryPanel({ open, opening, onClose }: { open: bool
     input.current?.focus();
   }
 
+  function handlePanelKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    const panel = event.currentTarget;
+    const modal = panel.matches(":modal");
+    if (!modal && event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      onClose();
+    }
+    if (!modal || event.key !== "Tab" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+
+    const stops = Array.from(panel.querySelectorAll<HTMLElement>("button:enabled, input:enabled, a[href], summary")).filter(element => {
+      const closedDetails = element.closest("details:not([open])");
+      return element.getClientRects().length > 0 && (!element.hasAttribute("tabindex") || element.tabIndex >= 0) &&
+        (!closedDetails || element === closedDetails.querySelector(":scope > summary"));
+    });
+    const first = stops[0];
+    const last = stops.at(-1);
+    if (!first || !last || panel.ownerDocument.activeElement !== (event.shiftKey ? first : last)) return;
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+
   return <dialog ref={dialog} id="dictionary-panel" className={`${styles.panel}${expanded ? ` ${styles.panelExpanded}` : ""}`} aria-labelledby="dictionary-title"
     onCancel={event => { event.preventDefault(); onClose(); }}
-    onKeyDown={event => { if (event.key === "Escape" && !dialog.current?.matches(":modal")) { event.preventDefault(); event.stopPropagation(); onClose(); } }}
+    onKeyDown={handlePanelKeyDown}
     onClick={event => { if (event.target === dialog.current) { const rect = dialog.current.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose(); } }}>
     <header className={styles.panelHeader}>
       <span className={styles.panelMark} aria-hidden="true">Aa</span><h2 id="dictionary-title">Tra từ điển</h2>

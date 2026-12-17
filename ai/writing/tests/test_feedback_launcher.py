@@ -132,14 +132,15 @@ class FakePython {
 
     def test_gec_default_and_explicit_baseline_override(self):
         for arguments, name in (
-            ((), "gec-viet-full-18ep-bs2-ga8-20261111"),
+            ((), None),
             (("-GecRun", "artifacts/gec-expanded-v1"), "gec-expanded-v1"),
         ):
             with self.subTest(name=name):
                 result = self.run_launcher(*arguments)
                 self.assertEqual(0, result.returncode, result.stderr)
-                self.assertEqual(Path(self.capture.read_text(encoding="utf-8-sig").splitlines()[3]),
-                                 self.root / "artifacts" / name)
+                recorded = self.capture.read_text(encoding="utf-8-sig").splitlines()[3]
+                expected = str(self.root / "artifacts" / name) if name else ""
+                self.assertEqual(recorded, expected)
 
     def test_enable_requires_benchmark_before_python(self):
         result = self.run_launcher("-EnableFeedback")

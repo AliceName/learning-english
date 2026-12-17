@@ -1,4 +1,4 @@
-import { isWritingRequestId, isWritingTask, type WritingTask } from "./writing";
+import { isWritingRequestId, isWritingTask, type WritingMode, type WritingTask } from "./writing";
 import type { WritingReviewDecision } from "./writing-review";
 /** Drafts are local to the current browser tab session, never credentials or training labels. */
 export type WritingDraft = {
@@ -9,6 +9,7 @@ export type WritingDraft = {
   /** Suggestion IDs whose AI answer the learner chose to reveal. */
   shownAnswers?: string[];
   requestId?: string;
+  mode?: WritingMode;
   continued?: boolean;
   topic: string;
   text: string;
@@ -56,7 +57,7 @@ export function writingDraftStorage(): DraftStorage | null {
 function parse(raw: string | null, owner: number | null, base: number | null, taskId?: string | null): WritingDraft | null {
   if (!raw || raw.length > 100000) return null;
   try {
-    const value = JSON.parse(raw) as StoredDraft;
+    const value = JSON.parse(raw) as Omit<StoredDraft, "mode"> & { mode?: WritingMode | "api" };
     if (!value || typeof value !== "object" || ![1, 2].includes(value.version) || value.owner !== owner
       || value.baseSubmissionId !== base || typeof value.topic !== "string" || value.topic.length > 500
       || typeof value.text !== "string" || value.text.length > 12000 || typeof value.corrections !== "boolean"
@@ -72,7 +73,8 @@ function parse(raw: string | null, owner: number | null, base: number | null, ta
       task: value.task ?? null, checkedRequirements: value.checkedRequirements ?? [],
       ...(review.length ? { review } : {}),
       ...(shownAnswers.length ? { shownAnswers } : {}),
-      ...(isWritingRequestId(value.requestId) ? { requestId: value.requestId } : {}),
+      ...(value.mode === "practice" ? { mode: value.mode } : {}),
+      ...(value.mode !== "api" && isWritingRequestId(value.requestId) ? { requestId: value.requestId } : {}),
       ...(base !== null && value.continued === true ? { continued: true } : {}),
       baseSubmissionId: base, updatedAt: value.updatedAt };
   } catch { return null; }
@@ -136,7 +138,7 @@ export function adoptAnonymousWritingDraft(storage: DraftStorage | null, owner: 
     const adoptedAt = Math.max(now, (old?.updatedAt ?? 0) + 1, anonymous.updatedAt);
     // Claim before copying: even a failed removal cannot leak this draft to the next account.
     storage.setItem(anonymousKey, JSON.stringify({ ...anonymous, updatedAt: adoptedAt, owner }));
-    if (old && (old.topic !== anonymous.topic || old.text !== anonymous.text || old.corrections !== anonymous.corrections
+    if (old && (old.topic !== anonymous.topic || old.text !== anonymous.text || old.corrections !== anonymous.corrections || old.mode !== anonymous.mode
       || old.task?.id !== anonymous.task?.id || old.task?.version !== anonymous.task?.version
       || JSON.stringify(old.checkedRequirements ?? []) !== JSON.stringify(anonymous.checkedRequirements ?? [])
       || old.continued !== anonymous.continued

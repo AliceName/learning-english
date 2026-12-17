@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luyện viết · LinguaAI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23004ac6'/%3E%3Cpath d='M5 18l4-1L19 7l-3-3L5 15zM13 7l3 3M5 20h14' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#131b2e;--muted:#505d74;--blue:#004ac6;--wash:#edf3ff;--line:#dce3f0;--paper:#fff;--green:#00634d;--amber:#85530a}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav,main{max-width:1200px;margin:auto;padding:0 clamp(16px,4vw,45px)}
+nav,.row,.actions,.versions,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:70px;justify-content:space-between}.brand{font-size:20px;font-weight:750;letter-spacing:-.65px}
+.brand svg{background:var(--blue);border-radius:11px;padding:6px;color:white}
+.tag{font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center}
+.tag:before{content:"";height:8px;width:8px;border-radius:100%;background:var(--green)}
+h1,h2,p,blockquote,figure{margin:0}h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;line-height:1.25}
+h2,.label{font-weight:700;font-size:18px;letter-spacing:-.25px}
+.intro{margin:30px 0 21px}.intro p{margin-top:5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(320px,1fr);gap:21px;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;min-width:0;overflow-wrap:anywhere;box-shadow:0 2px 5px #152f6105}
+.pad{padding:clamp(16px,2.25vw,26px)}.row{justify-content:space-between}.actions{justify-content:flex-end}
+.small,small,footer{font-size:13px;color:var(--muted)}
+button,textarea{font:inherit;color:inherit}button{font-weight:600;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:white;padding:10px 15px;min-height:44px}
+button:hover:enabled{background:var(--wash);border-color:#91afe6}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #648ef0;outline-offset:3px}
+.link{border:none;color:var(--blue);font-size:14px;padding:6px;background:transparent}
+.primary{display:inline-flex;gap:12px;align-items:center;justify-content:center;background:var(--blue);color:#fff;border:0;padding:12px 22px}
+.primary:hover:enabled{background:#00399c}
+.prompt{background:var(--wash);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.prompt label{color:#224f95;font-size:13px;font-weight:700}
+textarea{display:block;resize:vertical;min-width:0;width:100%;background:transparent;border:none;line-height:1.65}
+#prompt{margin-top:5px;padding:0;min-height:3.8em;font-weight:500}
+#essay{min-height:245px;margin:6px 0 13px;padding:12px 14px;border:1px solid #c9d4e8;border-radius:10px;font-size:17px;line-height:1.8}
+#essay::selection{background:#b9d7ff;color:var(--ink)}
+textarea::placeholder{color:#69798f}
+#word{margin-right:auto;font-variant-numeric:tabular-nums}
+#notice{margin-top:12px;color:var(--muted);font-size:14px}#notice:empty{display:none}#notice.error{color:#a52c25}
+section+section{margin-top:18px}
+.side h2{display:flex;align-items:center;gap:10px}
+.guide{display:grid;gap:18px;margin:23px 0}
+.guide p{margin-top:4px;color:var(--muted);font-size:14px}
+.guide>div{padding-left:14px;border-left:3px solid #379f86}
+.guide>div+div{border-color:#dc9e3e}
+#summary{margin:16px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.band{color:#003eaf;background:var(--wash);font-size:26px;line-height:1.15;letter-spacing:-.4px;border-radius:10px;padding:9px 13px}
+.note{background:#fff6e3;color:#77450b;border-radius:9px;padding:10px 12px;margin:10px 0}
+#tips{display:grid;gap:11px;margin-top:15px}
+#groupNav,#pager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#groupNav{margin-top:12px;border-top:1px solid var(--line);padding-top:5px}
+#groupLabel{font-size:14px;font-weight:600}
+#pager{margin-top:12px}#pager button{font-size:14px;padding:9px 13px}
+#pager button:enabled{color:var(--blue)}
+#pager #next:enabled{background:var(--blue);color:white;border-color:var(--blue)}
+#pager #next:hover:enabled{background:#00399c}
+.tip{display:block;width:100%;text-align:left;font-size:14px;font-weight:400;padding:13px 15px;overflow-wrap:anywhere}
+.tip strong{display:block;margin-bottom:5px;color:var(--green)}
+.tip.review strong{color:var(--amber)}
+.tip .example{display:block;font-size:15px;margin-bottom:5px;font-weight:600}
+del{color:#96352a}ins{color:var(--green);text-decoration:none;background:#e0f7eb;padding:1px 4px}
+.tip .action{display:block;color:var(--blue);font-weight:600;margin-top:6px;font-size:13px}
+.divider{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.versions{margin:14px 0;gap:7px}.versions button{font-size:14px;padding:8px 12px}
+.versions [aria-pressed=true]{color:var(--blue);background:var(--wash);border-color:#89adea}
+#past{white-space:pre-wrap;margin-top:10px;font-size:15px}
+footer{text-align:center;padding:22px 0}
+[hidden]{display:none!important}
+@media (max-width:780px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.grid>div{display:contents}.intro{margin:20px 0 15px}#essay{min-height:190px}.side{grid-row:2}#history{grid-row:3;margin-top:0}.versions button{flex:auto}}
+@media (max-width:440px){.primary{width:100%}.tag{font-size:12px}nav{gap:6px}.brand{font-size:18px}.intro p{font-size:14px}.pad{padding:14px}.actions{gap:6px}}
+</style></head>
+<body>
+<header><nav aria-label="Ứng dụng"><div class="brand"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-4-4L4 15zM13 6l4 4M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>LinguaAI</div><span class="tag">Bản thử cục bộ</span></nav></header>
+<main>
+<div class="intro"><h1>Luyện viết tiếng Anh</h1><p>Viết một bản nháp, chọn điểm cần sửa rồi kiểm tra lại.</p></div>
+<div class="grid">
+<div>
+<section class="box pad">
+<div class="prompt"><label for="prompt">Đề bài · có thể thay đổi</label>
+<textarea lang="en" id="prompt" maxlength="8000" rows="2" spellcheck="false">Tell a friend what you did last weekend. Ask about their weekend, too.</textarea></div>
+<div class="row"><label class="label" for="essay">Bài viết của bạn</label><button type="button" id="example" class="link">Thử bài mẫu</button></div>
+<textarea lang="en" id="essay" rows="8" maxlength="12000" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Bắt đầu viết bằng tiếng Anh…" aria-describedby="notice"></textarea>
+<div class="actions"><span id="word" class="small">0 từ</span><button type="button" id="check" class="primary"><span id="cta">Kiểm tra bài</span><span aria-hidden="true">→</span></button></div>
+<p id="notice" role="status" aria-live="polite"></p>
+</section>
+<section id="history" class="box pad" hidden><h2>Các lần viết cùng đề</h2><p class="small">Chọn một lần để đọc lại. Bản đang viết được giữ nguyên.</p>
+<div class="versions" id="versions"></div><p id="caption" class="small"></p><p id="past" lang="en"></p></section>
+</div>
+<section class="side box pad" aria-labelledby="heading" style="margin-top:0">
+<h2 id="heading" tabindex="-1">Góp ý cho bạn</h2>
+<div id="intro"><div class="guide">
+<div><strong>Gợi ý thay từ</strong><p>Khi có đủ căn cứ, bạn sẽ thấy một cách thay từ để cân nhắc.</p></div>
+<div><strong>Câu nên xem lại</strong><p>Khi chưa rõ cách sửa, bạn nhận được câu hỏi gợi mở và tự chọn cách diễn đạt.</p></div>
+</div><p class="small divider">Mỗi nhóm có tối đa 3 góp ý. Bạn có thể xem tiếp hoặc đọc tất cả trước khi sửa bài.</p></div>
+<div id="result" hidden><div id="summary"><strong id="band" class="band"></strong><div><strong>CEFR ước lượng</strong><p id="coverage" class="small"></p></div></div>
+<p id="topic" hidden class="note"></p><p id="advice" class="small"></p>
+<div id="groupNav" hidden>
+  <span id="groupLabel" tabindex="-1" aria-live="polite"></span>
+  <button type="button" id="toggleAll" class="link" aria-controls="tips">Xem tất cả</button>
+</div>
+<div id="tips"></div>
+<div id="pager" hidden>
+  <button id="previous" type="button" aria-controls="tips">← Nhóm trước</button>
+  <button id="next" type="button" aria-controls="tips">Xem tiếp →</button>
+</div>
+<p class="small divider">CEFR chỉ để tham khảo, đặc biệt ở A1 và C2. Ít gợi ý hơn chưa đủ để kết luận bạn đã tiến bộ.</p></div>
+</section></div>
+<footer>Bài viết chỉ được xử lý trên máy này. Tải lại hoặc đóng trang sẽ xóa lịch sử của bản thử.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), essay=el("essay"), prompt=el("prompt"), check=el("check");
+const initialPrompt=prompt.value;
+const versions=new Map();
+let busy=false,activeTips=[];
+const records=()=>versions.get(prompt.value.trim())||[];
+const words=s=>(s.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;
+function say(text,error=false){el("notice").classList.toggle("error",error);el("notice").textContent=text}
+function make(tag,text,css){const x=document.createElement(tag);x.textContent=text;if(css)x.className=css;return x}
+function historyView(list,idx){
+  el("history").hidden=!list.length;
+  const buttons=el("versions");buttons.replaceChildren();
+  list.forEach((r,i)=>{
+    const button=make("button","Lần "+(i+1)+" · "+r.result.cefr);
+    button.setAttribute("aria-pressed",String(i===idx));
+    button.onclick=()=>{historyView(list,i);buttons.children[i].focus()};
+    buttons.append(button);
+  });
+  if(!list.length)return;
+  const entry=list[idx], prev=list[idx-1];
+  el("caption").textContent=words(entry.text)+" từ"+(prev?" · So với bản trước, CEFR ước lượng "+prev.result.cefr+" → "+entry.result.cefr:" · Bản đầu tiên");
+  el("past").textContent=entry.text;
+}
+function locate(text,r,t){
+  const sentence=r.text.slice(t.start,t.end);
+  if(!sentence)return null;
+  let start=t.start;
+  if(text!==r.text){
+    start=text.indexOf(sentence);
+    if(start<0||text.lastIndexOf(sentence)!==start||r.text.indexOf(sentence)!==r.text.lastIndexOf(sentence))return null;
+  }
+  const shift=start-t.start;
+  return [shift+(t.targetStart??t.start),shift+(t.targetEnd??t.end)];
+}
+function render(entry,moveFocus=false){
+  el("intro").hidden=!!entry;el("result").hidden=!entry;
+  const tips=el("tips");tips.replaceChildren();
+  activeTips=[];
+  if(!entry)return;
+  const r=entry.result;
+  const groups=[r.feedback,...r.moreFeedback];
+  const total=groups.reduce((sum,g)=>sum+g.length,0);
+  activeTips=entry.showAll?groups.flat().sort((a,b)=>a.start-b.start):groups[entry.page];
+  el("groupNav").hidden=groups.length===1;
+  el("pager").hidden=groups.length===1||entry.showAll;
+  el("previous").disabled=entry.page===0;
+  el("next").disabled=entry.page===groups.length-1;
+  el("toggleAll").textContent=entry.showAll?"Xem theo nhóm":"Xem tất cả";
+  el("groupLabel").textContent=entry.showAll?total+" góp ý theo thứ tự bài viết":
+    "Nhóm "+(entry.page+1)+"/"+groups.length+" · "+total+" góp ý";
+  el("band").textContent=r.cefr;
+  el("coverage").textContent="Đã kiểm tra "+r.coverage.checked+"/"+r.coverage.total+" câu";
+  const note=[];
+  if(r.short)note.push("Bài còn ngắn nên mức ước lượng có thể dao động.");
+  if(r.coverage.checked<r.coverage.total)note.push("Một số câu chưa được kiểm tra đầy đủ.");
+  if(r.topic==="check")note.push("Bạn thử đối chiếu nội dung với đề bài một lần nữa.");
+  if(r.topic==="unavailable")note.push("Chưa kiểm tra được mức độ liên quan tới đề.");
+  el("topic").hidden=!note.length;el("topic").textContent=note.join(" ");
+  el("advice").textContent=r.feedback.length?"Chọn góp ý để tìm vị trí trong bài.":"Chưa có điểm đủ căn cứ để gợi ý. Bạn vẫn nên tự đọc lại bài.";
+  for(const tip of activeTips){
+    const direct=tip.mode==="suggest";
+    const button=make("button","","tip "+tip.mode);
+    button.append(make("strong",direct?"Gợi ý thay từ":"Câu nên xem lại"));
+    const example=make("span","","example");example.lang="en";
+    if(direct)example.append(make("del",tip.original)," → ",make("ins",tip.suggestion));
+    else example.textContent=entry.text.slice(tip.start,tip.end);
+    const action=make("span","Tìm trong bài ↗","action");
+    button.append(example,make("span",tip.message),action);
+    button.onclick=()=>{
+      const range=locate(essay.value,entry,tip);
+      if(!range)return;
+      essay.focus();essay.setSelectionRange(...range);essay.scrollIntoView({block:"center"});
+    };
+    tips.append(button);
+  }
+  updateLinks();
+  if(moveFocus){
+    el("groupLabel").focus({preventScroll:true});
+    el("groupNav").scrollIntoView({block:"nearest"});
+  }
+}
+function navigate(delta){
+  const entry=records().at(-1);
+  if(!entry)return;
+  if(delta===0)entry.showAll=!entry.showAll;
+  else entry.page=Math.max(0,Math.min(entry.page+delta,entry.result.moreFeedback.length));
+  render(entry,true);
+}
+el("previous").onclick=()=>navigate(-1);
+el("next").onclick=()=>navigate(1);
+el("toggleAll").onclick=()=>navigate(0);
+function updateLinks(){
+  const entry=records().at(-1);
+  if(!entry)return;
+  Array.from(el("tips").children).forEach((button,i)=>{
+    const valid=locate(essay.value,entry,activeTips[i]);
+    button.disabled=!valid;
+    button.lastChild.textContent=valid?"Tìm trong bài ↗":"Cần kiểm tra lại vị trí";
+  });
+}
+function update(){
+  const last=records().at(-1);
+  el("word").textContent=words(essay.value)+" từ";
+  el("example").hidden=!!essay.value||prompt.value!==initialPrompt;
+  el("cta").textContent=busy?"Đang kiểm tra…":last?"Kiểm tra lại":"Kiểm tra bài";
+  check.disabled=busy||last?.text===essay.value;
+  essay.readOnly=prompt.readOnly=busy;
+  el("example").disabled=busy;
+  updateLinks();
+}
+essay.oninput=()=>{say(records().length?"Góp ý và CEFR thuộc lần kiểm tra gần nhất.":"");update()};
+prompt.oninput=()=>{
+  const list=records();render(list.at(-1));historyView(list,list.length-1);update();say("Lịch sử được nhóm theo đề bài.");
+};
+el("example").onclick=()=>{
+  essay.value="Yesterday I went to the park with my freind. The weather was beautifull and we played football. My sister realy enjoyed the game. We also visited a musem nearby. I am looking forward to see you next week. What did you do on Sunday?";
+  say("Bài mẫu có lỗi để bạn tập chỉnh sửa.");update();essay.focus();
+};
+check.onclick=async()=>{
+  if(busy)return;
+  const text=essay.value,key=prompt.value.trim();
+  if(words(text)<5){say("Hãy viết ít nhất 5 từ tiếng Anh để bắt đầu.",true);essay.focus();return}
+  busy=true;update();say("Đang đọc bài của bạn…");
+  try{
+    const response=await fetch("/internal/writing/practice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,prompt:key})});
+    const result=await response.json();
+    if(!response.ok){say(typeof result.detail==="string"?result.detail:"Chưa thể kiểm tra bài. Bạn thử lại nhé.",true);return}
+    const list=records();list.push({text,result,page:0,showAll:false});versions.set(key,list);
+    render(list.at(-1));historyView(list,list.length-1);
+    say("Đã kiểm tra lần "+list.length+". Bạn có thể tiếp tục chỉnh sửa.");
+    el("heading").focus();
+  }catch{say("Không kết nối được với bộ chấm trên máy. Bài viết của bạn vẫn còn trong ô soạn thảo.",true)}
+  finally{busy=false;update()}
+};
+update();
+</script></body></html>

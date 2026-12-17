@@ -130,24 +130,21 @@ internal sealed class WritingAiStartup(
         var cefrRun = Environment.GetEnvironmentVariable("WRITING_CEFR_RUN")?.Trim();
         if (string.IsNullOrEmpty(cefrRun)) cefrRun = "artifacts/cefr-my-first-run";
         var gecRun = Environment.GetEnvironmentVariable("WRITING_GEC_RUN")?.Trim();
-        if (string.IsNullOrEmpty(gecRun))
-        {
-            using var defaults = JsonDocument.Parse(File.ReadAllText(Path.Combine(writing, "model-defaults.json")));
-            gecRun = defaults.RootElement.GetProperty("gecRun").GetString();
-        }
-        if (string.IsNullOrWhiteSpace(gecRun))
-            throw new InvalidDataException("Missing default GEC run in model-defaults.json.");
-
         var cefr = RequireArtifact(writing, cefrRun, "CEFR");
-        var gec = RequireArtifact(writing, gecRun, "GEC");
         var start = new ProcessStartInfo("powershell.exe")
         {
             WorkingDirectory = writing, CreateNoWindow = true, UseShellExecute = false,
             RedirectStandardOutput = true, RedirectStandardError = true
         };
         foreach (var argument in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script,
-                     "-CefrRun", cefr, "-GecRun", gec })
+                     "-CefrRun", cefr })
             start.ArgumentList.Add(argument);
+        if (!string.IsNullOrEmpty(gecRun))
+        {
+            var gec = RequireArtifact(writing, gecRun, "GEC");
+            start.ArgumentList.Add("-GecRun");
+            start.ArgumentList.Add(gec);
+        }
         return start;
     }
 

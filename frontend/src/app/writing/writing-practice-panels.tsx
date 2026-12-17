@@ -15,6 +15,7 @@ export function VersionProgressCard({ previous, current }: { previous: WritingRe
     <ul className={styles.progressFacts}>
       <li>CEFR: <strong>{progress.cefr === "unknown" ? "không so trực tiếp" : `${progress.from} → ${progress.to}`}</strong></li>
       <li>Số câu AI còn gợi ý: <strong>{progress.suggestions ? `${progress.suggestions.before} → ${progress.suggestions.after}` : "không so được"}</strong></li>
+      {progress.requirements && <li>Theo AI, <strong>{progress.requirements.newlyMet} ý mới đạt · {progress.requirements.needsReview} ý không còn đạt</strong></li>}
       <li>Độ dài: <strong>{progress.wordsBefore} → {progress.wordsAfter} từ</strong></li>
     </ul>
   </section>;
@@ -23,7 +24,7 @@ export function VersionProgressCard({ previous, current }: { previous: WritingRe
 export function RevisionChecklistPanel({ noneReturned, onContinue, disabled }: { noneReturned: boolean; onContinue: () => void; disabled: boolean }) {
   return <section className={styles.exhausted} aria-labelledby="writing-exhausted-heading">
     <h3 id="writing-exhausted-heading">{noneReturned ? "AI không có gợi ý cho bài này" : "Bạn đã xem hết gợi ý của AI"}</h3>
-    <p>AI chỉ đưa gợi ý khi đủ chắc chắn và có thể bỏ sót lỗi. Hãy tự rà soát bài theo danh sách dưới đây, sửa trong bản nháp rồi nộp lại.</p>
+    <p>AI có thể bỏ sót lỗi hoặc đề xuất cách sửa chưa phù hợp. Hãy tự rà soát bài theo danh sách dưới đây, sửa trong bản nháp rồi nộp lại.</p>
     <ol>{revisionChecklist.map(line => <li key={line}>{line}</li>)}</ol>
     <button type="button" className={styles.secondaryButton} onClick={onContinue} disabled={disabled}><Icon name="writing" /> Tự rà soát trong bản nháp</button>
   </section>;
@@ -64,11 +65,11 @@ export function TaskPrompt({ prompt }: { prompt: string }) {
   </div>;
 }
 
-/** Questions to ask oneself before submitting; nothing to tick, since nothing is checked automatically. */
+/** The optional review is only available after submitting a saved version. */
 export function SelfCheck({ requirements }: { requirements: readonly string[] }) {
   if (!requirements.length) return null;
   return <section className={styles.selfCheck} aria-labelledby="writing-self-check-heading">
-    <h3 id="writing-self-check-heading">Trước khi nộp, tự hỏi<InfoTip label="Vì sao phải tự kiểm?">LEWA chưa tự kiểm tra được bài có trả lời đủ các ý này hay không.</InfoTip></h3>
+    <h3 id="writing-self-check-heading">Trước khi nộp, tự hỏi<InfoTip label="Vì sao phải tự kiểm?">Bạn hiểu rõ điều mình muốn nói. Hãy tự kiểm tra từng yêu cầu vì AI có thể hiểu nhầm hoặc bỏ sót ý.</InfoTip></h3>
     <ul>{requirements.map(requirement => <li key={requirement}>{requirement}</li>)}</ul>
   </section>;
 }

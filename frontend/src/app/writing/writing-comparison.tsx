@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Icon from "@/components/site-icon";
-import { type WritingRelevance, type WritingResult, writingCoverageSummary } from "@/lib/writing";
+import { type WritingResult, writingCoverageSummary, writingRequirementReview } from "@/lib/writing";
 import { type WritingDiff } from "@/lib/writing-diff";
 import { type WritingEdit, currentEditPosition } from "@/lib/writing-revision";
 import type { SentenceShade } from "@/lib/writing-practice";
@@ -50,11 +50,10 @@ const markClass = { pending: "markPending", accepted: "markFixed", selfFixed: "m
 /**
  * Original essay with Write & Improve-style sentence shading. Each suggested sentence shows its
  * state (needs review / fixed, waiting for re-check / skipped) and a "?" button that explains why;
- * revealed word-level changes are coloured by the learner's decision. Sentences rewritten since
- * the previous version that now have no suggestion are marked as improved.
+ * highlights of previous suggestions require a verified replacement.
  */
-function ShadedOriginal({ text, shades, improved, edits, visibleIds, statusById, onSelect, onSentence }: {
-  text: string; shades: readonly SentenceShade[]; improved: readonly { start: number; end: number }[]; edits: WritingEdit[];
+function ShadedOriginal({ text, shades, revised, edits, visibleIds, statusById, onSelect, onSentence }: {
+  text: string; shades: readonly SentenceShade[]; revised: readonly { start: number; end: number }[]; edits: WritingEdit[];
   visibleIds: ReadonlySet<string>; statusById: ReadonlyMap<string, keyof typeof markClass>; onSelect: (id: string) => void;
   onSentence: (suggestionIndex: number) => void;
 }) {
@@ -73,14 +72,14 @@ function ShadedOriginal({ text, shades, improved, edits, visibleIds, statusById,
     }
     return <>{parts}{text.slice(cursor, to)}</>;
   };
-  const regions = [...shades.map(shade => ({ ...shade, improved: false })),
-    ...improved.map(span => ({ ...span, improved: true, suggestionIndex: -1, state: "fixed" as const }))].sort((x, y) => x.start - y.start);
+  const regions = [...shades.map(shade => ({ ...shade, revised: false })),
+    ...revised.map(span => ({ ...span, revised: true, suggestionIndex: -1, state: "fixed" as const }))].sort((x, y) => x.start - y.start);
   const parts = [];
   let cursor = 0;
   for (const region of regions) {
     if (region.start < cursor) continue;
-    parts.push(<Fragment key={region.start}>{marks(cursor, region.start)}{region.improved
-      ? <span className={styles.shadeImproved} title="Đã cải thiện so với bản trước: AI không còn gợi ý ở câu này">{text.slice(region.start, region.end)}</span>
+    parts.push(<Fragment key={region.start}>{marks(cursor, region.start)}{region.revised
+      ? <span className={styles.shadeRevised} title="Khớp gợi ý của bản trước">{text.slice(region.start, region.end)}</span>
       : <span className={styles[shadeClass[region.state]]} title={shadeTitle[region.state]}>
         <button type="button" className={styles.sentenceInfo} aria-label={`Vì sao câu ${region.suggestionIndex + 1} cần xem`}
           onClick={() => onSentence(region.suggestionIndex)}>?</button>{marks(region.start, region.end)}</span>}</Fragment>);
@@ -89,24 +88,24 @@ function ShadedOriginal({ text, shades, improved, edits, visibleIds, statusById,
   return <>{parts}{marks(cursor, text.length)}</>;
 }
 
-export default function WritingComparison({ result, draft, draftPositionsKnown, edits, accepted, visibleIds, shades = [], improved = [],
+export default function WritingComparison({ result, draft, draftPositionsKnown, edits, accepted, visibleIds, shades = [], revised = [],
   statusById = new Map(), onSentence = () => {}, showAnnotations, onSelect, onEdit, editDisabled, continued }: {
   result: WritingResult; draft: string; draftPositionsKnown: boolean; continued?: boolean;
   edits: WritingEdit[]; accepted: string[]; visibleIds: ReadonlySet<string>; shades?: readonly SentenceShade[];
-  improved?: readonly { start: number; end: number }[]; statusById?: ReadonlyMap<string, "pending" | "accepted" | "selfFixed" | "skipped">;
+  revised?: readonly { start: number; end: number }[]; statusById?: ReadonlyMap<string, "pending" | "accepted" | "selfFixed" | "skipped">;
   onSentence?: (suggestionIndex: number) => void;
   showAnnotations: boolean; onSelect: (id: string) => void; onEdit: () => void; editDisabled: boolean;
 }) {
   return <>
     <section aria-label="Đối chiếu bài viết">
-      {showAnnotations && (shades.length > 0 || improved.length > 0) && <p className={styles.shadeLegend}>
+      {showAnnotations && (shades.length > 0 || revised.length > 0) && <p className={styles.shadeLegend}>
         Cách đọc màu<InfoTip kind="help" label="Chú giải màu và gạch chân">
           <span><b>Vàng</b>: câu cần xem — bấm <b>?</b> để biết vì sao.</span>
           <span><b>Gạch chéo xanh</b>: đã sửa, nộp lại để AI kiểm tra.</span>
           <span><b>Viền chấm</b>: đã bỏ qua.</span>
-          {improved.length > 0 && <span><b>Xanh lá</b>: đã cải thiện so với bản trước.</span>}
+          {revised.length > 0 && <span><b>Nền xanh lam</b> đánh dấu câu khớp gợi ý của bản trước.</span>}
           <span><b>Từ gạch chân</b>: bấm để mở gợi ý.</span>
-          <span><b>Nền trắng</b>: AI không có gợi ý (vẫn có thể còn lỗi).</span></InfoTip></p>}
+          <span><b>Nền trắng</b> là phần không có đánh dấu. Câu có thể chưa được kiểm tra.</span></InfoTip></p>}
       {showAnnotations && !draftPositionsKnown && accepted.some(id => visibleIds.has(id))
         && <p className={styles.hint}>Bản nháp có chỉnh sửa riêng nên vị trí gợi ý chỉ được đánh dấu trên bài gốc.</p>}
       <div className={styles.studioCompare}>
@@ -116,7 +115,7 @@ export default function WritingComparison({ result, draft, draftPositionsKnown, 
             <h2>Bản gốc của bạn</h2>
             <span className={styles.pill}>{result.originalText.trim().split(/\s+/u).filter(Boolean).length} từ</span>
           </header>
-          <p lang="en">{showAnnotations ? <ShadedOriginal text={result.originalText} shades={shades} improved={improved} edits={edits} visibleIds={visibleIds} statusById={statusById} onSelect={onSelect} onSentence={onSentence} /> : result.originalText}</p>
+          <p lang="en">{showAnnotations ? <ShadedOriginal text={result.originalText} shades={shades} revised={revised} edits={edits} visibleIds={visibleIds} statusById={statusById} onSelect={onSelect} onSentence={onSentence} /> : result.originalText}</p>
         </article>
         <article className={styles.essayCard}>
           <header>
@@ -135,11 +134,13 @@ export default function WritingComparison({ result, draft, draftPositionsKnown, 
   </>;
 }
 
-/** Result summary shown first: language level, task relevance status and unchecked sentences. */
-export function WritingSummary({ result }: { result: WritingResult }) {
+const taskCoverageLabels = { met: "Đã đáp ứng", partial: "Đáp ứng một phần", missing: "Còn thiếu" };
+
+export function WritingSummary({ result, canRequestFeedback = false }: { result: WritingResult; canRequestFeedback?: boolean }) {
   const coverage = result.gecCoverage && writingCoverageSummary(result.gecCoverage);
   const requirements = result.task?.requirements ?? [];
-  const relevance = result.relevance ?? null;
+  const review = writingRequirementReview(result);
+  const relevance = result.relevance;
   return <section className={styles.summarySection} aria-labelledby="writing-summary-heading">
     <div className={styles.sectionHeading}>
       <span className={`${styles.icon} ${styles.primaryIcon}`}><Icon name="trend" /></span>
@@ -156,51 +157,47 @@ export function WritingSummary({ result }: { result: WritingResult }) {
       </article>
       <article>
         <h3>Gợi ý chỉnh sửa</h3>
-        <strong>{result.correctedText !== null ? result.errors.length : "Không bật"}</strong>
-        <p>{result.correctedText !== null ? "Số câu có gợi ý ngữ pháp" : "Lần nộp này chỉ có ước lượng CEFR"}</p>
+        <strong>{result.guidance ? result.guidance.groups.flat().length : result.correctedText !== null ? result.errors.length : "Không bật"}</strong>
+        <p>{result.guidance ? "Gợi ý để bạn tự sửa. Một câu có thể có nhiều lỗi." : result.correctedText === null ? "Không kiểm tra ngữ pháp" : coverage && result.gecCoverage
+          ? `Số câu có gợi ý. Đã xử lý ${coverage.completed}/${result.gecCoverage.totalBodySentences} câu trong thân bài.`
+          : "Số câu có gợi ý. Chưa rõ phạm vi kiểm tra."}</p>
+        {!!coverage?.rejected && <p>Bộ lọc đã loại đề xuất ở {coverage.rejected} câu. Hãy tự rà lại.</p>}
       </article>
       {relevance ? <article className={relevance.offTopic ? styles.offTopicCard : undefined}>
-        <h3>Bám đề<InfoTip label="Điểm bám đề được tính thế nào?">
-          <span>Thử nghiệm: AI so nghĩa giữa bài và đề, thang 0–5.</span>
-          <span>Phát hiện lạc đề đã kiểm trên bài Write &amp; Improve (báo nhầm khoảng 2–3%); phần kiểm từng ý chưa có giáo viên đối chiếu.</span></InfoTip></h3>
-        <strong>{relevance.score}/5</strong>
-        <ol className={styles.gauge} aria-label={`Điểm bám đề ${relevance.score} trên 5`}>
-          {[0, 1, 2, 3, 4, 5].map(n => <li key={n} className={n === relevance.score ? styles.gaugeActive : n < relevance.score ? styles.gaugeFilled : undefined}>{n}</li>)}
-        </ol>
-        <p>{relevanceLabel(relevance.score)}</p>
+        <h3>Chủ đề</h3>
+        <strong>{relevance.offTopic ? "Có thể lạc đề" : "Chưa thấy dấu hiệu lạc đề"}</strong>
+        <p>AI chỉ so sánh chủ đề. Bài vẫn có thể thiếu ý.</p>
       </article> : <article>
         <h3>Bám đề</h3>
         <strong>Chưa đánh giá</strong>
-        <p>{result.task ? "Chưa chấm được độ bám đề cho bài này." : "Đề tự đặt chưa được chấm bám đề."}{requirements.length > 0 && " Hãy tự đối chiếu:"}</p>
-        {requirements.length > 0 && <ul className={styles.summaryList}>{requirements.map(requirement => <li key={requirement}>{requirement}</li>)}</ul>}
+        <p>{result.task ? "Chưa có kết quả đối chiếu chủ đề." : "Đề tự đặt chưa được chấm bám đề."}</p>
+      </article>}
+      {requirements.length > 0 && <article>
+        <h3>Yêu cầu của đề</h3>
+        <strong>{review ? `${review.met}/${requirements.length} ý đã đáp ứng` : "Chưa có nhận xét từng ý"}</strong>
+        <p>{review ? `${review.partial} ý đáp ứng một phần · ${review.missing} ý còn thiếu` : "Hãy tự đối chiếu từng yêu cầu bên dưới."}</p>
+        {!review && canRequestFeedback && <a href="#writing-feedback-heading">Đến phần nhận xét</a>}
       </article>}
       {coverage && coverage.unprocessed > 0 && <article>
         <h3>Câu chưa được kiểm tra</h3>
         <strong>{coverage.unprocessed} câu</strong>
-        <p>Quá dài hoặc vượt giới hạn 20 câu mỗi lượt. Hãy tự rà soát các câu này.</p>
+        <p>Câu quá dài, xử lý chưa xong hoặc vượt giới hạn 20 câu. Hãy tự rà lại.</p>
       </article>}
     </div>
-    {relevance?.offTopic && <p className={styles.offTopicNotice} role="status">Bài có vẻ không trả lời đề này. Hãy đọc lại đề và các ý cần viết trước khi sửa ngữ pháp.</p>}
-    {relevance && <RelevanceDetails relevance={relevance} />}
+    {relevance?.offTopic && <p className={styles.offTopicNotice} role="status">Hãy đối chiếu chủ đề và người nhận trong đề với bài của bạn trước khi sửa ngữ pháp.</p>}
+    {requirements.length > 0 && <section id="writing-requirements" className={styles.relevanceDetails} aria-labelledby="writing-requirements-heading">
+      <h3 id="writing-requirements-heading">{review ? "Theo từng yêu cầu của đề" : "Tự kiểm tra từng yêu cầu"}</h3>
+      {review && <p className={styles.hint}>AI có thể bỏ sót hoặc hiểu nhầm. Hãy kiểm tra câu trích có trả lời đầy đủ yêu cầu không.</p>}
+      <ul className={styles.pointList}>
+        {requirements.map((requirement, i) => {
+          const item = review?.items[i];
+          return <li key={i} className={item ? item.status === "met" ? styles.pointFound : styles.pointMissing : undefined}>
+            <span>{requirement}</span>
+            {item && <strong>{taskCoverageLabels[item.status]}</strong>}
+            {item?.evidence && <small><q lang="en">{item.evidence}</q></small>}
+          </li>;
+        })}
+      </ul>
+    </section>}
   </section>;
-}
-
-function relevanceLabel(score: number) {
-  return score === 0 ? "Có vẻ lạc đề" : score === 1 ? "Chưa bám sát đề" : score <= 3 ? "Đúng chủ đề, có thể còn thiếu ý" : "Bám đề tốt";
-}
-
-/** Points of the task with the essay sentence that seems to answer each one, plus the keywords used. */
-function RelevanceDetails({ relevance }: { relevance: WritingRelevance }) {
-  return <details className={styles.relevanceDetails} open={relevance.score <= 3}>
-    <summary>Bài của bạn trả lời đề thế nào?</summary>
-    {relevance.points.length > 0 ? <ul className={styles.pointList}>
-      {relevance.points.map(item => <li key={item.point} className={item.covered ? styles.pointFound : styles.pointMissing}>
-        <span lang="en">{item.point}</span>
-        {item.covered && item.evidence
-          ? <small>Câu liên quan: <q lang="en">{item.evidence}</q></small>
-          : <small>Chưa tìm thấy câu tương ứng — hãy tự kiểm tra bạn đã viết ý này chưa.</small>}
-      </li>)}
-    </ul> : <p className={styles.hint}>Đề không liệt kê từng ý.</p>}
-    {relevance.keywords.length > 0 && <p className={styles.hint}>Bài có nhắc tới từ của đề: <span lang="en">{relevance.keywords.join(", ")}</span></p>}
-  </details>;
 }

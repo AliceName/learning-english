@@ -5,7 +5,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
+import httpx
+
 from benchmark_feedback import WARMUP_TEXT, load_cases, summarize
+from benchmark_writing_preview import wait_state
 from synthetic_feedback_fixture import write_feedback_fixture
 
 
@@ -60,6 +63,16 @@ class FeedbackBenchmarkTests(unittest.TestCase):
                 path.write_text("".join(json.dumps(row) + "\n" for row in variant), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     load_cases(path)
+
+
+class PreviewRecoveryTests(unittest.IsolatedAsyncioTestCase):
+    async def test_settled_recovery_records_retained_or_restarted_worker(self):
+        for settled in ("ready", "cold"):
+            with self.subTest(settled=settled):
+                states = iter(("busy", settled))
+                transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"feedbackStatus": next(states)}))
+                async with httpx.AsyncClient(base_url="http://127.0.0.1:8079", transport=transport) as client:
+                    self.assertEqual(await wait_state(client, ("ready", "cold")), settled)
 
 
 if __name__ == "__main__":

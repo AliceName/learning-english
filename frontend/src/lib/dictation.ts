@@ -61,9 +61,15 @@ export function checkDictation(sentence: string, typed: string): DictationCheck 
   return { tokens, extra, correct, total: target.length, perfect: correct === target.length && extra.length === 0 };
 }
 
-/** "_ _ _ _ _?" — one blank per word, keeping the sentence's own punctuation, for the hint mode. */
-export function dictationHint(sentence: string): string {
-  return sentence.split(/\s+/u).map(word => word.replace(/[\p{L}\p{N}'’-]+/gu, "___")).join(" ");
+/** One blank per remaining word, keeping punctuation around the blanks. */
+export function dictationHint(sentence: string, filledWords = 0): string {
+  const word = /[\p{L}\p{N}](?:.*[\p{L}\p{N}])?/u;
+  let remaining = filledWords;
+  return sentence.trim().split(/\s+/u).filter(part => {
+    if (remaining === 0) return true;
+    if (word.test(part)) remaining--;
+    return false;
+  }).map(part => part.replace(word, "___")).join(" ");
 }
 
 /** Per-level progress kept on the server: distinct sentences practised, distinct sentences typed perfectly, checks. */

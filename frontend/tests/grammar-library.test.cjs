@@ -6,16 +6,19 @@ const path = require("node:path");
 const vm = require("node:vm");
 const ts = require("typescript");
 
-const load = file => {
+const load = (file, imports = {}) => {
   const filename = path.join(__dirname, "..", "src", "lib", file);
   const mod = { exports: {} };
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText, { module: mod, exports: mod.exports }, { filename });
-  return { mod: mod.exports, source: fs.readFileSync(filename, "utf8") };
+  }).outputText, { module: mod, exports: mod.exports, require(name) {
+    assert.ok(Object.hasOwn(imports, name), `Unexpected dependency: ${name}`);
+    return imports[name];
+  } }, { filename });
+  return mod.exports;
 };
-const { mod: lib } = load("grammar-library.ts");
-const { source: practice } = load("writing-practice.ts");
+const lib = load("grammar-library.ts");
+const { nextSteps } = load("writing-practice.ts", { "./writing": load("writing.ts") });
 
 const point = (lessonId, level, tags, mastery = "new") => ({ lessonId, title: `P${lessonId}`, level, topic: "", tags, questionCount: 10,
   mastery, attempts: mastery === "new" ? 0 : 1, bestScore: null, lastAttemptAt: null });
@@ -24,9 +27,14 @@ const points = [point(1, "A1", ["VERB:SVA"], "known"), point(2, "A1", ["ARTICLE"
 
 test("each Writing focus uses exactly the error categories of the matching Writing step group", () => {
   for (const [key, focus] of Object.entries(lib.grammarFocus)) {
-    const group = practice.match(new RegExp(`key: "${key}", categories: (\\[[^\\]]*\\])`));
-    assert.ok(group, key);
-    assert.deepEqual([...focus.categories], JSON.parse(group[1]), key);
+    for (const category of focus.categories) {
+      const [step] = nextSteps({
+        originalText: "An example sentence.", correctedText: null,
+        errors: [{ explanations: [{ category }] }],
+      });
+      assert.equal(step?.key, key, category);
+      assert.deepEqual([...step.categories], [...focus.categories], category);
+    }
   }
 });
 

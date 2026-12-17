@@ -75,10 +75,17 @@ try {
   await screenshot("home-bear-desktop.png");
   checks.push("three-section layout; local bear assets, eight look directions and click reactions");
 
-  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await settledAt("features");
   assert.equal(await sectionNav.getByRole("button", { name: "Cuộn tới 5 kỹ năng AI", exact: true }).getAttribute("aria-current"), "step");
   assert.equal(await slides.getByRole("group", { includeHidden: true }).count(), 5);
+  assert.deepEqual(await slides.locator("article a[href]").evaluateAll(links => links.map(link => link.getAttribute("href"))), [
+    "/speaking",
+    "/courses?skill=reading",
+    "/writing",
+    "/courses?skill=listening",
+    "/grammar",
+  ]);
   const speaking = page.locator("#skill-speaking");
   assert.equal(await speaking.getByRole("button", { name: "Boop the Gấu Coach", exact: true }).count(), 1);
   await speaking.getByRole("button", { name: "Nghe câu mẫu", exact: true }).click();
@@ -96,9 +103,9 @@ try {
   await reading.getByRole("status").filter({ hasText: "Chính xác!" }).waitFor();
 
   const writing = await skill("Writing");
-  await writing.getByRole("button", { name: "Áp dụng", exact: true }).click();
+  await writing.getByRole("button", { name: "Thử chọn gợi ý", exact: true }).click();
   assert.match(await writing.locator("ins").last().textContent(), /acquire in-depth knowledge/);
-  assert.equal(await writing.getByRole("button", { name: "Đã áp dụng", exact: true }).isDisabled(), true);
+  assert.equal(await writing.getByRole("button", { name: "Đã chọn", exact: true }).isDisabled(), true);
 
   const listening = await skill("Listening");
   await listening.getByRole("button", { name: "1.25x", exact: true }).click();
@@ -114,7 +121,7 @@ try {
   await grammar.getByRole("button", { name: "did he know", exact: true }).click();
   await grammar.getByRole("status").filter({ hasText: "Chính xác!" }).waitFor();
   assert.equal(await page.getByRole("button", { name: "Kỹ năng tiếp theo", exact: true }).isDisabled(), true);
-  checks.push("all five skill previews, glossary, writing suggestion, audio controls and quizzes work");
+  checks.push("all five skill links and previews, glossary, writing suggestion, audio controls and quizzes work");
 
   await slides.focus();
   await page.keyboard.press("ArrowLeft");
@@ -133,18 +140,26 @@ try {
   await main.focus();
   await page.keyboard.press("PageDown");
   await settledAt("courses");
-  assert.equal(await page.locator("#courses article").count(), 3);
-  assert.deepEqual(await page.locator("#courses article > a").evaluateAll(nodes => nodes.map(node => node.getAttribute("href"))), ["/register", "/register", "/register"]);
+  const courseCards = page.locator("#courses article");
+  await courseCards.first().waitFor();
+  assert.equal(await courseCards.count(), 3);
+  const courseLinks = await courseCards.getByRole("link", { name: /Học ngay/ }).evaluateAll(nodes => nodes.map(node => node.href));
+  assert.equal(courseLinks.length, 3);
+  for (const href of courseLinks) {
+    const destination = new URL(href);
+    assert.equal(destination.pathname, "/login");
+    assert.match(destination.searchParams.get("next") ?? "", /^\/courses\/\d+$/);
+  }
   await screenshot("home-courses-desktop.png");
   await page.getByRole("button", { name: "↑ Về đầu trang", exact: true }).click();
   await settledAt("introduction");
-  await page.getByRole("button", { name: "Thêm", exact: true }).click();
+  await page.getByRole("button", { name: "Khám phá thêm", exact: true }).click();
   await settledAt("courses");
   await sectionNav.getByRole("button", { name: "Cuộn tới Giới thiệu", exact: true }).click();
   await settledAt("introduction");
   await page.getByRole("navigation", { name: "Điều hướng chính", exact: true }).getByRole("link", { name: "Tính năng", exact: true }).click();
   await settledAt("features");
-  checks.push("Start, Thêm, section dots, PageDown, footer and header anchors navigate correctly");
+  checks.push("Bắt đầu học, Khám phá thêm, section dots, PageDown, footer and header anchors navigate correctly");
 
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await mobileContext.route("**/api/auth/me", route => route.fulfill({ status: 401, json: {} }));
@@ -158,7 +173,7 @@ try {
   await mobile.getByRole("button", { name: "Mở menu", exact: true }).tap();
   await mobile.getByRole("navigation", { name: "Điều hướng chính", exact: true }).getByRole("link", { name: "Đăng nhập", exact: true }).waitFor();
   await mobile.getByRole("button", { name: "Đóng menu", exact: true }).tap();
-  await mobile.getByRole("button", { name: "Start", exact: true }).tap();
+  await mobile.getByRole("button", { name: "Bắt đầu học", exact: true }).tap();
   await mobile.getByRole("region", { name: "Trải nghiệm 5 kỹ năng AI", exact: true }).press("End");
   await mobile.waitForFunction(() => document.querySelector("[data-skill]")?.dataset.skill === "grammar");
   await noOverflow(mobile);

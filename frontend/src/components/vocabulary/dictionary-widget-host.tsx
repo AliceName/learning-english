@@ -2,17 +2,20 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isDictionaryVisible } from "@/lib/dictionary-visibility";
 import { mascotSprites } from "@/lib/mascot-sprites";
 import { SESSION_CHANGED } from "@/lib/session-events";
 import styles from "./dictionary.module.css";
 
 const DictionaryPanel = dynamic(() => import("./dictionary-panel"), { ssr: false });
+const noSubscription = () => () => {};
 
 export default function DictionaryWidgetHost() {
   const pathname = usePathname();
-  const allowed = isDictionaryVisible(pathname);
+  // The prerendered 404 HTML can use a different pathname from the browser.
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const allowed = hydrated && isDictionaryVisible(pathname);
   const [openAt, setOpenAt] = useState<string | null>(null);
   const [opening, setOpening] = useState(0);
   const [sessionVersion, setSessionVersion] = useState(0);

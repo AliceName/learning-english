@@ -1,9 +1,10 @@
 import sys
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from inference import InputBudgetError, IncompleteGenerationError, EngineBusyError
@@ -19,7 +20,6 @@ class ServiceTests(unittest.TestCase):
         from serve import ROOT
         baseline = ROOT / "artifacts/gec-expanded-v1"
         for env, expected in (
-            ({}, ROOT / "artifacts/gec-viet-full-18ep-bs2-ga8-20261111"),
             ({"WRITING_GEC_RUN": str(baseline)}, baseline),
             ({"WRITING_GEC_RUN": " "}, None),
         ):
@@ -29,11 +29,71 @@ class ServiceTests(unittest.TestCase):
                     self.assertEqual(client.get("/health").status_code, 200)
                 engine.assert_called_once_with(ROOT / "artifacts/cefr-my-first-run", expected, "auto")
 
+    def test_default_profile_warms_feedback_before_serving(self):
+        from serve import ROOT
+        from writing_candidate_models import digest
+
+        engine = SimpleNamespace(gec=SimpleNamespace(run_name="approved"), cefr=SimpleNamespace(run_name="deberta"))
+        original, feedback = Mock(), Mock()
+        feedback.health.return_value = {"feedbackEnabled": True, "feedbackStatus": "ready"}
+        pin = {"version": "local-qwen-v8-v1",
+               "sourceSha256": digest(ROOT / "approved_article/local_decode.py")}
+        defaults = {"gecRun": "artifacts/legacy", "approvedProfile": {"bundle": "artifacts/approved",
+                    "requestReuse": {"version": "request-reuse-v1"}, "latencyOptimization": pin}}
+        with patch.dict("os.environ", {}, clear=True), \
+                patch("serve.Path.read_text", return_value=json.dumps(defaults)), \
+                patch("serve.configure_request_reuse") as reuse, \
+                patch("writing_approved.load_profile", return_value=(engine, original)) as load, \
+                patch("approved_article.local_decode.install", return_value=feedback) as optimize:
+            def install_before_reuse(*args):
+                reuse.assert_not_called()
+                return feedback
+
+            optimize.side_effect = install_before_reuse
+            with TestClient(create_app()) as client:
+                feedback.warmup.assert_called_once_with(timeout=45)
+                self.assertEqual(client.get("/health").json()["gecRun"], "approved+len-v1")
+            load.assert_called_once()
+            reuse.assert_called_once_with(engine, defaults["approvedProfile"]["requestReuse"])
+            optimize.assert_called_once_with(engine, original, ROOT / "artifacts/approved", pin)
+            original.warmup.assert_not_called()
+            feedback.close.assert_called_once_with()
+
     def test_scoring_contract_does_not_accept_or_silently_ignore_topic(self):
         with TestClient(create_app(lambda: SimpleNamespace(gec=None))) as client:
             response = client.post("/internal/writing/analyze", json={
                 "text": "A short essay.", "corrections": False, "topic": "A different topic"})
             self.assertEqual(response.status_code, 422)
+
+    def test_missing_practice_selector_does_not_return_full_assessment(self):
+        analyze = Mock()
+        with TestClient(create_app(lambda: SimpleNamespace(gec=None, analyze=analyze))) as client:
+            url = "/internal/writing/analyze"
+            body = {"text": "She go home.", "guided": True}
+            self.assertEqual(client.post(url, json=body).status_code, 422)
+            self.assertEqual(client.post(url, json={**body, "corrections": True}).status_code, 503)
+        analyze.assert_not_called()
+
+    def test_practice_only_exposes_selected_hints(self):
+        def analyze(text, corrections, *, guide):
+            self.assertTrue(corrections)
+            return guide({"cefr": "B1", "correctedText": "She goes home.",
+                          "errors": [{"suggestion": "She goes home."}], "warnings": [],
+                          "gecCoverage": {"totalBodySentences": 1, "changed": 1, "unchanged": 0}})
+
+        from guided_runtime import GuidedSelector
+        selector = GuidedSelector.__new__(GuidedSelector)
+        selector.visible = Mock(return_value=[[{"mode": "review", "message": "Check the verb.", "start": 0, "end": 12}]])
+        with TestClient(create_app(lambda: SimpleNamespace(gec=None, analyze=analyze))) as client:
+            client.app.state.guide = selector
+            response = client.post("/internal/writing/analyze", json={"text": "She go home.", "guided": True, "corrections": True})
+            self.assertEqual(response.status_code, 200)
+            data = response.json()
+            self.assertEqual(data["guidance"]["checked"], 1)
+            self.assertEqual(data["guidance"]["groups"][0][0]["mode"], "review")
+            self.assertNotIn("goes", response.text)
+            self.assertIsNone(data["correctedText"])
+            self.assertEqual(data["errors"], [])
 
     def test_validation_and_real_request_flow_without_loading_weights(self):
         received = []

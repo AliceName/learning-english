@@ -31,9 +31,9 @@ export function isSameOrigin(request: Request) {
 
   const url = new URL(request.url);
   const port = url.port ? `:${url.port}` : "";
-  // Next.js can normalize 127.0.0.1 to localhost in development. Compare against
+  // Next.js can normalize 127.0.0.1 to localhost in either build mode. Compare against
   // the browser's actual Host only for the two supported loopback hosts.
-  if (process.env.NODE_ENV === "development" && url.protocol === "http:" &&
+  if (url.protocol === "http:" &&
       (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {
     const host = request.headers.get("host")?.toLowerCase();
     if (host === `localhost${port}` || host === `127.0.0.1${port}`) {
