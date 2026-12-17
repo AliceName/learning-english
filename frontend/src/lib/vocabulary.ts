@@ -12,6 +12,7 @@ export type DictionaryEntry = {
   phonetics: DictionaryPhonetic[];
   meanings: { partOfSpeech: string; definitions: DictionaryDefinition[]; synonyms: string[]; antonyms: string[] }[];
   license: DictionaryLicense | null; sourceUrls: string[];
+  translations?: { language: string; text: string }[];
 };
 export type VocabularyResponse = { word: string; language: string; source: "mongodb" | "dictionaryApi" | "minhqnd"; isPersisted: boolean; fetchedAtUtc: string; entries: DictionaryEntry[];
   direction?: DictionaryDirection; definitionLanguage?: string; provider?: "dictionaryApi" | "minhqnd"; providerAttribution?: { name: string; url: string } };

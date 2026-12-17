@@ -22,7 +22,9 @@ _CLOSING = re.compile(
     r"best(?:\s+(?:wishes|regards))?|kind\s+regards|warm\s+regards|regards|all\s+the\s+best|"
     r"(?:many\s+)?thanks(?:\s+(?:a\s+lot|again|so\s+much))?|thank\s+you|respectfully|"
     r"(?:lots\s+of\s+)?love(?:\s+from)?|see\s+you(?:\s+(?:soon|later|tomorrow|then|there))?|"
-    r"take\s+care|bye(?:\s+for\s+now)?|cheers|write\s+(?:back\s+)?soon|talk\s+soon)[,.!]?", re.IGNORECASE)
+    r"take\s+care|bye(?:\s+for\s+now)?|cheers|(?:please\s+)?write\s+(?:back\s+)?soon|talk\s+soon|"
+    r"(?:talk|speak)\s+to\s+you\s+soon|"
+    r"(?:looking\s+forward|I\s+look\s+forward)\s+to\s+hearing\s+from\s+you)[,.!]?", re.IGNORECASE)
 _SUBJECT_START = re.compile(r"(?:I|we|you|he|she|it|they|this|that|there)\b", re.IGNORECASE)
 _MINOR_WORDS = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as"}
 _NEGATIVE = re.compile(r"\b(?:cannot|not|never|no|neither|nor|without|nothing|nobody|nowhere)\b|n['’]t\b", re.IGNORECASE)
@@ -117,13 +119,20 @@ def body_sentence_spans(text: str, nlp):
     """
     lines = [(match.start(), match.group()) for match in re.finditer(r"[^\r\n]+", text)
              if match.group().strip()]
+    sentence_lines = [tuple(nlp(line).sents) for _, line in lines]
     protected = set()
+    protected_sentences = set()
     for index, (_, line) in enumerate(lines):
         stripped = line.strip()
         if _GREETING.fullmatch(stripped):
             protected.add(index)
-        if _CLOSING.fullmatch(stripped):
+        closing = bool(_CLOSING.fullmatch(stripped))
+        if closing:
             protected.add(index)
+        elif sentence_lines[index] and _CLOSING.fullmatch(sentence_lines[index][-1].text.strip()):
+            protected_sentences.add((index, len(sentence_lines[index]) - 1))
+            closing = True
+        if closing:
             tail = lines[index + 1:]
             if len(tail) <= 3 and all(_signature_line(value) for _, value in tail):
                 protected.update(range(index + 1, len(lines)))
@@ -137,8 +146,8 @@ def body_sentence_spans(text: str, nlp):
                 protected.add(index)
     for index, (offset, line) in enumerate(lines):
         if index not in protected:
-            for sentence in nlp(line).sents:
-                if sentence.text.strip():
+            for sentence_index, sentence in enumerate(sentence_lines[index]):
+                if sentence.text.strip() and (index, sentence_index) not in protected_sentences:
                     yield offset + sentence.start_char, offset + sentence.end_char
 
 

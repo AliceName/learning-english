@@ -115,3 +115,12 @@ test("practice summary accepts consistent totals and rejects scores or impossibl
     { ...ok, rounds: 1.5 }, { ...ok, lastSubmittedAt: "not a date" }, { rounds: 0, submissions: 0, revisedRounds: 0, tasks: 0, lastSubmittedAt: "2026-11-24" }, null])
     assert.equal(types.isWritingSummary(bad), false);
 });
+
+test("preflight and capabilities accept the two supported sentence limits only", () => {
+  for (const [limit, valid] of [[20, true], [60, true], [21, false], [61, false], ["60", false]]) {
+    assert.equal(types.isWritingCapabilities({ ...caps, gecSentenceLimit: limit }), valid);
+    const input = { cefrTokens: 10, cefrLimit: 512, correctionsEnabled: true, canAnalyze: true,
+      gecSentenceLimit: limit, gecInputLimit: 80, sentences: [{ index: 0, start: 0, end: 12, tokens: 5, status: "ready" }] };
+    assert.equal(types.isWritingPreflight(input, "Hello there.", true), valid);
+  }
+});

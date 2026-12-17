@@ -1460,6 +1460,13 @@
           "PdfPig": "[0.1.16, )",
           "Swashbuckle.AspNetCore.SwaggerUI": "[9.0.6, )"
         }
+      },
+      "englishlearning.dictionaryimport": {
+        "type": "Project",
+        "dependencies": {
+          "EnglishLearning.Api": "[1.0.0, )",
+          "Microsoft.Data.Sqlite": "[10.0.15, )"
+        }
       }
     }
   }

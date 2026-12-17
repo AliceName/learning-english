@@ -19,7 +19,7 @@ public sealed class WritingRelevanceTests
 
     private const string Essay = "Hi Ken, thank you. We went to the beach.";
 
-    private static object Valid(int score = 4, string evidence = "Hi Ken, thank you.") => new
+    private static object Valid(int score = 4, string? evidence = "Hi Ken, thank you.") => new
     {
         score, offTopic = score == 0, topicSimilarity = 0.45, pointsCovered = 1, pointsTotal = 2,
         points = new[] { new { point = "thank Ken", covered = true, evidence }, new { point = "meet", covered = false, evidence = (string?)null } },

@@ -11,7 +11,7 @@ report = {
     "torch": torch.__version__,
     "cuda_runtime": torch.version.cuda,
     "cuda_available": cuda,
-    "bf16_supported": cuda and torch.cuda.is_bf16_supported(),
+    "bf16_supported": cuda and torch.cuda.is_bf16_supported(including_emulation=False),
     "disk_free_gib": round(shutil.disk_usage(Path(__file__).anchor).free / 1024**3, 1),
     "packages": {p: importlib.metadata.version(p) for p in ("transformers", "peft", "accelerate")},
 }

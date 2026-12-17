@@ -62,6 +62,18 @@ async function closed(ports) {
   await until(async () => (await Promise.all(ports.map(port => listening(port, '127.0.0.1')))).every(value => !value));
 }
 
+test('the default launcher preserves guided Writing and allows explicit adapter selection', t => {
+  const model = require('../ai/writing/model-defaults.json');
+  const absent = new Set(['writing-gpu.lock', path.join(model.gecRun, 'run.json')]);
+  t.mock.method(fs, 'existsSync', file => ![...absent].some(suffix => file.endsWith(suffix)));
+  const [ai] = servicesFor(directory, {});
+  assert.ok(!ai.args.includes('-GecRun'), 'an explicit -GecRun would disable the approved profile');
+
+  const override = 'artifacts/alternative/checkpoint-18';
+  const [custom] = servicesFor(directory, { WRITING_GEC_RUN: override });
+  assert.deepEqual(custom.args.slice(-2), ['-GecRun', override]);
+});
+
 test('missing setup fails before launching processes', () => {
   assert.throws(() => servicesFor(directory), /npm ci/);
 });

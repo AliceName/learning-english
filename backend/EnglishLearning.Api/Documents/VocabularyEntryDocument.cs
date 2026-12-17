@@ -25,9 +25,11 @@ public sealed record VocabularyEntryDocument(string NormalizedWord, VocabularyPa
             var word = doc["normalizedWord"].AsString;
             if (!VocabularyWord.TryNormalize(word, direction, out var normalized) || normalized != word ||
                 key != VocabularyWord.Key(word, direction) || doc["_id"].AsString != key || doc["language"].AsString != VocabularyWord.Language(direction)) return null;
-            var payload = VocabularyPayload.FromBson(doc["entries"].AsBsonArray);
+            var payload = VocabularyPayload.FromBson(doc["entries"].AsBsonArray, direction != "en-en");
             if (direction != "en-en" && payload.Entries.SelectMany(entry => entry.Meanings).SelectMany(meaning => meaning.Definitions)
                 .Any(definition => definition.DefinitionLanguage != VocabularyWord.DefinitionLanguage(direction) || definition.SourceMetadata?.Provider != "minhqnd")) return null;
+            if (payload.Entries.SelectMany(entry => entry.Translations ?? []).Any(translation =>
+                translation.Language != VocabularyWord.DefinitionLanguage(direction))) return null;
             return new(word, payload, doc["fetchedAtUtc"].AsBsonDateTime.ToUniversalTime(), direction);
         }
         catch (Exception error) when (error is FormatException or InvalidCastException or KeyNotFoundException or ArgumentException)
@@ -37,16 +39,16 @@ public sealed record VocabularyEntryDocument(string NormalizedWord, VocabularyPa
 
 public sealed record VocabularyPayload(BsonArray RawEntries, DictionaryEntryResponse[] Entries)
 {
-    public static VocabularyPayload FromBson(BsonArray entries)
+    public static VocabularyPayload FromBson(BsonArray entries, bool bilingual = false)
     {
         if (entries.Count == 0) throw new FormatException("Empty dictionary response.");
-        return new(entries, entries.Select(value => Entry(value.AsBsonDocument)).ToArray());
+        return new(entries, entries.Select(value => Entry(value.AsBsonDocument, bilingual)).ToArray());
     }
 
-    private static DictionaryEntryResponse Entry(BsonDocument entry)
+    private static DictionaryEntryResponse Entry(BsonDocument entry, bool bilingual)
     {
         var meanings = Array(entry, "meanings");
-        if (meanings.Count == 0) throw new FormatException("Missing meanings.");
+        if (meanings.Count == 0 && !bilingual) throw new FormatException("Missing meanings.");
         return new(Text(entry, "word", true)!, Text(entry, "phonetic"), Text(entry, "origin"),
             Array(entry, "phonetics").Select(value =>
             {
@@ -63,7 +65,9 @@ public sealed record VocabularyPayload(BsonArray RawEntries, DictionaryEntryResp
                     return new DictionaryDefinition(Text(definition, "definition", true)!, Text(definition, "example"),
                         Strings(definition, "synonyms"), Strings(definition, "antonyms"), Text(definition, "definitionLanguage"), Source(definition));
                 }).ToArray(), Strings(meaning, "synonyms"), Strings(meaning, "antonyms"));
-            }).ToArray(), License(entry), Strings(entry, "sourceUrls"));
+            }).ToArray(), License(entry), Strings(entry, "sourceUrls"),
+            Array(entry, "translations").Select(value => new DictionaryTranslation(
+                Text(value.AsBsonDocument, "language", true)!, Text(value.AsBsonDocument, "text", true)!)).ToArray());
     }
 
     private static BsonArray Array(BsonDocument doc, string name) =>

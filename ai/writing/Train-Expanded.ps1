@@ -3,6 +3,7 @@ param(
     [string]$Source = (Join-Path $env:USERPROFILE 'Downloads/write-and-improve-corpus-2024-v2'),
     [ValidateSet('gec','cefr')][string]$ModelTask = 'gec',
     [ValidateSet('first-final','verified-unicode-train')][string]$DataProfile = 'first-final',
+    [string]$PreparedDataRoot = '',
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]*$')][string]$RunName = 'gec-expanded-v1',
     [ValidateRange(1,100)][double]$Epochs = 6,
     [ValidateRange(1,16)][int]$BatchSize = 16,
@@ -38,9 +39,10 @@ if ($ModelTask -eq 'cefr') {
     if (-not $PSBoundParameters.ContainsKey('BatchSize')) { $BatchSize = 8 }
 }
 $taskPython = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
-$taskLegacyData = Join-Path $PSScriptRoot 'data/prepared-first-final'
+$taskPreparedDataRoot = if ($PreparedDataRoot) { $PreparedDataRoot } else { Join-Path $PSScriptRoot 'data' }
+$taskLegacyData = Join-Path $taskPreparedDataRoot 'prepared-first-final'
 $taskData = if ($DataProfile -eq 'verified-unicode-train') {
-    Join-Path $PSScriptRoot 'data/prepared-verified-unicode-train-v2'
+    Join-Path $taskPreparedDataRoot 'prepared-verified-unicode-train-v2'
 } else { $taskLegacyData }
 if (-not (Test-Path -LiteralPath $taskPython)) { throw 'Run Install-Training.ps1 first.' }
 if ($Resume -and $InitRun) { throw 'Choose Resume or InitRun, not both.' }

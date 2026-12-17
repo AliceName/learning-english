@@ -18,6 +18,13 @@ public sealed class WritingAnalysisRouter(WritingAiClient local, WritingApiClien
         _ => "local",
     };
 
+    public string Mode => "local";
+
+    public Task<WritingCapabilities> CapabilitiesAsync(CancellationToken ct) => local.CapabilitiesAsync(ct);
+
+    public Task<WritingPreflight> PreflightAsync(WritingPreflightRequest request, CancellationToken ct) =>
+        local.PreflightAsync(request, ct);
+
     public async Task<WritingAnalysis> AnalyzeAsync(SubmitWritingRequest request, CancellationToken ct)
     {
         if (request.Mode is not ("assessment" or "practice") || (!request.Corrections && request.Mode == "practice"))

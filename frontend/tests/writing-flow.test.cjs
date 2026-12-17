@@ -59,6 +59,15 @@ test("malformed analysis is rejected before rendering", () => {
     assert.equal(writing.isWritingResult({ ...result, ...change }), false);
 });
 
+test("local Qwen coverage supports sixty sentences while historical results retain twenty", () => {
+  const coverage = { totalBodySentences: 22, changed: 1, unchanged: 21, rejected: 0,
+    inputOverBudget: 0, incomplete: 0, sentenceLimit: 0, sentenceProcessingLimit: 60 };
+  assert.equal(writing.isWritingResult({ ...result, gecCoverage: coverage }), true);
+  assert.equal(writing.isWritingResult({ ...result, gecCoverage: { ...coverage, sentenceProcessingLimit: "60" } }), false);
+  assert.equal(writing.isWritingResult({ ...result, gecCoverage: { ...coverage, sentenceProcessingLimit: 61 } }), false);
+  assert.equal(writing.isWritingResult({ ...result, gecCoverage: { ...coverage, sentenceProcessingLimit: undefined } }), false);
+});
+
 test("optional source offsets must point to the exact original text and be paired", () => {
   const source = "👩‍💻 I work.\r\nI work.";
   const start = source.lastIndexOf("I work.");

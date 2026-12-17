@@ -5,6 +5,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import time
 import threading
 from typing import Annotated
 
@@ -13,7 +14,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from data import ROOT
 from inference import WritingEngine, InputBudgetError, EngineBusyError
+from inference_lifecycle import InferenceCancelledError, InferenceTimeoutError
 from local_feedback import FeedbackEngine, FeedbackBusyError
+
+ANALYSIS_TIMEOUT_SECONDS = 240
 
 
 class WritingRequest(BaseModel):
@@ -159,6 +163,9 @@ def create_app(engine_factory=None, feedback_factory=None, relevance_factory=Non
         finally:
             if feedback is not None:
                 feedback.close()
+            close = getattr(getattr(app.state, "engine", None), "close", None)
+            if close is not None:
+                close()
             app.state.engine = None
 
     app = FastAPI(title="Local Writing AI", lifespan=lifespan)
@@ -234,15 +241,37 @@ def create_app(engine_factory=None, feedback_factory=None, relevance_factory=Non
             raise HTTPException(status_code=503, detail="Chưa chấm được độ bám đề. Bài viết vẫn được lưu.") from error
 
     @app.post("/internal/writing/analyze")
-    def analyze(body: AnalysisRequest, request: Request):
+    async def analyze(body: AnalysisRequest, request: Request):
+        engine = request.app.state.engine
         if body.guided and not body.corrections:
             raise HTTPException(status_code=422, detail="Luyện viết cần bật kiểm tra ngữ pháp.")
         if body.guided and request.app.state.guide is None:
             raise HTTPException(status_code=503, detail="Chế độ luyện viết chưa sẵn sàng.")
+        cancelled = threading.Event()
+        options = dict(cancelled=cancelled, deadline=time.monotonic() + ANALYSIS_TIMEOUT_SECONDS) if getattr(engine, "supports_cancellation", False) else {}
+        if body.guided:
+            options["guide"] = request.app.state.guide
+        task = asyncio.create_task(asyncio.to_thread(engine.analyze, body.text, body.corrections, **options))
         try:
-            if body.guided:
-                return request.app.state.engine.analyze(body.text, True, guide=request.app.state.guide)
-            return request.app.state.engine.analyze(body.text, body.corrections)
+            while not task.done():
+                if await request.is_disconnected():
+                    cancelled.set()
+                    await asyncio.shield(task)
+                    raise HTTPException(status_code=499, detail="Đã dừng lượt chấm vì kết nối đã đóng.")
+                await asyncio.wait({task}, timeout=0.05)
+            return await task
+        except asyncio.CancelledError:
+            cancelled.set()
+            task.add_done_callback(lambda completed: completed.exception() if not completed.cancelled() else None)
+            raise
+        except InferenceCancelledError as error:
+            logging.getLogger(__name__).info("Writing request cancelled")
+            raise HTTPException(status_code=499, detail=str(error)) from error
+        except InferenceTimeoutError as error:
+            logging.getLogger(__name__).warning("Writing request exceeded its inference deadline")
+            raise HTTPException(status_code=504, detail=str(error)) from error
+        except HTTPException:
+            raise
         except InputBudgetError as error:
             raise HTTPException(status_code=422, detail=str(error)) from error
         except EngineBusyError as error:

@@ -41,6 +41,31 @@ test("writing word counts include contractions and hyphenated words consistently
   assert.equal(api.textLessonPath(3, 7, "writing"), "/api/learning/courses/3/lessons/7/writing");
 });
 
+test("course Writing permits the model deadline and propagates cancellation without changing Reading budgets", async () => {
+  const calls = [], timeouts = [];
+  const genericSignal = AbortSignal.timeout(10000);
+  const api = load("app/api/learning/[...path]/route.ts", {
+    "next/headers": { cookies: async () => ({ get: () => ({ value: "session" }) }) },
+    "@/lib/server-auth": { SESSION_COOKIE: "session", isSameOrigin: () => true, backendUrl: value => new URL(value, "http://backend") },
+    "@/lib/backend-request": { backendRequestSignal: () => genericSignal, isBackendTimeout: () => false },
+  }, {
+    AbortSignal: { any: values => AbortSignal.any(values), timeout: ms => { timeouts.push(ms); return AbortSignal.timeout(ms); } },
+    fetch: async (url, options) => { calls.push(options); return Response.json({ ok: true }); },
+  });
+  const controller = new AbortController();
+  const route = "courses/3/lessons/7/writing/submissions";
+  await api.POST(new Request(`http://site/${route}`, { method: "POST", body: "{}", signal: controller.signal }),
+    { params: Promise.resolve({ path: route.split("/") }) });
+  assert.deepEqual(timeouts, [310000]);
+  assert.equal(calls[0].signal.aborted, false);
+  controller.abort();
+  assert.equal(calls[0].signal.aborted, true);
+  const reading = "courses/3/lessons/7/reading/submissions";
+  await api.POST(new Request(`http://site/${reading}`, { method: "POST", body: "{}" }),
+    { params: Promise.resolve({ path: reading.split("/") }) });
+  assert.equal(calls[1].signal, genericSignal);
+});
+
 test("reading progress counts valid options, nonblank text and complete matching answers", () => {
   const { readingAnswered } = load("lib/course-text.ts", {});
   const choice = { options: ["True", "False", "Not Given"], type: "true_false_not_given" };

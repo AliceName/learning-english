@@ -156,9 +156,10 @@ builder.Services.AddSingleton<DictationLibrary>();
 builder.Services.AddSingleton<SentenceBuilderLibrary>();
 builder.Services.AddHttpClient<WritingAiClient>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["WritingAi:BaseUrl"] ?? "http://127.0.0.1:8000/");
-    client.Timeout = TimeSpan.FromSeconds(90);
-});
+    client.BaseAddress = new Uri(builder.Configuration["WritingAi:BaseUrl"] ??
+        builder.Configuration["WritingAi:LocalBaseUrl"] ?? "http://127.0.0.1:8000/");
+    client.Timeout = TimeSpan.FromMinutes(5);
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 builder.Services.Configure<WritingApiOptions>(builder.Configuration.GetSection("WritingAi:Api"));
 builder.Services.AddSingleton<WritingApiBudget>();
 builder.Services.AddHttpClient<WritingApiClient>(client => client.Timeout = Timeout.InfiniteTimeSpan)
@@ -297,6 +298,8 @@ builder.Services.AddHttpClient("MinhqndDictionary", client =>
 builder.Services.AddHttpClient("DefinitionAudio", client => client.Timeout = Timeout.InfiniteTimeSpan)
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddSingleton<OfflineBilingualDictionary>();
+builder.Services.AddSingleton<IBilingualDictionaryStore, BilingualDictionaryStore>();
+builder.Services.AddSingleton<CachedBilingualVocabularyService>();
 builder.Services.AddSingleton<BilingualVocabularyService>();
 builder.Services.AddSingleton<IBilingualVocabularyService>(services => services.GetRequiredService<BilingualVocabularyService>());
 builder.Services.AddSingleton<DefinitionAudioService>();

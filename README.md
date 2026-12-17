@@ -120,27 +120,78 @@ Backend **không tự tạo hoặc cập nhật schema khi khởi động**. Dù
 
 ## 5. Cấu hình MongoDB cho từ điển
 
-Khởi động MongoDB local, hoặc chuẩn bị URI MongoDB Atlas có quyền truy cập database của bạn. Ví dụ cấu hình local:
+**Máy mới cần nhập bộ từ điển Anh–Việt/Việt–Anh vào MongoDB một lần.** Sau khi clone hoặc pull, thực hiện các bước dưới đây từ thư mục gốc repository, trong cùng một terminal PowerShell. Khởi động MongoDB local, hoặc chuẩn bị URI MongoDB Atlas và quyền truy cập database riêng của bạn.
+
+Nếu chưa có bản nhập từ điển trong MongoDB, hệ thống vẫn có thể dùng bộ tra cứu cũ khi đã cấu hình. Nếu bản nhập đang xử lý hoặc không hợp lệ, cần kiểm tra lại quá trình nhập.
+
+### 5.1. Kết nối MongoDB
+
+Ví dụ dùng MongoDB local:
 
 ```powershell
-dotnet user-secrets set 'MongoDbSettings:ConnectionString' 'mongodb://localhost:27017' --project backend/EnglishLearning.Api
-dotnet user-secrets set 'MongoDbSettings:DatabaseName' 'EnglishLearningDB' --project backend/EnglishLearning.Api
+$env:MongoDbSettings__ConnectionString = 'mongodb://127.0.0.1:27017'
+$env:MongoDbSettings__DatabaseName = 'EnglishLearningDB'
+
+dotnet user-secrets set 'MongoDbSettings:ConnectionString' $env:MongoDbSettings__ConnectionString --project backend/EnglishLearning.Api
+dotnet user-secrets set 'MongoDbSettings:DatabaseName' $env:MongoDbSettings__DatabaseName --project backend/EnglishLearning.Api
 dotnet user-secrets set 'MongoDbSettings:VocabularyCollectionName' 'VocabularyEntries' --project backend/EnglishLearning.Api
+```
+
+Backend Development đọc User Secrets. Công cụ import đọc biến môi trường của terminal; khi chạy trên terminal khác, khai báo lại hai biến ở trên. Nếu dùng Atlas, cấp URI có mật khẩu qua biến môi trường bí mật, lưu cùng cấu hình cho backend và cho phép máy nhập dữ liệu kết nối. Tài khoản import cần quyền tạo collection, cấp validator/index và ghi dữ liệu. Giữ thông tin kết nối trong cấu hình riêng của máy.
+
+### 5.2. Chuẩn bị file dữ liệu
+
+Dùng file SQLite `dictionary.db` ở gốc repository nếu đã có sau khi clone. Nếu thiếu file, lấy asset `dictionary.db` từ bản phát hành của nhà cung cấp và đặt vào thư mục gốc, cùng cấp với `EnglishLearningSystem.sln`. Nếu Git LFS được dùng để phân phối file trên nhánh của bạn, chạy `git lfs pull` để lấy nội dung thật trước khi import. Dữ liệu của Minhqnd có giấy phép CC BY-SA 4.0 và yêu cầu ghi công. [Bản phát hành dữ liệu](https://github.com/minhqnd/dictionary/releases/tag/v2.0.0)
+
+```powershell
+Get-Item .\dictionary.db | Select-Object Name, Length
+$dictionarySha = (Get-FileHash .\dictionary.db -Algorithm SHA256).Hash.ToLowerInvariant()
+$dictionarySha
+```
+
+Bản dữ liệu đã kiểm chứng khi triển khai tính năng có kích thước 178.987.008 byte và SHA-256 `9259403f0675b2991a1bd0ef6d0dbc5933afdb135632af095a60662f09bbf1d3`. File từ nguồn hoặc phiên bản khác có thể có hash khác. Biến `$dictionarySha` ghi nhận hash của file đang dùng; bước tiếp theo kiểm tra cấu trúc và ánh xạ dữ liệu trước khi nhập.
+
+### 5.3. Kiểm tra và nhập hai chiều song ngữ
+
+Chạy kiểm tra trước khi ghi vào MongoDB:
+
+```powershell
+dotnet run --project backend/EnglishLearning.DictionaryImport -- --source dictionary.db --expected-sha256 $dictionarySha --report reports/dictionary-dry-run.json
+if ($LASTEXITCODE -ne 0) { throw 'Kiểm tra dữ liệu thất bại. Xem lỗi trước khi nhập.' }
+```
+
+Đọc báo cáo để kiểm tra số mục hợp lệ, mục bị loại theo giới hạn đầu vào và mục thiếu nghĩa đích. Chọn cặp tên collection theo phiên bản dữ liệu, rồi nhập:
+
+```powershell
+$enViCollection = 'VocabularyEntriesEnVi_20261209'
+$viEnCollection = 'VocabularyEntriesViEn_20261209'
+
+dotnet run --project backend/EnglishLearning.DictionaryImport -- --source dictionary.db --apply true --database $env:MongoDbSettings__DatabaseName --en-vi $enViCollection --vi-en $viEnCollection --expected-sha256 $dictionarySha --report reports/dictionary-import.json
+if ($LASTEXITCODE -ne 0) { throw 'Import chưa hoàn tất. Xem lỗi và chạy lại cùng nguồn, cùng cặp collection.' }
+```
+
+Công cụ ghi theo lô, đối chiếu hash toàn bộ tài liệu và chỉ đánh dấu phiên bản sẵn sàng khi cả hai chiều hoàn tất. Bản nguồn có SHA-256 như trên nhập được 117.842 mục Anh–Việt và 57.126 mục Việt–Anh sau lọc và chuẩn hóa. Báo cáo nằm trong `reports/` của máy đang chạy; thư mục này được Git bỏ qua.
+
+Nếu nhập bị ngắt, chờ lease hai phút hết hạn rồi chạy lại cùng lệnh, file nguồn và cặp collection. Khi đổi file nguồn hoặc định dạng import, chọn hậu tố phiên bản mới cho cả hai tên. Chạy lại với bộ đã sẵn sàng sẽ kiểm tra lại dữ liệu. Lệnh `--initialize-bilingual-vocabulary=true` trước đây chỉ tạo validator; bước import cung cấp đầy đủ dữ liệu và manifest mà luồng tra cứu mới cần.
+
+### 5.4. Cấu hình backend dùng bộ vừa nhập
+
+Chạy sau khi import thành công:
+
+```powershell
+dotnet user-secrets set 'MongoDbSettings:EnglishVietnameseCollectionName' $enViCollection --project backend/EnglishLearning.Api
+dotnet user-secrets set 'MongoDbSettings:VietnameseEnglishCollectionName' $viEnCollection --project backend/EnglishLearning.Api
+dotnet user-secrets set 'DefinitionAudioSettings:Enabled' 'false' --project backend/EnglishLearning.Api
 
 dotnet run --project backend/EnglishLearning.Api --launch-profile http -- --initialize-vocabulary=true
+if ($LASTEXITCODE -ne 0) { throw 'Khởi tạo collection Anh–Anh thất bại. Kiểm tra MongoDB và cấu hình backend.' }
 ```
 
-Nếu dùng Atlas, thay URI local bằng URI của môi trường riêng và cho phép máy của bạn kết nối. Giữ URI có mật khẩu trong User Secrets.
+Lệnh cuối chuẩn bị collection/validator Anh–Anh và thoát. Anh–Anh dùng nguồn Free Dictionary API khi cache trống. Anh–Việt và Việt–Anh đọc MongoDB đã nhập. SQLite được dùng bởi công cụ import; backend web chạy với dữ liệu trong MongoDB.
 
-Lệnh `--initialize-vocabulary=true` tạo collection/validator từ điển Anh–Anh theo [MONGODB_SCHEMA.md](MONGODB_SCHEMA.md), sau đó thoát; đây chưa phải lệnh chạy API. Để dùng thêm Anh–Việt và Việt–Anh, chạy tiếp:
+Sau khi chạy ứng dụng theo bước 7–9, đăng nhập, mở từ điển và thử `hello` ở chiều Anh–Việt, `học sinh`, `hòa`, `api` ở chiều Việt–Anh. Mục chỉ có bản dịch hiển thị nhãn **Bản dịch**. Giọng đọc nghĩa Việt được đặt tắt vì endpoint TTS Minhqnd trả HTTP 402 tại lần kiểm tra ngày 09/12/2026; nghĩa, ví dụ và IPA vẫn hiển thị.
 
-```powershell
-dotnet run --project backend/EnglishLearning.Api --launch-profile http -- --initialize-bilingual-vocabulary=true
-```
-
-Khởi động bình thường không tự áp dụng validator. Từ điển sẽ lấy và lưu mục từ khi người đã đăng nhập tra lần đầu, không cần nhập sẵn toàn bộ từ vựng.
-
-Nếu chỉ cần xem giao diện hoặc dùng phần tài khoản/khóa học, có thể chưa chạy MongoDB; chức năng từ điển sẽ không có đầy đủ khả năng lưu cache. Việc MongoDB mất kết nối không ngăn API khởi động, nhưng cấu hình MongoDB vẫn phải hợp lệ.
+Mỗi máy hoặc database MongoDB mới cần nhập riêng. Các lần khởi động lại dùng bộ đã có. Để deploy staging/production, nạp dữ liệu vào MongoDB của môi trường đích rồi cấp URI, database và cặp collection bằng biến môi trường trước khi chuyển traffic. [Chi tiết import và triển khai backend](backend/README.md#từ-điển-song-ngữ-từ-mongodb)
 
 ## 6. Cấu hình Cloudinary nếu sử dụng ảnh/audio
 
@@ -232,9 +283,10 @@ Từ terminal khác, kiểm tra các dịch vụ:
 Invoke-RestMethod http://localhost:5000/api/v1/health
 Invoke-RestMethod http://localhost:5000/api/v1/health/database
 Invoke-RestMethod http://localhost:5000/api/v1/health/mongodb
+Invoke-RestMethod http://localhost:5000/api/v1/health/dictionary
 ```
 
-Endpoint đầu chỉ xác nhận API đang chạy. Hai endpoint sau kiểm tra kết nối SQL Server và MongoDB, trả `503` khi kết nối lỗi. MongoDB health chỉ ping, không thay thế bước khởi tạo collection/validator.
+Endpoint đầu xác nhận API đang chạy. `health/database` và `health/mongodb` kiểm tra kết nối SQL Server và MongoDB. `health/dictionary` kiểm tra bộ dữ liệu song ngữ đã nhập và đúng cặp collection cấu hình, trả `healthy` khi sẵn sàng. HTTP 503 ở endpoint này cần xử lý theo bước 5 dù MongoDB ping thành công.
 
 ## 8. Cấu hình và chạy frontend
 
@@ -428,6 +480,35 @@ Hai requirements bổ sung cài dependencies cho service và evaluator; `require
 
 Đặt bản corpus đã được cấp phép trong thư mục local riêng, không thuộc Git. `data.py` nhận một ZIP hoặc thư mục đã giải nén giữ cấu trúc chính thức gồm `whole-corpus/en-writeandimprove2024-corpus.tsv` và các thư mục `user-prompt-first-versions/`, `user-prompt-final-versions/` chứa các cặp `.orig`, `.corr`, `.ids` theo split. Xác minh tùy chọn và schema bằng `data.py --help`; pipeline kiểm tra ID, version/split, căn hàng và hash. `Train-Expanded.ps1 -PrepareOnly` tạo `ai/writing/data/prepared-first-final/` với `gec-{train,dev,test}.jsonl`, `cefr-{train,dev,test}.jsonl` và `preparation-report.json`. JSONL giữ ID/provenance, source text, corrected text (GEC) hoặc human-final CEFR label; report giữ source/prepared hashes và số lượng theo split. Test GEC của corpus không có correction reference. Việc chuẩn bị vẫn đọc learner data và ghi derivative local; chỉ làm trên máy được phép lưu corpus.
 
+Thư viện đề trên trang Writing đọc `ai/writing/data/prompt-catalogue.v1.json`. Tạo lại file này từ 50 đề gốc bằng lệnh sau; nếu corpus nằm ở nơi khác, đổi đường dẫn `--source`. Lệnh giữ nội dung đề, chuyển ký hiệu Unicode sang ký tự hiển thị, ưu tiên số từ nêu rõ trong đề và tạo mã phiên bản tương thích với API. Checklist là lời nhắc tự kiểm tra, chưa phải rubric được chuyên gia kiểm định.
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\prepare_task_catalogue.py --source .\ai\writing\data\whole-corpus\en-writeandimprove2024-prompts-info.tsv
+```
+
+Với cLang-8, `prepare_clang8.py` ghép file `lang-8-20111007-L1-v2.dat` được cấp từ [biểu mẫu NAIST](https://docs.google.com/forms/d/17gZZsC_rnaACMXmPiab3kjqBEtRHPMz0UG9Dk-x_F0k/viewform) với `clang8_en.detokenized.tsv` chính thức gồm năm cột. Chỉ tải repository cLang-8 chưa cung cấp câu nguồn. Ví dụ sau dùng các file cLang-8/JFLEG đã tải vào snapshot local `gec-sources-20261117`; mọi đường dẫn phải tồn tại và output/report phải mới:
+
+```powershell
+$gecSources = '.\ai\writing\data\NewData\gec-sources-20261117'
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\prepare_clang8.py --targets "$gecSources\clang8\clang8_en.detokenized.tsv" --jfleg-root "$gecSources\jfleg" --wi-root .\ai\writing\data --lang8-raw .\ai\writing\data\NewData\lang8\lang-8-20111007-L1-v2.dat --output .\ai\writing\.cache\prepared\clang8-filtered-v1 --report .\reports\clang8-preparation-20261117\filtered.json
+```
+
+Bước này chỉ chuẩn bị dữ liệu, không train. SQLite giới hạn RAM; output giữ câu chữ và nhãn gT5, chuẩn hóa NFC/khoảng trắng, loại markup/Unicode escape chưa xác minh, mẫu rỗng, mẫu vượt ngân sách ByT5 và mọi nhóm có cùng input nhưng target mâu thuẫn. Các câu vốn giữ nguyên vẫn được giữ. Cả input và target được so với nguồn/bản sửa JFLEG validation/test cùng W&I first/final dev/test để loại trùng sau chuẩn hóa; chưa kiểm tra trùng ngữ nghĩa hoặc bảo đảm chất lượng ngữ pháp của nhãn. JFLEG giữ đủ bốn reference riêng, không đưa vào train. Raw Lang-8 không cung cấp author ID nên output khai báo rõ tác giả không xác định. Nếu bỏ `--lang8-raw`, script chỉ kiểm tra targets và tạo tập đánh giá, ghi `awaiting_lang8_raw`, không tạo `gec-train.jsonl` và trả exit code 2. Mã nguồn và test không chứa câu trích từ corpus.
+
+Có thể chuẩn bị W&I 2024 + W&I+LOCNESS mà không cần Lang-8 bằng `prepare_gec_mixture.py`. Script đọc trực tiếp archive [W&I+LOCNESS v2.1 của Cambridge](https://www.cl.cam.ac.uk/research/nl/bea2019st/), không chạy code trong archive. JSON gốc cung cấp character edits; M2 cung cấp ranh giới câu được đối chiếu với toàn bộ ký tự gốc. Edit đi qua ranh giới câu sẽ gộp các câu đó; không tách rồi ghép hai danh sách câu bằng vị trí. Theo `json_to_m2.py` chính thức, replacement `null` chỉ đánh dấu lỗi chưa có bản sửa, còn `""` là xóa. Các đoạn có lỗi chưa được sửa bị loại khỏi train và tập chọn checkpoint; bản dev đầy đủ vẫn được giữ riêng.
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe .\ai\writing\prepare_gec_mixture.py --wi2024 .\ai\writing\.cache\prepared\prepared-verified-unicode-train-v2 --wi-root .\ai\writing\data --wi2019-archive .\ai\writing\.cache\dataset-assessments\wi_locness_v2.1.bea19.tar.gz --jfleg-root .\ai\writing\data\NewData\gec-sources-20261117\jfleg --output .\ai\writing\.cache\prepared\wi2024-bea2019-20261117-v1 --report .\reports\gec-mixture-20261117\preparation.json
+```
+
+Đây chỉ là bước chuẩn bị, không load model hoặc train. Output/report phải là đường dẫn mới. `gec-train.jsonl` chứa train đã lọc, `gec-dev.jsonl` là tập chọn checkpoint tổng hợp; `wi2024-dev.jsonl`, `wi2019-dev.jsonl`, `jfleg-validation.jsonl` giữ các tập riêng để đánh giá theo nguồn. W&I 2024 dev/test được sao chép nguyên bytes; M2 dev và test input W&I+LOCNESS được giữ trong `frozen/`; JFLEG test giữ đủ bốn reference. Tất cả train được kiểm tra trùng ở cả input và target với các tập đánh giá, giới hạn 384 byte-token ByT5 mỗi phía, giữ câu đúng, loại mọi nhóm target mâu thuẫn và loại các tác giả train đã có trong dev W&I+LOCNESS khi biết ID. Author ID thiếu hoặc được ẩn danh khác nhau giữa hai corpus không cho phép khẳng định mọi người viết hoàn toàn độc lập; kiểm tra trùng ngữ nghĩa chưa được thực hiện.
+
+`evaluation-plan.json` mô tả việc gọi trực tiếp `inference.Adapter.correct` để đánh giá model thô, không đi qua `WritingEngine` hoặc lớp luật thì/email. Nó không phải kết quả đánh giá. `--audit-parent <run-dir>` có thể lặp lại để kiểm tra văn bản train của adapter cũ đã trùng các tập đánh giá mới hay chưa; nếu có, ưu tiên một run khởi tạo từ base model cho phép so sánh độc lập với adaptation trước. Không chạy JFLEG test để chọn checkpoint. Kiểm tra lại source/output hashes, train/dev split và việc loại trùng trước lượt train sau bằng:
+
+```powershell
+.\ai\writing\.venv\Scripts\python.exe -B -c "import sys; sys.path.insert(0, 'ai/writing'); from prepare_gec_mixture import verify; verify('reports/gec-mixture-20261117/preparation.json'); print('Verified mixture and frozen evaluation files')"
+```
+
 Khi đã có dữ liệu và đã kiểm tra GPU/chi phí, ví dụ chạy GEC bằng cấu hình mặc định historical (6 epochs, batch 16, learning rate 2e-4, LoRA q/v) với tên run riêng:
 
 ```powershell
@@ -437,6 +518,8 @@ $source = Join-Path $env:USERPROFILE 'Downloads\write-and-improve-corpus-2024-v2
 ```
 
 Đây là lệnh **huấn luyện thật**, có thể tốn nhiều giờ và GPU; không chạy như bước cài đặt thông thường. Dùng `Get-Help .\ai\writing\Train-Expanded.ps1 -Full` để yêu cầu trợ giúp PowerShell mà không chạy launcher, sau đó xác minh dữ liệu, quyền sử dụng, cache model, GPU và dung lượng. Script không có comment-based help block; nếu PowerShell chỉ hiện trợ giúp chung, xem tham số khai báo ở đầu file và phần này của README. Script tạo log dưới `ai/writing/.cache/training-launcher-logs/` và output/checkpoints dưới `ai/writing/artifacts/<run-name>/`; manifest ghi cấu hình, data/model hashes và metrics. GEC mặc định: 6 epochs, batch 16, LR `2e-4`, LoRA q/v. CEFR mặc định: 6 epochs, batch 8, LR `2e-4`. `-BatchSize`, `-Epochs`, `-LearningRate`, `-GecLoraProfile` cho phép thay đổi cấu hình; ghi lại lựa chọn để so sánh công bằng. `-Resume` chỉ dùng khi có checkpoint cùng run đầy đủ; nó khôi phục optimizer/scheduler/state. `-InitRun` khởi tạo adapter weights từ run khác nhưng dùng optimizer/run mới. Không đặt `-StopLocalAi` trừ khi chủ động chấp thuận dừng dịch vụ Writing đang chạy. Không truyền private path/essay vào log được chia sẻ.
+
+Khi corpus nằm ngay trong `ai/writing/data`, truyền `-PreparedDataRoot` cho `Train-Expanded.ps1` để đặt dữ liệu đã xử lý ngoài thư mục nguồn, ví dụ `ai/writing/.cache/prepared`. Tham số `-GradientAccumulation` cho phép giữ batch hiệu dụng khi giảm `-BatchSize` để vừa VRAM. Training và đánh giá chỉ tự chọn BF16 khi GPU hỗ trợ bằng phần cứng; GPU như GTX 1650 dùng FP32.
 
 `Train-VerifiedCorpus.ps1` là thí nghiệm riêng trên verified Unicode train profile, yêu cầu dữ liệu prepared tương ứng và mặc định khởi tạo từ `ai/writing/artifacts/gec-expanded-v1`; run nền tảng phải có trước hoặc truyền `-InitRun` hợp lệ. Không coi đây là lệnh bắt đầu sạch trên clone mới.
 
@@ -460,6 +543,8 @@ $source = Join-Path $env:USERPROFILE 'Downloads\write-and-improve-corpus-2024-v2
 ### Phục vụ local và đánh giá
 
 Cài dependency phục vụ riêng nếu cần bằng Python trong đúng environment: `ai/writing/.venv/Scripts/python.exe -m pip install -r ai/writing/requirements-service.txt`. Cả hai cách khởi động đọc mặc định GEC `gec-viet-full-18ep-bs2-ga8-20261111` từ `ai/writing/model-defaults.json`. CEFR mặc định là `cefr-my-first-run`, feedback mặc định tắt. Cần có artifacts local và base models trong HF cache trước khi khởi động. Model weights không đi kèm Git.
+
+Khi đã cài gói Writing của Viet, hãy để trống biến môi trường WRITING_GEC_RUN và không truyền -GecRun. Cả npm run dev và API sẽ giữ cấu hình approvedProfile trong ai/writing/model-defaults.json để chấm bằng GECToR và phản hồi bằng Qwen. Nếu muốn thử bộ sửa ngữ pháp Qwen của nga, cần có model nền Qwen2.5-1.5B-Instruct và checkpoint đã xác minh theo ai/writing/qwen_gec.py. Việc chọn riêng checkpoint này sẽ tắt cấu hình hướng dẫn mặc định.
 
 Với cả hai cách chạy, đặt `WRITING_CEFR_RUN` hoặc `WRITING_GEC_RUN` trước khi khởi động để trỏ đến run đã có. Dùng đường dẫn tuyệt đối nếu run nằm ngoài checkout và đặt `HF_HOME` nếu cache nằm ngoài `ai/writing/.cache/huggingface`. Để dùng lại baseline, đặt `$env:WRITING_GEC_RUN = 'artifacts/gec-expanded-v1'` hoặc truyền `-GecRun artifacts/gec-expanded-v1` khi chủ động chạy riêng `Start-Writing.ps1`. Bỏ override GEC để dùng lại mặc định mới. Kiểm tra `gecRun` ở `http://127.0.0.1:8000/health` và SHA adapter trong `provenance` của kết quả phân tích.
 
@@ -519,6 +604,12 @@ Các model/checkpoint, dữ liệu, cache, báo cáo riêng và environment loca
 | Bộ thẻ khóa học không tải được / `Invalid column name 'CourseId'` | Chạy script 005 trên database mà backend đang kết nối; database cũ đã có 001–004 chỉ cần bổ sung 005 |
 | Lỗi `JwtOptions.SigningKey` | Chạy `Initialize-JwtSecret.ps1`; nếu đã có khóa sai/quá ngắn, sửa cấu hình trong User Secrets. Chạy backend bằng môi trường Development |
 | Từ điển không lưu được dữ liệu | Kiểm tra MongoDB, URI/quyền truy cập và chạy `--initialize-vocabulary=true` trên đúng database |
+| Anh–Việt/Việt–Anh báo `dictionary_unavailable`, MongoDB ping vẫn thành công | Làm bước 5, xác nhận import thành công, database và hai tên collection đúng với User Secrets/biến môi trường, rồi khởi động lại backend và kiểm tra `health/dictionary` |
+| Import báo thiếu file, SQLite không mở được hoặc sai schema | Kiểm tra `dictionary.db` ở thư mục gốc và nội dung SQLite thật; lấy đúng file từ nguồn phát hành hoặc Git LFS nếu nhánh sử dụng LFS |
+| Import báo khác nguồn/định dạng hoặc collection đã có dữ liệu không thuộc phiên nhập | Chọn cặp tên có hậu tố phiên bản mới cho cả hai chiều và nhập lại; cập nhật cấu hình backend sau khi xác minh thành công |
+| Import báo collection đang thuộc job khác | Kiểm tra job đang chạy; nếu job đã bị ngắt, chờ lease hai phút hết hạn rồi chạy lại cùng lệnh |
+| Tra từ trả `word_not_found` hoặc `definition_language_unavailable` | Kiểm tra hướng tra; lần lượt là thiếu mục từ hoặc mục có sẵn nhưng thiếu nghĩa/bản dịch đích. Xem báo cáo import cho các mục vượt giới hạn đầu vào |
+| Có nghĩa và IPA nhưng thiếu nút đọc nghĩa tiếng Việt | `DefinitionAudioSettings:Enabled=false` là cấu hình hướng dẫn hiện tại; TTS dùng dịch vụ riêng và cần được kiểm tra trước khi bật |
 | Upload/audio báo chưa cấu hình storage | Chạy `Set-CloudinarySecrets.ps1`, kiểm tra Cloudinary rồi khởi động lại API |
 | Frontend báo không kết nối được API | Kiểm tra backend đang chạy và `API_BASE_URL`; sửa `.env.local` rồi khởi động lại Next.js |
 | Next.js chặn dev resource khi dùng địa chỉ khác | Dùng `localhost:3000` hoặc `127.0.0.1:3000` đã được cấu hình; hostname khác cần khai báo cụ thể trong `allowedDevOrigins` rồi khởi động lại dev server |

@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from inference import InputBudgetError, IncompleteGenerationError, EngineBusyError
+from inference_lifecycle import InferenceCancelledError, InferenceTimeoutError, check_request
 SERVICE_AVAILABLE = all(importlib.util.find_spec(p) for p in ("fastapi", "httpx"))
 if SERVICE_AVAILABLE:
     from fastapi.testclient import TestClient
@@ -163,6 +164,62 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(result["errors"][0]["explanations"][0]["suggestion"], "goes")
         self.assertIn("explanationVersion", result["provenance"])
 
+    def test_cancelled_analysis_releases_lock_and_accepts_the_next_request(self):
+        import threading
+        cancelled = threading.Event()
+        calls = []
+        def correct(text):
+            calls.append(text)
+            cancelled.set()
+            return text
+        engine, _ = self.engine(correct)
+        with self.assertRaises(InferenceCancelledError):
+            engine.analyze("I read books. She go home.", True, cancelled=cancelled)
+        self.assertEqual(calls, ["I read books."])
+        self.assertFalse(engine.lock.locked())
+        cancelled.clear()
+        engine.gec.correct = lambda text: text
+        self.assertEqual(engine.analyze("I read books.", True, cancelled=cancelled)["errors"], [])
+
+    def test_expired_analysis_does_not_classify_or_acquire_the_lock(self):
+        import time
+        engine, seen = self.engine(lambda text: text)
+        with self.assertRaises(InferenceTimeoutError):
+            engine.analyze("I read books.", True, deadline=time.monotonic()-1)
+        self.assertEqual(seen, [])
+        self.assertFalse(engine.lock.locked())
+
+    def test_spacing_only_output_preserves_email_and_does_not_create_grammar_errors(self):
+        engine, seen = self.engine(lambda text: " ".join(text.split()))
+        original = ("Hi Matt,\r\n\r\nIn this new   school  year, I want to improve my English."
+                    "\r\n\r\nBest wishes,\r\nNga ")
+        result = engine.analyze(original, True)
+        self.assertEqual(seen, [original])
+        self.assertEqual(result["correctedText"], original)
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["gecCoverage"]["changed"], 0)
+        self.assertEqual(result["gecCoverage"]["unchanged"], 1)
+        self.assertEqual(result["gecCoverage"]["rejected"], 0)
+
+    def test_ignoring_spacing_only_sentence_keeps_real_grammar_correction_and_offsets(self):
+        engine, _ = self.engine(lambda text: " ".join(text.split()).replace("She go", "She goes"))
+        original = "I read   books.\n\nShe go to school."
+        result = engine.analyze(original, True)
+        self.assertEqual(result["correctedText"], "I read   books.\n\nShe goes to school.")
+        self.assertEqual(len(result["errors"]), 1)
+        self.assertEqual(result["errors"][0]["original"].strip(), "She go to school.")
+        error = result["errors"][0]
+        self.assertEqual(original[error["sourceStart"]:error["sourceEnd"]], error["original"])
+        self.assertEqual(result["gecCoverage"]["changed"], 1)
+        self.assertEqual(result["gecCoverage"]["unchanged"], 1)
+
+    def test_real_word_boundary_correction_is_not_discarded_as_spacing(self):
+        engine, _ = self.engine(lambda text: text.replace("alot", "a lot"))
+        result = engine.analyze("She reads alot of books.", True)
+        self.assertEqual(result["correctedText"], "She reads a lot of books.")
+        self.assertEqual(len(result["errors"]), 1)
+        self.assertEqual(result["gecCoverage"]["changed"], 1)
+
     def test_provenance_captures_loaded_adapter_identity_without_rescoring(self):
         engine, seen = self.engine(lambda text: text)
         engine.cefr.run_name = "cefr-frozen"
@@ -172,6 +229,7 @@ class EngineTests(unittest.TestCase):
         result = engine.analyze("I like books.", False)
         self.assertEqual(seen, ["I like books."])
         self.assertEqual(result["errors"], [])
+        self.assertEqual(result["provenance"]["provider"], "local")
         self.assertEqual(result["provenance"]["cefrRun"], "cefr-frozen")
         self.assertEqual(result["provenance"]["gecAdapterSha256"], "b" * 64)
 
@@ -315,6 +373,60 @@ class EngineTests(unittest.TestCase):
         original = "Dear Alex,\nShe go to school.\nBest wishes,\nLinh Nguyen"
         result = engine.analyze(original, True)
         self.assertEqual(result["correctedText"], original.replace("She go", "She goes"))
+
+    def test_informal_email_farewells_and_signatures_are_not_sent_to_model(self):
+        for farewell in ("Write soon,", "Write back soon,", "Please write soon!", "See you soon,",
+                         "Talk to you soon,", "Take care,", "Cheers,", "All the best,",
+                         "Looking forward to hearing from you,"):
+            with self.subTest(farewell=farewell):
+                received = []
+                def correct(text):
+                    received.append(text)
+                    return text.replace("I goes", "I go").rstrip(",") + ("." if text.endswith(",") else "")
+                engine, _ = self.engine(correct)
+                original = f"Hi Jack,\r\n\r\nI goes to school every day.\r\n\r\n{farewell}\r\nLinh Nguyễn"
+                result = engine.analyze(original, True)
+                self.assertEqual(received, ["I goes to school every day."])
+                self.assertEqual(result["correctedText"], original.replace("I goes", "I go"))
+                self.assertEqual(len(result["errors"]), 1)
+                self.assertEqual(result["gecCoverage"]["totalBodySentences"], 1)
+
+    def test_inline_farewell_is_preserved_without_hiding_body_errors_or_signature(self):
+        received = []
+        def correct(text):
+            received.append(text)
+            return text.replace("I goes", "I go")
+        engine, _ = self.engine(correct)
+        original = "Hi Jack,\n\nI goes to school every day. Write soon,\nLinh Nguyen"
+        result = engine.analyze(original, True)
+        self.assertEqual(received, ["I goes to school every day."])
+        self.assertEqual(result["correctedText"], original.replace("I goes", "I go"))
+        self.assertEqual(len(result["errors"]), 1)
+
+    def test_prose_or_malformed_farewells_remain_eligible_for_grammar_correction(self):
+        received = []
+        corrections = {"I looking forward to hear from you.": "I look forward to hearing from you.",
+                       "She go home.": "She goes home."}
+        def correct(text):
+            received.append(text)
+            return corrections.get(text, text)
+        engine, _ = self.engine(correct)
+        original = "Hi Jack,\nI looking forward to hear from you.\nWrite soon,\nShe go home."
+        result = engine.analyze(original, True)
+        self.assertEqual(received, ["I looking forward to hear from you.", "She go home."])
+        self.assertEqual(len(result["errors"]), 2)
+
+    def test_body_punctuation_is_still_corrected_next_to_email_farewell(self):
+        received = []
+        def correct(text):
+            received.append(text)
+            return "What time is it?" if text == "What time is it" else text
+        engine, _ = self.engine(correct)
+        original = "Hi Jack,\nWhat time is it\nWrite soon,\nLinh"
+        result = engine.analyze(original, True)
+        self.assertEqual(received, ["What time is it"])
+        self.assertEqual(result["correctedText"], original.replace("What time is it", "What time is it?"))
+        self.assertEqual(len(result["errors"]), 1)
 
     def test_unsafe_suggestion_is_not_listed_as_an_accepted_change(self):
         engine, _ = self.engine(lambda text: "I request a new room because " * 4)

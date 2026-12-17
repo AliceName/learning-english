@@ -15,14 +15,13 @@ namespace EnglishLearning.Api.Tests;
 
 internal static class BilingualFixture
 {
-    internal const string Json = """
-    {"exists":true,"word":"book","results":[{"lang_code":"en","audio":"/api/v1/tts?word=book&lang=en",
-    "meanings":[{"definition":"Sách.","definition_lang":"vi","example":"old book","pos":"Danh từ","source":"Wiktionary","links":["sách"]},
-    {"definition":"Sổ sách kế toán.","definition_lang":"vi","pos":"Danh từ","source":"Wiktionary"},
-    {"definition":"A book.","definition_lang":"en","pos":"noun"}],
-    "pronunciations":[{"ipa":"/bʊk/","region":"US"}],"translations":[{"lang_code":"en","translation":"book"},{"lang_code":"vi","translation":"sách"}],"relations":[]}]}
-    """;
-    internal static VocabularyPayload Payload() => MinhqndDictionaryClient.Map(Encoding.UTF8.GetBytes(Json), "en-vi");
+    internal static VocabularyPayload Payload() => VocabularyPayload.FromBson(MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonArray>("""
+    [{"word":"book","phonetic":"/bʊk/","phonetics":[{"text":"/bʊk/","region":"US"}],
+    "meanings":[{"partOfSpeech":"Danh từ","synonyms":[],"antonyms":[],"definitions":[
+    {"definition":"Sách.","example":"old book","definitionLanguage":"vi","sourceMetadata":{"provider":"minhqnd","sourceName":"Wiktionary"}},
+    {"definition":"Sổ sách kế toán.","definitionLanguage":"vi","sourceMetadata":{"provider":"minhqnd","sourceName":"Wiktionary"}}]}],
+    "translations":[{"language":"vi","text":"sách"}]}]
+    """), true);
     internal static VocabularyResponse Response() => new VocabularyEntryDocument("book", Payload(), DateTime.UtcNow, "en-vi").Response("minhqnd", true);
     internal static byte[] Mp3()
     {
@@ -59,17 +58,7 @@ public sealed class BilingualVocabularyTests
         Assert.Equal("Wiktionary", definitions[0].SourceMetadata!.SourceName);
         Assert.Equal("US", Assert.Single(entry.Phonetics).Region);
         Assert.Null(entry.Phonetics[0].Audio);
-        var translations = payload.RawEntries[0]["providerMetadata"]["translations"].AsBsonArray;
-        Assert.Equal("vi", Assert.Single(translations)["lang_code"].AsString);
-    }
-
-    [Fact]
-    public void Missing_target_meanings_is_distinct_from_missing_word()
-    {
-        var error = Assert.Throws<VocabularyException>(() => MinhqndDictionaryClient.Map(Encoding.UTF8.GetBytes(BilingualFixture.Json), "vi-en"));
-        Assert.Equal("definition_language_unavailable", error.Code);
-        error = Assert.Throws<VocabularyException>(() => MinhqndDictionaryClient.Map("{\"exists\":false}"u8.ToArray(), "en-vi"));
-        Assert.Equal("word_not_found", error.Code);
+        Assert.Equal("vi", Assert.Single(entry.Translations!).Language);
     }
 
     [Fact]
@@ -105,37 +94,6 @@ public sealed class BilingualVocabularyTests
         var enabled = VocabularyPresentation.Apply(response, new() { Enabled = true, MaxTextLength = 10 });
         Assert.True(enabled.Entries[0].Meanings[0].Definitions[0].DefinitionAudio!.CanPrepare);
         Assert.False(enabled.Entries[0].Meanings[0].Definitions[1].DefinitionAudio!.CanPrepare);
-    }
-
-    [Fact]
-    public async Task Bilingual_lookup_preserves_direction_provider_and_persistence_failure()
-    {
-        var repository = new MemoryVocabularyRepository { FailWrites = true };
-        var source = new FakeDictionaryClient { Fetch = _ => Task.FromResult(BilingualFixture.Payload()) };
-        var lookup = new VocabularyLookupService(repository, source, Options.Create(new DictionaryApiSettings()), TimeProvider.System,
-            new AudioTestEnvironment(), NullLogger<VocabularyLookupService>.Instance, "en-vi", "minhqnd");
-        var result = await lookup.LookupAsync("book", default);
-        Assert.Equal("en-vi", result.Direction); Assert.Equal("vi", result.DefinitionLanguage);
-        Assert.Equal("minhqnd", result.Provider); Assert.Equal("minhqnd", result.Source); Assert.False(result.IsPersisted);
-    }
-
-    [Fact]
-    public async Task Http_source_encodes_query_and_converts_malformed_payload_to_502()
-    {
-        var factory = new AudioTestFactory((request, _) =>
-        {
-            Assert.Contains("lang=vi&def_lang=en", request.RequestUri!.Query);
-            Assert.Contains(Uri.EscapeDataString("học sinh"), request.RequestUri.AbsoluteUri);
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(new { invalid = true }) });
-        });
-        var client = new MinhqndDictionaryClient(new BaseUrlFactory(factory), Options.Create(new MinhqndDictionarySettings()), "vi-en");
-        var error = await Assert.ThrowsAsync<VocabularyException>(() => client.LookupAsync("học sinh", default));
-        Assert.Equal(502, error.StatusCode);
-    }
-
-    private sealed class BaseUrlFactory(IHttpClientFactory factory) : IHttpClientFactory
-    {
-        public HttpClient CreateClient(string name) { var client = factory.CreateClient(name); client.BaseAddress = new("https://dict.minhqnd.com/"); return client; }
     }
 
     [MongoFact]

@@ -181,7 +181,7 @@ export function WritingSummary({ result, canRequestFeedback = false }: { result:
       {coverage && coverage.unprocessed > 0 && <article>
         <h3>Câu chưa được kiểm tra</h3>
         <strong>{coverage.unprocessed} câu</strong>
-        <p>Câu quá dài, xử lý chưa xong hoặc vượt giới hạn 20 câu. Hãy tự rà lại.</p>
+        <p>Câu quá dài, xử lý chưa xong hoặc vượt giới hạn số câu mỗi lượt. Hãy tự rà lại.</p>
       </article>}
     </div>
     {relevance?.offTopic && <p className={styles.offTopicNotice} role="status">Hãy đối chiếu chủ đề và người nhận trong đề với bài của bạn trước khi sửa ngữ pháp.</p>}

@@ -6,6 +6,8 @@ import hashlib
 import os
 import re
 import threading
+import time
+import logging
 from pathlib import Path
 
 from data import ROOT, LEVELS
@@ -13,6 +15,9 @@ from gec_safety import GUARD_VERSION, body_sentence_spans, correction_rejection_
 from gec_postedit import add_rule_fixes, keep_safe_edits
 from writing_explanations import TEMPLATE_VERSION, explain_accepted_change
 from cefr_input import POLICY_VERSION, assess_input, assessment_message
+from inference_lifecycle import check_request
+
+LOGGER = logging.getLogger("uvicorn.error")
 
 os.environ.setdefault("HF_HOME", str(ROOT / ".cache" / "huggingface"))
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
@@ -44,10 +49,10 @@ class Adapter:
         with (directory / "best" / "adapter_model.safetensors").open("rb") as stream:
             self.adapter_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
         self.device = device
-        self.dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else torch.float32
+        self.dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float32
         self.tokenizer = AutoTokenizer.from_pretrained(directory / "best", use_fast=False)
         self.model = PeftModel.from_pretrained(load_base(self.manifest["model_id"], task, self.dtype,
-                                                       revision=self.manifest.get("base_revision")), directory / "best")
+                                                       revision=self.manifest.get("base_revision"), device=device), directory / "best")
         self.model.to(device).eval()
         self.model.config.use_cache = True
 
@@ -83,6 +88,7 @@ class Adapter:
 
 
 class WritingEngine:
+    supports_cancellation = True
     edit_guard = None
     guard_version = GUARD_VERSION
 
@@ -94,8 +100,21 @@ class WritingEngine:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         if device not in ("cpu", "cuda"):
             raise ValueError("WRITING_DEVICE must be auto, cpu, or cuda")
-        self.cefr = cefr_factory() if cefr_factory else Adapter(cefr_run, "cefr", device)
-        self.gec = gec_factory() if gec_factory else Adapter(gec_run, "gec", device) if gec_run else None
+        self.gpu_lease = None
+        if not gec_factory and gec_run and (gec_run / "adapter_config.json").is_file():
+            from qwen_gec import QwenGecAdapter, WritingGpuLease
+            self.gpu_lease = WritingGpuLease() if device == "cuda" else None
+            gec_factory = lambda: QwenGecAdapter(gec_run, device)
+        try:
+            self.cefr = cefr_factory() if cefr_factory else Adapter(cefr_run, "cefr", device)
+            self.gec = gec_factory() if gec_factory else Adapter(gec_run, "gec", device) if gec_run else None
+            self.tense_checker = None
+            if self.gec is not None and getattr(self.gec, "enable_tense_rules", True):
+                from tense_checks import PastTenseChecker
+                self.tense_checker = PastTenseChecker(spacy.load("en_core_web_sm", exclude=["ner"]))
+        except Exception:
+            self.close()
+            raise
         self.edit_guard = edit_guard
         self.guard_version = guard_version
         self.nlp = spacy.blank("en")
@@ -105,7 +124,13 @@ class WritingEngine:
     def processing_limits(self):
         return {"cefrLimit": self.cefr.manifest["max_input_length"],
                 "gecInputLimit": self.gec.manifest["max_input_length"] if self.gec else None,
-                "gecSentenceLimit": 20, "correctionsEnabled": self.gec is not None}
+                "gecSentenceLimit": getattr(self.gec, "sentence_limit", 20), "correctionsEnabled": self.gec is not None}
+
+    def close(self):
+        lease = getattr(self, "gpu_lease", None)
+        if lease:
+            lease.close()
+            self.gpu_lease = None
 
     def preflight(self, text: str, corrections: bool = False):
         """Tokenize only: do not generate, classify, acquire GPU tensors, or save text."""
@@ -115,7 +140,7 @@ class WritingEngine:
         if corrections and self.gec is not None:
             for index, (start, end) in enumerate(body_sentence_spans(text, self.nlp)):
                 original = text[start:end].strip()
-                count_tokens = getattr(self.gec, "count_tokens", None)
+                count_tokens = getattr(self.gec, "count_tokens", None) or getattr(self.gec, "input_token_count", None)
                 tokens = count_tokens(original) if count_tokens else len(self.gec.tokenizer(original, truncation=False)["input_ids"])
                 status = ("sentenceLimit" if index >= limits["gecSentenceLimit"] else
                           "inputOverBudget" if tokens > limits["gecInputLimit"] else "ready")
@@ -125,14 +150,18 @@ class WritingEngine:
                 "canAnalyze": cefr_tokens <= limits["cefrLimit"], "sentences": sentences,
                 "inputAssessment": assess_input(text)}
 
-    def analyze(self, text: str, corrections: bool = False, *, guide=None):
+    def analyze(self, text: str, corrections: bool = False, *, guide=None, cancelled=None, deadline=None):
+        check_request(cancelled, deadline)
         assessment=assess_input(text)
         if assessment['status']=='insufficient':
             raise InputBudgetError(assessment_message(assessment))
         if not self.lock.acquire(blocking=False):
             raise EngineBusyError("AI đang xử lý bài khác. Vui lòng thử lại sau.")
         try:
+            started = time.monotonic()
             level = self.cefr.classify(text)  # Always score the learner's original text.
+            check_request(cancelled, deadline)
+            LOGGER.info("Writing CEFR completed: seconds=%.2f corrections=%s", time.monotonic() - started, corrections)
             warnings = ["CEFR là ước lượng thử nghiệm; A1 và C2 chưa được nhận diện đáng tin cậy.",
                         "CEFR không xét độ bám đề và không phải điểm IELTS hoặc điểm 0–10."]
             warnings.extend(assessment['warnings'])
@@ -145,29 +174,38 @@ class WritingEngine:
                 warnings.append("Bản sửa là gợi ý thử nghiệm. Hãy kiểm tra lại ý nghĩa trước khi sử dụng.")
                 pieces, cursor = [], 0
                 spans = list(body_sentence_spans(text, self.nlp))
+                sentence_limit = getattr(self.gec, "sentence_limit", 20)
                 correct_batch = getattr(self.gec, "correct_batch", None)
-                batch = correct_batch([text[start:end].strip() for start, end in spans[:20]]) if correct_batch else None
+                batch = correct_batch([text[start:end].strip() for start, end in spans[:sentence_limit]]) if correct_batch else None
                 coverage = {"totalBodySentences": len(spans), "changed": 0, "unchanged": 0,
                             "rejected": 0, "inputOverBudget": 0, "incomplete": 0, "sentenceLimit": 0}
+                if sentence_limit != 20:
+                    coverage["sentenceProcessingLimit"] = sentence_limit
                 for index, (start, end) in enumerate(spans):
+                    check_request(cancelled, deadline)
                     original = text[start:end]
                     pieces.append(text[cursor:start])
-                    if index >= 20:
+                    if index >= sentence_limit:
                         coverage["sentenceLimit"] += 1
                         pieces.append(original)
-                        warnings.append("Có câu ngoài giới hạn 20 câu chưa được xử lý; câu gốc được giữ nguyên.")
+                        warnings.append(f"Có câu ngoài giới hạn {sentence_limit} câu chưa được xử lý; câu gốc được giữ nguyên.")
                         cursor = end
                         continue
+                    sentence_started = time.monotonic()
                     try:
                         # Train pairs contain raw English; keep punctuation and contractions attached.
                         if batch is None:
-                            proposed = self.gec.correct(original.strip())
+                            if getattr(self.gec, "supports_cancellation", False):
+                                proposed = self.gec.correct(original.strip(), cancelled=cancelled, deadline=deadline)
+                            else:
+                                proposed = self.gec.correct(original.strip())
                         else:
                             proposed, status = batch[index]
                             if status == "over_budget":
                                 raise InputBudgetError("GEC input exceeds token limit")
                             if status != "ok":
                                 raise IncompleteGenerationError("GEC did not return a complete sentence")
+                        check_request(cancelled, deadline)
                         core = proposed.strip()
                         # spaCy keeps leading paragraph whitespace inside sentence spans.
                         core = re.sub(
@@ -175,6 +213,20 @@ class WritingEngine:
                             r"\1n\2t", core, flags=re.IGNORECASE)
                         if not core:
                             raise IncompleteGenerationError("Mô hình trả về bản sửa rỗng.")
+                        previous = None
+                        if index:
+                            previous_start, previous_end = spans[index - 1]
+                            if not re.search(r"\r?\n\s*\r?\n", text[previous_end:start]):
+                                previous = text[previous_start:previous_end].strip()
+                        checker = getattr(self, "tense_checker", None)
+                        tense_finding = checker.check(original.strip(), previous) if checker else None
+                        if tense_finding:
+                            core = tense_finding.merge(core)
+                        # Spacing-only output is formatting, not a grammar correction.
+                        # Preserve the learner's exact whitespace and count the sentence
+                        # as unchanged. Keep word-boundary and punctuation corrections.
+                        if " ".join(original.split()) == " ".join(core.split()):
+                            core = original.strip()
                         # Whole-sentence corruption (layout, numbers, negation, lost segments) is
                         # rejected as before; single risky edits are dropped and the rest kept.
                         reason = correction_rejection_reason(original.strip(), core)
@@ -196,8 +248,11 @@ class WritingEngine:
                             replacement = original
                         if replacement != original:
                             coverage["changed"] += 1
+                            explanations = explain_accepted_change(original, replacement)
+                            if tense_finding:
+                                explanations = tense_finding.explain(explanations)
                             errors.append({"original": original, "suggestion": replacement,
-                                           "explanations": explain_accepted_change(original, replacement),
+                                           "explanations": explanations,
                                            "sourceStart": utf16_offset(text, start),
                                            "sourceEnd": utf16_offset(text, end)})
                         else:
@@ -211,6 +266,11 @@ class WritingEngine:
                         coverage["inputOverBudget"] += 1
                         pieces.append(original)
                         warnings.append("Có câu vượt ngân sách token đầu vào; câu gốc được giữ nguyên.")
+                    finally:
+                        elapsed = time.monotonic() - sentence_started
+                        if index == 0 or (index + 1) % 5 == 0 or index + 1 == len(spans) or elapsed >= 10:
+                            LOGGER.info("Writing GEC progress: sentence=%d/%d seconds=%.2f total_seconds=%.2f",
+                                        index + 1, len(spans), elapsed, time.monotonic() - started)
                     cursor = end
                 pieces.append(text[cursor:])
                 corrected = "".join(pieces)
@@ -219,7 +279,7 @@ class WritingEngine:
             analysis = {"cefr": level, "correctedText": corrected, "errors": errors,
                     "gecCoverage": coverage,
                     "warnings": list(dict.fromkeys(warnings)),
-                    "provenance": {"cefrRun": getattr(self.cefr, "run_name", None),
+                    "provenance": {"provider": "local", "cefrRun": getattr(self.cefr, "run_name", None),
                         "cefrAdapterSha256": getattr(self.cefr, "adapter_sha256", None),
                         "gecRun": getattr(self.gec, "run_name", None),
                         "gecAdapterSha256": getattr(self.gec, "adapter_sha256", None),
@@ -228,7 +288,11 @@ class WritingEngine:
                         "guardVersion": self.guard_version if coverage is not None else None,
                         "inputPolicyVersion": POLICY_VERSION}}
             # Keep the model lock until the optional second pass has finished.
-            return guide(analysis) if guide is not None else analysis
+            check_request(cancelled, deadline)
+            if guide is not None:
+                analysis = guide(analysis)
+                check_request(cancelled, deadline)
+            return analysis
         finally:
             self.lock.release()
 

@@ -102,3 +102,6 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local SQLite source for the bilingual dictionary importer
+/dictionary.db

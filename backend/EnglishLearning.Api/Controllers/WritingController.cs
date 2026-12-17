@@ -200,12 +200,12 @@ public sealed class WritingController(EnglishLearningDbContext db, WritingAiClie
 
     [HttpGet("/api/v1/writing/capabilities")]
     public Task<ActionResult<WritingCapabilities>> Capabilities(CancellationToken cancellationToken) =>
-        WithUser<WritingCapabilities>(async _ => Ok((await ai.CapabilitiesAsync(cancellationToken)) with { ApiEnabled = analyzer.ApiEnabled }), cancellationToken);
+        WithUser<WritingCapabilities>(async _ => Ok((await analyzer.CapabilitiesAsync(cancellationToken)) with { ApiEnabled = analyzer.ApiEnabled }), cancellationToken);
 
     [HttpPost("/api/v1/writing/preflight")]
     [RequestSizeLimit(65536)]
     public Task<ActionResult<WritingPreflight>> Preflight(WritingPreflightRequest request, CancellationToken cancellationToken) =>
-        WithUser<WritingPreflight>(async _ => Ok(await ai.PreflightAsync(request, cancellationToken)), cancellationToken);
+        WithUser<WritingPreflight>(async _ => Ok(await analyzer.PreflightAsync(request, cancellationToken)), cancellationToken);
 
     [HttpGet]
     public Task<ActionResult<WritingHistory>> History([FromQuery] int? beforeId = null, [FromQuery] int limit = 10,

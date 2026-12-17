@@ -26,4 +26,8 @@
     <None Include="..\..\frontend\public\templates\mau-nhap-cau-hoi.docx" Link="mau-nhap-cau-hoi.docx" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\EnglishLearning.DictionaryImport\EnglishLearning.DictionaryImport.csproj" />
+  </ItemGroup>
+
 </Project>

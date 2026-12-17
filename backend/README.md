@@ -573,9 +573,9 @@ Luyện nói tự do có endpoint POST `/api/v1/speaking/free/score`; không t�
 
 Dịch vụ mô hình mặc định ở `http://127.0.0.1:8001`, cấu hình bằng `SpeakingAi:BaseUrl`. Hướng dẫn chi tiết và giới hạn đánh giá ở `../SPEAKING.md`.
 
-## Từ điển song ngữ và đọc nghĩa tiếng Việt
+## Từ điển song ngữ từ MongoDB
 
-Endpoint `GET /api/v1/vocabulary?word=book&direction=en-vi` hỗ trợ ba giá trị direction `en-en`, `en-vi`, `vi-en`. Khi thiếu direction, mặc định `en-en`. Request cần tài khoản đang hoạt động. Dữ liệu cache song ngữ được lưu vào hai collection riêng, nguồn từ `https://dict.minhqnd.com/` và giữ metadata nguồn ở từng nghĩa.
+Người clone lần đầu hoặc vừa pull bản chuyển từ API sang MongoDB thực hiện [bước 5 trong README gốc](../README.md#5-cấu-hình-mongodb-cho-từ-điển). Mục đó hướng dẫn lấy file dữ liệu, khai báo URI cho cả công cụ import và backend, chạy kiểm tra, nhập hai chiều và xác nhận health. Database và User Secrets của người phát triển cần được thiết lập riêng trên mỗi máy.
 
 Để tra song ngữ khi API nguồn gián đoạn, chạy lệnh dưới đây từ thư mục gốc dự án. Script tải và kiểm tra SHA-256 của [bản phát hành SQLite Minhqnd v2.0.0](https://github.com/minhqnd/dictionary/releases/tag/v2.0.0).
 
@@ -587,9 +587,9 @@ API kiểm tra cache MongoDB, sau đó tra tệp `EnglishLearning.Api/App_Data/d
 
 Chuẩn bị hai collection bằng `dotnet run --project backend/EnglishLearning.Api -- --initialize-bilingual-vocabulary=true` từ repository root. Cấu hình tên nằm trong `MongoDbSettings:EnglishVietnameseCollectionName` và `MongoDbSettings:VietnameseEnglishCollectionName`.
 
-Audio phát âm Anh–Anh dùng endpoint hiện tại. Audio nghĩa Việt dùng `POST /api/v1/vocabulary/definition-audio/prepare` với body `{ "word": "book", "direction": "en-vi", "definitionId": "<id nhận từ lookup>" }`. Backend đối chiếu ID với nghĩa, tạo TTS theo yêu cầu rồi lưu Cloudinary. Response cung cấp playbackUrl qua proxy frontend. GET `/api/v1/vocabulary/definition-audio?key=<audioKey>` chỉ đọc asset đã chuẩn bị và hỗ trợ Range.
+Endpoint `GET /api/v1/vocabulary?word=book&direction=en-vi` hỗ trợ `en-en`, `en-vi`, `vi-en` và mặc định `en-en`. Hai chiều song ngữ đọc trực tiếp từ MongoDB đã nhập. Nguồn dữ liệu là Minhqnd, giấy phép CC BY-SA 4.0, ghi công tại https://dict.minhqnd.com/. SQLite chỉ được dùng trong project công cụ nhập riêng. Backend web xác thực tài khoản bằng SQL Server.
 
-TTS mặc định tắt để nghiệm thu chất lượng giọng. Sau khi nghe đánh giá mẫu và đối chiếu điều kiện lưu media, bật bằng biến môi trường `DefinitionAudioSettings__Enabled=true` cùng cấu hình Cloudinary hợp lệ, rồi khởi động lại backend. `MaxTextLength`, `VoiceProfile`, giới hạn byte, thời lượng, deadline, số tác vụ và hạn mức tài khoản cấu hình trong `DefinitionAudioSettings`. Kiểm tra server xác nhận MIME, kích thước, chuỗi khung MPEG Layer III và thời lượng. Trình duyệt xử lý giải mã và phản hồi lỗi phát. Đánh giá nghe xác nhận độ chính xác đọc nội dung.
+Chạy từ gốc kho mã với .NET SDK 9. Kiểm tra toàn bộ dữ liệu và ánh xạ trước khi ghi bằng lệnh sau.
 
 Khi bản thu từ xa chưa tải được hoặc dịch vụ đọc nghĩa không sẵn sàng, giao diện cho phép dùng giọng có trên trình duyệt. Nút ghi rõ nguồn giọng và báo khi thiết bị thiếu hỗ trợ cho ngôn ngữ đã chọn.
 

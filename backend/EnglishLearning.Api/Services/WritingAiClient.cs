@@ -25,7 +25,7 @@ public sealed class WritingAiClient(HttpClient http, IConfiguration? configurati
             using var response = await http.GetAsync("internal/writing/capabilities", deadline.Token);
             if (!response.IsSuccessStatusCode) return UnavailableCapabilities();
             var value = await response.Content.ReadFromJsonAsync<WritingCapabilities>(FeedbackJsonOptions, deadline.Token);
-            return value is { Status: "ready", CefrLimit: > 0 and <= 12000, GecSentenceLimit: 20 }
+            return value is { Status: "ready", CefrLimit: > 0 and <= 12000, GecSentenceLimit: 20 or 60 }
                 && value.FeedbackStatus is "enabled" or "disabled" or "unavailable"
                 && value.FeedbackEnabled == (value.FeedbackStatus == "enabled")
                 && ((value.FeedbackMinWords is null && value.FeedbackMaxWords is null)
@@ -63,7 +63,7 @@ public sealed class WritingAiClient(HttpClient http, IConfiguration? configurati
     private static bool ValidPreflight(WritingPreflight? value, WritingPreflightRequest request)
     {
         if (value is null || value.CefrTokens is < 1 or > 100000 || value.CefrLimit is < 1 or > 12000
-            || value.CanAnalyze != (value.CefrTokens <= value.CefrLimit) || value.GecSentenceLimit != 20
+            || value.CanAnalyze != (value.CefrTokens <= value.CefrLimit) || value.GecSentenceLimit is not (20 or 60)
             || value.Sentences is null || value.Sentences.Length > 12000
             || !ValidInputAssessment(value.InputAssessment)
             || (value.CorrectionsEnabled ? value.GecInputLimit is not (> 0 and <= 12000) : value.GecInputLimit is not null)
@@ -241,10 +241,12 @@ public sealed class WritingAiClient(HttpClient http, IConfiguration? configurati
         if (coverage is null) return true; // Older services and stored analyses omit this optional field.
         var counts = new[] { coverage.Changed, coverage.Unchanged, coverage.Rejected,
             coverage.InputOverBudget, coverage.Incomplete, coverage.SentenceLimit };
+        var limit = coverage.SentenceProcessingLimit ?? 20;
         return corrections && result.CorrectedText is not null
+            && limit is 20 or 60
             && coverage.TotalBodySentences is >= 0 and <= 12000 && counts.All(n => n >= 0)
             && counts.Sum(n => (long)n) == coverage.TotalBodySentences
-            && coverage.SentenceLimit == Math.Max(0, coverage.TotalBodySentences - 20)
+            && coverage.SentenceLimit == Math.Max(0, coverage.TotalBodySentences - limit)
             && coverage.Changed == result.Errors.Length;
     }
 

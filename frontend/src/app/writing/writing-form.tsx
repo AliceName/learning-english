@@ -99,6 +99,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const editMap = useMemo(() => result ? writingEdits(result) : { edits: [], unmapped: 0 }, [result]);
   const reviewItems = useMemo(() => writingReviewItems(result?.errors ?? [], editMap.edits), [result, editMap]);
   const review = useMemo(() => writingReviewView(reviewItems, decisions, typeFilter, statusFilter), [reviewItems, decisions, typeFilter, statusFilter]);
+  const allEntries = useMemo(() => writingReviewView(reviewItems, decisions, "all", "all").visible, [reviewItems, decisions]);
   const typeCounts = useMemo(() => reviewItems.reduce((counts, item) => counts.set(item.type, (counts.get(item.type) ?? 0) + 1),
     new Map<WritingReviewType, number>()), [reviewItems]);
   const steps = useMemo(() => result ? nextSteps(result) : [], [result]);
@@ -112,8 +113,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const practice = useMemo(() => progressiveReview(practiceOrder(focused), revealLimit((result?.task ?? task)?.level),
     showAllSuggestions || printing || stepFocus !== null), [focused, result?.task, task, showAllSuggestions, printing, stepFocus]);
   const shownIds = useMemo(() => new Set(practice.shown.map(item => item.id)), [practice]);
-  // Sentence shading uses every suggestion (also those not revealed yet), like Write & Improve.
-  const allEntries = useMemo(() => writingReviewView(reviewItems, decisions, "all", "all").visible, [reviewItems, decisions]);
+  // Sentence shading uses every suggestion, including those not revealed yet.
   const statusById = useMemo(() => new Map(allEntries.map(item => [item.id, item.status])), [allEntries]);
   const shades = useMemo(() => result ? sentenceShades(result.originalText, result.errors, allEntries) : [], [result, allEntries]);
   const [sentenceFocus, setSentenceFocus] = useState<number | null>(null);
@@ -404,7 +404,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         body: JSON.stringify({ topic: task ? undefined : topic, originalText: text, corrections, mode,
           taskId: task?.id, taskVersion: task?.version, parentSubmissionId: result?.submissionId,
           requestId: submissionKey }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(105_000)]),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(315_000)]),
       });
       const data: unknown = await response.json();
       if (!mounted.current || controller.signal.aborted) return;
@@ -527,7 +527,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       </div>
       {composing && text.trim() && preflightProblem && <section className={styles.preflight} aria-labelledby="writing-preflight-heading">
         <h3 id="writing-preflight-heading">Cần xem trước khi nộp<InfoTip label="Kiểm tra này làm gì?">Chỉ kiểm tra giới hạn xử lý; không xác nhận bài đúng tiếng Anh, đúng đề hay có chất lượng tốt.</InfoTip></h3>
-        {!authenticated ? <p>Đăng nhập để kiểm tra khả năng xử lý bằng mô hình. Bản nháp của bạn được giữ trong phiên.</p>
+        {!authenticated ? <p>Đăng nhập để kiểm tra khả năng chấm bài. Bản nháp của bạn được giữ trong phiên.</p>
           : !preflight.current ? <p role="status">Đang kiểm tra giới hạn của bài hiện tại…</p>
           : preflight.current.error ? <p className={styles.error}>{preflight.current.error} <button type="button" onClick={preflight.retry}>Kiểm tra lại</button></p>
           : checked ? <>
@@ -703,7 +703,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
               <span>Lựa chọn được lưu cùng bản nháp trong trình duyệt.</span></InfoTip>}
             {generalWarnings.length > 0 && <InfoTip kind="warn" label="Lưu ý về kết quả AI">
               {generalWarnings.map(warning => <span key={warning}>{warning}</span>)}</InfoTip>}</h2>
-            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Gợi ý sửa: Gemini</span>}</div>
+            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Gợi ý sửa: Gemini</span>}
+            {result.provenance?.provider === "local" && <span className={styles.pill}>{result.provenance.gecRun?.startsWith("qwen-") ? "Qwen · sửa ngữ pháp" : "AI cục bộ"}</span>}</div>
           {stepFocus && !printing && <div className={styles.revealNotice} role="status">
             <p>Đang xem {practice.shown.length} gợi ý thuộc bước “{stepFocus.title}”.</p>
             <button type="button" onClick={() => setStepFocus(null)}>Xem mọi gợi ý</button></div>}
@@ -731,7 +732,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
             {!draftPositionsKnown && <p className={styles.notice}>Bản nháp đã được sửa riêng. Những chỗ bạn chưa sửa tay vẫn nhận hoặc hoàn tác thay đổi được; chỗ đã sửa tay thì chọn “Đã tự sửa”.</p>}
             <button type="button" disabled={!canReview || !lastDecision || (lastDecision.status === "accepted" && !draftEdit(editMap.edits.find(edit => edit.id === lastDecision.id) ?? null))} onClick={undoChoice}>Hoàn tác lựa chọn gần nhất</button>
           </section>}
-          {review.total > 0 && review.visible.length === 0 && <p className={styles.hint}>Không có gợi ý phù hợp với bộ lọc.</p>}
+          {!printing && review.total > 0 && focused.length === 0 && <p className={styles.hint}>Không có gợi ý phù hợp với bộ lọc.</p>}
           {practice.shown.map((item, position) => {
             const next = practice.shown.slice(position + 1).find(other => other.status === "pending")
               ?? practice.shown.slice(0, position).find(other => other.status === "pending");
@@ -795,7 +796,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
               {capabilities?.feedbackStatus !== "disabled" && <button type="button" disabled={capabilityCheck === "checking"}
                 onClick={() => { setCapabilityCheck("checking"); setCapabilityRetry(n => n + 1); }}>
                 {capabilityCheck === "checking" ? "Đang kiểm tra…" : "Kiểm tra trạng thái nhận xét"}</button>}
-              {capabilityCheck === "done" && capabilities?.feedbackStatus !== "disabled" && <span role="status"> Đã kiểm tra lại: dịch vụ AI vẫn chưa phản hồi. Hãy chắc rằng dịch vụ AI (cổng 8000) đang chạy.</span>}</p>}
+              {capabilityCheck === "done" && capabilities?.feedbackStatus !== "disabled" && <span role="status"> Đã kiểm tra lại: phần nhận xét chưa sẵn sàng. Hãy kiểm tra dịch vụ AI đang dùng.</span>}</p>}
             {changed && capabilities?.feedbackEnabled && <p className={styles.hint}>Hãy nộp bản nháp mới trước khi yêu cầu nhận xét, để tránh nhận xét nhầm bài cũ.</p>}
           </>}
           {feedbackPending && <p className={styles.hint} role="status">CEFR và bài viết đã được lưu. Phần nhận xét đang được xử lý riêng.</p>}

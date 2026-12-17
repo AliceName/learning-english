@@ -41,7 +41,8 @@ public sealed record WritingGecCoverage(
     [property: JsonRequired] int Rejected,
     [property: JsonRequired] int InputOverBudget,
     [property: JsonRequired] int Incomplete,
-    [property: JsonRequired] int SentenceLimit);
+    [property: JsonRequired] int SentenceLimit,
+    int? SentenceProcessingLimit = null);
 public sealed record WritingFeedbackItem(string Criterion, string Quote, string Comment, string Action,
     int? SuggestionIndex = null);
 public sealed record WritingTaskCoverage(string Requirement, string Status, string? Evidence);

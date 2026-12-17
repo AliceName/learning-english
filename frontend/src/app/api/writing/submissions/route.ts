@@ -66,7 +66,7 @@ export async function POST(request: Request) {
         taskId: body.taskId, taskVersion: body.taskVersion, parentSubmissionId: body.parentSubmissionId,
         mode: body.mode ?? "assessment",
         requestId: body.requestId }),
-      cache: "no-store", signal: AbortSignal.any([request.signal, AbortSignal.timeout(100_000)]),
+      cache: "no-store", signal: AbortSignal.any([request.signal, AbortSignal.timeout(310_000)]),
     });
     return new Response(upstream.body, { status: upstream.status, headers: { ...headers, "Content-Type": "application/json" } });
   } catch {

@@ -1,6 +1,7 @@
 """Conservative Vietnamese descriptions of accepted edits, not correctness proofs.
 
-No corpus, external service, statistical tagger or generated supervision is used.
+These token templates use no corpus, external service or generated supervision.
+The service can annotate accepted past-tense edits with evidence from tense_checks.
 Fragments are sliced from the original strings, so CRLF and repeated words are
 never interpreted as whitespace-normalised M2 offsets.
 """

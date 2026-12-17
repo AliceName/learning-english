@@ -37,7 +37,7 @@ def main():
     from transformers import AutoTokenizer
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else torch.float32
+    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float32
     adapter_path = args.run / "best"
     tokenizer = AutoTokenizer.from_pretrained(adapter_path, use_fast=False)
     model = PeftModel.from_pretrained(load_base(manifest["model_id"], task, dtype,

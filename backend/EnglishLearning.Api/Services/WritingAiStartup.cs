@@ -15,7 +15,7 @@ internal sealed class WritingAiStartup(
         Process? owned = null;
         try
         {
-            var baseUrl = new Uri(configuration["WritingAi:BaseUrl"] ?? "http://127.0.0.1:8000/");
+            var baseUrl = new Uri(configuration["WritingAi:BaseUrl"] ?? configuration["WritingAi:LocalBaseUrl"] ?? "http://127.0.0.1:8000/");
             if (!OperatingSystem.IsWindows() || !baseUrl.IsLoopback || baseUrl.Port != 8000 ||
                 baseUrl.Scheme != "http" || baseUrl.PathAndQuery != "/")
             {
@@ -151,7 +151,11 @@ internal sealed class WritingAiStartup(
     private static string RequireArtifact(string root, string run, string task)
     {
         var directory = Path.GetFullPath(run, root);
-        foreach (var name in new[] { "run.json", "best/adapter_config.json", "best/adapter_model.safetensors", "best/tokenizer_config.json" })
+        // Direct Qwen checkpoints use the parent run manifest. Python validates the pinned hashes.
+        string[] files = task == "GEC" && File.Exists(Path.Combine(directory, "adapter_config.json"))
+            ? ["../run.json", "adapter_config.json", "adapter_model.safetensors"]
+            : ["run.json", "best/adapter_config.json", "best/adapter_model.safetensors", "best/tokenizer_config.json"];
+        foreach (var name in files)
             if (!File.Exists(Path.Combine(directory, name)))
                 throw new FileNotFoundException($"Missing Writing {task} artifact: {name} in {directory}.");
         return directory;

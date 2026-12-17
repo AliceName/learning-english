@@ -51,7 +51,7 @@ def main():
     device = args.device if args.device != "auto" else ("cuda" if torch.cuda.is_available() else "cpu")
     if device == "cpu":
         torch.set_num_threads(2)
-    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else torch.float32
+    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False) else torch.float32
     tokenizer = AutoTokenizer.from_pretrained(args.run / "best", use_fast=False)
     model = PeftModel.from_pretrained(load_base(manifest["model_id"], "gec", dtype,
                                                revision=manifest.get("base_revision")), args.run / "best")
