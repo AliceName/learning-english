@@ -18,7 +18,7 @@ public sealed class SchemaModelTests
         var schema = ApprovedSchema.Read();
         var entities = context.Model.GetEntityTypes().ToDictionary(entity => entity.GetTableName()!);
         Assert.Equal(19, schema.Count);
-        Assert.Equal(161, schema.Values.Sum(columns => columns.Count));
+        Assert.Equal(162, schema.Values.Sum(columns => columns.Count));
         Assert.Equal(schema.Keys.Order(), entities.Keys.Order());
 
         foreach (var (table, columns) in schema)
@@ -28,6 +28,7 @@ public sealed class SchemaModelTests
             Assert.Equal(columns.Select(column => column.Name).Order(), entity.GetProperties().Select(property => property.Name).Order());
             string[] expectedIndexes = table switch
             {
+                "Users" => ["UX_Users_GoogleSubject"],
                 "TranslationPrompts" => ["UX_TranslationPrompts_ActiveHash", "UX_TranslationPrompts_ActiveRotation"],
                 "TranslationAcceptedAnswers" => ["UX_TranslationAcceptedAnswers_Original", "UX_TranslationAcceptedAnswers_PromptHash"],
                 _ => []
@@ -53,7 +54,13 @@ public sealed class SchemaModelTests
         Assert.Equal(2, entities.Values.Sum(entity => entity.GetForeignKeys().Count(foreignKey => foreignKey.DeleteBehavior == DeleteBehavior.Cascade)));
         Assert.All(entities.Values.SelectMany(entity => entity.GetForeignKeys()), foreignKey =>
             Assert.Contains(foreignKey.DeleteBehavior, new[] { DeleteBehavior.NoAction, DeleteBehavior.Cascade }));
-        Assert.Equal(23, context.GetService<IDesignTimeModel>().Model.GetEntityTypes().Sum(entity => entity.GetCheckConstraints().Count()));
+        var design = context.GetService<IDesignTimeModel>().Model.GetEntityTypes().ToList();
+        Assert.Equal(24, design.Sum(entity => entity.GetCheckConstraints().Count()));
+        var users = design.Single(entity => entity.GetTableName() == "Users");
+        Assert.Equal("Latin1_General_100_BIN2", users.FindProperty("GoogleSubject")!.GetCollation());
+        Assert.Equal("[GoogleSubject] IS NOT NULL", users.GetIndexes().Single().GetFilter());
+        Assert.Equal("NULLIF([PasswordHash], N'') IS NOT NULL OR NULLIF([GoogleSubject], N'') IS NOT NULL",
+            users.GetCheckConstraints().Single(c => c.Name == "CK_Users_LoginMethod").Sql);
         Assert.Equal(4, entities.Values.Sum(entity => entity.GetKeys().Count(key => !key.IsPrimaryKey())));
     }
 }

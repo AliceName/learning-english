@@ -22,11 +22,14 @@ Ký hiệu: `PK` khóa chính; `FK` khóa ngoại; `NN` NOT NULL; `NULL` cho ph�
 
 ### 2.1. Users (trang 15–16)
 
+Ngày 17/12/2026, người dùng duyệt cả hai đợt ở mục 4 của kế hoạch đăng nhập Google, tạo migration và áp dụng trên SQL Server phát triển sau kiểm thử. Script `008_google_subject.sql` thêm GoogleSubject và chỉ mục duy nhất `UX_Users_GoogleSubject` với điều kiện `GoogleSubject IS NOT NULL`. Script `009_google_password.sql` cho phép PasswordHash nhận NULL và thêm `CK_Users_LoginMethod` yêu cầu ít nhất một trong hai giá trị có nội dung. Không thêm mặc định, không tự ghép theo email. Giữ nguyên PK, FK, email duy nhất, dữ liệu tài khoản cũ và mọi cột khác.
+
 | Cột | SQL Server type | Ràng buộc |
 |---|---|---|
 | UserId | INT | PK, IDENTITY(1,1), NN |
 | Email | NVARCHAR(255) | NN, UQ |
-| PasswordHash | NVARCHAR(255) | NN |
+| PasswordHash | NVARCHAR(255) | NULL từ đợt 2, CHECK phương thức đăng nhập |
+| GoogleSubject | NVARCHAR(255) | NULL, COLLATE Latin1_General_100_BIN2, UNIQUE khi khác NULL |
 | FullName | NVARCHAR(150) | NN |
 | Role | NVARCHAR(20) | NN, DEFAULT 'user', CHECK admin/user (phân biệt hoa thường) |
 | AvatarUrl | NVARCHAR(500) | NULL |

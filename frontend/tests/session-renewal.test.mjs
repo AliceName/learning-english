@@ -14,7 +14,7 @@ const replacement = "c".repeat(32) + "." + "d".repeat(64);
 const now = () => Math.floor(Date.now() / 1000);
 const token = expiry => `header.${Buffer.from(JSON.stringify({ exp: expiry, session_exp: now() + 3600 })).toString("base64url")}.signature`;
 
-function load(file, imports, fetch) {
+function load(file, imports, fetch, env = {}) {
   const source = fs.readFileSync(path.join(root, file), "utf8");
   const compiled = ts.transpileModule(source, { compilerOptions: {
     module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
@@ -24,7 +24,7 @@ function load(file, imports, fetch) {
     assert.ok(Object.hasOwn(imports, name), `Unexpected module: ${name}`);
     return imports[name];
   }, fetch, Request, Response, Headers, URL, Buffer, TextDecoder, AbortSignal, Date,
-  process: { env: { NODE_ENV: "production" } } }, { filename: file });
+  process: { env: { NODE_ENV: "production", ...env } } }, { filename: file });
   return exports;
 }
 
@@ -49,6 +49,103 @@ function setup(reply) {
 
 const issued = () => ({ accessToken: token(now() + 1800), refreshToken: replacement,
   expiresIn: 1800, expiresAt: new Date(Date.now() + 1800000).toISOString(), user: { userId: 42 } });
+
+const googleOrigin = "https://lewa.test";
+function googleRoutes(reply) {
+  const { auth, session, calls, fetch } = setup(reply);
+  const { googleRoute } = load("src/lib/google-auth-route.ts", {
+    "server-only": {}, "next/server": { NextResponse },
+    "./server-auth": auth, "./server-session": session,
+    "./read-json-body": load("src/lib/read-json-body.ts", {}, fetch),
+  }, fetch, { APP_ORIGIN: googleOrigin });
+  function post(action, body, cookie = "", origin = googleOrigin, type = "application/json") {
+    return googleRoute(action)(new NextRequest(googleOrigin + "/api/auth/google", {
+      method: "POST", headers: { ...(origin ? { origin } : {}), "content-type": type, cookie },
+      body: JSON.stringify(body),
+    }));
+  }
+  return { post, calls };
+}
+
+test("Google endpoints require a trusted Origin, limited JSON and server cookies before forwarding", async () => {
+  const { post, calls } = googleRoutes(() => Response.json({}));
+  for (const origin of ["", "null", "https://lewa.test.example", "http://lewa.test"])
+    assert.equal((await post("signInChallenge", {}, "", origin)).status, 403);
+  assert.equal((await post("signInChallenge", {}, "", googleOrigin, "text/plain")).status, 415);
+  assert.equal((await post("signIn", { credential: "x".repeat(17 * 1024) })).status, 413);
+  assert.equal((await post("signIn", { credential: "sample", nonce: "a".repeat(43), binding: "x".repeat(43) })).status, 401);
+  for (const action of ["status", "linkChallenge", "link", "unlink", "passwordChallenge", "setPassword"])
+    assert.equal((await post(action, {})).status, 401);
+  assert.equal(calls.length, 0);
+});
+
+test("Google sign-in keeps the binding and session secrets in separate HttpOnly cookies for each challenge", async () => {
+  const nonce = "a".repeat(43), binding = "b".repeat(43);
+  const challenge = { nonce, clientId: "web", expiresAt: new Date(Date.now() + 300000).toISOString() };
+  const session = issued();
+  let second = false;
+  const { post, calls } = googleRoutes(url => String(url).endsWith("/challenge") ?
+    Response.json({ ...challenge, nonce: second ? "c".repeat(43) : nonce, binding }) : Response.json(session));
+  const start = await post("signInChallenge", {});
+  assert.deepEqual(await start.json(), challenge);
+  assert.equal(start.headers.get("cache-control"), "no-store");
+  const cookie = start.cookies.getAll()[0];
+  assert.ok(cookie.secure && cookie.httpOnly && cookie.sameSite === "lax");
+  assert.equal(cookie.path, "/api/auth/google");
+  assert.ok(cookie.maxAge > 0 && cookie.maxAge <= 300);
+  second = true;
+  assert.notEqual((await post("signInChallenge", {})).cookies.getAll()[0].name, cookie.name);
+  const result = await post("signIn", { credential: "signed", nonce, binding: "fake", role: "admin" },
+    cookie.name + "=" + binding + "; linguaai_refresh=" + refresh);
+  assert.deepEqual(JSON.parse(calls.at(-1).init.body), { credential: "signed", nonce, binding, previousRefreshToken: refresh });
+  assert.deepEqual(await result.json(), { user: session.user, expiresAt: session.expiresAt });
+  assert.equal(result.cookies.get(cookie.name).maxAge, 0);
+  assert.equal(result.cookies.get("linguaai_refresh").value, session.refreshToken);
+  assert.equal(result.cookies.get("linguaai_session").value, session.accessToken);
+});
+
+test("Google linking uses the signed-in account and expires credentials even on provider errors", async () => {
+  const nonce = "d".repeat(43);
+  const { post, calls } = googleRoutes(url => String(url).endsWith("/unlink") ?
+    new Response(null, { status: 204 }) : Response.json({ code: "invalid", token: "private" }, { status: 401 }));
+  const cookie = "linguaai_session=owner; lewa_google_" + nonce + "=" + "e".repeat(43);
+  const failure = await post("link", { credential: "bad", nonce, password: "secret" }, cookie);
+  assert.deepEqual(await failure.json(), { code: "invalid" });
+  assert.equal(calls[0].init.headers.Authorization, "Bearer owner");
+  assert.equal(failure.cookies.get("lewa_google_" + nonce).maxAge, 0);
+  assert.equal(failure.cookies.get("linguaai_session"), undefined);
+  const unlinked = await post("unlink", { password: "secret", userId: 99 }, cookie);
+  assert.deepEqual(JSON.parse(calls[1].init.body), { password: "secret" });
+  assert.equal(unlinked.cookies.get("linguaai_session").maxAge, 0);
+  assert.equal(unlinked.cookies.get("linguaai_refresh").maxAge, 0);
+});
+
+test("Google registration sends consent and a name but never trusts identity or role from the browser", async () => {
+  const nonce = "f".repeat(43);
+  const { post, calls } = googleRoutes(() => Response.json(issued()));
+  const cookie = "lewa_google_" + nonce + "=" + "g".repeat(43);
+  const response = await post("signIn", { nonce, credential: "test", createIfMissing: true,
+    fullName: "  Student  ", email: "fake@example.invalid", role: "admin", subject: "fake" }, cookie);
+  assert.equal(response.status, 200);
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    credential: "test", nonce, binding: "g".repeat(43), createIfMissing: true, fullName: "Student",
+  });
+});
+
+test("first password needs matching values, a fresh bound challenge and the current session", async () => {
+  const nonce = "p".repeat(43);
+  const { post, calls } = googleRoutes(() => new Response(null, { status: 204 }));
+  const cookie = "linguaai_session=owner; lewa_google_" + nonce + "=" + "h".repeat(43);
+  const body = { credential: "test", nonce, password: "test-only", confirmPassword: "test-only" };
+  assert.equal((await post("setPassword", { ...body, confirmPassword: "different" }, cookie)).status, 400);
+  assert.equal((await post("setPassword", body, "linguaai_session=owner")).status, 401);
+  const result = await post("setPassword", body, cookie);
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.endsWith("/api/v1/account/google/password"));
+  assert.equal(calls[0].init.headers.Authorization, "Bearer owner");
+  assert.equal(result.cookies.get("linguaai_session").maxAge, 0);
+  assert.equal(result.cookies.get("lewa_google_" + nonce).maxAge, 0);
+});
 
 test("production login uses the browser's exact loopback origin when Next normalizes its URL", async () => {
   const { auth, session, fetch, calls } = setup(() => Response.json(issued()));

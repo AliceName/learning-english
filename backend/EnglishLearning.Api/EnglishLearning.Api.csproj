@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="CloudinaryDotNet" Version="1.29.3" />
+    <PackageReference Include="Google.Apis.Auth" Version="1.80.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.21" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.21" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.21" />
@@ -34,6 +35,8 @@
     <EmbeddedResource Include="Resources\Cloudinary\smoke-match.ogg" />
     <EmbeddedResource Include="..\database\003_add_grammar_lesson_type.sql" LogicalName="Migrations.003.sql" />
     <EmbeddedResource Include="..\database\004_profile_details_and_security.sql" LogicalName="Migrations.004.sql" />
+    <EmbeddedResource Include="..\database\008_google_subject.sql" LogicalName="Migrations.008.sql" />
+    <EmbeddedResource Include="..\database\009_google_password.sql" LogicalName="Migrations.009.sql" />
     <Content Include="Resources\Pronunciation\*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 

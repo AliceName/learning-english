@@ -31,6 +31,8 @@ public sealed class AccountSecurityController(EnglishLearningDbContext db, IPass
             if (user is null) return Unauthorized();
             using var attempt = attempts.Attempt(user.Email);
             if (!attempt.IsAcquired) return Problem(statusCode: 429, title: "Bạn đã thử quá nhiều lần. Vui lòng đợi một phút.");
+            if (string.IsNullOrEmpty(user.PasswordHash))
+                return Problem(statusCode: 409, title: "Hãy xác minh bằng Google để đặt mật khẩu lần đầu.");
             PasswordVerificationResult verification;
             try { verification = passwords.VerifyHashedPassword(user, user.PasswordHash, request.CurrentPassword); }
             catch (Exception error) when (error is FormatException or ArgumentException) { verification = PasswordVerificationResult.Failed; }

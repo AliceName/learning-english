@@ -214,6 +214,10 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddSingleton<RefreshSessions>();
 builder.Services.AddSingleton<LoginAttemptLimiter>();
+builder.Services.AddSingleton<GoogleChallenges>();
+builder.Services.AddScoped<GoogleAccounts>();
+builder.Services.AddSingleton<IGoogleIdentityVerifier, GoogleIdentityVerifier>();
+builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection("GoogleAuth"));
 builder.Services.AddOptions<JwtOptions>()
     .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
     .ValidateDataAnnotations()
@@ -333,6 +337,13 @@ builder.Services.AddSingleton<IDictionaryAudioStorage>(services => new Cloudinar
 builder.Services.AddSingleton<DictionaryAudioService>();
 builder.Services.AddRateLimiter(options =>
 {
+    options.AddPolicy("GoogleAuth", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? "anonymous",
+        key => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = key == "anonymous" ? 1200 : 30,
+            Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true
+        }));
     foreach (var (name, limit) in new[] { ("TranslationNext", 45), ("TranslationGrade", 20) })
         options.AddPolicy(name, context => RateLimitPartition.GetFixedWindowLimiter(
             context.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? "anonymous",
