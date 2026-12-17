@@ -236,7 +236,7 @@ a.title:hover, .noteToggle:hover:not(:disabled) { color: var(--primary); text-de
 
 @container (width < 900px) {
   .tools { margin-bottom: 18px; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin: -6px; padding: 6px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin-block: -6px; padding: 6px; }
   .filters button { flex: none; border-radius: 15px; }
   .item { gap: 14px; }
   .actions { gap: 8px; }
