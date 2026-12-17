@@ -1,13 +1,11 @@
 .panel {
-  --text: #171e31;
-  --muted: #536483;
-  --line: #e6eaf5;
+  --text: var(--ink, #171e31);
   --accent: #315de8;
   --day: #e7edff;
-  max-width: 900px;
-  margin: 24px auto 32px;
+  min-width: 0;
+  container-type: inline-size;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 20px;
   background: #fff;
   color: var(--text);
   scroll-margin-top: 96px;
@@ -20,13 +18,15 @@
   justify-content: space-between;
   gap: 12px;
   padding: 20px 24px;
-  background: radial-gradient(ellipse 40% 110% at 100% 100%, #fbd9ef, transparent 78%),
-    linear-gradient(155deg, #f3f6fe, #e7effe);
+  background: radial-gradient(ellipse 48% 115% at 100% 100%, var(--profile-color), transparent),
+    linear-gradient(155deg, #fcfdff, var(--soft));
   border-bottom: 1px solid var(--line);
 }
 .panel h2, .panel h3, .panel p { margin: 0; }
-.panel h2 { font-size: 20px; }
-.panel h3 { font-size: 14px; }
+.panel h2 { font-size: 20px; font-weight: 750; letter-spacing: -.4px; display: flex; gap: 10px; align-items: center; }
+.panel h2::before { content: ""; height: 1em; width: 5px; border-radius: 5px; background: #ff8ca9; }
+.header p { margin: 3px 0 0 15px; }
+.panel h3 { font-size: 14px; font-weight: 650; }
 .panel p { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .badge { display: inline-flex; align-items: center; gap: 5px; background: #fff0d7; color: #865207; border-radius: 20px; padding: 7px 11px; font-size: 13px; }
 .badge svg { width: 18px; height: 18px; color: #a86b18; }
@@ -66,12 +66,15 @@
 .details { border-left: 1px solid var(--line); padding-left: 16px; }
 .details p, .details ul { margin-top: 9px; }
 .details ul { padding-left: 20px; font-size: 14px; line-height: 1.8; }
-@media (max-width: 1000px) {
+@container (max-width: 710px) {
   .overview { flex-direction: column; align-items: stretch; gap: 12px; }
   .years { order: -1; display: flex; flex-wrap: wrap; }
+  .header, .content, .placeholder { padding: 18px; }
+}
+@media (max-width: 1000px) {
   .map { --cell-height: 21px; }
 }
-@media (max-width: 600px) {
+@container (max-width: 515px) {
   .header, .content, .placeholder { padding: 14px; }
   .lower { grid-template-columns: 1fr; gap: 14px; }
   .details { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }

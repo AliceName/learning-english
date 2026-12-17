@@ -6,7 +6,7 @@ export type CourseItem = {
   courseId: number; title: string; description: string | null; sourceType: string; coverImageUrl: string | null;
   updatedAt: string; lessonCount: number; estimatedMinutes: number; timedLessonCount: number;
   levels: string[]; skills: string[]; enrollmentCount: number;
-  enrollment: { status: string; progressPercent: number } | null;
+  enrollment: { status: string; progressPercent: number; completedLessons?: number | null } | null;
 };
 export type CourseList = { items: CourseItem[]; totalCount: number; page: number; pageSize: number; totalPages: number; summary: { totalCourses: number; inProgress: number; completed: number } };
 export type CourseDetail = { course: CourseItem; lessons: { lessonId: number; title: string; skillType: string; difficultyLevel: string | null; estimatedMinutes: number | null; orderIndex: number;

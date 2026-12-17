@@ -1,10 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Icon from "@/components/site-icon";
 import { checkDictation, DICTATION_LEVELS, dictationHint, dictationWords, isDictationProgress, isDictationSet, type DictationCheck,
   type DictationLevel, type DictationLevelProgress, type DictationMode, type DictationSentence, type DictationSet } from "@/lib/dictation";
+import { TranslationScenery } from "@/components/translation-practice/translation-artwork";
+import layout from "@/components/translation-practice/translation-practice.module.css";
+import { RoundSummary, SentenceResults } from "./dictation-results";
 import styles from "./dictation.module.css";
 
 const modes: { key: DictationMode; label: string; detail: string }[] = [
@@ -12,7 +16,35 @@ const modes: { key: DictationMode; label: string; detail: string }[] = [
   { key: "free", label: "Tự do", detail: "Chỉ nghe rồi gõ" },
   { key: "listen", label: "Nghe nhiều lần", detail: "Câu chỉ hiện sau khi kiểm tra" },
 ];
-const statusLabel = { correct: "đúng", wrong: "sai", missing: "thiếu" } as const;
+const answerLimit = 400;
+const sourceUrl = "https://github.com/yukiar/CEFR-SP";
+
+function DictationHeader() {
+  return <header className={styles.heading}>
+    <nav className={layout.breadcrumb} aria-label="Đường dẫn trang">
+      <Link href="/dashboard" aria-label="Trang chủ"><Icon name="home" /></Link>
+      <Icon name="chevron" /><span aria-current="page">Chép chính tả</span>
+    </nav>
+    <div className={styles.title}>
+      <span className={styles.titleIcon}><Icon name="headphones" /></span>
+      <h1>Chép chính tả<Icon name="sparkles" /></h1>
+    </div>
+    <p>Nghe một câu tiếng Anh rồi gõ lại. LEWA chấm từng từ: đúng, sai hay thiếu.{" "}
+      <span>Luyện nghe, chính tả và nhớ mẫu câu cùng lúc.</span></p>
+    <Image className={styles.mascot} src="/illustrations/translation-cat.svg" width={348} height={190} alt="" loading="eager" />
+  </header>;
+}
+
+function SentenceSource({ set }: { set: DictationSet }) {
+  const attribution = set.source.replace(sourceUrl, "").trim();
+  return <footer className={styles.source}>
+    <Icon name="book" />
+    <p>Nguồn câu: <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{attribution}</a>{" "}
+      {set.sentences.some(item => item.voices.length > 0)
+        ? "Giọng đọc tạo sẵn bằng mô hình Kokoro-82M (giọng máy); câu chưa có thì trình duyệt tự đọc."
+        : "Giọng đọc là giọng máy của trình duyệt."}</p>
+  </footer>;
+}
 
 const voiceOf = { "en-US": "us", "en-GB": "gb" } as const;
 type SentenceWork = {
@@ -75,6 +107,7 @@ export default function DictationPractice({ account, initialLevel }: { account: 
   const heading = useRef<HTMLHeadingElement>(null);
 
   const [round, setRound] = useState(0);
+  const [retry, setRetry] = useState(0);
   // State only changes after the request settles; resets happen in the handlers that start a new round.
   useEffect(() => {
     const controller = new AbortController();
@@ -87,7 +120,7 @@ export default function DictationPractice({ account, initialLevel }: { account: 
       .catch(() => { if (!controller.signal.aborted) { setSet(null); setError("Chưa tải được câu. Hãy thử lại."); } })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [level, round]);
+  }, [level, round, retry]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -99,7 +132,7 @@ export default function DictationPractice({ account, initialLevel }: { account: 
       })
       .catch(() => { /* progress chips are optional */ });
     return () => controller.abort();
-  }, [account]);
+  }, [account, retry]);
 
   useEffect(() => () => stopPlayback(player), []);
 
@@ -164,108 +197,117 @@ export default function DictationPractice({ account, initialLevel }: { account: 
     requestAnimationFrame(() => (feedback.current ?? input.current ?? heading.current)?.focus());
   }
 
-  return <main id="main-content" className={styles.page} tabIndex={-1}>
-    <header className={styles.heading}>
-      <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link href="/dashboard">Tổng quan</Link><Icon name="chevron" /><span aria-current="page">Chép chính tả</span></nav>
-      <h1>Chép chính tả</h1>
-      <p>Nghe một câu tiếng Anh rồi gõ lại. LEWA chấm từng từ: đúng, sai hay thiếu. Luyện nghe, chính tả và nhớ mẫu câu cùng lúc.</p>
-    </header>
-
-    <section className={styles.panel} aria-label="Thiết lập">
-      <div className={styles.controls}>
-        <fieldset><legend>Cấp độ câu</legend>
-          {DICTATION_LEVELS.map(item => <label key={item} className={styles.chip} data-active={item === level || undefined}>
-            <input type="radio" name="level" value={item} checked={item === level} onChange={() => startRound(item)} />{item}
-            {levelProgress(item) && levelProgress(item)!.practised > 0 && <small title={`Đã luyện ${levelProgress(item)!.practised}/${levelProgress(item)!.available} câu, đúng hoàn toàn ${levelProgress(item)!.perfect} câu`}>
-              {levelProgress(item)!.practised}/{levelProgress(item)!.available}</small>}</label>)}
+  return <main id="main-content" className={layout.page} tabIndex={-1}>
+    <TranslationScenery />
+    <div className={styles.content}>
+      <DictationHeader />
+      <section className={`${styles.card} ${styles.controls}`} aria-label="Thiết lập">
+        <fieldset>
+          <legend>Cấp độ</legend>
+          {DICTATION_LEVELS.map(item => {
+            const stats = levelProgress(item);
+            return <label key={item} className={styles.chip}>
+              <input type="radio" name="level" value={item} checked={item === level} onChange={() => startRound(item)} />
+              {item}
+              {stats && stats.practised > 0 && <small title={`Đã luyện ${stats.practised}/${stats.available} câu, đúng hoàn toàn ${stats.perfect} câu`}>
+                {stats.practised}/{stats.available}
+              </small>}
+            </label>;
+          })}
         </fieldset>
-        <fieldset><legend>Cách luyện</legend>
-          {modes.map(item => <label key={item.key} className={styles.chip} data-active={item.key === mode || undefined} title={item.detail}>
-            <input type="radio" name="mode" value={item.key} checked={item.key === mode} onChange={() => setMode(item.key)} />{item.label}</label>)}
+        <fieldset>
+          <legend>Cách luyện</legend>
+          {modes.map(item => <label key={item.key} className={styles.chip} title={item.detail}>
+            <input type="radio" name="mode" value={item.key} checked={item.key === mode} onChange={() => setMode(item.key)} />{item.label}
+          </label>)}
         </fieldset>
-        <fieldset><legend>Giọng đọc</legend>
-          {(["en-US", "en-GB"] as const).map(item => <label key={item} className={styles.chip} data-active={item === accent || undefined}>
-            <input type="radio" name="accent" value={item} checked={item === accent} onChange={() => setAccent(item)} />{item === "en-US" ? "Anh-Mỹ" : "Anh-Anh"}</label>)}
+        <fieldset>
+          <legend>Giọng đọc</legend>
+          {(["en-US", "en-GB"] as const).map(item => <label key={item} className={styles.chip}>
+            <input type="radio" name="accent" value={item} checked={item === accent} onChange={() => setAccent(item)} />
+            {item === "en-US" ? "Anh–Mỹ" : "Anh–Anh"}
+          </label>)}
         </fieldset>
-      </div>
-    </section>
+      </section>
 
-    <section className={styles.panel} aria-labelledby="dictation-heading" aria-busy={loading}>
-      <div className={styles.toolbar}>
-        <h2 id="dictation-heading" tabIndex={-1} ref={heading}>{finished ? "Hoàn thành lượt luyện" : set ? `Câu ${index + 1}/${set.sentences.length}` : "Đang tải…"}</h2>
-        {set && <span className={styles.pill}>Đúng hoàn toàn {perfect}/{checkedAnswers.length}</span>}
-      </div>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-      {loading && <p role="status">Đang tải câu…</p>}
-
-      {sentence && !finished && <form onSubmit={check} className={styles.exercise}>
-        <div className={styles.listen}>
-          <button type="button" className={styles.primary} onClick={() => play()}><Icon name="volume" />Nghe câu</button>
-          <button type="button" className={styles.secondary} onClick={() => play(true)}>Nghe chậm</button>
-          {!result && work?.hint !== "firstWord" && <button type="button" className={styles.secondary}
-            onClick={() => {
-              const hint = work?.hint === "initials" ? "firstWord" : "initials";
-              updateAnswer(answer => ({ ...answer, hint }));
-              if (hint === "firstWord") requestAnimationFrame(() => input.current?.focus());
-            }}>
-            {work?.hint === "initials" ? "Hiện từ đầu" : "Gợi ý"}
-          </button>}
-        </div>
-        {!result && work?.hint && <p className={styles.clue} role="status">
-          {work.hint === "initials" ? "Chữ đầu mỗi từ: " : "Từ đầu: "}
-          <span lang="en">{work.hint === "initials" ? words.map(word => `${Array.from(word)[0]}…`).join(" ") : words[0]}</span>
-        </p>}
-        <div className={styles.answer}>
-          <label htmlFor="dictation-answer">Gõ lại câu bạn nghe được</label>
-          {inlineHint && <span id="dictation-word-count" className={styles.srOnly}>Câu có {words.length} từ.</span>}
-          <div className={styles.input} data-inline-hint={inlineHint || undefined}>
-            {inlineHint && <span className={styles.inlineHint} aria-hidden="true">
-              <span>{typed}</span>{blanks && typed && !/\s$/u.test(typed) ? " " : ""}{blanks}
-            </span>}
-            <textarea id="dictation-answer" aria-describedby={inlineHint ? "dictation-word-count" : undefined}
-              ref={input} rows={2} value={typed} maxLength={400} readOnly={!!result} lang="en" spellCheck={false}
-              autoComplete="off" onChange={event => {
-                const value = event.target.value;
-                updateAnswer(answer => ({ ...answer, typed: value }));
-              }}
-              onKeyDown={event => {
-                if (!result && event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                  event.preventDefault();
-                  event.currentTarget.form?.requestSubmit();
-                }
-              }} />
+      <div className={sentence ? styles.columns : undefined}>
+        <section className={styles.card} aria-labelledby="dictation-heading" aria-busy={loading}>
+          <div className={styles.toolbar}>
+            <h2 className={styles.ribbon} id="dictation-heading" tabIndex={-1} ref={heading}>
+              {finished ? "Hoàn thành lượt luyện" : set ? `Câu ${index + 1}/${set.sentences.length}` : loading ? "Đang tải…" : "Lượt luyện"}
+            </h2>
+            {set && !finished && <span className={styles.pill}>Đúng hoàn toàn {perfect}/{set.sentences.length}</span>}
           </div>
-        </div>
-        {result && <div className={styles.result} role="status" tabIndex={-1} ref={feedback}>
-            <p><strong>{result.perfect ? "Chính xác!" : `Đúng ${result.correct}/${result.total} từ`}</strong></p>
-            <p className={styles.tokens} lang="en">{result.tokens.map((token, position) => <span key={position} data-status={token.status}
-              title={token.status === "wrong" ? `Bạn gõ: ${token.typed}` : statusLabel[token.status]}>
-              {token.status === "wrong" && <del>{token.typed}</del>}{token.text}<span className={styles.srOnly}> ({statusLabel[token.status]})</span></span>)}</p>
-            {result.extra.length > 0 && <p>Thừa: <span lang="en">{result.extra.join(", ")}</span></p>}
-            {work?.saveFailed && <p className={styles.error}>Chưa lưu được kết quả câu này vào tiến độ.</p>}
-            <p className={styles.sentence} lang="en">{sentence.text}</p>
-          </div>}
-        <div className={styles.listen}>
-          {index > 0 && <button type="button" className={styles.secondary} onClick={() => goToSentence(index - 1)}>Câu trước</button>}
-          {result && <button type="button" className={styles.secondary} onClick={editAnswer}>Sửa câu trả lời</button>}
-          {!result && <button type="submit" className={styles.primary} disabled={!typed.trim()}>Kiểm tra</button>}
-          {(result || index < furthestIndex) && <button type="button" className={styles.primary} onClick={() => goToSentence(index + 1)}>
-            {index + 1 < (set?.sentences.length ?? 0) ? "Câu tiếp" : "Xem kết quả"}
-          </button>}
-        </div>
-      </form>}
+          {error && <p className={styles.error} role="alert">{error}</p>}
+          {!loading && !set && <button type="button" className={styles.secondary} onClick={() => {
+            setError(""); setLoading(true); setRetry(value => value + 1);
+          }}>Thử lại</button>}
+          {loading && <p role="status">Đang tải câu…</p>}
 
-      {finished && <div className={styles.summary}>
-        <p><strong>{perfect}/{checkedAnswers.length}</strong> câu đúng hoàn toàn ở cấp {level}.</p>
-        <div className={styles.listen}>
-          <button type="button" className={styles.secondary} onClick={() => goToSentence(index - 1)}>Câu trước</button>
-          <button type="button" className={styles.primary} onClick={() => startRound(level)}>Luyện 10 câu mới</button>
-        </div>
-      </div>}
-      {finished && levelProgress(level) && <p>Cấp {level}: đã luyện {levelProgress(level)!.practised}/{levelProgress(level)!.available} câu, đúng hoàn toàn {levelProgress(level)!.perfect} câu. Lượt sau ưu tiên câu bạn chưa gặp hoặc chưa đúng hết.</p>}
-      {set && <p className={styles.source}>Nguồn câu: {set.source}. {set.sentences.some(item => item.voices.length > 0)
-        ? "Giọng đọc tạo sẵn bằng mô hình Kokoro-82M (giọng máy); câu chưa có thì trình duyệt tự đọc."
-        : "Giọng đọc là giọng máy của trình duyệt."}</p>}
-    </section>
+          {sentence && <form onSubmit={check} className={styles.exercise}>
+            <div className={styles.listen}>
+              <button type="button" className={styles.play} onClick={() => play()}>
+                <span><Icon name="play" /></span>Nghe câu
+              </button>
+              <button type="button" className={styles.slow} onClick={() => play(true)}>
+                <Icon name="clock" />Nghe chậm
+              </button>
+            </div>
+            <div className={styles.answer}>
+              <div className={styles.answerLabel}>
+                <label htmlFor="dictation-answer"><Icon name="writing" />Gõ lại câu bạn nghe được</label>
+                <span>{typed.length} / {answerLimit} ký tự</span>
+              </div>
+              <div className={styles.input} data-inline-hint={inlineHint || undefined}>
+                {inlineHint && <span className={styles.inlineHint} aria-hidden="true">
+                  <span>{typed}</span>{blanks && typed && !/\s$/u.test(typed) ? " " : ""}{blanks}
+                </span>}
+                <textarea id="dictation-answer" aria-describedby={inlineHint ? "dictation-word-count" : undefined}
+                  ref={input} rows={3} value={typed} maxLength={answerLimit} readOnly={!!result} lang="en" spellCheck={false}
+                  placeholder={inlineHint ? undefined : mode === "listen" ? "Nghe lại nếu cần rồi gõ câu tiếng Anh…" : "Nhập câu tiếng Anh vào đây…"}
+                  autoComplete="off" onChange={event => {
+                    const value = event.target.value;
+                    updateAnswer(answer => ({ ...answer, typed: value }));
+                  }}
+                  onKeyDown={event => {
+                    if (!result && event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                      event.preventDefault();
+                      event.currentTarget.form?.requestSubmit();
+                    }
+                  }} />
+              </div>
+              {inlineHint && <span id="dictation-word-count" className={styles.wordCount}>Câu có {words.length} từ.</span>}
+              {!result && work?.hint && <p className={styles.clue} role="status">
+                {work.hint === "initials" ? "Chữ đầu mỗi từ: " : "Từ đầu: "}
+                <span lang="en">{work.hint === "initials" ? words.map(word => `${Array.from(word)[0]}…`).join(" ") : words[0]}</span>
+              </p>}
+            </div>
+            <div className={styles.actions}>
+              {!result && work?.hint !== "firstWord" && <button type="button" className={styles.secondary}
+                onClick={() => {
+                  const hint = work?.hint === "initials" ? "firstWord" : "initials";
+                  updateAnswer(answer => ({ ...answer, hint }));
+                  if (hint === "firstWord") requestAnimationFrame(() => input.current?.focus());
+                }}>
+                <Icon name="bulb" />{work?.hint === "initials" ? "Hiện từ đầu" : "Gợi ý"}
+              </button>}
+              {index > 0 && <button type="button" className={styles.secondary} onClick={() => goToSentence(index - 1)}>
+                <Icon name="arrow" className={styles.back} />Câu trước
+              </button>}
+              {result && <button type="button" className={styles.secondary} onClick={editAnswer}><Icon name="edit" />Sửa câu trả lời</button>}
+              {!result && <button type="submit" className={styles.primary} disabled={!typed.trim()}><Icon name="check" />Kiểm tra</button>}
+              {(result || index < furthestIndex) && <button type="button" className={styles.primary} onClick={() => goToSentence(index + 1)}>
+                {index + 1 < (set?.sentences.length ?? 0) ? "Câu tiếp theo" : "Xem kết quả"}<Icon name="arrow" />
+              </button>}
+            </div>
+          </form>}
+
+          {finished && <RoundSummary level={level} perfect={perfect} total={checkedAnswers.length} progress={levelProgress(level)}
+            onPrevious={() => goToSentence(index - 1)} onRestart={() => startRound(level)} />}
+        </section>
+        {sentence && <SentenceResults result={result} sentence={sentence.text} saveFailed={work?.saveFailed} feedback={feedback} />}
+      </div>
+      {set && <SentenceSource set={set} />}
+    </div>
   </main>;
 }

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import MemberShell from "@/components/navigation/member-shell";
 import { BookmarkProvider } from "@/components/bookmarks/bookmark-provider";
@@ -30,11 +31,16 @@ async function Content() {
 
   const user = session.status === "authenticated" ? session.user : undefined;
   const account = user && `${user.userId}:${user.createdAt}`;
-  return <MemberShell user={user}>
+  return <MemberShell user={user} contentClassName={styles.workspaceContent}>
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <header className={styles.heading}>
+        <svg className={styles.waves} viewBox="0 0 1100 180" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#bddaff" opacity=".46" d="M0 180Q88 135 185 160C415 231 446 50 596 123S906 15 1100 64V180Z" />
+          <path fill="#90c1ff" opacity=".32" d="M458 180C676 116 660 27 892 108S1048 129 1100 105V180Z" />
+        </svg>
         <span className={styles.headingIcon}><Icon name="bookmark" /></span>
         <div><h1>Dấu trang</h1><p>Mở lại nội dung bạn đã đánh dấu để học tiếp.</p></div>
+        <Image className={styles.art} src="/illustrations/bookmarks.webp" width={960} height={458} alt="" loading="eager" unoptimized />
       </header>
       {account
         ? <BookmarkProvider key={account} initialItems={items}><BookmarkList account={account} /></BookmarkProvider>
@@ -44,7 +50,7 @@ async function Content() {
 }
 
 export default function BookmarksPage() {
-  return <Suspense fallback={<p className={styles.page} role="status">Đang tải dấu trang…</p>}>
+  return <Suspense fallback={<p className={styles.loading} role="status">Đang tải dấu trang…</p>}>
     <Content />
   </Suspense>;
 }

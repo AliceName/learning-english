@@ -1,15 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isWritingPreflight, type WritingPreflight } from "@/lib/writing-capabilities";
+import { isWritingCapabilities, isWritingPreflight, type WritingCapabilities, type WritingPreflight } from "@/lib/writing-capabilities";
 
-export type PreflightSnapshot = { text: string; corrections: boolean; value: WritingPreflight | null; error: string };
+// During a cold start, check readiness without resending the learner's draft.
+export function watchWritingCapabilities(update: (value: WritingCapabilities | null) => void) {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  async function check(remaining: number) {
+    try {
+      const response = await fetch("/api/writing/capabilities", { cache: "no-store", signal: controller.signal });
+      const value: unknown = await response.json();
+      if (!response.ok || !isWritingCapabilities(value)) throw new Error("Invalid capabilities");
+      if (controller.signal.aborted) return;
+      update(value);
+      if (value.status === "unavailable" && remaining > 0) {
+        timer = setTimeout(() => void check(remaining - 1), 10_000);
+      }
+    } catch {
+      if (!controller.signal.aborted) update(null);
+    }
+  }
+  void check(18);
+  return () => { clearTimeout(timer); controller.abort(); };
+}
 
-export async function checkWritingPreflight(text: string, corrections: boolean, signal?: AbortSignal): Promise<WritingPreflight> {
+type PreflightSnapshot = { text: string; corrections: boolean; value: WritingPreflight | null; error: string };
+
+async function checkWritingPreflight(text: string, corrections: boolean, signal: AbortSignal): Promise<WritingPreflight> {
   const response = await fetch("/api/writing/preflight", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ originalText: text, corrections }), cache: "no-store",
-    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(12_000)]) : AbortSignal.timeout(12_000),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
   });
   const value: unknown = await response.json();
   if (!response.ok) {
@@ -39,5 +61,5 @@ export function useWritingPreflight(text: string, corrections: boolean, enabled:
     return () => { clearTimeout(timer); controller.abort(); };
   }, [text, corrections, enabled, retry]);
   const current = snapshot?.text === text && snapshot.corrections === corrections ? snapshot : null;
-  return { current, retry: () => setRetry(value => value + 1), remember: setSnapshot };
+  return { current, retry: () => { setSnapshot(null); setRetry(value => value + 1); } };
 }

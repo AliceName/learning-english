@@ -2,11 +2,11 @@ import Link from "next/link";
 import Icon from "@/components/site-icon";
 import { durationLabel, skillLabel, type CourseItem } from "@/lib/course-catalog";
 import CourseCover from "./course-cover";
+import CourseProgress from "./course-progress";
 import styles from "./courses.module.css";
 
 export default function CourseCard({ course, eager = false }: { course: CourseItem; eager?: boolean }) {
   const enrollment = course.enrollment;
-  const progress = Math.max(0, Math.min(100, enrollment?.progressPercent ?? 0));
   const state = enrollment?.status === "in_progress" ? "Đang học" : enrollment?.status === "completed" ? "Đã hoàn thành" : enrollment?.status === "abandoned" ? "Đã tạm dừng" : null;
   return <article className={styles.card}>
     <Link href={`/courses/${course.courseId}`} className={styles.coverLink} tabIndex={-1} aria-hidden="true"><CourseCover url={course.coverImageUrl} title={course.title} personal={course.sourceType === "user_upload"} eager={eager} /></Link>
@@ -17,7 +17,7 @@ export default function CourseCard({ course, eager = false }: { course: CourseIt
       <p className={styles.description}>{course.description || "Khám phá nội dung và danh sách bài học của khóa học này."}</p>
       <div className={styles.skillTags}>{course.skills.map(skill => <span key={skill}>{skillLabel(skill)}</span>)}</div>
       <div className={styles.cardBottom}>
-        {enrollment && <div className={styles.progress}><div><span>Tiến độ của bạn</span><strong>{progress}%</strong></div><progress value={progress} max={100} aria-label={`Tiến độ ${course.title}`} /></div>}
+        <CourseProgress course={course} />
         <div className={styles.cardMeta}><span><Icon name="book" />{course.lessonCount} bài học</span><span><Icon name="clock" />{durationLabel(course)}</span></div>
         <div className={styles.cardFooter}><span><Icon name="users" />{course.enrollmentCount.toLocaleString("vi-VN")} học viên</span><Link href={`/courses/${course.courseId}`} className={styles.cardAction}>Xem khóa học <Icon name="arrow" /></Link></div>
       </div>

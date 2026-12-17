@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/server-auth";
 import MemberShell from "@/components/navigation/member-shell";
 import PublicNavbar from "@/components/navigation/public-navbar";
+import styles from "./writing.module.css";
 import WritingForm from "./writing-form";
 import { getSavedWriting, getWritingTask } from "@/lib/writing-server";
 import { writingSubmissionId, type WritingResult } from "@/lib/writing";
@@ -31,7 +32,7 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
     targetLevel={session.status === "authenticated" ? session.user.targetLevel : null}
     draftBaseId={writingSubmissionId(query.submissionId)} initialResult={initialResult} initialNotice={initialNotice}
     initialTask={initialTask} draftTaskId={taskId} custom={query.custom === "1"} />;
-  return session.status === "authenticated" ? <MemberShell user={session.user} bookmarks>{form}</MemberShell>
+  return session.status === "authenticated" ? <MemberShell user={session.user} contentClassName={styles.workspaceContent} bookmarks>{form}</MemberShell>
     : <><PublicNavbar />{form}</>;
 }
 

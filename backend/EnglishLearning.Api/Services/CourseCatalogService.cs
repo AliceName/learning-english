@@ -35,12 +35,10 @@ public sealed class CourseCatalogService(EnglishLearningDbContext dbContext)
     public async Task<CourseListResponse> ListAsync(int userId, CourseListQuery query, CancellationToken cancellationToken)
     {
         var visible = dbContext.VisibleCourses(userId);
-        var membership = dbContext.UserCourses.AsNoTracking().Where(item => item.UserId == userId);
-        var summary = await visible.GroupBy(_ => 1).Select(group => new CourseSummary(
-            group.Count(),
-            group.Count(course => membership.Any(item => item.CourseId == course.CourseId && item.Status == "in_progress")),
-            group.Count(course => membership.Any(item => item.CourseId == course.CourseId && item.Status == "completed"))))
-            .SingleOrDefaultAsync(cancellationToken) ?? new CourseSummary(0, 0, 0);
+        var enrollments = await ProgressAsync(visible, userId, cancellationToken);
+        var summary = new CourseSummary(await visible.CountAsync(cancellationToken),
+            enrollments.Values.Count(item => item.Status == "in_progress"),
+            enrollments.Values.Count(item => item.Status == "completed"));
 
         var courses = visible;
         var search = query.Search?.Trim();
@@ -53,10 +51,14 @@ public sealed class CourseCatalogService(EnglishLearningDbContext dbContext)
             courses = courses.Where(course => dbContext.Lessons.Any(lesson => lesson.CourseId == course.CourseId &&
                 lesson.IsActive && (query.Level == null || lesson.DifficultyLevel == query.Level) &&
                 (query.Skill == null || lesson.SkillType == query.Skill)));
-        if (query.Status == "not_started")
-            courses = courses.Where(course => !membership.Any(item => item.CourseId == course.CourseId));
-        else if (query.Status != "all")
-            courses = courses.Where(course => membership.Any(item => item.CourseId == course.CourseId && item.Status == query.Status));
+        if (query.Status != "all")
+        {
+            var notStarted = query.Status == "not_started";
+            var matching = enrollments.Where(item => notStarted || item.Value.Status == query.Status)
+                .Select(item => item.Key).ToArray();
+            courses = notStarted ? courses.Where(course => !matching.Contains(course.CourseId))
+                : courses.Where(course => matching.Contains(course.CourseId));
+        }
 
         var total = await courses.CountAsync(cancellationToken);
         var ranked = courses.Select(course => new
@@ -76,7 +78,6 @@ public sealed class CourseCatalogService(EnglishLearningDbContext dbContext)
         var lessons = await dbContext.Lessons.AsNoTracking().Where(item => ids.Contains(item.CourseId) && item.IsActive)
             .Select(item => new { item.CourseId, item.DifficultyLevel, item.SkillType, item.EstimatedMinutes })
             .ToListAsync(cancellationToken);
-        var enrollments = await membership.Where(item => ids.Contains(item.CourseId)).ToDictionaryAsync(item => item.CourseId, cancellationToken);
         var items = page.Select(item =>
         {
             var courseLessons = lessons.Where(lesson => lesson.CourseId == item.Course.CourseId).ToList();
@@ -94,12 +95,11 @@ public sealed class CourseCatalogService(EnglishLearningDbContext dbContext)
     {
         var course = await dbContext.VisibleCourses(userId).SingleOrDefaultAsync(item => item.CourseId == courseId, cancellationToken);
         if (course is null) return null;
+        var attemptedIds = AttemptedLessonIds(userId);
         var lessons = await dbContext.Lessons.AsNoTracking().Where(item => item.CourseId == courseId && item.IsActive)
             .OrderBy(item => item.OrderIndex).ThenBy(item => item.LessonId)
             .Select(item => new CourseLessonSummary(item.LessonId, item.Title, item.SkillType, item.DifficultyLevel, item.EstimatedMinutes, item.OrderIndex, null,
-                dbContext.ExerciseResults.Any(result => result.UserId == userId && result.LessonId == item.LessonId) ||
-                dbContext.SpeakingAttempts.Any(attempt => attempt.UserId == userId && attempt.LessonId == item.LessonId) ||
-                dbContext.WritingSubmissions.Any(submission => submission.UserId == userId && submission.LessonId == item.LessonId)))
+                attemptedIds.Contains(item.LessonId)))
             .ToListAsync(cancellationToken);
         var enrollment = await dbContext.UserCourses.AsNoTracking().SingleOrDefaultAsync(item => item.CourseId == courseId && item.UserId == userId, cancellationToken);
         var count = await dbContext.UserCourses.CountAsync(item => item.CourseId == courseId && item.Status != "abandoned", cancellationToken);
@@ -116,14 +116,52 @@ public sealed class CourseCatalogService(EnglishLearningDbContext dbContext)
             listeningIds.Length, decimal.Round(100m * attempts.Count / listeningIds.Length, 2));
         return new CourseDetailResponse(ToListItem(course, lessons.Count, lessons.Sum(item => item.EstimatedMinutes ?? 0),
             lessons.Count(item => item.EstimatedMinutes.HasValue), lessons.Select(item => item.DifficultyLevel),
-            lessons.Select(item => item.SkillType), count, enrollment), lessons, listeningProgress);
+            lessons.Select(item => item.SkillType), count,
+            Enrollment(enrollment, lessons.Count(item => item.HasAttempted), lessons.Count)), lessons, listeningProgress);
+    }
+
+    // Test membership against active lessons, so retries and scores never change the lesson count.
+    private IQueryable<int> AttemptedLessonIds(int userId) =>
+        dbContext.ExerciseResults.Where(item => item.UserId == userId).Select(item => item.LessonId)
+            .Concat(dbContext.SpeakingAttempts.Where(item => item.UserId == userId).Select(item => item.LessonId))
+            .Concat(dbContext.WritingSubmissions.Where(item => item.UserId == userId && item.LessonId != null)
+                .Select(item => item.LessonId!.Value));
+
+    private async Task<Dictionary<int, CourseEnrollment>> ProgressAsync(IQueryable<Course> visible, int userId, CancellationToken ct)
+    {
+        var attemptedIds = AttemptedLessonIds(userId);
+        var active = dbContext.Lessons.Where(lesson => lesson.IsActive);
+        var completed = active.Where(lesson => attemptedIds.Contains(lesson.LessonId))
+            .GroupBy(lesson => lesson.CourseId).Select(group => new { CourseId = group.Key, Done = group.Count() });
+        // Speaking attempts can exist before the first UserCourses row. Include those in filters and totals too.
+        var rows = await (from course in visible
+                          join stored in dbContext.UserCourses.Where(item => item.UserId == userId)
+                              on course.CourseId equals stored.CourseId into memberships
+                          from stored in memberships.DefaultIfEmpty()
+                          join progress in completed on course.CourseId equals progress.CourseId into results
+                          from progress in results.DefaultIfEmpty()
+                          where stored != null || (int?)progress.Done > 0
+                          select new { course.CourseId, Stored = stored, Done = (int?)progress.Done ?? 0,
+                              Total = active.Count(lesson => lesson.CourseId == course.CourseId) })
+            .AsNoTracking().ToListAsync(ct);
+        return rows.ToDictionary(row => row.CourseId, row => Enrollment(row.Stored, row.Done, row.Total)!);
+    }
+
+    private static CourseEnrollment? Enrollment(UserCourse? stored, int done, int total)
+    {
+        if (stored is null && done == 0) return null;
+        // Some imported enrollments have a percentage but no per-lesson history.
+        if (done == 0 && total > 0 && stored is { ProgressPercent: > 0 })
+            return new(stored.Status, stored.ProgressPercent);
+        var status = stored?.Status == "abandoned" ? "abandoned" : total > 0 && done == total ? "completed" : "in_progress";
+        var percent = total == 0 ? 0 : decimal.Round(100m * done / total, 2, MidpointRounding.AwayFromZero);
+        return new(status, percent, done);
     }
 
     private static CourseListItem ToListItem(Course course, int count, int minutes, int timedCount,
-        IEnumerable<string?> levels, IEnumerable<string> skills, int enrollmentCount, UserCourse? enrollment) => new(
+        IEnumerable<string?> levels, IEnumerable<string> skills, int enrollmentCount, CourseEnrollment? enrollment) => new(
         course.CourseId, course.Title, course.Description, course.SourceType, course.CoverImageUrl, course.UpdatedAt,
         count, minutes, timedCount,
         levels.Where(level => level is not null).Select(level => level!).Distinct().Order().ToArray(),
-        skills.Distinct().Order().ToArray(), enrollmentCount,
-        enrollment is null ? null : new CourseEnrollment(enrollment.Status, enrollment.ProgressPercent));
+        skills.Distinct().Order().ToArray(), enrollmentCount, enrollment);
 }

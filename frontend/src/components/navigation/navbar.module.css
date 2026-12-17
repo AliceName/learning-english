@@ -17,6 +17,7 @@
 .signup:hover { background: var(--nav-accent-hover, #2563eb); }
 .account { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--nav-foreground, #131b2e); }
 .avatar { width: 37px; height: 37px; flex-shrink: 0; display: grid; place-items: center; background: var(--nav-highlight, #dbe1ff); color: var(--nav-accent, #004ac6); border-radius: 50%; font-size: 12px; font-weight: 800; }
+.avatar img { border-radius: 50%; }
 .accountName { max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
 .logoutWrap { position: relative; }
 .logout { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 9px 12px; border: 1px solid var(--nav-border, #dbe1ff); border-radius: 10px; background: var(--nav-surface, white); color: var(--nav-accent, #004ac6); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }

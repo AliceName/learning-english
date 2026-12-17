@@ -1,6 +1,14 @@
 import type { SVGProps } from "react";
 
 const icons = {
+  mail: <><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 6 9-6"/></>,
+  phone: <path d="m5 3 3-1 3 6-3 2a15 15 0 0 0 6 6l2-3 6 3-1 3c-.5 2-2 3-4 2A23 23 0 0 1 3 7c-1-2 0-3.5 2-4Z"/>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2"/></>,
+  pin: <><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+  target: <><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4.5"/><path d="M11 13 21 3m-4 4V3m0 4h4"/></>,
+  edit: <path d="m4 16 13-13q1-1 2 0l2 2q1 1 0 2L8 20l-5 1 1-5Zm11-11 4 4"/>,
+  lock: <><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></>,
+  camera: <><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></>,
   clipboard: <><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8m-8 5h5"/></>,
   plus: <path d="M12 4v16M4 12h16" />,
   trash: <><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></>,

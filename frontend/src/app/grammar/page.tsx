@@ -6,6 +6,7 @@ import { grammarFocus } from "@/lib/grammar-library";
 import { getCurrentUser } from "@/lib/server-auth";
 import { getGrammarLibrary } from "@/lib/server-grammar";
 import GrammarLibraryView from "./grammar-library-view";
+import styles from "./grammar-library.module.css";
 
 export const metadata: Metadata = { title: "Thư viện ngữ pháp | LEWA" };
 
@@ -20,7 +21,9 @@ async function LibraryContent({ searchParams }: PageProps<"/grammar">) {
   if (session.status !== "authenticated" || library?.status !== "ok") return <MemberShell user={session.status === "authenticated" ? session.user : undefined}>
     <main id="main-content" tabIndex={-1}><h1>Chưa thể mở thư viện ngữ pháp</h1><p>Kiểm tra kết nối rồi tải lại trang.</p></main>
   </MemberShell>;
-  return <MemberShell user={session.user}><GrammarLibraryView key={focus ?? "all"} library={library.data} focus={focus} /></MemberShell>;
+  return <MemberShell user={session.user} contentClassName={styles.workspaceContent}>
+    <GrammarLibraryView key={focus ?? "all"} library={library.data} focus={focus} />
+  </MemberShell>;
 }
 
 export default function GrammarLibraryPage(props: PageProps<"/grammar">) {

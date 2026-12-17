@@ -89,13 +89,14 @@
 .skillTags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 18px; }
 .skillTags > span { padding: 4px 7px; background: #eef2fc; color: #637aab; font-size: 10px; border-radius: 5px; }
 .cardBottom { margin-top: auto; }
-.progress { background: #f5f6fc; padding: 11px 12px; border-radius: 9px; margin: 0 0 15px; }
-.progress > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: #8a92a7; margin-bottom: 8px; }
-.progress strong { color: #004ac6; }
-.progress progress { display: block; width: 100%; height: 5px; appearance: none; border: 0; background: #e2e7f4; border-radius: 20px; overflow: hidden; }
-.progress progress::-webkit-progress-bar { background: #e2e7f4; }
-.progress progress::-webkit-progress-value { background: #004ac6; border-radius: 20px; }
-.progress progress::-moz-progress-bar { background: #004ac6; border-radius: 20px; }
+.progress { --fill: #0757c8; --track: #dce5f6; background: #f3f6fd; padding: 11px 12px; border-radius: 9px; margin: 0 0 15px; }
+.progress[data-complete] { --fill: #177448; --track: #d2ebdd; background: #edf8f1; }
+.progress > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #435479; margin-bottom: 8px; }
+.progress strong { color: var(--fill); font-variant-numeric: tabular-nums; }
+.progress progress { display: block; width: 100%; height: 7px; appearance: none; border: 0; background: var(--track); border-radius: 20px; overflow: hidden; }
+.progress progress::-webkit-progress-bar { background: var(--track); }
+.progress progress::-webkit-progress-value { background: var(--fill); border-radius: 20px; }
+.progress progress::-moz-progress-bar { background: var(--fill); border-radius: 20px; }
 .cardMeta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #8b92a4; margin-bottom: 16px; }
 .cardMeta > span { display: inline-flex; align-items: center; gap: 5px; }
 .cardMeta svg { width: 12px; height: 12px; }

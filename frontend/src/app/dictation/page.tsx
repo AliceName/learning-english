@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import MemberShell from "@/components/navigation/member-shell";
+import layout from "@/components/translation-practice/translation-practice.module.css";
 import { getCurrentUser } from "@/lib/server-auth";
 import DictationPractice from "./dictation-practice";
 
@@ -15,7 +16,7 @@ async function DictationContent() {
   </MemberShell>;
   const { user } = session;
   const level = ["A1", "A2", "B1", "B2", "C1"].includes(user.targetLevel ?? "") ? user.targetLevel! : "A2";
-  return <MemberShell user={user}>
+  return <MemberShell user={user} contentClassName={layout.workspaceContent}>
     <DictationPractice key={user.userId} account={`${user.userId}:${user.createdAt}`} initialLevel={level} />
   </MemberShell>;
 }

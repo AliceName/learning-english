@@ -21,8 +21,12 @@ public sealed class UpdateProfileRequest : IValidatableObject
     {
         if (FullName.Any(char.IsControl))
             yield return new ValidationResult("Họ tên không được chứa ký tự điều khiển.", [nameof(FullName)]);
+        // Initials and legacy icons can keep their foreground and store just a palette key.
+        const string color = "(?:blue|purple|green|orange|pink|teal)";
+        const string legacy = @"/avatars/profile-" + color + @"\.svg";
+        const string mascot = @"/avatars/mascot-(?:cat|bear|fox)-" + color + @"\.svg";
         if (AvatarUrl is not null && !System.Text.RegularExpressions.Regex.IsMatch(AvatarUrl,
-            @"^/avatars/(profile|mascot-(cat|bear|fox))-(blue|purple|green|orange|pink|teal)\.svg$", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+            $@"\A(?:{mascot}|{legacy}|(?:{legacy})?#bg={color})\z", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
             yield return new ValidationResult("Vui lòng chọn ảnh đại diện trong danh sách.", [nameof(AvatarUrl)]);
     }
 }

@@ -1,8 +1,14 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
+import MemberShell from "@/components/navigation/member-shell";
+import ProfileAvatar from "@/components/profile-avatar";
+import Icon, { type SiteIconName } from "@/components/site-icon";
+import { avatarParts } from "@/lib/profile-avatar";
+import ProfileHeading from "./profile-heading";
+import StreakCalendar from "./streak-calendar";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import type { PublicUser } from "@/lib/server-auth";
 import { levels, localToday, optionLabel, profileDraft, profilePayload, purposes, skills, validateProfile, type ProfileDraft, type ProfileErrors } from "@/lib/profile";
 import { PROFILE_LEAVE } from "@/lib/profile-navigation";
@@ -19,11 +25,17 @@ const fieldIds: Record<string, string> = {
 };
 const showDate = (date: string) => date ? new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Bangkok", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(date)) : "Chưa cập nhật";
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string[]; children: ReactNode }) {
-  return <div className={styles.field}><label htmlFor={id}>{label}</label>{children}{error && <p id={`${id}-error`} className={styles.fieldError}>{error.join(" ")}</p>}</div>;
-}
-function Detail({ label, children }: { label: string; children: ReactNode }) {
-  return <div><dt>{label}</dt><dd>{children || <span className={styles.empty}>Chưa cập nhật</span>}</dd></div>;
+function ProfileRow({ id, label, icon, error, value, children }: {
+  id: string; label: string; icon: SiteIconName; error?: string[]; value: string; children: ReactNode;
+}) {
+  return <div className={styles.row}>
+    <Icon name={icon} />
+    {children ? <label htmlFor={id}>{label}</label> : <span>{label}</span>}
+    {children ? <div className={styles.field}>
+      {children}
+      {error && <p id={`${id}-error`} className={styles.fieldError}>{error.join(" ")}</p>}
+    </div> : <strong className={value ? undefined : styles.empty}>{value || "Chưa cập nhật"}</strong>}
+  </div>;
 }
 
 export default function ProfileForm({ user }: { user: PublicUser }) {
@@ -41,7 +53,7 @@ export default function ProfileForm({ user }: { user: PublicUser }) {
   const bypassLeave = useRef(false);
   const dirty = editing && JSON.stringify(draft) !== JSON.stringify(profileDraft(saved));
   const shown = editing ? draft : profileDraft(saved);
-  const initials = shown.fullName.trim().split(/\s+/).slice(-2).map(part => Array.from(part)[0]).join("").toUpperCase() || "?";
+  const { palette } = avatarParts(shown.avatarUrl);
 
   function change<K extends keyof ProfileDraft>(key: K, value: ProfileDraft[K]) {
     setDraft(previous => ({ ...previous, [key]: value })); setSuccess("");
@@ -103,64 +115,117 @@ export default function ProfileForm({ user }: { user: PublicUser }) {
   }
   const invalidProps = (key: string) => ({ "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `${fieldIds[key]}-error` : undefined });
 
-  return <div id="profile" className={styles.profile}>
-    <div className={styles.heading}><div><span>KHÔNG GIAN CỦA BẠN</span><h1>Hồ sơ cá nhân</h1><p>Một chút về bạn, một mục tiêu cho hành trình phía trước.</p></div>
-      {!editing && <button type="button" className={styles.primary} onClick={() => { bypassLeave.current = false; setEditing(true); setSuccess(""); }}>Chỉnh sửa hồ sơ</button>}
-    </div>
-    <div aria-live="polite">{success && <p className={styles.success}>✓ {success}</p>}</div>
-    {notice && <p className={styles.error} role="alert">{notice}</p>}
-    <form id="profile-edit-form" onSubmit={submit} noValidate aria-busy={busy}>
-      <fieldset className={styles.formFields} disabled={busy}>
-        <legend className={styles.srOnly}>Thông tin hồ sơ</legend>
-        <div className={styles.layout}>
-          <aside className={`${styles.card} ${styles.identity}`}>
-            <div className={styles.cover}><span>LEWA / YOUR JOURNEY</span></div>
-            <div className={styles.identityBody}>
-              <div className={styles.avatar}>{shown.avatarUrl ? <Image src={shown.avatarUrl} alt="Ảnh đại diện của bạn" width={112} height={112} unoptimized /> : <span>{initials}</span>}</div>
-              <span className={styles.role}>{saved.role === "admin" ? "Quản trị viên" : "Thành viên LEWA"}</span>
-              <h2>{shown.fullName || "Tên của bạn"}</h2><p className={styles.email}>{saved.email}</p>
-              <div className={styles.joined}><span>Tham gia từ</span><strong>{showDate(saved.createdAt)}</strong></div>
-              <div className={styles.target}><span>ĐÍCH ĐẾN TIẾNG ANH</span><strong>{shown.targetLevel || "Chưa chọn"}</strong><small>{shown.targetLevel ? optionLabel(levels, shown.targetLevel) : "Chọn mục tiêu khi chỉnh sửa hồ sơ"}</small></div>
-              {editing && <div id="profile-avatar"><AvatarPicker value={draft.avatarUrl} onChange={value => change("avatarUrl", value)} />{errors.AvatarUrl && <p className={styles.fieldError}>{errors.AvatarUrl.join(" ")}</p>}</div>}
+  function edit(focusId?: string) {
+    bypassLeave.current = false;
+    setEditing(true);
+    setSuccess("");
+    if (focusId) requestAnimationFrame(() => document.getElementById(focusId)?.focus());
+  }
+
+  function changeAvatar(value: string | null) {
+    if (!editing) edit();
+    change("avatarUrl", value);
+  }
+
+  return <MemberShell user={{ ...saved, avatarUrl: shown.avatarUrl }} contentClassName={styles.workspace}>
+    <main id="main-content" tabIndex={-1} className={styles.main}
+      style={{ "--profile-color": palette.hex } as CSSProperties}>
+      <div id="profile" className={styles.profile}>
+        <ProfileHeading />
+        <div aria-live="polite">{success && <p className={styles.success}>✓ {success}</p>}</div>
+        {notice && <p className={styles.error} role="alert">{notice}</p>}
+        <form id="profile-edit-form" onSubmit={submit} noValidate aria-busy={busy}>
+          <fieldset className={styles.formFields} disabled={busy}>
+            <legend className={styles.srOnly}>Thông tin hồ sơ</legend>
+            <div className={styles.layout}>
+              <section className={styles.card} aria-labelledby="personal-heading">
+                <div className={styles.sectionHeading}>
+                  <div><h2 id="personal-heading">Thông tin cá nhân</h2><p>Thông tin cơ bản của bạn.</p></div>
+                  {!editing && <button type="button" onClick={() => edit("profile-name")} aria-label="Chỉnh sửa hồ sơ">
+                    <Icon name="edit" /> Chỉnh sửa
+                  </button>}
+                </div>
+                <div className={styles.personal}>
+                  <div className={styles.identity}>
+                    <div className={styles.portrait}>
+                      <div className={styles.avatar}>
+                        <ProfileAvatar value={shown.avatarUrl} name={shown.fullName} size={112} alt="Ảnh đại diện của bạn" />
+                      </div>
+                      {!editing && <button type="button" className={styles.camera} aria-label="Đổi ảnh đại diện"
+                        onClick={() => edit("profile-avatar")}><Icon name="camera" /></button>}
+                    </div>
+                    <strong>{saved.role === "admin" ? "Quản trị viên" : "Thành viên LEWA"}</strong>
+                    <span>Tham gia từ<br />{showDate(saved.createdAt)}</span>
+                  </div>
+                  <AvatarPicker value={shown.avatarUrl} saved={saved.avatarUrl ?? null} editing={editing} onChange={changeAvatar} />
+                  <div className={styles.rows}>
+                    <ProfileRow id="profile-name" label={editing ? "Họ và tên *" : "Họ và tên"} icon="person" error={errors.FullName} value={saved.fullName}>
+                      {editing && <input id="profile-name" value={draft.fullName} onChange={e => change("fullName", e.target.value)} maxLength={150} autoComplete="name" required {...invalidProps("FullName")} />}
+                    </ProfileRow>
+                    <ProfileRow id="profile-email" label="Email" icon="mail" value={saved.email}>
+                      {editing && <input id="profile-email" type="email" value={saved.email} readOnly autoComplete="email" />}
+                    </ProfileRow>
+                    <ProfileRow id="profile-phone" label="Số điện thoại" icon="phone" error={errors["PersonalDetails.PhoneNumber"]} value={shown.phoneNumber}>
+                      {editing && <input id="profile-phone" type="tel" value={draft.phoneNumber} onChange={e => change("phoneNumber", e.target.value)} placeholder="Ví dụ: 0912 345 678" maxLength={25} autoComplete="tel" {...invalidProps("PersonalDetails.PhoneNumber")} />}
+                    </ProfileRow>
+                    <ProfileRow id="profile-birth" label="Ngày sinh" icon="calendar" error={errors["PersonalDetails.DateOfBirth"]} value={shown.dateOfBirth && showDate(shown.dateOfBirth)}>
+                      {editing && <input id="profile-birth" type="date" min="1900-01-01" max={localToday()} value={draft.dateOfBirth} onChange={e => change("dateOfBirth", e.target.value)} onInput={e => change("dateOfBirth", e.currentTarget.value)} autoComplete="bday" {...invalidProps("PersonalDetails.DateOfBirth")} />}
+                    </ProfileRow>
+                    <ProfileRow id="profile-address" label="Địa chỉ nơi ở" icon="pin" error={errors["PersonalDetails.Address"]} value={shown.address}>
+                      {editing && <input id="profile-address" value={draft.address} onChange={e => change("address", e.target.value)} placeholder="Địa chỉ hoặc tỉnh/thành phố" maxLength={500} autoComplete="street-address" {...invalidProps("PersonalDetails.Address")} />}
+                    </ProfileRow>
+                  </div>
+                </div>
+                {errors.AvatarUrl && <p className={styles.fieldError}>{errors.AvatarUrl.join(" ")}</p>}
+              </section>
+              <section className={`${styles.card} ${styles.goals}`} aria-labelledby="goals-heading">
+                <div className={styles.sectionHeading}>
+                  <div><h2 id="goals-heading">Mục tiêu học tập</h2><p>Bạn muốn tiếng Anh đưa mình đến đâu?</p></div>
+                  {!editing && <button type="button" aria-label="Chỉnh sửa mục tiêu học tập" onClick={() => edit("profile-purpose")}><Icon name="edit" /></button>}
+                </div>
+                <div className={styles.rows}>
+                  <ProfileRow id="profile-purpose" label="Mục đích học" icon="target" error={errors["LearningPreferences.LearningPurpose"]} value={optionLabel(purposes, shown.learningPurpose)}>
+                    {editing && <select id="profile-purpose" value={draft.learningPurpose} onChange={e => change("learningPurpose", e.target.value)} {...invalidProps("LearningPreferences.LearningPurpose")}>
+                      <option value="">Chưa chọn</option>{purposes.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                    </select>}
+                  </ProfileRow>
+                  <ProfileRow id="profile-skill" label="Kỹ năng ưu tiên" icon="star" error={errors["LearningPreferences.PreferredSkill"]} value={optionLabel(skills, shown.preferredSkill)}>
+                    {editing && <select id="profile-skill" value={draft.preferredSkill} onChange={e => change("preferredSkill", e.target.value)} {...invalidProps("LearningPreferences.PreferredSkill")}>
+                      <option value="">Chưa chọn</option>{skills.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                    </select>}
+                  </ProfileRow>
+                  <ProfileRow id="profile-minutes" label="Học mỗi ngày" icon="clock" error={errors["LearningPreferences.DailyGoalMinutes"]} value={shown.dailyGoalMinutes ? `${shown.dailyGoalMinutes} phút` : "Chưa chọn"}>
+                    {editing && <div className={styles.minutesInput}>
+                      <input id="profile-minutes" type="number" inputMode="numeric" min={5} max={180} step={1} value={draft.dailyGoalMinutes} placeholder="15" onChange={e => change("dailyGoalMinutes", e.target.value)} {...invalidProps("LearningPreferences.DailyGoalMinutes")} />
+                      <span>phút / ngày</span>
+                    </div>}
+                  </ProfileRow>
+                  <ProfileRow id="profile-level" label="Mục tiêu CEFR" icon="trend" error={errors.TargetLevel} value={shown.targetLevel ? `${shown.targetLevel} — ${optionLabel(levels, shown.targetLevel)}` : "Chưa chọn"}>
+                    {editing && <select id="profile-level" value={draft.targetLevel} onChange={e => change("targetLevel", e.target.value)} {...invalidProps("TargetLevel")}>
+                      <option value="">Chưa chọn mục tiêu</option>{levels.map(([key, label]) => <option key={key} value={key}>{key} — {label}</option>)}
+                    </select>}
+                  </ProfileRow>
+                </div>
+                <p className={styles.hint}>Mức CEFR là mục tiêu bạn tự chọn.</p>
+                {!editing && <Link href="/courses" className={styles.homeLink}><Icon name="book" />Khám phá khóa học<Icon name="arrow" /></Link>}
+              </section>
+              {editing && <div className={`${styles.card} ${styles.editBar}`}>
+                <button type="button" onClick={cancel}>Hủy thay đổi</button>
+                <button type="submit" className={styles.primary} disabled={busy || !dirty}>
+                  <Icon name="save" />{busy ? "Đang lưu…" : "Lưu thay đổi"}
+                </button>
+              </div>}
             </div>
-          </aside>
-          <div className={styles.sections}>
-            <section className={styles.card} aria-labelledby="personal-heading">
-              <div className={styles.sectionHeading}><span className={styles.sectionNumber}>01</span><div><h2 id="personal-heading">Thông tin cá nhân</h2><p>Thông tin liên hệ và đôi điều về bạn.</p></div>{editing && <span className={styles.editBadge}>Đang chỉnh sửa</span>}</div>
-              {editing ? <div className={styles.inputGrid}>
-                <Field id="profile-name" label="Họ và tên *" error={errors.FullName}><input id="profile-name" value={draft.fullName} onChange={e => change("fullName", e.target.value)} maxLength={150} autoComplete="name" required {...invalidProps("FullName")} /></Field>
-                <Field id="profile-email" label="Email đăng nhập"><input id="profile-email" type="email" value={saved.email} readOnly autoComplete="email" /></Field>
-                <Field id="profile-phone" label="Số điện thoại" error={errors["PersonalDetails.PhoneNumber"]}><input id="profile-phone" type="tel" value={draft.phoneNumber} onChange={e => change("phoneNumber", e.target.value)} placeholder="Ví dụ: 0912 345 678" maxLength={25} autoComplete="tel" {...invalidProps("PersonalDetails.PhoneNumber")} /></Field>
-                <Field id="profile-birth" label="Ngày sinh" error={errors["PersonalDetails.DateOfBirth"]}><input id="profile-birth" type="date" min="1900-01-01" max={localToday()} value={draft.dateOfBirth} onChange={e => change("dateOfBirth", e.target.value)} onInput={e => change("dateOfBirth", e.currentTarget.value)} autoComplete="bday" {...invalidProps("PersonalDetails.DateOfBirth")} /></Field>
-                <div className={styles.fullWidth}><Field id="profile-address" label="Địa chỉ nơi ở" error={errors["PersonalDetails.Address"]}><input id="profile-address" value={draft.address} onChange={e => change("address", e.target.value)} placeholder="Địa chỉ hoặc tỉnh/thành phố" maxLength={500} autoComplete="street-address" {...invalidProps("PersonalDetails.Address")} /></Field></div>
-                <p className={`${styles.hint} ${styles.fullWidth}`}>Số điện thoại, ngày sinh và địa chỉ là thông tin không bắt buộc.</p>
-              </div> : <dl className={styles.details}>
-                <Detail label="Họ và tên">{saved.fullName}</Detail><Detail label="Email đăng nhập">{saved.email}</Detail>
-                <Detail label="Số điện thoại">{shown.phoneNumber}</Detail><Detail label="Ngày sinh">{shown.dateOfBirth && showDate(shown.dateOfBirth)}</Detail>
-                <div className={styles.fullWidth}><dt>Địa chỉ nơi ở</dt><dd>{shown.address || <span className={styles.empty}>Chưa cập nhật</span>}</dd></div>
-              </dl>}
-            </section>
-            <section className={styles.card} aria-labelledby="goals-heading">
-              <div className={styles.sectionHeading}><span className={`${styles.sectionNumber} ${styles.greenNumber}`}>02</span><div><h2 id="goals-heading">Mục tiêu học tập</h2><p>Bạn muốn tiếng Anh đưa mình đến đâu?</p></div></div>
-              {editing ? <div className={styles.inputGrid}>
-                <Field id="profile-level" label="Mục tiêu CEFR" error={errors.TargetLevel}><select id="profile-level" value={draft.targetLevel} onChange={e => change("targetLevel", e.target.value)} {...invalidProps("TargetLevel")}><option value="">Chưa chọn mục tiêu</option>{levels.map(([key, label]) => <option key={key} value={key}>{key} — {label}</option>)}</select></Field>
-                <Field id="profile-purpose" label="Mục đích học" error={errors["LearningPreferences.LearningPurpose"]}><select id="profile-purpose" value={draft.learningPurpose} onChange={e => change("learningPurpose", e.target.value)} {...invalidProps("LearningPreferences.LearningPurpose")}><option value="">Chưa chọn</option>{purposes.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></Field>
-                <Field id="profile-skill" label="Kỹ năng ưu tiên" error={errors["LearningPreferences.PreferredSkill"]}><select id="profile-skill" value={draft.preferredSkill} onChange={e => change("preferredSkill", e.target.value)} {...invalidProps("LearningPreferences.PreferredSkill")}><option value="">Chưa chọn</option>{skills.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></Field>
-                <Field id="profile-minutes" label="Số phút học mỗi ngày" error={errors["LearningPreferences.DailyGoalMinutes"]}><div className={styles.minutesInput}><input id="profile-minutes" type="number" inputMode="numeric" min={5} max={180} step={1} value={draft.dailyGoalMinutes} placeholder="15" onChange={e => change("dailyGoalMinutes", e.target.value)} {...invalidProps("LearningPreferences.DailyGoalMinutes")} /><span>phút / ngày</span></div></Field>
-                <p className={`${styles.hint} ${styles.fullWidth}`}>CEFR là mục tiêu bạn tự chọn, không phải kết quả đánh giá trình độ.</p>
-              </div> : <>
-                <dl className={styles.details}><Detail label="Mục đích học">{optionLabel(purposes, shown.learningPurpose)}</Detail><Detail label="Kỹ năng ưu tiên">{optionLabel(skills, shown.preferredSkill)}</Detail></dl>
-                <div className={styles.dailyGoal}><span className={styles.goalIcon} aria-hidden="true">◷</span><div><strong>{shown.dailyGoalMinutes ? `${shown.dailyGoalMinutes} phút mỗi ngày` : "Một thói quen nhỏ, mỗi ngày"}</strong><p>{shown.dailyGoalMinutes ? "Mục tiêu thời gian bạn đã chọn." : "Đặt thời gian phù hợp với lịch của bạn."}</p><small>CEFR là mục tiêu tự chọn của bạn.</small></div></div>
-              </>}
-            </section>
-          </div>
-        </div>
-        {editing && <div className={styles.editBar}><div><strong>{dirty ? "Bạn có thay đổi chưa lưu" : "Chỉnh sửa hồ sơ của bạn"}</strong><span>Lưu để cập nhật thông tin tài khoản.</span></div><button type="button" onClick={cancel}>Hủy thay đổi</button><button type="submit" className={styles.primary} disabled={busy || !dirty}>{busy ? "Đang lưu…" : "Lưu thay đổi"}</button></div>}
-      </fieldset>
-    </form>
-    <SecuritySettings disabled={editing} />
-    <dialog ref={confirmDialog} className={styles.dialog} aria-labelledby="leave-title" aria-describedby="leave-description" onClose={() => { afterConfirm.current = null; }}>
-      <h2 id="leave-title">Bạn có thay đổi chưa lưu</h2><p id="leave-description">Nếu tiếp tục, những thay đổi này sẽ bị bỏ.</p><div className={styles.dialogActions}><button type="button" onClick={() => confirmDialog.current?.close()} autoFocus>Tiếp tục chỉnh sửa</button><button type="button" className={styles.primary} onClick={() => { const action = afterConfirm.current; confirmDialog.current?.close(); action?.(); }}>Bỏ thay đổi</button></div>
-    </dialog>
-  </div>;
+          </fieldset>
+        </form>
+      </div>
+      <div className={styles.lower}>
+        <SecuritySettings disabled={editing} />
+        <StreakCalendar />
+      </div>
+      <dialog ref={confirmDialog} className={styles.dialog} aria-labelledby="leave-title" aria-describedby="leave-description" onClose={() => { afterConfirm.current = null; }}>
+        <h2 id="leave-title">Bạn có thay đổi chưa lưu</h2><p id="leave-description">Nếu tiếp tục, những thay đổi này sẽ bị bỏ.</p><div className={styles.dialogActions}><button type="button" onClick={() => confirmDialog.current?.close()} autoFocus>Tiếp tục chỉnh sửa</button><button type="button" className={styles.primary} onClick={() => { const action = afterConfirm.current; confirmDialog.current?.close(); action?.(); }}>Bỏ thay đổi</button></div>
+      </dialog>
+    </main>
+  </MemberShell>;
 }

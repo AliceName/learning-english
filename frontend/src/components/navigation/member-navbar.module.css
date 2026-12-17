@@ -35,6 +35,7 @@
 .userText strong { font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 160px; }
 .userText small { color: #9297a6; font-size: 10px; max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .avatar { flex-shrink: 0; display: grid; place-items: center; width: 35px; height: 35px; background: #004ac6; color: white; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.avatar img { border-radius: 50%; }
 .menuButton { display: none; padding: 8px; border: 0; color: #004ac6; background: #e8edff; border-radius: 9px; cursor: pointer; }
 .menuButton svg { width: 22px; height: 22px; }
 .drawer { padding: 0; margin: 0; width: 288px; height: 100dvh; max-height: 100dvh; max-width: 90vw; border: 0; background: #f2f3ff; color: #171e31; font-family: var(--font-jakarta), Arial, sans-serif; }

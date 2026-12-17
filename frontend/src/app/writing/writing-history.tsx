@@ -2,8 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { isWritingHistory, isWritingPractices, isWritingSummary, type WritingHistory, type WritingPractices, type WritingSummary } from "@/lib/writing-capabilities";
 import { CefrProgressChart } from "./writing-practice-panels";
+import Icon from "@/components/site-icon";
 import { InfoTip } from "./info-tip";
 import styles from "./writing.module.css";
+
+function savedTime(value: string) {
+  const date = new Date(value);
+  return value.startsWith("0001-") || Number.isNaN(date.getTime()) ? "Chưa có thời gian lưu" : date.toLocaleString("vi-VN");
+}
 
 export default function WritingHistoryPanel({ authenticated, submissionId, practiceRootId, taskId = null, taskTitle = null, onCompare, onNavigate }: {
   authenticated: boolean; submissionId: number | null; practiceRootId?: number; onCompare: (id: number) => void; onNavigate: () => void;
@@ -80,7 +86,8 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
   if (!authenticated) return null;
   // Reopen from the server even if an earlier URL is still cached in the client router.
   return <section className={styles.history} aria-labelledby="writing-history-heading">
-    <h2 id="writing-history-heading">{root ? "Các phiên bản của lượt #" + root : filtered ? "Lượt luyện của đề này" : "Lượt luyện đã lưu"}<InfoTip kind="help" label="Cách viết tiếp từ bài cũ">Mở một phiên bản rồi chọn “Tiếp tục từ phiên bản này” để soạn bản nháp từ bài đã lưu.</InfoTip></h2>
+    <div className={styles.historyTools}>
+    <h2 id="writing-history-heading"><Icon name="clock" /> {root ? "Các phiên bản của lượt #" + root : filtered ? "Lượt luyện của đề này" : "Lượt luyện đã lưu"}<InfoTip kind="help" label="Cách viết tiếp từ bài cũ">Mở một phiên bản rồi chọn “Tiếp tục từ phiên bản này” để soạn bản nháp từ bài đã lưu.</InfoTip></h2>
     {!root && taskId && <p className={styles.hint}>{filtered ? `Chỉ hiện các lượt của đề “${taskTitle ?? "này"}”.` : "Đang hiện lượt luyện của mọi đề."}{" "}
       <button type="button" onClick={() => { setOnlyThisTask(value => !value); setError(""); setNotice(""); }}>{filtered ? "Xem tất cả lượt luyện" : "Chỉ đề này"}</button></p>}
     {!root && summary && summary.rounds > 0 && <PracticeTotals summary={summary} />}
@@ -88,17 +95,20 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
     {root && <button type="button" onClick={() => { setSelectedRoot(null); setError(""); }}>Tất cả lượt luyện</button>}
     {error && <p className={styles.error} role="alert">{error} <button type="button" onClick={() => setRefresh(n => n + 1)}>Tải lại</button></p>}
     {root && <CefrProgressChart items={history.items} />}
+    </div>
+    <div className={styles.timeline}>
+    <h3><Icon name={root ? "writing" : "book"} /> {root ? "Lịch sử phiên bản" : "Lịch sử luyện viết"}</h3>
     <ul>{root ? history.items.map((i, index) => <li key={i.submissionId} aria-current={i.submissionId === submissionId ? "true" : undefined}>
       <div><strong>{i.versionNumber ? `Phiên bản ${i.versionNumber}` : `Bài #${i.submissionId}`}</strong>
         {index === 0 && <span className={styles.pill}>Mới nhất</span>}
         {i.submissionId === submissionId && <span className={styles.pill}>Đang xem</span>}
         <p>{i.topic || "Đề riêng"} · Ước lượng {i.cefrLevel || "chưa có"} · Mục tiêu {i.targetRecorded ? i.targetCefr ?? "chưa đặt" : "chưa được ghi"}</p>
-        <small>{new Date(i.createdAt).toLocaleString("vi-VN")}{i.parentSubmissionId
+        <small>{savedTime(i.createdAt)}{i.parentSubmissionId
           ? ` · Từ ${i.parentVersionNumber ? `phiên bản ${i.parentVersionNumber}` : `bài #${i.parentSubmissionId}`}` : ""}</small>
         <p lang="en" className={styles.historyPreview}>{i.preview}</p></div>
-      <div className={styles.editActions}><a href={"/writing?submissionId=" + i.submissionId} onClick={onNavigate}>{i.versionNumber ? `Mở phiên bản ${i.versionNumber}` : `Mở bài #${i.submissionId}`}</a>
+      <div className={styles.editActions}><a href={"/writing?submissionId=" + i.submissionId} onClick={onNavigate}><Icon name="eye" /> {i.versionNumber ? `Mở phiên bản ${i.versionNumber}` : `Mở bài #${i.submissionId}`}</a>
         {submissionId !== null && submissionId !== i.submissionId && <button type="button" onClick={() => onCompare(i.submissionId)}>Đối chiếu</button>}</div>
-    </li>) : practices.items.map(i => <li key={i.practiceRootId}><div><strong>Lượt #{i.practiceRootId} · {i.submissionCount} lần nộp</strong><p>{i.topic || "Đề riêng"}</p><small>Mới nhất: {i.cefrLevel} · {new Date(i.createdAt).toLocaleString("vi-VN")}</small></div>
+    </li>) : practices.items.map(i => <li key={i.practiceRootId}><div><strong>Lượt #{i.practiceRootId} · {i.submissionCount} lần nộp</strong><p>{i.topic || "Đề riêng"}</p><small>Mới nhất: {i.cefrLevel} · {savedTime(i.createdAt)}</small></div>
       <div className={styles.editActions}><a href={"/writing?submissionId=" + i.latestSubmissionId} onClick={onNavigate}>Tiếp tục lượt #{i.practiceRootId}</a><button type="button" onClick={() => { setHistory({ items: [], nextBeforeId: null }); setSelectedRoot(i.practiceRootId); setError(""); }}>Xem các phiên bản</button>
         {i.practiceRootId !== practiceRootId && <button type="button" className={styles.dangerButton} disabled={deleting}
           aria-expanded={confirmDelete === i.practiceRootId} onClick={() => setConfirmDelete(i.practiceRootId)}>Xóa lượt #{i.practiceRootId}</button>}</div>
@@ -109,6 +119,7 @@ export default function WritingHistoryPanel({ authenticated, submissionId, pract
       </div>}</li>)}</ul>
     {!error && (root ? history.items.length : practices.items.length) === 0 && <p className={styles.hint}>Chưa có bài trong danh sách này.</p>}
     {cursor && <button type="button" disabled={loading} onClick={more}>{loading ? "Đang tải…" : "Xem thêm"}</button>}
+    </div>
   </section>;
 }
 
@@ -122,7 +133,7 @@ function PracticeTotals({ summary }: { summary: WritingSummary }) {
   ];
   return <div className={styles.practiceTotals}>
     <dl>{items.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd>{item.note && <small>{item.note}</small>}</div>)}</dl>
-    {summary.lastSubmittedAt && <p className={styles.hint}>Lần nộp gần nhất: {new Date(summary.lastSubmittedAt).toLocaleString("vi-VN")}
+    {summary.lastSubmittedAt && <p className={styles.hint}>Lần nộp gần nhất: {savedTime(summary.lastSubmittedAt)}
       <InfoTip label="Các số này tính thế nào?">Đếm mọi bài bạn đã nộp, kể cả lượt không có trong danh sách đang lọc. “Lượt có sửa lại” là lượt có từ hai phiên bản trở lên: viết lại sau khi xem góp ý là cách tiến bộ rõ nhất.</InfoTip></p>}
   </div>;
 }

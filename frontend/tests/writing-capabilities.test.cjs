@@ -19,6 +19,41 @@ const types = load("lib/writing-capabilities.ts", { "./writing": writing });
 const caps = { status: "ready", busy: false, correctionsEnabled: true, feedbackEnabled: false,
   feedbackStatus: "disabled", cefrLimit: 512, gecInputLimit: 384, gecSentenceLimit: 20 };
 
+test("Writing waits for the local service without posting drafts and stops polling when ready or unmounted", async () => {
+  const offline = { status: "unavailable", busy: false, correctionsEnabled: false, feedbackEnabled: false,
+    feedbackStatus: "unavailable", cefrLimit: null, gecInputLimit: null, gecSentenceLimit: null };
+  const replies = [offline, caps, offline], requests = [], updates = [];
+  let retry;
+  const { watchWritingCapabilities } = load("app/writing/use-writing-preflight.ts", {
+    react: {}, "@/lib/writing-capabilities": types,
+  }, {
+    AbortController,
+    fetch: async (url, init) => {
+      requests.push([url, init.body]);
+      return Response.json(replies.shift());
+    },
+    setTimeout: callback => { retry = callback; return 1; },
+    clearTimeout: () => { retry = undefined; },
+  });
+  const start = () => watchWritingCapabilities(value => updates.push(value.status));
+  const stop = start();
+  await new Promise(setImmediate);
+  assert.deepEqual(updates, ["unavailable"]);
+  const next = retry;
+  retry = undefined;
+  next();
+  await new Promise(setImmediate);
+  assert.deepEqual(updates, ["unavailable", "ready"]);
+  assert.equal(retry, undefined);
+  stop();
+  const cancel = start();
+  await new Promise(setImmediate);
+  assert.equal(typeof retry, "function");
+  cancel();
+  assert.equal(retry, undefined);
+  assert.deepEqual(requests, Array(3).fill(["/api/writing/capabilities", undefined]));
+});
+
 test("eligibility is independent of token budget and legacy payloads remain valid", () => {
   const base={cefrTokens:20,cefrLimit:512,canAnalyze:true,correctionsEnabled:false,
     gecInputLimit:null,gecSentenceLimit:20,sentences:[]};

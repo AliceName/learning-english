@@ -3,7 +3,7 @@
 import { recordLearningInteraction, notifyLearningActivity } from "@/lib/learning-activity";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Icon from "@/components/site-icon";
 import BookmarkButton from "@/components/bookmarks/bookmark-button";
@@ -13,16 +13,16 @@ import type { WritingMode, WritingHint } from "@/lib/writing";
 import { isCefrLevel, isWritingResult, sameWritingCoverage, sameWritingTask, writingFeedbackEligible, taskWordGuidance, type WritingResult, type WritingTask } from "@/lib/writing";
 import { diffWritingText } from "@/lib/writing-diff";
 import { applyWritingEdits, currentEditPosition, editInDraft, writingEdits } from "@/lib/writing-revision";
-import { isWritingCapabilities, writingInputIssue, type WritingCapabilities } from "@/lib/writing-capabilities";
+import { writingInputIssue, type WritingCapabilities } from "@/lib/writing-capabilities";
 import { clearWritingDraft, loadPreviousWritingDraft, loadWritingDraft, restorePreviousWritingDraft,
   saveWritingDraft, writingDraftStorage } from "@/lib/writing-draft";
 import { writingAuthHref } from "@/lib/writing-return";
 import { restoreWritingReview, writingCategoryLabels, writingReviewItems, writingReviewStatuses, writingReviewTypes, writingReviewView,
   type WritingReviewDecision, type WritingReviewItem, type WritingReviewStatus, type WritingReviewType } from "@/lib/writing-review";
 import { hideAnswerFirst, locateSentence, nextSteps, practiceOrder, progressiveReview, revealLimit, reviewExhausted, revisedSentences, sentenceShades, suggestedMinutes, targetAboveTask, versionProgress } from "@/lib/writing-practice";
-import { checkWritingPreflight, useWritingPreflight } from "./use-writing-preflight";
-import { RevisionChecklistPanel, SelfCheck, TaskPrompt, VersionProgressCard } from "./writing-practice-panels";
-import WritingComparison, { DiffText, visibleEdit, WritingSummary } from "./writing-comparison";
+import { useWritingPreflight, watchWritingCapabilities } from "./use-writing-preflight";
+import { RevisionChecklist, RevisionChecklistPanel, SelfCheck, TaskPrompt, VersionProgressCard } from "./writing-practice-panels";
+import WritingComparison, { DiffText, visibleEdit, WritingSummary, WritingTabs, WritingOverview, type WritingTab } from "./writing-comparison";
 import WritingHistoryPanel from "./writing-history";
 import WritingFlashcards from "./writing-flashcards";
 import WritingUpgrades from "./writing-upgrades";
@@ -65,7 +65,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const [draftReady, setDraftReady] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
   const [previousDraft, setPreviousDraft] = useState(false);
-  const [capabilities, setCapabilities] = useState<WritingCapabilities | null>(null);
+  const [capabilities, setCapabilities] = useState<WritingCapabilities | null>();
   const [capabilityRetry, setCapabilityRetry] = useState(0);
   const [capabilityCheck, setCapabilityCheck] = useState<"idle" | "checking" | "done">("idle");
   const [decisions, setDecisions] = useState<WritingReviewDecision[]>([]);
@@ -74,10 +74,11 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const [comparison, setComparison] = useState<WritingResult | null>(null);
   const [compareNotice, setCompareNotice] = useState("");
   const [partialConsent, setPartialConsent] = useState<{ text: string; corrections: boolean } | null>(null);
-  const [phase, setPhase] = useState<"checking" | "analyzing">("checking");
   const [elapsed, setElapsed] = useState(0);
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   // While printing, every suggestion and answer is shown so the PDF is a complete record of this version.
+  const [tab, setTab] = useState<WritingTab>("essay");
+  const [highlight, setHighlight] = useState<string | null>(null);
   const [printing, setPrinting] = useState(false);
   // "Nên làm tiếp" can narrow the suggestion list to the error kinds behind one step.
   const [stepFocus, setStepFocus] = useState<{ key: string; title: string; categories: string[] } | null>(null);
@@ -92,7 +93,11 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const comparisonRequest = useRef<AbortController | null>(null);
   const composing = !result || continued;
   const localCorrections = corrections;
-  const preflight = useWritingPreflight(text, localCorrections, authenticated && draftReady && composing && !pending);
+  const serviceReady = capabilities?.status === "ready";
+  const serviceUnavailable = capabilities === null || capabilities?.status === "unavailable";
+  const needsPreflight = authenticated && draftReady && composing && !pending && !requestId && !!text.trim();
+  const preflight = useWritingPreflight(text, localCorrections, needsPreflight && serviceReady);
+  const preflightFailed = Boolean(preflight.current?.error);
   const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
   const changed = result !== null && (result.originalText !== text || (result.topic ?? "") !== topic.trim()
     || (result.correctedText != null || !!result.guidance) !== corrections);
@@ -127,6 +132,11 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   // After hand edits the exact positions are gone, but an edit can still be applied where the learner did not touch it.
   // One word diff per draft change, shared by every suggestion card.
   const draftDiff = useMemo(() => text === managedText ? undefined : diffWritingText(managedText, text), [managedText, text]);
+  // A hand-edited draft may also contain accepted replacements. Compare against the submitted text for display only.
+  const draftChanges = useMemo(() => {
+    if (!result || draftPositionsKnown || !showAnnotations) return undefined;
+    return managedText === result.originalText ? draftDiff : diffWritingText(result.originalText, text);
+  }, [result, text, managedText, draftPositionsKnown, draftDiff, showAnnotations]);
   const draftEdit = (edit: WritingReviewItem["edit"]) =>
     result && edit && canReview ? editInDraft(result.originalText, text, edit, editMap.edits, accepted, draftDiff) : null;
   const lastDecision = decisions.at(-1);
@@ -147,10 +157,13 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const feedbackMinWords = capabilities?.feedbackMinWords ?? 80;
   const feedbackMaxWords = capabilities?.feedbackMaxWords ?? 150;
   // Limits are only shown when something needs the learner's attention.
-  const preflightProblem = !authenticated || Boolean(preflight.current?.error) || (checked != null && (!checked.canAnalyze
+  const preflightProblem = !authenticated || preflightFailed || (checked != null && (!checked.canAnalyze
     || Boolean(inputIssue) || (checked.inputAssessment?.warnings.length ?? 0) > 0
     || (localCorrections && !checked.correctionsEnabled) || partialSentences.length > 0));
-  const preflightBlocksSubmit =!requestId && (checked?.canAnalyze === false || !!inputIssue || (partialSentences.length > 0 && !partialAccepted));
+  // Use the check for this exact draft. A retry with an existing request ID may already be saved.
+  const preflightBlocksSubmit = !requestId && (!serviceReady || !checked?.canAnalyze || !!inputIssue
+    || (localCorrections && !checked.correctionsEnabled) || (partialSentences.length > 0 && !partialAccepted));
+  const checking = needsPreflight && !serviceUnavailable && !preflight.current;
 
   useEffect(() => {
     mounted.current = true;
@@ -209,20 +222,16 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
 
   useEffect(() => {
     if (!authenticated) return;
-    const controller = new AbortController();
-    fetch("/api/writing/capabilities", { cache: "no-store", signal: controller.signal })
-      .then(async response => {
-        const value: unknown = await response.json();
-        if (!response.ok || !isWritingCapabilities(value)) throw new Error("Invalid capabilities");
-        if (!controller.signal.aborted) setCapabilities(value);
-      }).catch(() => { if (!controller.signal.aborted) setCapabilities(null); })
-      .finally(() => { if (!controller.signal.aborted) setCapabilityCheck(state => state === "checking" ? "done" : state); });
-    return () => controller.abort();
-  }, [authenticated, capabilityRetry]);
+    // A failed preflight can also mean the service stopped after this page opened.
+    return watchWritingCapabilities(value => {
+      setCapabilities(value);
+      setCapabilityCheck(state => state === "checking" ? "done" : state);
+    });
+  }, [authenticated, capabilityRetry, preflightFailed]);
 
   // Suggestions are on by default; when the AI service runs without GEC, fall back to
   // CEFR-only instead of blocking the first submission.
-  const correctionsUnavailable = capabilities?.correctionsEnabled === false;
+  const correctionsUnavailable = serviceReady && !capabilities.correctionsEnabled;
   useEffect(() => {
     if (!correctionsUnavailable || mode !== "assessment") return;
     queueMicrotask(() => setCorrections(false));
@@ -276,6 +285,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
 
   function continueVersion() {
     if (!result || !draftReady || pending || feedbackPending) return;
+    setTab("essay");
     setContinued(true);
     requestAnimationFrame(() => editor.current?.focus());
   }
@@ -354,7 +364,10 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   }
 
   function openSuggestion(id: string) {
-    document.getElementById(`writing-suggestion-${id}`)?.focus();
+    const heading = document.getElementById(`writing-suggestion-${id}`);
+    const details = heading?.closest("details");
+    if (details) details.open = true;
+    heading?.focus();
   }
 
   async function compareSubmission(id: number) {
@@ -375,29 +388,16 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     event.preventDefault();
     if (inFlight.current) return;
     if (!text.trim()) { setNotice("Hãy viết bài trước khi nộp."); return; }
-    if (!authenticated || !draftReady || !composing || modeBlocked) return;
+    if (!authenticated || !draftReady || !composing || modeBlocked || preflightBlocksSubmit) return;
     persistBeforeNavigation();
     const controller = new AbortController();
     activeRequest.current = controller;
     inFlight.current = true;
     setPending(true);
     setRestart(false);
-    setPhase("checking"); setElapsed(0); started.current = Date.now();
+    setElapsed(0); started.current = Date.now();
     setNotice("");
     try {
-      if (!requestId) {
-        const capacity = preflight.current?.value ?? await checkWritingPreflight(text, localCorrections, controller.signal);
-        if (!mounted.current || controller.signal.aborted) return;
-        preflight.remember({ text, corrections: localCorrections, value: capacity, error: "" });
-        const issue = writingInputIssue(capacity.inputAssessment);
-        if (issue) { setNotice(issue); return; }
-        if (!capacity.canAnalyze) { setNotice("Bài vượt khả năng chấm CEFR hiện tại. Hãy rút ngắn bài; bản nháp vẫn được giữ."); return; }
-        if (localCorrections && !capacity.correctionsEnabled) { setNotice("Gợi ý sửa lỗi chưa được bật. Bạn có thể chọn chỉ ước lượng CEFR."); return; }
-        if (capacity.sentences.some(sentence => sentence.status !== "ready") && !partialAccepted) {
-          setNotice("Một số câu chưa thể được sửa. Hãy xem kiểm tra giới hạn và xác nhận xử lý một phần, hoặc rút ngắn bài."); return;
-        }
-      }
-      setPhase("analyzing");
       const submissionKey = requestId ?? crypto.randomUUID();
       setRequestId(submissionKey);
       saveDraft(submissionKey);
@@ -429,6 +429,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       setRequestId(undefined);
       if (!decisions.length) clearWritingDraft(writingDraftStorage(), principal, baseId, taskScope);
       else saveDraft();
+      setTab("essay"); setHighlight(null);
       setResult(data); setBaseId(data.submissionId);
       setContinued(false);
       setDecisions([]); setTypeFilter("all"); setStatusFilter("all"); setStepFocus(null); setPartialConsent(null); setPreviousDraft(false);
@@ -495,6 +496,9 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
     }
   }
 
+  const serviceNotice = authenticated && serviceUnavailable && <div className={styles.notice} role="status" data-print-hide>
+    AI hiện chưa kết nối được. Bản nháp vẫn được giữ. <button type="button" onClick={() => setCapabilityRetry(n => n + 1)}>Kiểm tra lại dịch vụ</button>
+  </div>;
   const form = <form className={styles.editor} onSubmit={submit} aria-busy={pending}>
     <fieldset disabled={!composing || pending || (!draftReady && !unavailable)}>
       <div className={styles.panelHeading}><span className={styles.icon}><Icon name="writing" /></span><h2>{result ? "Chỉnh sửa & nộp lại" : "Bài viết của bạn"}</h2></div>
@@ -527,7 +531,8 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         <div className={styles.editActions}><button type="button" disabled={!draftReady || unavailable} onClick={discardDraft}>{result ? "Bỏ nháp, trở lại bài đã lưu" : "Xóa bản nháp"}</button>
           {previousDraft && <button type="button" onClick={recoverPreviousDraft}>Khôi phục nháp trước đăng nhập</button>}</div>
       </div>
-      {composing && text.trim() && preflightProblem && <section className={styles.preflight} aria-labelledby="writing-preflight-heading">
+      {composing && serviceNotice}
+      {composing && text.trim() && !serviceUnavailable && preflightProblem && <section className={styles.preflight} aria-labelledby="writing-preflight-heading">
         <h3 id="writing-preflight-heading">Cần xem trước khi nộp<InfoTip label="Kiểm tra này làm gì?">Chỉ kiểm tra giới hạn xử lý; không xác nhận bài đúng tiếng Anh, đúng đề hay có chất lượng tốt.</InfoTip></h3>
         {!authenticated ? <p>Đăng nhập để kiểm tra khả năng chấm bài. Bản nháp của bạn được giữ trong phiên.</p>
           : !preflight.current ? <p role="status">Đang kiểm tra giới hạn của bài hiện tại…</p>
@@ -551,7 +556,7 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
           </> : null}
       </section>}
       {notice && !restart && <p className={styles.error} role="alert">{notice}</p>}
-      <div className={styles.actions}><span><Icon name="shield" />{result ? "Bài nộp lại được lưu trong cùng lượt luyện." : "Nộp thành công để lưu bài vào tài khoản."}</span><button className={styles.submit} type="submit" disabled={!authenticated || !draftReady || !text.trim() || feedbackPending || preflightBlocksSubmit || modeBlocked}>{pending ? phase === "checking" ? "Đang kiểm tra…" : "AI đang đọc bài…" : mode === "practice" ? "Kiểm tra để tự sửa" : result ? "Nộp lại bài viết" : corrections ? "Nộp để nhận phản hồi" : "Nộp & ước lượng CEFR"}<Icon name="arrow" /></button></div>
+      <div className={styles.actions}><span><Icon name="shield" />{result ? "Bài nộp lại được lưu trong cùng lượt luyện." : "Nộp thành công để lưu bài vào tài khoản."}</span><button className={styles.submit} type="submit" disabled={!authenticated || !draftReady || !text.trim() || feedbackPending || preflightBlocksSubmit || modeBlocked}>{pending ? "AI đang đọc bài…" : checking ? "Đang kiểm tra…" : mode === "practice" ? "Kiểm tra để tự sửa" : result ? "Nộp lại bài viết" : corrections ? "Nộp để nhận phản hồi" : "Nộp & ước lượng CEFR"}<Icon name="arrow" /></button></div>
     </fieldset>
   </form>;
   if (!editing) return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated}>
@@ -563,40 +568,128 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
   const otherProgress = comparison && result && comparison.submissionId !== result.parentSubmissionId
     ? versionProgress(comparison, result) : null;
   const revised = comparison && result ? revisedSentences(result, comparison) : [];
-  const hasAnnotations = editMap.edits.length > 0 || revised.length > 0 || shades.length > 0;
-  return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated}>
+  const hasAnnotations = editMap.edits.length > 0 || revised.length > 0 || shades.length > 0 || !!result?.guidance?.groups.length || (!!result && text !== result.originalText);
+  const suggestions = result ? practice.shown.map((item, position) => {
+      const next = practice.shown.slice(position + 1).find(other => other.status === "pending")
+        ?? practice.shown.slice(0, position).find(other => other.status === "pending");
+      const suggestion = result.errors[item.suggestionIndex];
+      const edit = item.edit;
+      const uncertain = !hideAnswerFirst(item.type);
+      const answerShown = printing || item.status !== "pending" || uncertain || shownAnswers.includes(item.id);
+      const editable = item.status === "pending" && draftEdit(edit) !== null;
+      const body = <>
+        <div className={styles.suggestionPair}>
+          <div><h4>Bạn đã viết</h4><p lang="en">{visibleEdit(edit?.before ?? suggestion.original) || "∅"}</p></div>
+          <div><h4>Đề xuất của AI</h4>{answerShown
+            ? <p lang="en">{visibleEdit(edit?.after ?? suggestion.suggestion) || "∅"}</p>
+            : <p className={styles.answerHidden}>Đáp án đang ẩn để bạn tự sửa trước.</p>}</div>
+        </div>
+        {edit && edit.before !== suggestion.original && <details className={styles.suggestionContext}>
+          <summary>Xem câu gốc</summary><p lang="en">{suggestion.original}</p>
+        </details>}
+        <div className={styles.editActions}>
+          <button type="button" disabled={!canReview} data-finish onClick={() => selfFix(item.id, edit, suggestion)}>Tự sửa tại vị trí {item.number}</button>
+          {!answerShown && <button type="button" onClick={() => setShownAnswers(ids => [...ids, item.id])}>Xem đáp án {item.number}</button>}
+          {edit && answerShown && <button type="button" className={styles.submit} disabled={!editable || item.status !== "pending"} data-finish onClick={() => chooseEdit(item, "accepted")}>Nhận thay đổi {item.number}</button>}
+          <button type="button" disabled={!canReview || item.status !== "pending"} data-finish onClick={() => chooseEdit(item, "selfFixed")}>Đã tự sửa {item.number}</button>
+          <button type="button" disabled={!canReview || item.status !== "pending"} data-finish onClick={() => chooseEdit(item, "skipped")}>Bỏ qua {item.number}</button>
+          {next && <button type="button" className={styles.nextSuggestion} data-finish onClick={() => openSuggestion(next.id)}>Gợi ý tiếp ({next.number}) →</button>}
+        </div>
+        {!edit && <p className={styles.hint}>Vị trí chưa xác định chắc chắn. Bạn có thể tự sửa trong bản nháp.</p>}
+        {edit && answerShown && item.status === "pending" && canReview && !editable && <p className={styles.hint}>Bạn đã sửa tay chỗ này trong bản nháp nên không nhận thay đổi tự động được. Nếu đã sửa xong, chọn “Đã tự sửa {item.number}”.</p>}
+        {selfFixNotice === item.id && <p className={styles.hint} role="status">Không còn tìm thấy câu gốc trong bản nháp — có thể bạn đã sửa câu này. Nếu xong, chọn “Đã tự sửa {item.number}” để sang gợi ý tiếp theo.</p>}
+        {item.explanations.map((explanation, explanationIndex) => <div className={styles.explanation} key={explanationIndex}>
+          <Icon name="bulb" /><p>{Object.hasOwn(writingCategoryLabels, explanation.category) && <strong>{writingCategoryLabels[explanation.category]}. </strong>}{explanation.message}</p>
+        </div>)}
+      </>;
+      return { item, body, uncertain };
+    }) : [];
+  const notes = new Map(suggestions.map(({ item, body, uncertain }) => [item.id, <>
+    <strong>{writingReviewTypes[item.type]} · {item.number}</strong>
+    {uncertain && <p className={styles.hint}>Chưa có quy tắc giải thích</p>}
+    {body}
+  </>]));
+  const renderEssays = (hints?: WritingHint[], visibleNotes: Map<string, ReactNode> = notes) => result && <>
+    <WritingComparison key={result.submissionId} result={result} hints={hints} notes={visibleNotes} onHighlight={setHighlight} draftChanges={draftChanges} draft={text}
+      draftPositionsKnown={draftPositionsKnown} edits={editMap.edits} accepted={accepted} visibleIds={shownIds} shades={shades} statusById={statusById}
+      revised={revised}
+      onSentence={index => { setSentenceFocus(index); requestAnimationFrame(() => document.getElementById("writing-sentence-why")?.focus()); }}
+      showAnnotations={showAnnotations} onSelect={openSuggestion}
+      onEdit={continueVersion} continued={continued} editDisabled={pending || feedbackPending || !draftReady} />
+    {sentenceFocus !== null && result.errors[sentenceFocus] && <section className={styles.sentencePanel} aria-labelledby="writing-sentence-why">
+      <h3 id="writing-sentence-why" tabIndex={-1}>Vì sao câu này cần xem?<InfoTip label="Lưu ý">Đây là loại lỗi AI nghĩ có trong câu, chưa phải đáp án. AI có thể nhầm.</InfoTip></h3>
+      <p lang="en"><q>{result.errors[sentenceFocus].original}</q></p>
+      <ul>{allEntries.filter(item => item.suggestionIndex === sentenceFocus).map(item => {
+        const evidence = item.explanations[0];
+        const shown = shownIds.has(item.id);
+        return <li key={item.id}>
+          <strong>{evidence ? writingCategoryLabels[evidence.category] ?? "Chưa phân loại" : "Chưa phân loại"}</strong>
+          {": "}{evidence ? evidence.message : "AI đề xuất thay đổi ở đây nhưng chưa phân loại được loại lỗi."}
+          {" "}{item.status !== "pending" ? <em>({writingReviewStatuses[item.status]})</em>
+            : shown ? <button type="button" onClick={() => openSuggestion(item.id)}>Mở gợi ý {item.number}</button>
+            : <em>(gợi ý chi tiết sẽ hiện ở lượt sau — hãy thử tự tìm trước)</em>}
+        </li>; })}</ul>
+      <button type="button" onClick={() => setSentenceFocus(null)}>Đóng</button>
+    </section>}
+    {continued && form}
+  </>;
+  const comparePanel = result && <>
+    {comparison && comparison.submissionId === result.parentSubmissionId && <VersionProgressCard previous={comparison} current={result} />}
+    {comparison && comparison.submissionId !== result.submissionId && <section className={styles.comparison} aria-label="Đối chiếu hai bài đã lưu">
+      <h3>Đối chiếu với bài #{comparison.submissionId}<InfoTip label="Đọc kết quả đối chiếu thế nào?">{comparison.submissionId === result.parentSubmissionId
+        ? "Tóm tắt CEFR và số gợi ý nằm ở thẻ “So với phiên bản trước” phía trên."
+        : "Số gợi ý không phải điểm chất lượng; sửa vài lỗi có thể không đổi mức CEFR. Hai bài có thể khác đề."}</InfoTip></h3>
+      {otherProgress && <p>CEFR <strong>{otherProgress.cefr === "unknown" ? "không so trực tiếp" : `${otherProgress.from} → ${otherProgress.to}`}</strong>.
+        {" "}Số câu có gợi ý <strong>{otherProgress.suggestions
+          ? `${otherProgress.suggestions.before} → ${otherProgress.suggestions.after}` : "không so được"}</strong>.</p>}
+      {comparisonDiff && <details><summary>Xem thay đổi giữa hai bài</summary><p lang="en" className={styles.diffText}><DiffText diff={comparisonDiff} /></p>
+        {!comparisonDiff.detailed && <p lang="en" className={styles.diffText}>{result.originalText}</p>}</details>}
+      <button type="button" onClick={() => { comparisonRequest.current?.abort(); setComparison(null); }}>Đóng đối chiếu</button>
+    </section>}
+    {compareNotice && <p className={styles.error} role="alert">{compareNotice}</p>}
+  </>;
+  const essayVisible = tab === "essay" || printing;
+  return <main id="main-content" tabIndex={-1} className={styles.page} data-writing-guest={!authenticated} data-workspace>
     <header className={styles.heading}>
-      <div className={styles.toolbar}>
-        <Link className={`${styles.secondaryButton} ${styles.backLink}`} href="/writing" prefetch={false} onClick={persistBeforeNavigation}><Icon name="arrow" /> Về thư viện đề</Link>
-        {displayedTask && <span className={`${styles.pill} ${styles.taskLevel}`}>{taskLevels[displayedTask.level]}</span>}
-        {displayedTask && <span className={styles.pill}>{taskWordGuidance(displayedTask)}</span>}
-        {displayedTask && <span className={styles.pill} title="Gồm lập ý, viết và tự soát lại; chỉ là gợi ý, không giới hạn thời gian.">
-          <Icon name="clock" /> Gợi ý khoảng {suggestedMinutes(displayedTask)} phút</span>}
-        {result && <span className={`${styles.pill} ${styles.savedPill}`}><Icon name="check" /> {result.versionNumber ? `Đang xem phiên bản ${result.versionNumber}` : `Đã lưu bài #${result.submissionId}`}</span>}
-        {result && <span className={styles.pill}>{modeLabels[result.mode ?? (result.provenance?.provider === "gemini" ? "api" : "assessment")]}</span>}
-        {result && continued && <span className={styles.pill}>Bản nháp từ {result.versionNumber ? `phiên bản ${result.versionNumber}` : `bài #${result.submissionId}`}</span>}
-        {authenticated && (isCefrLevel(targetLevel)
-          ? <span className={styles.pill}>Mục tiêu {targetLevel}</span>
-          : <Link className={styles.pill} href="/account">Đặt CEFR mục tiêu</Link>)}
+      <div className={styles.topLine}>
+        <nav aria-label="Đường dẫn trang" className={styles.breadcrumb}>
+          <Link href={authenticated ? "/dashboard" : "/"} prefetch={false} aria-label="Trang chủ" onClick={persistBeforeNavigation}><Icon name="home" /></Link>
+          <Icon name="chevron" />
+          <Link href="/writing" title="Về thư viện đề" prefetch={false} onClick={persistBeforeNavigation}>Thư viện đề</Link>
+          <span>/</span><span aria-current={result ? undefined : "page"}>Luyện viết</span>
+          {result && <><span>/</span><span aria-current="page">Kết quả</span></>}
+        </nav>
+      {result && <div className={styles.headingActions}>
+        <BookmarkButton targetType="writing" targetId={result.submissionId} title={"Bài viết #" + result.submissionId} />
+        {hasAnnotations && <button type="button" className={styles.secondaryButton} aria-pressed={showAnnotations} onClick={() => setShowAnnotations(value => !value)}><Icon name="eye" /> Chú thích</button>}
+        {!continued && <button type="button" className={styles.submit} disabled={pending || feedbackPending || !draftReady} onClick={continueVersion}><Icon name="writing" /> Sửa bài này</button>}
+        <button type="button" className={styles.secondaryButton} title="Mở hộp in của trình duyệt; chọn “Lưu dưới dạng PDF”."
+          onClick={() => { flushSync(() => setPrinting(true)); try { window.print(); } finally { setPrinting(false); } }}><Icon name="file" /> Xuất PDF</button>
+        <button type="button" className={styles.secondaryButton} disabled={pending || feedbackPending || !draftReady} aria-expanded={restart} aria-controls="writing-restart" onClick={() => { setNotice(""); setRestart(value => !value); }}><Icon name="replay" /> Luyện lại từ đầu</button>
+      </div>}
       </div>
-      {authenticated && displayedTask && targetAboveTask(displayedTask.level, targetLevel) && <p className={styles.hint}>
-        Đề {displayedTask.level} thường chỉ thể hiện được mức {taskBands[displayedTask.level]}; muốn luyện mức {targetLevel}, hãy chọn đề khó hơn.</p>}
-      <div className={styles.headingBody}>
+      <div className={styles.titleLine}>
+        <span className={styles.icon}><Icon name="writing" /></span>
         <div>
           <h1 ref={resultHeading} tabIndex={-1}>{displayedTask?.title || result?.topic || (result ? "Kết quả bài viết" : "Luyện viết theo đề riêng")}</h1>
-          {displayedTask && <TaskPrompt prompt={displayedTask.prompt} />}
+          <div className={styles.toolbar}>
+            {displayedTask && <span className={`${styles.pill} ${styles.taskLevel}`}>{taskLevels[displayedTask.level]}</span>}
+            {displayedTask && <span className={styles.pill}><Icon name="file" />{taskWordGuidance(displayedTask, "compact")}</span>}
+            {displayedTask && <span className={styles.pill} title="Thời gian gợi ý gồm lập ý, viết và tự soát lại. Bạn có thể viết lâu hơn.">
+              <Icon name="clock" /> Gợi ý {suggestedMinutes(displayedTask)} phút</span>}
+            {result && <span className={`${styles.pill} ${styles.savedPill}`}><Icon name="check" /> {result.versionNumber ? `Đang xem phiên bản ${result.versionNumber}` : `Đã lưu bài #${result.submissionId}`}</span>}
+            {result && <span className={styles.pill}>{modeLabels[result.mode ?? (result.provenance?.provider === "gemini" ? "api" : "assessment")]}</span>}
+            {result && continued && <span className={styles.pill}>Bản nháp từ {result.versionNumber ? `phiên bản ${result.versionNumber}` : `bài #${result.submissionId}`}</span>}
+            {authenticated && (isCefrLevel(targetLevel)
+              ? <span className={styles.pill}>Mục tiêu {targetLevel}</span>
+              : <Link className={styles.pill} href="/account">Đặt CEFR mục tiêu</Link>)}
+          </div>
+          {authenticated && displayedTask && targetAboveTask(displayedTask.level, targetLevel) && <p className={styles.hint}>
+            Đề này phù hợp với mức {taskBands[displayedTask.level]}. Để luyện mức {targetLevel}, hãy chọn đề khó hơn.</p>}
           {result && <p className={styles.hint}>Lượt #{result.practiceRootId ?? result.submissionId}{result.parentSubmissionId
             ? ` · Phát triển từ ${result.parentVersionNumber ? `phiên bản ${result.parentVersionNumber}` : `bài #${result.parentSubmissionId}`}` : ""}
             {" · "}<Link href={`/writing?submissionId=${result.submissionId}`} target="_blank" rel="noopener noreferrer" prefetch={false}>Mở lại bài đã lưu</Link></p>}
         </div>
-        {result && <div className={styles.headingActions}>
-          <BookmarkButton targetType="writing" targetId={result.submissionId} title={"Bài viết #" + result.submissionId} />
-          {hasAnnotations && <button type="button" className={styles.secondaryButton} aria-pressed={showAnnotations} onClick={() => setShowAnnotations(value => !value)}><Icon name="eye" /> Chú thích</button>}
-          {!continued && <button type="button" className={styles.submit} disabled={pending || feedbackPending || !draftReady} onClick={continueVersion}><Icon name="writing" /> Sửa bài này</button>}
-          <button type="button" className={styles.secondaryButton} title="Mở hộp in của trình duyệt; chọn “Lưu dưới dạng PDF”."
-            onClick={() => { flushSync(() => setPrinting(true)); try { window.print(); } finally { setPrinting(false); } }}><Icon name="file" /> Xuất PDF</button>
-          <button type="button" className={styles.secondaryButton} disabled={pending || feedbackPending || !draftReady} aria-expanded={restart} aria-controls="writing-restart" onClick={() => { setNotice(""); setRestart(value => !value); }}><Icon name="replay" /> Luyện lại từ đầu</button>
-        </div>}
       </div>
       {result && <div id="writing-restart" hidden={!restart}>
         {restart && <div className={styles.notice}>
@@ -618,193 +711,169 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
       </div>}
     </header>
     {!authenticated && <div className={styles.notice}>{unavailable ? "Chưa kết nối được tài khoản. Bạn có thể soạn bài; hãy sao chép bài trước khi rời trang vì chưa xác định được nơi lưu nháp." : <>Bạn có thể soạn và giữ nháp trong phiên này. <Link href={writingAuthHref("login", returnTarget)} onClick={persistBeforeNavigation}>Đăng nhập và tiếp tục bài viết</Link> để chấm và lưu vào tài khoản.</>}</div>}
-    {authenticated && capabilities?.status === "unavailable" && <div className={styles.notice} role="status" data-print-hide>AI hiện chưa kết nối được. Bản nháp vẫn được giữ. <button type="button" onClick={() => { setCapabilityRetry(n => n + 1); preflight.retry(); }}>Kiểm tra lại dịch vụ</button></div>}
+    {!composing && serviceNotice}
     {capabilities?.busy && <p className={styles.hint} role="status" data-print-hide>AI đang xử lý một yêu cầu khác. Bạn vẫn có thể soạn và kiểm tra giới hạn.</p>}
-    {pending && <div className={styles.pending} role="status"><strong>{phase === "checking" ? "Đang kiểm tra giới hạn" : "Đang phân tích bài viết"} · {elapsed} giây</strong><p>Máy chủ sẽ xác nhận khi lưu bài thành công.</p></div>}
+    {pending && <div className={styles.pending} role="status"><strong>Đang phân tích bài viết · {elapsed} giây</strong><p>Máy chủ sẽ xác nhận khi lưu bài thành công.</p></div>}
+    {result && <WritingOverview result={result} />}
+    {displayedTask && <details className={styles.prompt} open={!result || printing}>
+      <summary><Icon name="file" /> Xem yêu cầu đề bài <Icon name="chevron" /></summary>
+      <TaskPrompt prompt={displayedTask.prompt} />
+    </details>}
+    {result && <WritingTabs active={tab} onChange={setTab} />}
     {result ? <>
-      <WritingSummary result={result} canRequestFeedback={Boolean(!result.guidance && authenticated && capabilities?.feedbackEnabled
-        && !changed && result.feedback?.status !== "ready" && writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords))} />
-      {!result.guidance && steps.length > 0 && <section className={styles.nextSteps} aria-labelledby="writing-next-steps-heading">
-        <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="bulb" /></span><h2 id="writing-next-steps-heading">Nên làm tiếp<InfoTip label="Các bước này dựa trên gì?">Gợi ý dựa trên ngữ pháp, chủ đề, độ dài và nhận xét từng ý nếu có.</InfoTip></h2></div>
-        <ol>{steps.map(step => <li key={step.key}>
-          <h3>{step.title}{step.count ? <span className={styles.pill}>{step.count} {step.key === "points" ? "ý" : "chỗ"}</span> : null}</h3>
-          <p>{step.detail}</p>
-          {step.categories && step.count ? <button type="button" className={styles.stepLink} aria-pressed={stepFocus?.key === step.key}
-            onClick={() => { setStepFocus(focus => focus?.key === step.key ? null : { key: step.key, title: step.title, categories: step.categories! });
-              requestAnimationFrame(() => document.getElementById("writing-suggestions-heading")?.scrollIntoView({ block: "start" })); }}>
-            {stepFocus?.key === step.key ? "Bỏ lọc, xem mọi gợi ý" : `Xem ${step.count} chỗ trong bài`}</button> : null}
-          {Object.hasOwn(grammarFocus, step.key) && <span className={styles.grammarLinks}><Link className={styles.grammarLink} href={`/grammar?focus=${step.key}`} prefetch={false}>Học điểm ngữ pháp này</Link>
-            <Link className={styles.grammarLink} href={`/grammar/go-cau?focus=${step.key}`} prefetch={false}>Gõ câu mẫu</Link></span>}
-        </li>)}</ol>
-      </section>}
-      {comparison && comparison.submissionId === result.parentSubmissionId && <VersionProgressCard previous={comparison} current={result} />}
-      {review.total > 0 && <section className={styles.reviewControls} aria-labelledby="writing-review-heading">
-        <h2 id="writing-review-heading">Xem xét gợi ý<InfoTip label="Lưu ý về gợi ý của AI">AI có thể sai hoặc bỏ sót lỗi — bạn quyết định từng gợi ý.</InfoTip></h2>
-        <div className={styles.typeChips} role="group" aria-label="Lọc gợi ý theo loại lỗi">
-          <button type="button" aria-pressed={typeFilter === "all"} onClick={() => setTypeFilter("all")}>Tất cả <span>{reviewItems.length}</span></button>
-          {(Object.keys(writingReviewTypes) as WritingReviewType[]).filter(type => typeCounts.has(type)).map(type =>
-            <button type="button" key={type} className={styles[`chip_${type}`]} aria-pressed={typeFilter === type}
-              onClick={() => setTypeFilter(value => value === type ? "all" : type)}>
-              {writingReviewTypes[type]} <span>{typeCounts.get(type)}</span></button>)}
-        </div>
-        <details className={styles.filters} open={statusFilter !== "all"}><summary>Lọc theo trạng thái</summary>
-        <div className={styles.toolbar}>
-          <label>Trạng thái
-            <select id="writing-review-status" value={statusFilter} onChange={event => setStatusFilter(event.target.value as typeof statusFilter)}>
-              <option value="all">Tất cả trạng thái</option>
-              {Object.entries(writingReviewStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>
-          {statusFilter !== "all" && <button type="button" onClick={() => {
-            setStatusFilter("all");
-            document.getElementById("writing-review-status")?.focus();
-          }}>Xóa bộ lọc trạng thái</button>}
-        </div>
-        </details>
-        <div className={styles.reviewStats}>
-          <p role="status">Tổng {review.total} · Đã tự sửa {review.selfFixed} · Đã nhận {review.accepted} · Đã bỏ qua {review.skipped} · Chưa xử lý {review.pending}</p>
-          <span>{Math.round(review.percent ?? 0)}% đã xem xét</span>
-        </div>
-        <progress aria-label="Tiến độ xem xét toàn bộ gợi ý" value={review.reviewed} max={review.total} />
-        <p className={styles.hint} role="status">Đang hiển thị {practice.shown.length}/{review.total} gợi ý.</p>
-        {(practice.hidden > 0 || showAllSuggestions) && <div className={styles.revealNotice}>
-          <p>{showAllSuggestions ? "Đang hiện mọi gợi ý cùng lúc." : `Mỗi lượt hiện ${revealLimit((result.task ?? task)?.level)} gợi ý chưa xử lý; còn ${practice.hidden} gợi ý sẽ hiện khi bạn xử lý các gợi ý trên.`}</p>
-          <button type="button" onClick={() => setShowAllSuggestions(value => !value)}>{showAllSuggestions ? "Hiện từng phần" : "Hiện tất cả gợi ý"}</button>
-        </div>}
-      </section>}
-      <WritingComparison result={result} draft={text}
-        draftPositionsKnown={draftPositionsKnown} edits={editMap.edits} accepted={accepted} visibleIds={shownIds} shades={shades} statusById={statusById}
-        revised={revised}
-        onSentence={index => { setSentenceFocus(index); requestAnimationFrame(() => document.getElementById("writing-sentence-why")?.focus()); }}
-        showAnnotations={showAnnotations} onSelect={openSuggestion}
-        onEdit={continueVersion} continued={continued} editDisabled={pending || feedbackPending || !draftReady} />
-      {sentenceFocus !== null && result.errors[sentenceFocus] && <section className={styles.sentencePanel} aria-labelledby="writing-sentence-why">
-        <h3 id="writing-sentence-why" tabIndex={-1}>Vì sao câu này cần xem?<InfoTip label="Lưu ý">Đây là loại lỗi AI nghĩ có trong câu, chưa phải đáp án. AI có thể nhầm.</InfoTip></h3>
-        <p lang="en"><q>{result.errors[sentenceFocus].original}</q></p>
-        <ul>{allEntries.filter(item => item.suggestionIndex === sentenceFocus).map(item => {
-          const evidence = item.explanations[0];
-          const shown = shownIds.has(item.id);
-          return <li key={item.id}>
-            <strong>{evidence ? writingCategoryLabels[evidence.category] ?? "Chưa phân loại" : "Chưa phân loại"}</strong>
-            {": "}{evidence ? evidence.message : "AI đề xuất thay đổi ở đây nhưng chưa phân loại được loại lỗi."}
-            {" "}{item.status !== "pending" ? <em>({writingReviewStatuses[item.status]})</em>
-              : shown ? <button type="button" onClick={() => openSuggestion(item.id)}>Mở gợi ý {item.number}</button>
-              : <em>(gợi ý chi tiết sẽ hiện ở lượt sau — hãy thử tự tìm trước)</em>}
-          </li>; })}</ul>
-        <button type="button" onClick={() => setSentenceFocus(null)}>Đóng</button>
-      </section>}
-      {result.guidance && <GuidancePanel key={result.submissionId} text={result.originalText} guidance={result.guidance}
-        disabled={!canReview} printing={printing} onEdit={editHint}
-        onAssess={() => { chooseMode("assessment"); continueVersion(); }} />}
-      {!result.guidance && <div className={`${styles.reviewGrid} ${showFeedbackPanel ? "" : styles.reviewSingle}`}>
-        <section className={styles.review} aria-labelledby="writing-suggestions-heading">
-          <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="writing" /></span><h2 id="writing-suggestions-heading">Chi tiết gợi ý sửa bài
-            {practice.shown.length > 0 && <InfoTip kind="help" label="Cách xử lý gợi ý">
-              <span>Nên tự sửa trước: bấm “Tự sửa tại vị trí”, sửa trong bản nháp rồi chọn “Đã tự sửa”. Chỉ xem đáp án khi cần.</span>
-              <span>Nhãn “Chưa có quy tắc giải thích”: gợi ý có thể đúng hoặc sai, hãy cân nhắc trước khi nhận.</span>
-              <span>Lựa chọn được lưu cùng bản nháp trong trình duyệt.</span></InfoTip>}
-            {generalWarnings.length > 0 && <InfoTip kind="warn" label="Lưu ý về kết quả AI">
-              {generalWarnings.map(warning => <span key={warning}>{warning}</span>)}</InfoTip>}</h2>
-            {result.provenance?.provider === "gemini" && <span className={styles.pill}>Gợi ý sửa: Gemini</span>}</div>
-          {stepFocus && !printing && <div className={styles.revealNotice} role="status">
-            <p>Đang xem {practice.shown.length} gợi ý thuộc bước “{stepFocus.title}”.</p>
-            <button type="button" onClick={() => setStepFocus(null)}>Xem mọi gợi ý</button></div>}
-          {specificWarnings.length > 0 && <div className={styles.limits}>{specificWarnings.map(warning => <p key={warning}>{warning}</p>)}</div>}
-          {result.errors.length === 0 && <p className={styles.hint}>{result.correctedText === null ? "Chưa có phân tích ngữ pháp cho bài này." : "Không có gợi ý được trả về. Hãy tự kiểm tra lại bài gốc."}</p>}
-          {result.correctedText !== null && result.correctedText !== result.originalText && review.pending === 0 &&
-            <details className={styles.proposal}><summary>Xem toàn bộ bản AI đề xuất đã lưu</summary><p lang="en">{result.correctedText}</p>
-              {result.errors.flatMap(item => item.explanations ?? [])
-                .filter(explanation => !reviewItems.some(item => item.explanations.includes(explanation)))
-                .map((explanation, index) => <p className={styles.hint} key={index}>{explanation.message}</p>)}
+      <div id="writing-panel-essay" role="tabpanel" aria-labelledby="writing-tab-essay" hidden={!essayVisible}>
+        <div className={styles.resultLayout}>
+          <div className={styles.review}>
+            {result.guidance
+              ? <GuidancePanel key={result.submissionId} text={result.originalText} guidance={result.guidance}
+                renderEssays={renderEssays} disabled={!canReview} printing={printing} onEdit={editHint}
+                onAssess={() => { chooseMode("assessment"); continueVersion(); }} />
+              : renderEssays()}
+            {!result.guidance && <section className={styles.suggestions} aria-labelledby="writing-suggestions-heading">
+              <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="writing" /></span><h2 id="writing-suggestions-heading">Chi tiết gợi ý sửa bài
+                {practice.shown.length > 0 && <InfoTip kind="help" label="Cách xử lý gợi ý">
+                  <span>Nên tự sửa trước: bấm “Tự sửa tại vị trí”, sửa trong bản nháp rồi chọn “Đã tự sửa”. Chỉ xem đáp án khi cần.</span>
+                  <span>Nhãn “Chưa có quy tắc giải thích”: gợi ý có thể đúng hoặc sai, hãy cân nhắc trước khi nhận.</span>
+                  <span>Lựa chọn được lưu cùng bản nháp trong trình duyệt.</span></InfoTip>}
+                {generalWarnings.length > 0 && <InfoTip kind="warn" label="Lưu ý về kết quả AI">
+                  {generalWarnings.map(warning => <span key={warning}>{warning}</span>)}</InfoTip>}</h2>
+                {result.provenance?.provider === "gemini" && <span className={styles.pill}>Gợi ý sửa: Gemini</span>}</div>
+              {stepFocus && !printing && <div className={styles.revealNotice} role="status">
+                <p>Đang xem {practice.shown.length} gợi ý thuộc bước “{stepFocus.title}”.</p>
+                <button type="button" onClick={() => setStepFocus(null)}>Xem mọi gợi ý</button></div>}
+              {specificWarnings.length > 0 && <div className={styles.limits}>{specificWarnings.map(warning => <p key={warning}>{warning}</p>)}</div>}
+              {review.total > 0 && <section className={styles.reviewControls} aria-labelledby="writing-review-heading">
+                <h2 id="writing-review-heading">Xem xét gợi ý<InfoTip label="Lưu ý về gợi ý của AI">AI có thể sai hoặc bỏ sót lỗi — bạn quyết định từng gợi ý.</InfoTip></h2>
+                <div className={styles.typeChips} role="group" aria-label="Lọc gợi ý theo loại lỗi">
+                  <button type="button" aria-pressed={typeFilter === "all"} onClick={() => setTypeFilter("all")}>Tất cả <span>{reviewItems.length}</span></button>
+                  {(Object.keys(writingReviewTypes) as WritingReviewType[]).filter(type => typeCounts.has(type)).map(type =>
+                    <button type="button" key={type} className={styles[`chip_${type}`]} aria-pressed={typeFilter === type}
+                      onClick={() => setTypeFilter(value => value === type ? "all" : type)}>
+                      {writingReviewTypes[type]} <span>{typeCounts.get(type)}</span></button>)}
+                </div>
+                <details className={styles.filters} open={statusFilter !== "all"}><summary>Lọc theo trạng thái</summary>
+                <div className={styles.toolbar}>
+                  <label>Trạng thái
+                    <select id="writing-review-status" value={statusFilter} onChange={event => setStatusFilter(event.target.value as typeof statusFilter)}>
+                      <option value="all">Tất cả trạng thái</option>
+                      {Object.entries(writingReviewStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                  </label>
+                  {statusFilter !== "all" && <button type="button" onClick={() => {
+                    setStatusFilter("all");
+                    document.getElementById("writing-review-status")?.focus();
+                  }}>Xóa bộ lọc trạng thái</button>}
+                </div>
+                </details>
+                <div className={styles.reviewStats}>
+                  <p role="status">Tổng {review.total} · Đã tự sửa {review.selfFixed} · Đã nhận {review.accepted} · Đã bỏ qua {review.skipped} · Chưa xử lý {review.pending}</p>
+                  <span>{Math.round(review.percent ?? 0)}% đã xem xét</span>
+                </div>
+                <progress aria-label="Tiến độ xem xét toàn bộ gợi ý" value={review.reviewed} max={review.total} />
+                <p className={styles.hint} role="status">Đang hiển thị {practice.shown.length}/{review.total} gợi ý.</p>
+                {(practice.hidden > 0 || showAllSuggestions) && <div className={styles.revealNotice}>
+                  <p>{showAllSuggestions ? "Đang hiện mọi gợi ý cùng lúc." : `Mỗi lượt hiện ${revealLimit((result.task ?? task)?.level)} gợi ý chưa xử lý; còn ${practice.hidden} gợi ý sẽ hiện khi bạn xử lý các gợi ý trên.`}</p>
+                  <button type="button" onClick={() => setShowAllSuggestions(value => !value)}>{showAllSuggestions ? "Hiện từng phần" : "Hiện tất cả gợi ý"}</button>
+                </div>}
+              </section>}
+              {result.errors.length === 0 && result.correctedText === null && <p className={styles.hint}>Chưa có phân tích ngữ pháp cho bài này.</p>}
+              {result.correctedText !== null && result.correctedText !== result.originalText && review.pending === 0 &&
+                <details className={styles.proposal}><summary>Xem toàn bộ bản AI đề xuất đã lưu</summary><p lang="en">{result.correctedText}</p>
+                  {result.errors.flatMap(item => item.explanations ?? [])
+                    .filter(explanation => !reviewItems.some(item => item.explanations.includes(explanation)))
+                    .map((explanation, index) => <p className={styles.hint} key={index}>{explanation.message}</p>)}
+                </details>}
+              {review.total > 0 && <section className={styles.reviewChoices} aria-label="Lựa chọn chỉnh sửa">
+                {!draftPositionsKnown && <p className={styles.notice}>Bản nháp đã được sửa riêng. Những chỗ bạn chưa sửa tay vẫn nhận hoặc hoàn tác thay đổi được; chỗ đã sửa tay thì chọn “Đã tự sửa”.</p>}
+                <button type="button" disabled={!canReview || !lastDecision || (lastDecision.status === "accepted" && !draftEdit(editMap.edits.find(edit => edit.id === lastDecision.id) ?? null))} onClick={undoChoice}>Hoàn tác lựa chọn gần nhất</button>
+              </section>}
+              {!printing && review.total > 0 && focused.length === 0 && <p className={styles.hint}>Không có gợi ý phù hợp với bộ lọc.</p>}
+              {suggestions.map(({ item, body, uncertain }) => <details key={item.id} className={styles.suggestion}
+                data-review-id={item.id} data-highlight={highlight === item.id} open={printing}>
+                <summary>
+                  <h3 id={`writing-suggestion-${item.id}`} tabIndex={-1}>Gợi ý {item.number}</h3>
+                  <span className={styles.pill}>{writingReviewTypes[item.type]}</span>
+                  <span className={styles.pill}>{writingReviewStatuses[item.status]}</span>
+                  {uncertain && <span className={`${styles.pill} ${styles.uncertainPill}`}>Chưa có quy tắc giải thích</span>}
+                  <Icon name="chevron" />
+                </summary>
+                {body}
+              </details>)}
+            </section>}
+            {essayVisible && comparePanel}
+            {authenticated && apiEnabled && result && !continued && result.mode !== "api" && result.provenance?.provider !== "gemini"
+              && !result.upgrades?.length && <WritingReference key={result.submissionId} id={result.submissionId} text={result.originalText} />}
+            {!!result?.upgrades?.length && <WritingUpgrades upgrades={result.upgrades} />}
+          </div>
+          <aside className={styles.side}>
+            {showFeedbackPanel && <section className={styles.feedback} aria-busy={feedbackPending} aria-labelledby="writing-feedback-heading">
+              <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="sparkles" /></span><h2 id="writing-feedback-heading">Nhận xét & gợi ý cải thiện<InfoTip label="Về phần nhận xét">Nhận xét tiếng Việt đang thử nghiệm, dùng bài đã lưu #{result.submissionId}. Không cho điểm hay chứng nhận trình độ.</InfoTip></h2></div>
+              {result.feedback?.status === "ready" ? <>
+                <p className={styles.feedbackMessage}>{result.feedback.message}</p>
+                {Boolean(result.feedback.taskCoverage?.length) && <a href="#writing-requirements">Xem lại từng yêu cầu của đề</a>}
+                {result.feedback.items.map((item, index) => <details className={styles.feedbackItem} key={item.criterion} open={index === 0 || printing}>
+                  <summary>{criterionLabels[item.criterion]}</summary><blockquote lang="en">{item.quote}</blockquote>
+                  <p>{item.comment}</p><p><strong>Bước tiếp theo</strong> · {item.action}</p>
+                </details>)}
+              </> : <>
+                {result.feedback?.status === "unavailable" && <p className={styles.feedbackMessage}>{result.feedback.message}</p>}
+                {capabilities?.feedbackEnabled && !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords) && <p className={styles.hint}>
+                  Nhận xét mở rộng chỉ hỗ trợ bài đã lưu dài {feedbackMinWords}–{feedbackMaxWords} từ. Giới hạn này chỉ áp dụng cho phần nhận xét.
+                </p>}
+                {capabilities?.feedbackEnabled ? <button type="button" onClick={requestFeedback}
+                  disabled={!authenticated || pending || feedbackPending || changed || !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords)}>
+                  {feedbackPending ? "Đang nhận xét · tối đa 30 giây…" : result.feedback ? "Thử nhận xét lại" : "Yêu cầu AI nhận xét"}
+                </button> : <p className={styles.feedbackMessage}>{capabilities?.feedbackStatus === "disabled" ? "Nhận xét mở rộng chưa được bật. Bạn vẫn dùng được gợi ý và giải thích đang hiển thị." : "Chưa xác nhận được khả năng nhận xét. Bài đã lưu vẫn được giữ."}
+                  {capabilities?.feedbackStatus !== "disabled" && <button type="button" disabled={capabilityCheck === "checking"}
+                    onClick={() => { setCapabilityCheck("checking"); setCapabilityRetry(n => n + 1); }}>
+                    {capabilityCheck === "checking" ? "Đang kiểm tra…" : "Kiểm tra trạng thái nhận xét"}</button>}
+                  {capabilityCheck === "done" && capabilities?.feedbackStatus !== "disabled" && <span role="status"> Đã kiểm tra lại: phần nhận xét chưa sẵn sàng. Hãy kiểm tra dịch vụ AI đang dùng.</span>}</p>}
+                {changed && capabilities?.feedbackEnabled && <p className={styles.hint}>Hãy nộp bản nháp mới trước khi yêu cầu nhận xét, để tránh nhận xét nhầm bài cũ.</p>}
+              </>}
+              {feedbackPending && <p className={styles.hint} role="status">CEFR và bài viết đã được lưu. Phần nhận xét đang được xử lý riêng.</p>}
+              {feedbackNotice && <p className={styles.error} role="alert">{feedbackNotice}</p>}
+            </section>}
+            {!result.guidance && steps.length > 0 && <section className={styles.nextSteps} aria-labelledby="writing-next-steps-heading">
+              <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="bulb" /></span><h2 id="writing-next-steps-heading">Nên làm tiếp<InfoTip label="Các bước này dựa trên gì?">Gợi ý dựa trên ngữ pháp, chủ đề, độ dài và nhận xét từng ý nếu có.</InfoTip></h2></div>
+              <ol>{steps.map(step => <li key={step.key}>
+                <h3>{step.title}{step.count ? <span className={styles.pill}>{step.count} {step.key === "points" ? "ý" : "chỗ"}</span> : null}</h3>
+                <p>{step.detail}</p>
+                {step.categories && step.count ? <button type="button" className={styles.stepLink} aria-pressed={stepFocus?.key === step.key}
+                  onClick={() => { setStepFocus(focus => focus?.key === step.key ? null : { key: step.key, title: step.title, categories: step.categories! });
+                    requestAnimationFrame(() => document.getElementById("writing-suggestions-heading")?.scrollIntoView({ block: "start" })); }}>
+                  {stepFocus?.key === step.key ? "Bỏ lọc, xem mọi gợi ý" : `Xem ${step.count} chỗ trong bài`}</button> : null}
+                {Object.hasOwn(grammarFocus, step.key) && <span className={styles.grammarLinks}><Link className={styles.grammarLink} href={`/grammar?focus=${step.key}`} prefetch={false}>Học điểm ngữ pháp này</Link>
+                  <Link className={styles.grammarLink} href={`/grammar/go-cau?focus=${step.key}`} prefetch={false}>Gõ câu mẫu</Link></span>}
+              </li>)}</ol>
+            </section>}
+            <WritingSummary result={result} canRequestFeedback={Boolean(!result.guidance && authenticated && capabilities?.feedbackEnabled
+              && !changed && result.feedback?.status !== "ready" && writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords))} />
+            {!result.guidance && <details className={styles.checklist} open={printing}>
+              <summary><Icon name="clipboard" /> Checklist ngữ pháp <Icon name="chevron" /></summary>
+              {reviewExhausted(result.correctedText !== null, review.pending)
+                ? <RevisionChecklistPanel noneReturned={review.total === 0}
+                  onContinue={() => { setStatusFilter("all"); continueVersion(); }} disabled={pending || feedbackPending || !draftReady} />
+                : <RevisionChecklist />}
             </details>}
-          {comparison && comparison.submissionId !== result.submissionId && <section className={styles.comparison} aria-label="Đối chiếu hai bài đã lưu">
-            <h3>Đối chiếu với bài #{comparison.submissionId}<InfoTip label="Đọc kết quả đối chiếu thế nào?">{comparison.submissionId === result.parentSubmissionId
-              ? "Tóm tắt CEFR và số gợi ý nằm ở thẻ “So với phiên bản trước” phía trên."
-              : "Số gợi ý không phải điểm chất lượng; sửa vài lỗi có thể không đổi mức CEFR. Hai bài có thể khác đề."}</InfoTip></h3>
-            {otherProgress && <p>CEFR <strong>{otherProgress.cefr === "unknown" ? "không so trực tiếp" : `${otherProgress.from} → ${otherProgress.to}`}</strong>.
-              {" "}Số câu có gợi ý <strong>{otherProgress.suggestions
-                ? `${otherProgress.suggestions.before} → ${otherProgress.suggestions.after}` : "không so được"}</strong>.</p>}
-            {comparisonDiff && <details><summary>Xem thay đổi giữa hai bài</summary><p lang="en" className={styles.diffText}><DiffText diff={comparisonDiff} /></p>
-              {!comparisonDiff.detailed && <p lang="en" className={styles.diffText}>{result.originalText}</p>}</details>}
-            <button type="button" onClick={() => { comparisonRequest.current?.abort(); setComparison(null); }}>Đóng đối chiếu</button>
-          </section>}
-          {compareNotice && <p className={styles.error} role="alert">{compareNotice}</p>}
-          {review.total > 0 && <section className={styles.reviewChoices} aria-label="Lựa chọn chỉnh sửa">
-            {!draftPositionsKnown && <p className={styles.notice}>Bản nháp đã được sửa riêng. Những chỗ bạn chưa sửa tay vẫn nhận hoặc hoàn tác thay đổi được; chỗ đã sửa tay thì chọn “Đã tự sửa”.</p>}
-            <button type="button" disabled={!canReview || !lastDecision || (lastDecision.status === "accepted" && !draftEdit(editMap.edits.find(edit => edit.id === lastDecision.id) ?? null))} onClick={undoChoice}>Hoàn tác lựa chọn gần nhất</button>
-          </section>}
-          {!printing && review.total > 0 && focused.length === 0 && <p className={styles.hint}>Không có gợi ý phù hợp với bộ lọc.</p>}
-          {practice.shown.map((item, position) => {
-            const next = practice.shown.slice(position + 1).find(other => other.status === "pending")
-              ?? practice.shown.slice(0, position).find(other => other.status === "pending");
-            const suggestion = result.errors[item.suggestionIndex];
-            const edit = item.edit;
-            const uncertain = !hideAnswerFirst(item.type);
-            const answerShown = printing || item.status !== "pending" || uncertain || shownAnswers.includes(item.id);
-            const editable = item.status === "pending" && draftEdit(edit) !== null;
-            return <article className={styles.change} key={item.id} data-review-id={item.id}>
-            <div className={styles.toolbar}>
-              <h3 id={`writing-suggestion-${item.id}`} tabIndex={-1}>Gợi ý {item.number}</h3>
-              <span className={styles.pill}>{writingReviewTypes[item.type]}</span>
-              <span className={styles.pill}>{writingReviewStatuses[item.status]}</span>
-              {uncertain && <span className={`${styles.pill} ${styles.uncertainPill}`}>Chưa có quy tắc giải thích</span>}
-            </div>
-            <div className={styles.suggestionPair}>
-              <div><h4>Bạn đã viết</h4><p lang="en">{visibleEdit(edit?.before ?? suggestion.original) || "∅"}</p></div>
-              <div><h4>Đề xuất của AI</h4>{answerShown
-                ? <p lang="en">{visibleEdit(edit?.after ?? suggestion.suggestion) || "∅"}</p>
-                : <p className={styles.answerHidden}>Đáp án đang ẩn để bạn tự sửa trước.</p>}</div>
-            </div>
-            {edit && edit.before !== suggestion.original && <details className={styles.suggestionContext}>
-              <summary>Xem câu gốc</summary><p lang="en">{suggestion.original}</p>
-            </details>}
-            <div className={styles.editActions}>
-              <button type="button" disabled={!canReview} onClick={() => selfFix(item.id, edit, suggestion)}>Tự sửa tại vị trí {item.number}</button>
-              {!answerShown && <button type="button" onClick={() => setShownAnswers(ids => [...ids, item.id])}>Xem đáp án {item.number}</button>}
-              {edit && answerShown && <button type="button" disabled={!editable || item.status !== "pending"} onClick={() => chooseEdit(item, "accepted")}>Nhận thay đổi {item.number}</button>}
-              <button type="button" disabled={!canReview || item.status !== "pending"} onClick={() => chooseEdit(item, "selfFixed")}>Đã tự sửa {item.number}</button>
-              <button type="button" disabled={!canReview || item.status !== "pending"} onClick={() => chooseEdit(item, "skipped")}>Bỏ qua {item.number}</button>
-              {next && <button type="button" className={styles.nextSuggestion} onClick={() => openSuggestion(next.id)}>Gợi ý tiếp ({next.number}) →</button>}
-            </div>
-            {!edit && <p className={styles.hint}>Vị trí chưa xác định chắc chắn. Bạn có thể tự sửa trong bản nháp.</p>}
-            {edit && answerShown && item.status === "pending" && canReview && !editable && <p className={styles.hint}>Bạn đã sửa tay chỗ này trong bản nháp nên không nhận thay đổi tự động được. Nếu đã sửa xong, chọn “Đã tự sửa {item.number}”.</p>}
-            {selfFixNotice === item.id && <p className={styles.hint} role="status">Không còn tìm thấy câu gốc trong bản nháp — có thể bạn đã sửa câu này. Nếu xong, chọn “Đã tự sửa {item.number}” để sang gợi ý tiếp theo.</p>}
-            {item.explanations.map((explanation, explanationIndex) => <div className={styles.explanation} key={explanationIndex}>
-              <Icon name="bulb" /><p>{Object.hasOwn(writingCategoryLabels, explanation.category) && <strong>{writingCategoryLabels[explanation.category]}. </strong>}{explanation.message}</p>
-            </div>)}
-          </article>; })}
-          {reviewExhausted(result.correctedText !== null, review.pending) && <RevisionChecklistPanel noneReturned={review.total === 0}
-            onContinue={() => { setStatusFilter("all"); continueVersion(); }} disabled={pending || feedbackPending || !draftReady} />}
+          </aside>
+        </div>
+      </div>
+      <div id="writing-panel-words" role="tabpanel" aria-labelledby="writing-tab-words" hidden={tab !== "words" || printing} data-print-hide>
+        <section className={styles.wordPanel} aria-labelledby="writing-words-heading">
+          <div className={styles.toolbar}>
+            <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="cards" /></span>
+              <h2 id="writing-words-heading">Từ vựng<InfoTip label="Hai phần này khác nhau thế nào?">
+                <span>“Từ bài của bạn”: từ AI sửa và cụm thông dụng bạn đã dùng, có câu của bạn làm ngữ cảnh.</span>
+                <span>“Gợi ý cho chủ đề này”: cụm LEWA soạn sẵn theo chủ đề đề bài, dùng được cho lần viết sau.</span></InfoTip></h2></div>
+            {authenticated && <Link href="/flashcards" prefetch={false}>Mở Flashcards</Link>}
+          </div>
+          <WritingTaskVocabulary compact embedded authenticated={authenticated}
+            text={result.task ? `${result.task.topic} ${result.task.prompt}` : result.topic ?? ""} genre={result.task?.genre}
+            personal={authenticated && <WritingFlashcards key={result.submissionId} submissionId={result.submissionId}
+              versionNumber={result.versionNumber} targetCefr={result.targetCefr} emptyReason={emptyVocabularyReason(result.errors)}
+              flaggedSentences={result.errors.map(error => error.original)} />} />
         </section>
-        {showFeedbackPanel && <aside className={styles.feedback} aria-busy={feedbackPending} aria-labelledby="writing-feedback-heading">
-          <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="sparkles" /></span><h2 id="writing-feedback-heading">Nhận xét & gợi ý cải thiện<InfoTip label="Về phần nhận xét">Nhận xét tiếng Việt đang thử nghiệm, dùng bài đã lưu #{result.submissionId}. Không cho điểm hay chứng nhận trình độ.</InfoTip></h2></div>
-          {result.feedback?.status === "ready" ? <>
-            <p className={styles.feedbackMessage}>{result.feedback.message}</p>
-            {Boolean(result.feedback.taskCoverage?.length) && <a href="#writing-requirements">Xem lại từng yêu cầu của đề</a>}
-            {result.feedback.items.map(item => <div className={styles.feedbackItem} key={item.criterion}>
-              <h4>{criterionLabels[item.criterion]}</h4><blockquote lang="en">{item.quote}</blockquote>
-              <p>{item.comment}</p><p><strong>Bước tiếp theo:</strong> {item.action}</p>
-            </div>)}
-          </> : <>
-            {result.feedback?.status === "unavailable" && <p className={styles.feedbackMessage}>{result.feedback.message}</p>}
-            {capabilities?.feedbackEnabled && !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords) && <p className={styles.hint}>
-              Nhận xét mở rộng chỉ hỗ trợ bài đã lưu dài {feedbackMinWords}–{feedbackMaxWords} từ. Giới hạn này chỉ áp dụng cho phần nhận xét.
-            </p>}
-            {capabilities?.feedbackEnabled ? <button type="button" onClick={requestFeedback}
-              disabled={!authenticated || pending || feedbackPending || changed || !writingFeedbackEligible(result, feedbackMinWords, feedbackMaxWords)}>
-              {feedbackPending ? "Đang nhận xét · tối đa 30 giây…" : result.feedback ? "Thử nhận xét lại" : "Nhận xét & gợi ý cải thiện"}
-            </button> : <p className={styles.feedbackMessage}>{capabilities?.feedbackStatus === "disabled" ? "Nhận xét mở rộng chưa được bật. Bạn vẫn dùng được gợi ý và giải thích đang hiển thị." : "Chưa xác nhận được khả năng nhận xét. Bài đã lưu vẫn được giữ."}
-              {capabilities?.feedbackStatus !== "disabled" && <button type="button" disabled={capabilityCheck === "checking"}
-                onClick={() => { setCapabilityCheck("checking"); setCapabilityRetry(n => n + 1); }}>
-                {capabilityCheck === "checking" ? "Đang kiểm tra…" : "Kiểm tra trạng thái nhận xét"}</button>}
-              {capabilityCheck === "done" && capabilities?.feedbackStatus !== "disabled" && <span role="status"> Đã kiểm tra lại: phần nhận xét chưa sẵn sàng. Hãy kiểm tra dịch vụ AI đang dùng.</span>}</p>}
-            {changed && capabilities?.feedbackEnabled && <p className={styles.hint}>Hãy nộp bản nháp mới trước khi yêu cầu nhận xét, để tránh nhận xét nhầm bài cũ.</p>}
-          </>}
-          {feedbackPending && <p className={styles.hint} role="status">CEFR và bài viết đã được lưu. Phần nhận xét đang được xử lý riêng.</p>}
-          {feedbackNotice && <p className={styles.error} role="alert">{feedbackNotice}</p>}
-        </aside>}
-      </div>}
-      {continued && form}
+      </div>
     </> : <div className={styles.reviewGrid}>
       {form}
       <aside className={styles.feedback}>
@@ -814,25 +883,15 @@ export default function WritingForm({ authenticated, unavailable, userId = null,
         <WritingTaskVocabulary compact authenticated={authenticated} text={task ? `${task.topic} ${task.prompt}` : topic} genre={task?.genre} />
       </aside>
     </div>}
-    {authenticated && apiEnabled && result && !continued && result.mode !== "api" && result.provenance?.provider !== "gemini"
-      && !result.upgrades?.length && <WritingReference key={result.submissionId} id={result.submissionId} text={result.originalText} />}
-    {!!result?.upgrades?.length && <WritingUpgrades upgrades={result.upgrades} />}
-    {result && <section className={`${styles.feedback} ${styles.taskVocabulary}`} aria-labelledby="writing-words-heading" data-print-hide>
-      <div className={styles.toolbar}>
-        <div className={styles.sectionHeading}><span className={styles.icon}><Icon name="cards" /></span>
-          <h2 id="writing-words-heading">Từ vựng<InfoTip label="Hai phần này khác nhau thế nào?">
-            <span>“Từ bài của bạn”: từ AI sửa và cụm thông dụng bạn đã dùng, có câu của bạn làm ngữ cảnh.</span>
-            <span>“Gợi ý cho chủ đề này”: cụm LEWA soạn sẵn theo chủ đề đề bài, dùng được cho lần viết sau.</span></InfoTip></h2></div>
-        {authenticated && <Link href="/flashcards" prefetch={false}>Mở Flashcards</Link>}
-      </div>
-      {authenticated && <WritingFlashcards key={result.submissionId} submissionId={result.submissionId}
-        versionNumber={result.versionNumber} targetCefr={result.targetCefr} emptyReason={emptyVocabularyReason(result.errors)}
-        flaggedSentences={result.errors.map(error => error.original)} />}
-      <WritingTaskVocabulary compact embedded authenticated={authenticated}
-        text={result.task ? `${result.task.topic} ${result.task.prompt}` : result.topic ?? ""} genre={result.task?.genre} />
-    </section>}
-    <WritingHistoryPanel authenticated={authenticated} submissionId={result?.submissionId ?? null} practiceRootId={result?.practiceRootId ?? result?.submissionId}
-      taskId={displayedTask?.id ?? null} taskTitle={displayedTask?.title ?? null}
-      onCompare={compareSubmission} onNavigate={persistBeforeNavigation} />
+    <div id={result ? "writing-panel-history" : undefined} role={result ? "tabpanel" : undefined}
+      aria-labelledby={result ? "writing-tab-history" : undefined} hidden={!!result && (tab !== "history" || printing)} data-print-hide>
+      {tab === "history" && !printing && comparePanel}
+      <WritingHistoryPanel authenticated={authenticated} submissionId={result?.submissionId ?? null} practiceRootId={result?.practiceRootId ?? result?.submissionId}
+        taskId={displayedTask?.id ?? null} taskTitle={displayedTask?.title ?? null}
+        onCompare={async id => {
+          await compareSubmission(id);
+          document.getElementById("writing-panel-history")?.scrollIntoView({ block: "start" });
+        }} onNavigate={persistBeforeNavigation} />
+    </div>
   </main>;
 }

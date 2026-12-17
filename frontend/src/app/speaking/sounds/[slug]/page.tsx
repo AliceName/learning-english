@@ -5,6 +5,7 @@ import MemberShell from "@/components/navigation/member-shell";
 import { findSound } from "@/lib/pronunciation-sounds";
 import { getCurrentUser } from "@/lib/server-auth";
 import SoundPractice from "../sound-practice";
+import styles from "../sounds.module.css";
 
 type Params = Promise<{ slug: string }>;
 
@@ -21,7 +22,9 @@ async function Content({ params }: { params: Params }) {
   if (session.status === "anonymous") redirect(`/login?next=${encodeURIComponent(`/speaking/sounds/${slug}`)}`);
   if (session.status === "unavailable") return <MemberShell><main id="main-content"><h1>Chưa thể mở trang Phát âm</h1><p>Vui lòng tải lại trang.</p></main></MemberShell>;
   const { user } = session;
-  return <MemberShell user={user}><SoundPractice key={slug} slug={slug} account={`${user.userId}:${user.createdAt}`} /></MemberShell>;
+  return <MemberShell user={user} contentClassName={styles.workspaceContent}>
+    <SoundPractice key={slug} slug={slug} account={`${user.userId}:${user.createdAt}`} />
+  </MemberShell>;
 }
 
 export default function SoundPage({ params }: { params: Params }) {

@@ -21,11 +21,15 @@ export function VersionProgressCard({ previous, current }: { previous: WritingRe
   </section>;
 }
 
+export function RevisionChecklist() {
+  return <ol>{revisionChecklist.map(line => <li key={line}>{line}</li>)}</ol>;
+}
+
 export function RevisionChecklistPanel({ noneReturned, onContinue, disabled }: { noneReturned: boolean; onContinue: () => void; disabled: boolean }) {
   return <section className={styles.exhausted} aria-labelledby="writing-exhausted-heading">
     <h3 id="writing-exhausted-heading">{noneReturned ? "AI không có gợi ý cho bài này" : "Bạn đã xem hết gợi ý của AI"}</h3>
     <p>AI có thể bỏ sót lỗi hoặc đề xuất cách sửa chưa phù hợp. Hãy tự rà soát bài theo danh sách dưới đây, sửa trong bản nháp rồi nộp lại.</p>
-    <ol>{revisionChecklist.map(line => <li key={line}>{line}</li>)}</ol>
+    <RevisionChecklist />
     <button type="button" className={styles.secondaryButton} onClick={onContinue} disabled={disabled}><Icon name="writing" /> Tự rà soát trong bản nháp</button>
   </section>;
 }

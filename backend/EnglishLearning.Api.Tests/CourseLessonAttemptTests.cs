@@ -42,6 +42,46 @@ public sealed partial class RegistrationSqlServerTests
         Assert.Equal(new[] { lessons[0].LessonId, lessons[2].LessonId }.Order(), completed);
         Assert.Equal(6, detail.Lessons.Count);
         Assert.DoesNotContain(detail.Lessons, lesson => lesson.LessonId == lessons[4].LessonId);
+        var catalog = (await client.GetFromJsonAsync<CourseListResponse>($"/api/v1/courses?search={fixture.Prefix}"))!;
+        var card = catalog.Items.Single(item => item.CourseId == courseId);
+        Assert.Equal(new CourseEnrollment("in_progress", 33.33m, 2), card.Enrollment);
+        Assert.Equal(card.Enrollment, detail.Course.Enrollment);
+    }
+
+    [SqlServerFact]
+    public async Task Catalog_updates_completion_summary_and_filters_when_the_last_lesson_is_attempted()
+    {
+        var fixture = await CreateCatalog();
+        var courseId = fixture.Courses[2].CourseId;
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
+        var speaking = new Lesson { CourseId = courseId, Title = "Speaking", SkillType = "speaking" };
+        var reading = new Lesson { CourseId = courseId, Title = "Reading", SkillType = "reading" };
+        db.Lessons.AddRange(speaking, reading);
+        await db.SaveChangesAsync();
+        async Task<CourseListResponse> List(string status) => (await client.GetFromJsonAsync<CourseListResponse>(
+            $"/api/v1/courses?search={fixture.Prefix}&source=user_upload&status={status}"))!;
+
+        var before = await List("not_started");
+        Assert.Null(Assert.Single(before.Items).Enrollment);
+        db.SpeakingAttempts.Add(new SpeakingAttempt { UserId = fixture.UserId, LessonId = speaking.LessonId,
+            AudioUrl = "https://example.test/audio.wav", OverallScore = 0 });
+        await db.SaveChangesAsync();
+        var started = await List("in_progress");
+        Assert.Equal(new CourseEnrollment("in_progress", 50m, 1), Assert.Single(started.Items).Enrollment);
+        Assert.Empty((await List("not_started")).Items);
+        Assert.Equal(before.Summary.InProgress + 1, started.Summary.InProgress);
+
+        db.UserCourses.Add(new UserCourse { UserId = fixture.UserId, CourseId = courseId });
+        db.ExerciseResults.Add(new ExerciseResult { UserId = fixture.UserId, LessonId = reading.LessonId, TotalQuestions = 1 });
+        await db.SaveChangesAsync();
+        var finished = await List("completed");
+        Assert.Equal(new CourseEnrollment("completed", 100m, 2), Assert.Single(finished.Items).Enrollment);
+        Assert.Equal(before.Summary.Completed + 1, finished.Summary.Completed);
+        Assert.Equal(before.Summary.InProgress, finished.Summary.InProgress);
+        Assert.Empty((await List("in_progress")).Items);
+        var detail = (await client.GetFromJsonAsync<CourseDetailResponse>($"/api/v1/courses/{courseId}"))!;
+        Assert.Equal(finished.Items[0].Enrollment, detail.Course.Enrollment);
     }
 
     [SqlServerFact]
