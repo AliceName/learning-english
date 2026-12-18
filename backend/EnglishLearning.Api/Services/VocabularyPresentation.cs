@@ -18,14 +18,16 @@ public static class VocabularyPresentation
 
     public static VocabularyResponse Apply(VocabularyResponse response, DefinitionAudioSettings settings) => response with
     {
-        ProviderAttribution = response.Provider == "minhqnd" ? new("@minhqnd", "https://dict.minhqnd.com/") : new("Free Dictionary API", "https://dictionaryapi.dev/"),
+        ProviderAttribution = response.Provider == "lewa" ? new("Từ điển bổ sung LEWA", "") :
+            response.Provider == "gemini" ? new("Gemini AI", "https://gemini.google.com/") :
+            response.Provider == "minhqnd" ? new("@minhqnd", "https://dict.minhqnd.com/") : new("Free Dictionary API", "https://dictionaryapi.dev/"),
         Entries = response.Entries.Select(entry => entry with
         {
             Meanings = entry.Meanings.Select(meaning => meaning with
             {
                 Definitions = meaning.Definitions.Select(definition =>
                 {
-                    var reason = !settings.Enabled ? "feature_disabled" : response.Direction != "en-vi" ? "unsupported_direction"
+                    var reason = response.Provider is "gemini" or "lewa" ? "browser_speech" : !settings.Enabled ? "feature_disabled" : response.Direction != "en-vi" ? "unsupported_direction"
                         : string.IsNullOrWhiteSpace(definition.Definition) ? "missing_text"
                         : DefinitionAudioText.Spoken(definition.Definition).Length > settings.MaxTextLength ? "text_too_long" : null;
                     return definition with { DefinitionId = DefinitionId(response, definition, meaning.PartOfSpeech),

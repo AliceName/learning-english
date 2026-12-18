@@ -25,7 +25,16 @@ public static partial class VocabularyWord
 
     public static bool TryNormalize(string? input, string direction, out string word)
     {
-        if (direction == "en-en") return TryNormalize(input, out word);
+        if (direction == "en-en")
+        {
+            word = "";
+            if (string.IsNullOrWhiteSpace(input) || input.Length > 300 || input.Any(char.IsControl)) return false;
+            var words = Regex.Split(input.Trim(), @"\s+");
+            for (var i = 0; i < words.Length; i++)
+                if (!TryNormalize(words[i], out words[i])) return false;
+            word = string.Join(' ', words);
+            return word.Length <= 100;
+        }
         word = "";
         if (!IsDirection(direction) || string.IsNullOrWhiteSpace(input) || input.Length > 300 || input.Any(char.IsControl)) return false;
         try

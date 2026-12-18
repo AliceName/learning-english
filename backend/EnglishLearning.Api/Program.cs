@@ -317,7 +317,22 @@ builder.Services.AddHttpClient("DictionaryApi", client =>
     client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
 });
 builder.Services.AddSingleton<IDictionaryApiClient, DictionaryApiClient>();
-builder.Services.AddSingleton<SemaphoreSlim>(services => new(services.GetRequiredService<IOptions<DictionaryApiSettings>>().Value.MaxConcurrentLookups));
+builder.Services.AddOptions<DictionarySettings>().Bind(builder.Configuration.GetSection("Dictionary"))
+    .ValidateDataAnnotations().Validate<IOptions<MongoDbSettings>>((dictionary, mongo) =>
+        !new[] { mongo.Value.VocabularyCollectionName, mongo.Value.EnglishVietnameseCollectionName,
+            mongo.Value.VietnameseEnglishCollectionName, "BilingualDictionaryImports" }.Contains(dictionary.AiCollectionName),
+        "AI vocabulary must use a separate collection.").ValidateOnStart();
+builder.Services.AddHttpClient("DictionaryGemini", client =>
+{
+    client.Timeout = Timeout.InfiniteTimeSpan;
+    client.MaxResponseContentBufferSize = 128 * 1024;
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
+builder.Services.AddSingleton<IDictionaryGemini, DictionaryGemini>();
+builder.Services.AddSingleton<AiVocabularyStore>();
+builder.Services.AddSingleton<IAiVocabularyStore>(sp => sp.GetRequiredService<AiVocabularyStore>());
+builder.Services.AddSingleton<AiVocabularyQueue>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<AiVocabularyQueue>());
+builder.Services.AddSingleton<VocabularySupplement>();
 builder.Services.AddSingleton<VocabularyLookupService>();
 builder.Services.AddOptions<DictionaryAudioSettings>()
     .Bind(builder.Configuration.GetSection(DictionaryAudioSettings.SectionName)).ValidateDataAnnotations()
@@ -331,9 +346,15 @@ builder.Services.AddHttpClient("DictionaryAudio", (services, client) =>
 builder.Services.AddSingleton<WikimediaAudioResolver>();
 builder.Services.AddSingleton<IDictionaryAudioDownload, DictionaryAudioDownload>();
 builder.Services.AddSingleton<DictionaryAudioStorage>();
-builder.Services.AddSingleton<IDictionaryAudioStorage>(services => new CloudinaryDictionaryAudioStorage(
+builder.Services.AddSingleton<DictionaryRecordingArchive>();
+builder.Services.AddSingleton(services => new CloudinaryDictionaryAudioStorage(
     () => services.GetRequiredService<ICloudMediaStore>(), () => services.GetRequiredService<DictionaryAudioStorage>(),
     services.GetRequiredService<IOptions<CloudinarySettings>>(), services.GetRequiredService<IOptions<DictionaryAudioSettings>>()));
+builder.Services.AddSingleton(services => new BufferedDictionaryAudio(services.GetRequiredService<CloudinaryDictionaryAudioStorage>(),
+    services.GetRequiredService<IOptions<DictionaryAudioSettings>>(), services.GetRequiredService<ILogger<BufferedDictionaryAudio>>(),
+    services.GetRequiredService<DictionaryRecordingArchive>()));
+builder.Services.AddSingleton<IDictionaryAudioStorage>(sp => sp.GetRequiredService<BufferedDictionaryAudio>());
+builder.Services.AddHostedService(sp => sp.GetRequiredService<BufferedDictionaryAudio>());
 builder.Services.AddSingleton<DictionaryAudioService>();
 builder.Services.AddRateLimiter(options =>
 {
@@ -405,6 +426,15 @@ if (builder.Configuration["translation-command"] is { } translationCommand)
     { Console.Error.WriteLine(error.Message); Environment.ExitCode = 1; }
     catch (Exception error) when (error is Microsoft.Data.SqlClient.SqlException or DbUpdateException or OperationCanceledException)
     { Console.Error.WriteLine("The translation bank command could not finish. Check the database setup and try again."); Environment.ExitCode = 1; }
+    return;
+}
+
+if (builder.Configuration.GetValue<bool>("initialize-ai-vocabulary"))
+{
+    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+    await app.Services.GetRequiredService<AiVocabularyStore>().InitializeAsync(timeout.Token);
+    app.Logger.LogInformation("AI dictionary collection and validator ready. Gemini configured: {Enabled}",
+        app.Services.GetRequiredService<IDictionaryGemini>().Enabled);
     return;
 }
 

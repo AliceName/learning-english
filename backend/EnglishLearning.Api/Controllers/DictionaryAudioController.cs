@@ -37,7 +37,7 @@ public sealed class DictionaryAudioController(DictionaryAudioService audio, IDic
             if (entry is null) return Problem(statusCode: 404, title: "Bản thu cần được chuẩn bị lại.", extensions: new Dictionary<string, object?> { ["code"] = "audio_not_prepared" });
             if (prepare)
             {
-                VocabularyWord.TryNormalize(request.Word, out var word);
+                VocabularyWord.TryNormalize(request.Word, "en-en", out var word);
                 var url = $"/api/vocabulary/audio?word={Uri.EscapeDataString(word)}&entry={request.Entry}&phonetic={request.Phonetic}";
                 return Ok(new DictionaryAudioReadyResponse("ready", url, entry.ContentType, entry.SizeBytes, entry.Attribution));
             }

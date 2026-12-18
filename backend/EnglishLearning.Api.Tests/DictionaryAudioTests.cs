@@ -68,12 +68,12 @@ internal static class AudioFixture
         new("wikimedia", Source, FileUrl, "Test speaker", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "en-US"));
     internal static DictionaryPhonetic Phonetic(string? source = Source, string? audio = "https://api.dictionaryapi.dev/media/pronunciations/en/match-us.mp3") =>
         new("/mætʃ/", audio, source, new("CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"));
-    internal static VocabularyEntryDocument Entry()
+    internal static VocabularyEntryDocument Entry(string source = Source)
     {
         var raw = BsonSerializer.Deserialize<BsonArray>(VocabularyFixture.Json);
         raw[0]["word"] = "match";
         raw[0]["phonetics"] = new BsonArray { new BsonDocument { { "text", "/mætʃ/" },
-            { "sourceUrl", Source }, { "audio", "https://api.dictionaryapi.dev/media/pronunciations/en/match-us.mp3" } } };
+            { "sourceUrl", source }, { "audio", "https://api.dictionaryapi.dev/media/pronunciations/en/match-us.mp3" } } };
         return new("match", VocabularyPayload.FromBson(raw), DateTime.UtcNow);
     }
     internal static DictionaryAudioService Service(MemoryVocabularyRepository repo, IDictionaryAudioDownload download, IDictionaryAudioStorage storage,
@@ -200,6 +200,55 @@ public sealed class DictionaryAudioTests : IDisposable
         Assert.Equal(47, error.RetryAfterSeconds);
     }
 
+    private sealed class AudioClock : TimeProvider
+    {
+        public DateTimeOffset Current = DateTimeOffset.UtcNow;
+        public override DateTimeOffset GetUtcNow() => Current;
+    }
+
+    [Theory]
+    [InlineData("commons.wikimedia.org")]
+    [InlineData("upload.wikimedia.org")]
+    public async Task Rate_limit_pauses_the_source_and_missing_fallback_expires_separately(string host)
+    {
+        var clock = new AudioClock();
+        var requests = new List<string>();
+        var factory = new AudioTestFactory((request, _) =>
+        {
+            var url = request.RequestUri!;
+            requests.Add(url.Host);
+            if (url.Host == host)
+            {
+                var busy = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+                busy.Headers.RetryAfter = new(TimeSpan.FromSeconds(47));
+                return Task.FromResult(busy);
+            }
+            if (url.Host == "commons.wikimedia.org") return Task.FromResult(JsonMetadata());
+            return Task.FromResult(url.AbsolutePath.EndsWith("match-us.mp3")
+                ? new HttpResponseMessage(HttpStatusCode.NotFound) : Sound());
+        });
+        var options = Options.Create(Settings());
+        var download = new DictionaryAudioDownload(factory, new(factory, options), options,
+            NullLogger<DictionaryAudioDownload>.Instance, clock);
+        var reference = WikimediaAudioResolver.Identify(AudioFixture.Phonetic())!;
+        Task<VocabularyException> Failed() => Assert.ThrowsAsync<VocabularyException>(() => download.DownloadAsync(reference, default));
+        Assert.Equal(47, (await Failed()).RetryAfterSeconds);
+        var first = requests.Count;
+        clock.Current = clock.Current.AddSeconds(12);
+        Assert.Equal(35, (await Failed()).RetryAfterSeconds);
+        Assert.Equal(first, requests.Count);
+        var another = reference with { FallbackUrl = new Uri("https://api.dictionaryapi.dev/media/pronunciations/en/another-us.mp3") };
+        Assert.Equal("dictionaryApi", (await download.DownloadAsync(another, default)).Attribution.Provider);
+        Assert.Equal(first + 1, requests.Count);
+        clock.Current = clock.Current.AddSeconds(35);
+        Assert.Equal(47, (await Failed()).RetryAfterSeconds);
+        Assert.Equal(2, requests.Count(h => h == host));
+        Assert.Equal(2, requests.Count(h => h == "api.dictionaryapi.dev"));
+        clock.Current = clock.Current.AddMinutes(5);
+        await Failed();
+        Assert.Equal(3, requests.Count(h => h == "api.dictionaryapi.dev"));
+    }
+
     [Fact]
     public async Task Empty_oversized_and_plain_text_bodies_are_rejected()
     {
@@ -293,24 +342,36 @@ public sealed class LiveDictionaryAudioTests(Xunit.Abstractions.ITestOutputHelpe
         var root = Path.Combine(Path.GetTempPath(), "englishlearning-audio-tests-" + Guid.NewGuid().ToString("N"));
         try
         {
-            var options = Options.Create(new DictionaryAudioSettings { RootPath = root });
+            var settings = new DictionaryAudioSettings { RootPath = root };
+            if (Environment.GetEnvironmentVariable("DictionaryAudioSettings__UserAgent") is { Length: > 0 } agent)
+                settings.UserAgent = agent;
+            var options = Options.Create(settings);
+            using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(15) };
             var factory = new AudioTestFactory(async (request, token) =>
             {
-                using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(15) };
                 using var copy = new HttpRequestMessage(request.Method, request.RequestUri);
                 copy.Headers.UserAgent.ParseAdd(options.Value.UserAgent);
-                // Response is buffered before this test-only client is disposed.
-                var response = await client.SendAsync(copy, token);
-                output.WriteLine($"GET {copy.RequestUri} -> {(int)response.StatusCode} {response.Content.Headers.ContentType}; {response.Content.Headers.ContentLength} bytes");
+                var response = await client.SendAsync(copy, HttpCompletionOption.ResponseHeadersRead, token);
+                output.WriteLine($"GET {copy.RequestUri!.GetLeftPart(UriPartial.Path)} -> {(int)response.StatusCode} {response.Content.Headers.ContentType}; Retry-After={response.Headers.RetryAfter?.ToString() ?? "none"}");
                 return response;
             });
             var download = new DictionaryAudioDownload(factory, new(factory, options), options, NullLogger<DictionaryAudioDownload>.Instance);
             var clock = System.Diagnostics.Stopwatch.StartNew();
-            var audio = await download.DownloadAsync(WikimediaAudioResolver.Identify(AudioFixture.Phonetic())!, default);
+            // Keep this probe specific to Wikimedia. The MP3 address in the unit fixture is synthetic.
+            var reference = WikimediaAudioResolver.Identify(AudioFixture.Phonetic(audio: null))!;
+            DownloadedDictionaryAudio audio;
+            try { audio = await download.DownloadAsync(reference, default); }
+            catch (VocabularyException error) when (error.Code == "audio_source_busy" && error.RetryAfterSeconds is > 0 and <= 60)
+            {
+                var delay = error.RetryAfterSeconds.Value;
+                output.WriteLine($"HTTP 429. Waiting {delay}s before the only retry.");
+                await Task.Delay(TimeSpan.FromSeconds(delay));
+                audio = await download.DownloadAsync(reference, default);
+            }
             Assert.Equal("wikimedia", audio.Attribution.Provider); Assert.Equal("audio/ogg", audio.ContentType); Assert.NotNull(audio.Attribution.LicenseName);
             var storage = new DictionaryAudioStorage(options, new AudioTestEnvironment());
             var repo = new MemoryVocabularyRepository(); repo.Items["en:match"] = AudioFixture.Entry();
-            var key = WikimediaAudioResolver.Identify(AudioFixture.Phonetic())!.Key;
+            var key = reference.Key;
             await storage.StoreAsync(key, audio, default);
             var coldMs = clock.Elapsed.TotalMilliseconds;
             var blocked = new FakeAudioDownload { Fetch = _ => throw new InvalidOperationException("Network intentionally unavailable") };
@@ -345,7 +406,8 @@ public sealed partial class RegistrationSqlServerTests
     public async Task Dictionary_cloud_failure_is_private_retryable_and_does_not_block_meanings()
     {
         var login = await SignIn(await RegisterLoginUser()); var cloud = new UnavailableDictionaryCloud();
-        var repo = new MemoryVocabularyRepository(); repo.Items["en:match"] = AudioFixture.Entry();
+        var repo = new MemoryVocabularyRepository();
+        repo.Items["en:match"] = AudioFixture.Entry("https://commons.wikimedia.org/w/index.php?curid=987654321");
         await using var audioFactory = factory.WithWebHostBuilder(builder => builder
             .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?> {
                 ["Cloudinary:Enabled"] = "true", ["Cloudinary:CloudName"] = "unit-cloud", ["Cloudinary:ApiKey"] = "123456789012345",
@@ -421,6 +483,7 @@ public sealed partial class RegistrationSqlServerTests
             var ready = (await response.Content.ReadFromJsonAsync<DictionaryAudioReadyResponse>())!;
             Assert.Equal("ready", ready.Status); Assert.Equal("audio/wav", ready.ContentType); Assert.DoesNotContain(root, await response.Content.ReadAsStringAsync());
             Assert.Equal(AudioFixture.Audio().Attribution, ready.Attribution);
+            for (var i = 0; i < 100 && transport.ManifestCreates == 0; i++) await Task.Delay(20);
             Assert.False(Directory.Exists(root)); Assert.Equal(1, transport.BinaryCreates); Assert.Equal(1, transport.ManifestCreates);
             using var range = new HttpRequestMessage(HttpMethod.Get, "/api/v1/vocabulary/audio?word=match&entry=0&phonetic=0");
             range.Headers.Range = new(0, 15); response = await http.SendAsync(range);

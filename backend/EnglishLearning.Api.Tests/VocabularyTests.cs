@@ -32,14 +32,7 @@ internal static class VocabularyFixture
     internal static VocabularyPayload Payload() => VocabularyPayload.FromBson(BsonSerializer.Deserialize<BsonArray>(Json));
     internal static VocabularyEntryDocument Entry(string word = "hello") => new(word, Payload(), DateTime.UtcNow);
     internal static VocabularyLookupService Service(MemoryVocabularyRepository repository, FakeDictionaryClient source, DictionaryApiSettings? options = null) =>
-        new(repository, source, Options.Create(options ?? new DictionaryApiSettings()), TimeProvider.System, new Lifetime(), NullLogger<VocabularyLookupService>.Instance);
-    private sealed class Lifetime : IHostApplicationLifetime
-    {
-        public CancellationToken ApplicationStarted => CancellationToken.None;
-        public CancellationToken ApplicationStopping => CancellationToken.None;
-        public CancellationToken ApplicationStopped => CancellationToken.None;
-        public void StopApplication() { }
-    }
+        DictionaryFixture.Service(repository, source, api: options);
 }
 
 internal sealed class MemoryVocabularyRepository : IVocabularyRepository
@@ -112,7 +105,7 @@ public sealed class VocabularyLookupTests
         var repo = new MemoryVocabularyRepository(); var source = new FakeDictionaryClient();
         var first = await VocabularyFixture.Service(repo, source).LookupAsync("hello", default);
         Assert.Equal("dictionaryApi", first.Source); Assert.True(first.IsPersisted);
-        Assert.Equal(2, repo.Reads); // Initial lookup and one recheck, no read after insert.
+        Assert.Equal(1, repo.Reads); // The shared task now includes the initial read.
         source.Fetch = _ => throw new InvalidOperationException("Source must not be called again");
         var second = await VocabularyFixture.Service(repo, source).LookupAsync("hello", default);
         Assert.Equal("mongodb", second.Source); Assert.Equal(first.FetchedAtUtc, second.FetchedAtUtc);
@@ -326,7 +319,7 @@ public sealed partial class RegistrationSqlServerTests
         var login = await SignIn(await RegisterLoginUser());
         var repo = new MemoryVocabularyRepository(); var source = new FakeDictionaryClient();
         await using var vocabularyFactory = factory.WithWebHostBuilder(builder => builder
-            .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?> { ["DictionaryApiSettings:RequestsPerMinute"] = "10" }))
+            .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?> { ["Dictionary:EnableGeminiFallback"] = "false", ["Dictionary:EnableAiPersistence"] = "false", ["DictionaryApiSettings:RequestsPerMinute"] = "10" }))
             .ConfigureServices(services =>
             {
                 services.RemoveAll<IVocabularyRepository>(); services.AddSingleton<IVocabularyRepository>(repo);
@@ -337,7 +330,7 @@ public sealed partial class RegistrationSqlServerTests
         var response = await http.GetAsync("/api/v1/vocabulary?word=%20HELLO%20");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode); Assert.True(response.Headers.CacheControl?.NoStore);
         Assert.Equal("hello", (await response.Content.ReadFromJsonAsync<VocabularyResponse>())!.Word);
-        Assert.Equal(HttpStatusCode.BadRequest, (await http.GetAsync("/api/v1/vocabulary?word=two%20words")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await http.GetAsync("/api/v1/vocabulary?word=two%20%23words")).StatusCode);
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
         var user = await db.Users.SingleAsync(user => user.UserId == login.User.UserId);

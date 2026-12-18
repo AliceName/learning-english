@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { DictionaryDefinition, VocabularyResponse } from "@/lib/vocabulary";
 import { audioBlob } from "./dictionary-audio";
-import DictionaryBrowserSpeech from "./dictionary-browser-speech";
+import DictionaryBrowserSpeech, { stopDictionaryAudio } from "./dictionary-browser-speech";
 import styles from "./dictionary.module.css";
 
 export function useDefinitionAudio(result: VocabularyResponse, onUnauthorized: () => void) {
@@ -24,8 +24,14 @@ export function useDefinitionAudio(result: VocabularyResponse, onUnauthorized: (
     const retries = retryTimes.current;
     const requests = generation;
     const controller = pending;
+    function stop() {
+      requests.current++; controller.current?.abort(); node.pause();
+      setState(previous => previous.status === "idle" ? previous : { ...previous, status: "idle" });
+    }
+    window.addEventListener("lewa:stop-dictionary-audio", stop);
     return () => {
-      requests.current++; controller.current?.abort(); node?.pause();
+      window.removeEventListener("lewa:stop-dictionary-audio", stop);
+      requests.current++; controller.current?.abort(); node.pause();
       node.onended = null; node.onerror = null; node.removeAttribute("src");
       audio.current = null;
       for (const track of cached.values()) URL.revokeObjectURL(track.url);
@@ -38,6 +44,7 @@ export function useDefinitionAudio(result: VocabularyResponse, onUnauthorized: (
     const node = audio.current;
     if (!id || !definition.definitionAudio?.canPrepare || !node) return;
     if (state.id === id && state.status === "playing") { node.pause(); setState({ id, status: "idle" }); return; }
+    stopDictionaryAudio();
     const attempt = ++generation.current;
     pending.current?.abort(); node.pause();
     const controller = new AbortController(); pending.current = controller;

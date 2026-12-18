@@ -3,6 +3,7 @@ namespace EnglishLearning.Api.Services;
 public interface IDictionaryAudioStorage
 {
     void EnsureWritable();
+    CachedDictionaryAudio? RestoreBundled(string key) => null;
     Task<CachedDictionaryAudio?> FindAsync(string key, CancellationToken token);
     Task<CachedDictionaryAudio> StoreAsync(string key, DownloadedDictionaryAudio audio, CancellationToken token);
     Task<DictionaryAudioPlayback> OpenAsync(CachedDictionaryAudio entry, string? range, CancellationToken token);

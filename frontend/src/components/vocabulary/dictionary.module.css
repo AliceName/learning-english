@@ -65,6 +65,8 @@
 .audioCredit { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; font-size: 10px; color: #7f90af; }
 .audioCredit a { color: #6b87ad; }
 .audioCredit span { overflow-wrap: anywhere; }
+.aiNotice { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 16px; background: #edf5ff; color: #244982; font-size: 12px; font-weight: 600; }
+.aiNotice button { font: inherit; color: #185bb0; background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .audioPlayer, .audioLoading { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
 .audioPlayer audio { display: none; }
 .audioPlayer button, .audioLoading button, .audioError button { padding: 8px 12px; border: 1px solid #c9ddfb; border-radius: 9px; background: #f2f7ff; color: #386bb0; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }

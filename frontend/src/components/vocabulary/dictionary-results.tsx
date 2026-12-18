@@ -24,13 +24,10 @@ function Entry({ entry, index, prepared, result, definitionPlayer }: { entry: Di
     seen.add(key); return true;
   });
   const visiblePronunciations = bilingual && !expandedPronunciations ? pronunciations.slice(0, 2) : pronunciations;
-  const availableRecording = !bilingual && pronunciations.some(item => {
-    const key = dictionaryAudioKey(item);
-    return key && prepared.get(key).status !== "error";
-  });
+  const availableRecording = !bilingual && pronunciations.some(item => !!dictionaryAudioKey(item));
   return <article className={styles.entry}>
     <div className={styles.wordHeading}><h3>{entry.word}</h3><span>{index > 0 ? `Mục ${index + 1}` : result.language === "vi" ? "TIẾNG VIỆT" : "ENGLISH"}</span></div>
-    {showPronunciation && !availableRecording && <DictionaryBrowserSpeech text={entry.word} language="en-US" label="Nghe từ bằng giọng trình duyệt" />}
+    {showPronunciation && result.enableTextToSpeechFallback !== false && !availableRecording && <DictionaryBrowserSpeech text={entry.word} language="en-US" label="Nghe từ bằng giọng trình duyệt" />}
     {showPronunciation && !bilingual && entry.phonetic && !pronunciations.some(item => item.text === entry.phonetic) && <p className={styles.phonetic}>{entry.phonetic}</p>}
     {visiblePronunciations.map((phonetic, i) => {
       const key = !result.direction || result.direction === "en-en" ? dictionaryAudioKey(phonetic) : null;
@@ -42,7 +39,7 @@ function Entry({ entry, index, prepared, result, definitionPlayer }: { entry: Di
       return <div key={i} className={styles.pronunciation} data-pronunciation>
         {phonetic.text && <span className={styles.phonetic}>{phonetic.text}</span>}
         {phonetic.region && <small>{phonetic.region}</small>}
-        {asset && key && <PreparedDictionaryAudio asset={asset} label={label} onRetry={() => prepared.retry(key)} onFailure={() => prepared.fail(key)} />}
+        {asset && key && <PreparedDictionaryAudio word={entry.word} timeoutMs={(result.audioTimeoutSeconds ?? 3) * 1000} fallback={result.enableTextToSpeechFallback !== false} asset={asset} label={label} onRetry={() => prepared.retry(key)} onFailure={() => prepared.fail(key)} />}
         {(source || phonetic.license?.name || credit?.licenseName) && <small className={styles.audioCredit}>
           {source && <a href={source} target="_blank" rel="noopener noreferrer">Nguồn audio</a>}
           <License license={credit?.licenseName ? { name: credit.licenseName, url: credit.licenseUrl } : phonetic.license} />
@@ -71,7 +68,7 @@ function Entry({ entry, index, prepared, result, definitionPlayer }: { entry: Di
     </section>}
     {entry.origin && <details className={styles.credits}><summary>Nguồn gốc từ</summary><p>{entry.origin}</p></details>}
     <details className={styles.credits}><summary>Nguồn & giấy phép</summary>
-      <p>{result.providerAttribution?.url ? <a href={safeDictionaryUrl(result.providerAttribution.url) ?? undefined} target="_blank" rel="noopener noreferrer">{result.providerAttribution.name}</a> : "Free Dictionary API"} {entry.license && <>· <License license={entry.license} /></>}</p>
+      <p>{result.providerAttribution?.url ? <a href={safeDictionaryUrl(result.providerAttribution.url) ?? undefined} target="_blank" rel="noopener noreferrer">{result.providerAttribution.name}</a> : result.providerAttribution?.name ?? "Free Dictionary API"} {entry.license && <>· <License license={entry.license} /></>}</p>
       {result.provider === "minhqnd" && <p>Dữ liệu từ điển Minhqnd, được chuẩn hóa và nhóm theo từ loại để hiển thị.</p>}
       {entry.sourceUrls.map((value, i) => { const url = safeDictionaryUrl(value); return url && <a key={i} href={url} target="_blank" rel="noopener noreferrer">{url}</a>; })}
     </details>
@@ -82,10 +79,31 @@ export default function DictionaryResults({ result, active, onUnauthorized }: { 
   return active ? <ActiveResults result={result} onUnauthorized={onUnauthorized} /> : null;
 }
 
+function AiNotice({ result, onUnauthorized }: { result: VocabularyResponse; onUnauthorized: () => void }) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  async function report() {
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/vocabulary/report", { method: "POST",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ word: result.word, direction: result.direction }) });
+      if (response.status === 401) { onUnauthorized(); return; }
+      setStatus(response.ok ? "sent" : "error");
+    } catch { setStatus("error"); }
+  }
+  return <div className={styles.aiNotice}>
+    <span>Nghĩa do AI cung cấp · Gemini</span>
+    {result.isPersisted && (status === "sent" ? <span role="status">Đã nhận báo cáo</span> :
+      <button type="button" disabled={status === "sending"} onClick={report}>
+        {status === "sending" ? "Đang gửi…" : status === "error" ? "Gửi lại báo cáo" : "Báo nghĩa sai"}
+      </button>)}
+  </div>;
+}
+
 function ActiveResults({ result, onUnauthorized }: { result: VocabularyResponse; onUnauthorized: () => void }) {
   const prepared = usePreparedDictionaryAudio(result, onUnauthorized);
   const definitionPlayer = useDefinitionAudio(result, onUnauthorized);
   return <div className={styles.results} data-dictionary-results>
+    {result.provider === "gemini" && <AiNotice result={result} onUnauthorized={onUnauthorized} />}
     {result.entries.map((entry, i) => <Entry key={`${result.word}-${i}`} entry={entry} index={i} prepared={prepared} result={result} definitionPlayer={definitionPlayer} />)}
   </div>;
 }

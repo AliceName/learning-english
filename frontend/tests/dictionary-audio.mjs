@@ -91,7 +91,7 @@ try {
   await waitUntil(() => prepared.length === 2, "automatic prepare before any play click");
   assert.ok(await page.getByRole("button", { name: /Đang chuẩn bị/ }).count() > 0);
   assert.equal(await page.locator("#dictionary-panel audio").evaluateAll(nodes => nodes.every(audio => audio.paused)), true);
-  checks.push("lookup starts automatic preparation; meaning is visible and play remains disabled while loading");
+  checks.push("lookup starts automatic preparation; meaning is visible and play can be requested while loading");
   await ready();
   assert.equal(prepared.length, 2); assert.equal(files.length, 2); assert.equal(maxInFlight, 2);
   assert.equal(await page.locator("#dictionary-panel audio").count(), 3);
@@ -142,7 +142,7 @@ try {
   await waitUntil(() => page.evaluate(() => window.__dictionaryAudioBlobs.live.size === 0), "session cleanup");
   checks.push("expired audio session clears dictionary results and Blob URLs");
   assert.deepEqual(unexpectedSources, []); assert.deepEqual(pageErrors, []);
-  await fs.writeFile(path.join(reports, "Dictionary_audio_ui_checks_2026-10-27.json"), JSON.stringify({ testedAtUtc: new Date().toISOString(), baseUrl: base, browser: "Chrome headless", mediaType, mediaSizeBytes: media.length, clickToPlayingMs,
+  await fs.writeFile(path.join(reports, "Dictionary_audio_ui_checks_2026-12-18.json"), JSON.stringify({ testedAtUtc: new Date().toISOString(), baseUrl: base, browser: "Chrome headless", mediaType, mediaSizeBytes: media.length, clickToPlayingMs,
     note: `Browser auth/lookup/prepare/file endpoints mocked; audio bytes ${liveOgg ? "downloaded from the original Wikimedia OGG" : "valid PCM fixture"}; backend/storage verified separately. One click timing sample; excludes hardware output latency. Mobile viewport simulation.`, checks, pageErrors, unexpectedSources }, null, 2));
   console.log(JSON.stringify({ passed: checks.length, checks }));
 } catch (error) {

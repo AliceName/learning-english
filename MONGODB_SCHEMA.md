@@ -1,5 +1,28 @@
 # MongoDB — thiết kế dữ liệu từ điển
 
+## Từ điển AI ngày 18/12/2026
+
+Collection `AIVocabularyEntries` lưu kết quả Gemini dùng chung cho ba hướng. Không thay đổi hợp đồng của các collection gốc. Tra cứu Anh → Anh trong tiện ích hiện chấp nhận cả cụm từ, chuẩn hóa từng thành phần và dùng một khoảng trắng giữa các từ. Hàm kiểm tra mục từ đơn vẫn được giữ cho các luồng khác.
+
+| Trường | BSON và quy tắc |
+|---|---|
+| `_id` | String, ghép `language-targetLanguage:normalizedWord`, ví dụ `vi-en:đi học` |
+| `language`, `targetLanguage` | String, thuộc en và vi, chỉ chấp nhận en-en, en-vi và vi-en |
+| `normalizedWord` | String, Unicode NFC, chữ thường, 1–100 ký tự |
+| `entries` | Mảng mục từ có word, meanings, partOfSpeech và definitions. Định nghĩa tối đa 500 ký tự, có definitionLanguage trùng với ngôn ngữ đích |
+| `provider`, `model`, `schemaVersion` | String gemini, tên model, Int32 phiên bản 1 |
+| `isVerified`, `isActive` | Boolean, mặc định false và true. Mục bị ẩn không được tự tạo lại |
+| `reportCount` | Int32 từ 0, đếm lượt báo cáo, không phải số tài khoản riêng biệt |
+| `createdAtUtc`, `updatedAtUtc` | Date UTC |
+
+Cấp phát khi triển khai bằng lệnh sau tại thư mục gốc. Chạy lại để xác nhận validator đã khớp. Nếu validator khác, lệnh sẽ dừng để tránh sửa collection hiện có.
+
+```powershell
+dotnet run --project backend/EnglishLearning.Api -- --initialize-ai-vocabulary=true
+```
+
+Dịch vụ đọc dữ liệu gốc trước cả kết quả AI đã xác minh. Ghi mới bằng `$setOnInsert` và khóa duy nhất mặc định. Khi nguồn gốc không có nghĩa hợp lệ, kết quả lưu trong MongoDB vẫn giữ `provider=gemini`. Điểm cuối `POST /api/v1/vocabulary/report` nhận word và direction, chỉ tăng bộ đếm của mục AI đang hoạt động. Người quản trị có thể lọc reportCount, kiểm tra nội dung, sửa nghĩa và đặt isVerified hoặc tạm ẩn bằng isActive. Hàng đợi phục hồi ở `App_Data/dictionary-pending` cần ổ đĩa bền vững và quyền ghi của tiến trình Backend. Không lưu mã người học hay khóa dịch vụ trong mục từ.
+
 ## Mở rộng song ngữ ngày 07/11/2026
 
 Người dùng đã yêu cầu thực hiện chức năng theo `reports/Thiet_ke_du_lieu_API_tu_dien_song_ngu_2026-11-07.md`. Collection Anh–Anh tiếp tục dùng hợp đồng hiện có ở các mục bên dưới.

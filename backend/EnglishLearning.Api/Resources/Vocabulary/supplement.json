@@ -1,0 +1,52 @@
+[
+  {
+    "direction": "en-en",
+    "word": "API",
+    "partOfSpeech": "abbreviation",
+    "definition": "Application programming interface. A set of rules that lets one program request data or services from another.",
+    "example": "The weather app uses an API to get the latest forecast."
+  },
+  {
+    "direction": "en-vi",
+    "word": "API",
+    "partOfSpeech": "Từ viết tắt",
+    "definition": "Giao diện lập trình ứng dụng (Application Programming Interface). Tập hợp các quy tắc cho phép các phần mềm trao đổi dữ liệu và sử dụng chức năng của nhau.",
+    "replaces": "Trình ứng dụng kết nối.",
+    "example": "This app uses an API to display a map."
+  },
+  {
+    "direction": "en-en",
+    "word": "URL",
+    "partOfSpeech": "abbreviation",
+    "definition": "Uniform resource locator. The address of a resource on the web.",
+    "example": "Paste the URL into your browser."
+  },
+  {
+    "direction": "en-en",
+    "word": "HTML",
+    "partOfSpeech": "abbreviation",
+    "definition": "Hypertext markup language. The language used to mark up the structure and content of web pages.",
+    "example": "We used HTML to add a heading."
+  },
+  {
+    "direction": "vi-en",
+    "word": "đi học",
+    "partOfSpeech": "Cụm động từ",
+    "definition": "go to school",
+    "example": "I go to school by bus every day."
+  },
+  {
+    "direction": "vi-en",
+    "word": "đi làm",
+    "partOfSpeech": "Cụm động từ",
+    "definition": "go to work",
+    "example": "My parents go to work at eight."
+  },
+  {
+    "direction": "vi-en",
+    "word": "đi ngủ",
+    "partOfSpeech": "Cụm động từ",
+    "definition": "go to bed",
+    "example": "I usually go to bed at ten."
+  }
+]

@@ -42,7 +42,7 @@ public sealed class DictionaryAudioService(IVocabularyRepository repository, IDi
 
     private async Task<DictionaryAudioReference> ReferenceAsync(DictionaryAudioRequest request, CancellationToken token)
     {
-        if (!VocabularyWord.TryNormalize(request.Word, out var word) || request.Entry < 0 || request.Phonetic < 0)
+        if (!VocabularyWord.TryNormalize(request.Word, "en-en", out var word) || request.Entry < 0 || request.Phonetic < 0)
             throw new VocabularyException(400, "invalid_audio_selection", "Lựa chọn phát âm chưa hợp lệ.");
         var entry = await repository.FindAsync(VocabularyWord.Key(word), token);
         if (entry is null || request.Entry >= entry.Payload.Entries.Length || request.Phonetic >= entry.Payload.Entries[request.Entry].Phonetics.Length)
@@ -62,7 +62,14 @@ public sealed class DictionaryAudioService(IVocabularyRepository repository, IDi
             var cached = await storage.FindAsync(reference.Key, deadline.Token);
             if (cached is not null) return cached;
             storage.EnsureWritable();
-            var audio = await download.DownloadAsync(reference, deadline.Token);
+            DownloadedDictionaryAudio audio;
+            try { audio = await download.DownloadAsync(reference, deadline.Token); }
+            catch (Exception error) when (!deadline.IsCancellationRequested &&
+                error is VocabularyException or HttpRequestException or IOException or TimeoutException)
+            {
+                if (storage.RestoreBundled(reference.Key) is { } local) return local;
+                throw;
+            }
             return await storage.StoreAsync(reference.Key, audio, deadline.Token);
         }
         catch (OperationCanceledException) when (!lifetime.ApplicationStopping.IsCancellationRequested)

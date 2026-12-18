@@ -129,6 +129,7 @@ public sealed class DictionaryImportTests
             await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.UseEnvironment("Development")
                 .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
                 {
+                    ["Dictionary:EnableGeminiFallback"] = "false", ["Dictionary:EnableAiPersistence"] = "false",
                     ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "test-only",
                     ["MongoDbSettings:EnglishVietnameseCollectionName"] = settings.EnglishVietnameseCollectionName,
                     ["MongoDbSettings:VietnameseEnglishCollectionName"] = settings.VietnameseEnglishCollectionName
@@ -156,7 +157,9 @@ public sealed class DictionaryImportTests
             Assert.Equal(2, translated!.Entries[0].Translations!.Length);
             Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/v1/vocabulary?word=unknown&direction=en-vi")).StatusCode);
             await database.DropCollectionAsync(settings.VietnameseEnglishCollectionName);
-            Assert.Equal(HttpStatusCode.ServiceUnavailable, (await client.GetAsync("/api/v1/vocabulary?word=hello&direction=en-vi")).StatusCode);
+            // The warmed entry remains available during a storage outage. An uncached word still fails.
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/v1/vocabulary?word=hello&direction=en-vi")).StatusCode);
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, (await client.GetAsync("/api/v1/vocabulary?word=uncached&direction=en-vi")).StatusCode);
             Assert.Equal(HttpStatusCode.ServiceUnavailable, (await client.GetAsync("/api/v1/health/dictionary")).StatusCode);
         }
         finally

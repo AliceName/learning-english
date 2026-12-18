@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { safeDictionaryUrl, type DictionaryPhonetic, type VocabularyResponse } from "@/lib/vocabulary";
+import { stopDictionaryAudio, useBrowserSpeech } from "./dictionary-browser-speech";
 import styles from "./dictionary.module.css";
 
 const maxFileBytes = 5 * 1024 * 1024;
@@ -139,25 +140,88 @@ export function usePreparedDictionaryAudio(result: VocabularyResponse, onUnautho
   return { get, retry, fail };
 }
 
-export function PreparedDictionaryAudio({ asset, label, onRetry, onFailure }: { asset: PreparedAudioAsset; label: string; onRetry: () => void; onFailure: () => void }) {
-  if (asset.status === "error") return <div className={styles.audioError}><p role="status">{asset.error}</p>{asset.retryable !== false && <button type="button" onClick={onRetry}>Thử lại âm thanh</button>}</div>;
-  if (!asset.url) return <div className={styles.audioLoading} role="status"><span className={styles.audioSpinner} aria-hidden="true" /><button type="button" disabled aria-label={`Đang chuẩn bị ${label}`}>Đang chuẩn bị âm thanh…</button></div>;
-  return <ReadyPlayer key={asset.url} url={asset.url} label={label} onFailure={onFailure} />;
-}
-
-function ReadyPlayer({ url, label, onFailure }: { url: string; label: string; onFailure: () => void }) {
+export function PreparedDictionaryAudio({ asset, word, timeoutMs, fallback, label, onRetry, onFailure }: {
+  asset: PreparedAudioAsset; word: string; timeoutMs: number; fallback: boolean;
+  label: string; onRetry: () => void; onFailure: () => void;
+}) {
   const audio = useRef<HTMLAudioElement>(null);
-  const [ready, setReady] = useState(false), [playing, setPlaying] = useState(false);
-  useEffect(() => { const node = audio.current; return () => { node?.pause(); }; }, []);
+  const pending = useRef<number | null>(null);
+  const [readyUrl, setReadyUrl] = useState<string>();
+  const [waiting, setWaiting] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const speech = useBrowserSpeech(word, "en-US");
+
+  function clearWait() {
+    if (pending.current !== null) window.clearTimeout(pending.current);
+    pending.current = null;
+    setWaiting(false);
+  }
+
+  useEffect(() => {
+    function stop() {
+      clearWait();
+      audio.current?.pause();
+      setPlaying(false);
+    }
+    window.addEventListener("lewa:stop-dictionary-audio", stop);
+    return () => { window.removeEventListener("lewa:stop-dictionary-audio", stop); stop(); };
+  }, []);
+
+  function speakInstead() {
+    if (pending.current === null) return;
+    clearWait();
+    audio.current?.pause();
+    if (fallback) speech.play();
+  }
+
+  // Preparation may finish after the user's click or after the deadline.
+  useEffect(() => {
+    if (asset.status === "error" && pending.current !== null) {
+      const timer = window.setTimeout(speakInstead, 0);
+      return () => window.clearTimeout(timer);
+    }
+  });
+
+  function startRecording() {
+    const node = audio.current;
+    const attempt = pending.current;
+    if (!node || attempt === null) return;
+    if (node.currentTime > 0) node.currentTime = 0;
+    void node.play().catch(() => {
+      if (pending.current === attempt) { onFailure(); speakInstead(); }
+    });
+  }
+
+  function toggle() {
+    const wasActive = playing || waiting || speech.speaking;
+    stopDictionaryAudio();
+    if (wasActive) return;
+    if (asset.status === "error" || speech.message) { speech.play(); return; }
+    pending.current = window.setTimeout(speakInstead, timeoutMs);
+    setWaiting(true);
+    if ((audio.current?.readyState ?? 0) >= 3) startRecording();
+  }
+
+  const active = playing || waiting || speech.speaking;
+  const title = speech.speaking ? "Dừng giọng trình duyệt" : waiting ? "Hủy chờ bản thu"
+    : playing ? "Dừng " + label : asset.status === "error" || speech.message ? "Nghe bằng giọng trình duyệt"
+    : asset.url && readyUrl === asset.url ? "Nghe " + label : "Đang chuẩn bị " + label + " · Nhấn để nghe";
+
   return <div className={styles.audioPlayer}>
-    <audio ref={audio} src={url} preload="auto" aria-hidden="true" onCanPlay={() => setReady(true)} onError={onFailure}
-      onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={event => {
-        event.currentTarget.closest("[data-dictionary-results]")?.querySelectorAll("audio").forEach(other => { if (other !== event.currentTarget) other.pause(); });
-        setPlaying(true);
-      }} />
-    <button type="button" disabled={!ready} aria-label={ready ? `${playing ? "Dừng" : "Nghe"} ${label}` : `Đang chuẩn bị ${label}`} aria-pressed={playing}
-      onClick={() => { const node = audio.current; if (!node || !ready) return; if (playing) { node.pause(); node.currentTime = 0; } else { node.currentTime = 0; void node.play().catch(onFailure); } }}>
-      <span aria-hidden="true">{playing ? "■" : "▶"}</span>{ready ? `${playing ? "Dừng" : "Nghe"} ${label}` : "Đang chuẩn bị âm thanh…"}
-    </button>
+    {asset.url && <audio ref={audio} src={asset.url} preload="auto" aria-hidden="true"
+      onCanPlay={() => { setReadyUrl(asset.url); startRecording(); }} onPlaying={event => {
+        if (pending.current === null) { if (!playing) event.currentTarget.pause(); return; }
+        clearWait(); setPlaying(true);
+      }}
+      onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)}
+      onError={() => { onFailure(); if (playing && fallback) speech.play(); else speakInstead(); }} />}
+    {(asset.status !== "error" || fallback) && <button type="button" aria-label={title} aria-pressed={active} onClick={toggle}>
+      <span aria-hidden="true">{active ? "■" : "▶"}</span>{title}
+    </button>}
+    {asset.status === "error" && <div className={styles.audioError}>
+      <p role="status">{asset.error}</p>
+      {asset.retryable !== false && <button type="button" onClick={onRetry}>Thử lại âm thanh</button>}
+    </div>}
+    {speech.message && <p role="status">{speech.message}</p>}
   </div>;
 }

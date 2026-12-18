@@ -27,6 +27,51 @@ public sealed class BilingualHttpTests
     }
 
     [Fact]
+    public async Task Dictionary_http_validates_input_reuses_ai_results_and_accepts_authenticated_reports()
+    {
+        var database = "dictionary-ai-" + Guid.NewGuid().ToString("N");
+        var fixture = new DictionaryFixture { Enabled = true };
+        await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder
+            .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "test-only",
+                ["Dictionary:EnableAiPersistence"] = "true"
+            })).ConfigureServices(services =>
+            {
+                services.RemoveAll<EnglishLearningDbContext>();
+                services.AddScoped(_ => new EnglishLearningDbContext(new DbContextOptionsBuilder<EnglishLearningDbContext>().UseInMemoryDatabase(database).Options));
+                services.AddSingleton<IBilingualVocabularyService>(fixture);
+                services.AddSingleton<IDictionaryGemini>(fixture);
+                services.AddSingleton<IAiVocabularyStore>(fixture);
+            }));
+        using var client = factory.CreateClient();
+        const string report = "/api/v1/vocabulary/report";
+        const string path = "/api/v1/vocabulary?word=%C4%91i%20h%E1%BB%8Dc%20s%E1%BB%9Bm&direction=vi-en";
+        var data = new { word = "đi học sớm", direction = "vi-en" };
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync(report, data)).StatusCode);
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EnglishLearningDbContext>();
+            db.Users.Add(new User { UserId = 1, Email = "dictionary-test@example.com", FullName = "Test", PasswordHash = "test" });
+            await db.SaveChangesAsync();
+        }
+        client.DefaultRequestHeaders.Authorization = new("Bearer", TestJwt.Create());
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/api/v1/vocabulary?word=%40%23")).StatusCode);
+        var local = await client.GetFromJsonAsync<VocabularyResponse>("/api/v1/vocabulary?word=%C4%91i%20h%E1%BB%8Dc&direction=vi-en");
+        Assert.Equal("lewa", local!.Provider);
+        Assert.Equal("go to school", local.Entries[0].Meanings[0].Definitions[0].Definition);
+        Assert.Equal(0, fixture.Calls);
+        var first = await client.GetFromJsonAsync<VocabularyResponse>(path);
+        Assert.True(first!.IsPersisted);
+        var cached = await client.GetFromJsonAsync<VocabularyResponse>(path);
+        Assert.Equal("mongodb", cached!.Source);
+        Assert.Equal("Gemini AI", cached.ProviderAttribution!.Name);
+        Assert.Equal(1, fixture.Calls);
+        Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsJsonAsync(report, data)).StatusCode);
+        Assert.Equal(1, fixture.Reports);
+    }
+
+    [Fact]
     public async Task Normal_endpoints_require_auth_route_directions_and_prepare_and_stream_selected_audio()
     {
         var database = "bilingual-http-" + Guid.NewGuid().ToString("N");
@@ -46,6 +91,7 @@ public sealed class BilingualHttpTests
                 .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
                 {
                     ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "test-only",
+                    ["Dictionary:EnableAiPersistence"] = "false", ["Dictionary:EnableGeminiFallback"] = "false",
                     ["DefinitionAudioSettings:Enabled"] = "true", ["DictionaryAudioSettings:RootPath"] = root
                 })).ConfigureServices(services =>
                 {

@@ -3,25 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./dictionary.module.css";
 
-export default function DictionaryBrowserSpeech({ text, language, label }: {
-  text: string;
-  language: "en-US" | "vi-VN";
-  label: string;
-}) {
+export function stopDictionaryAudio() {
+  window.dispatchEvent(new Event("lewa:stop-dictionary-audio"));
+}
+
+export function useBrowserSpeech(text: string, language: "en-US" | "vi-VN") {
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => () => {
-    const active = utterance.current;
-    if (!active) return;
-    active.onend = null;
-    active.onerror = null;
-    utterance.current = null;
-    window.speechSynthesis.cancel();
+  useEffect(() => {
+    function stop() {
+      const active = utterance.current;
+      if (!active) return;
+      active.onend = null;
+      active.onerror = null;
+      utterance.current = null;
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    }
+    window.addEventListener("lewa:stop-dictionary-audio", stop);
+    return () => { window.removeEventListener("lewa:stop-dictionary-audio", stop); stop(); };
   }, []);
 
-  function play(button: HTMLButtonElement) {
+  function play() {
     const synthesis = window.speechSynthesis;
     if (!synthesis || typeof SpeechSynthesisUtterance !== "function") {
       setMessage("Trình duyệt chưa hỗ trợ giọng đọc.");
@@ -42,8 +47,7 @@ export default function DictionaryBrowserSpeech({ text, language, label }: {
       setMessage(language === "vi-VN" ? "Thiết bị chưa có giọng đọc tiếng Việt." : "Thiết bị chưa có giọng đọc tiếng Anh.");
       return;
     }
-    button.closest("[data-dictionary-results]")?.querySelectorAll("audio").forEach(audio => audio.pause());
-    synthesis.cancel();
+    stopDictionaryAudio();
     const next = new SpeechSynthesisUtterance(text);
     next.lang = language;
     next.voice = voice ?? null;
@@ -61,11 +65,20 @@ export default function DictionaryBrowserSpeech({ text, language, label }: {
     };
     utterance.current = next;
     setSpeaking(true);
-    synthesis.speak(next);
+    try { synthesis.speak(next); } catch { finish(); setMessage("Hãy nhấn lại để nghe bằng giọng trình duyệt."); }
   }
 
+  return { play, message, speaking };
+}
+
+export default function DictionaryBrowserSpeech({ text, language, label }: {
+  text: string;
+  language: "en-US" | "vi-VN";
+  label: string;
+}) {
+  const { play, message, speaking } = useBrowserSpeech(text, language);
   return <div className={styles.definitionAudio}>
-    <button type="button" aria-pressed={speaking} onClick={event => play(event.currentTarget)}>
+    <button type="button" aria-pressed={speaking} onClick={play}>
       {speaking ? "Dừng giọng trình duyệt" : label}
     </button>
     {message && <p role="status">{message}</p>}

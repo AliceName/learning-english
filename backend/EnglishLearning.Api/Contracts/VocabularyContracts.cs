@@ -16,4 +16,4 @@ public sealed record DictionaryEntryResponse(string Word, string? Phonetic, stri
     DictionaryTranslation[]? Translations = null);
 public sealed record VocabularyResponse(string Word, string Language, string Source, bool IsPersisted,
     DateTime FetchedAtUtc, DictionaryEntryResponse[] Entries, string Direction = "en-en",
-    string DefinitionLanguage = "en", string Provider = "dictionaryApi", ProviderAttribution? ProviderAttribution = null);
+    string DefinitionLanguage = "en", string Provider = "dictionaryApi", ProviderAttribution? ProviderAttribution = null, int AudioTimeoutSeconds = 3, bool EnableTextToSpeechFallback = true);

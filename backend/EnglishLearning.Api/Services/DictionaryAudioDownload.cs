@@ -12,23 +12,66 @@ public interface IDictionaryAudioDownload
 }
 
 public sealed class DictionaryAudioDownload(IHttpClientFactory factory, WikimediaAudioResolver resolver,
-    IOptions<DictionaryAudioSettings> options, ILogger<DictionaryAudioDownload> logger) : IDictionaryAudioDownload
+    IOptions<DictionaryAudioSettings> options, ILogger<DictionaryAudioDownload> logger,
+    TimeProvider? clock = null) : IDictionaryAudioDownload
 {
+    // Shared by requests in this process. A busy host must not block another provider.
+    private readonly Dictionary<string, DateTimeOffset> retryAt = new();
+    private readonly Dictionary<string, DateTimeOffset> missing = new();
+    private DateTimeOffset Now => (clock ?? TimeProvider.System).GetUtcNow();
+
+    private void CheckAvailability(string host, string? url = null)
+    {
+        lock (retryAt)
+        {
+            if (retryAt.TryGetValue(host, out var until) && until > Now)
+                throw Busy(Math.Max(1, (int)Math.Ceiling((until - Now).TotalSeconds)));
+            if (url != null && missing.TryGetValue(url, out var expires) && expires > Now)
+                throw InvalidAudio();
+        }
+    }
+
+    private void Pause(string host, int seconds)
+    {
+        lock (retryAt)
+        {
+            var until = Now.AddSeconds(seconds);
+            if (!retryAt.TryGetValue(host, out var existing) || existing < until) retryAt[host] = until;
+        }
+    }
+
+    private static VocabularyException Busy(int seconds) =>
+        new(503, "audio_source_busy", "Nguồn âm thanh đang bận. Vui lòng thử lại sau.", seconds);
+
     public async Task<DownloadedDictionaryAudio> DownloadAsync(DictionaryAudioReference reference, CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
         VocabularyException? originalBusy = null;
+        VocabularyException? networkBlocked = null;
         try
         {
-            var original = await resolver.ResolveAsync(reference, token);
+            ResolvedDictionaryAudio? original = null;
+            if (reference.PageId is not null || reference.FileTitle is not null)
+            {
+                CheckAvailability("commons.wikimedia.org");
+                CheckAvailability("upload.wikimedia.org");
+                try { original = await resolver.ResolveAsync(reference, token); }
+                catch (VocabularyException error) when (error.Code == "audio_source_busy")
+                {
+                    Pause("commons.wikimedia.org", error.RetryAfterSeconds ?? 10);
+                    throw;
+                }
+            }
             if (original is not null) return await FetchAsync(original, token);
         }
         catch (Exception error) when (!token.IsCancellationRequested && error is VocabularyException or HttpRequestException or IOException or OperationCanceledException or System.Text.Json.JsonException or InvalidOperationException or FormatException)
         {
             if (error is VocabularyException { Code: "audio_source_busy" } throttled) originalBusy = throttled;
+            if (IsBlocked(error)) networkBlocked = Blocked();
             logger.LogDebug("Wikimedia audio unavailable ({ErrorType}); trying allowed dictionary audio.", error.GetType().Name);
         }
         if (reference.FallbackUrl is null)
-            throw originalBusy ?? new VocabularyException(503, "audio_unavailable", "Chưa chuẩn bị được âm thanh. Vui lòng thử lại.");
+            throw originalBusy ?? networkBlocked ?? new VocabularyException(503, "audio_unavailable", "Chưa chuẩn bị được âm thanh. Vui lòng thử lại.");
         try
         {
             var url = reference.FallbackUrl;
@@ -38,9 +81,16 @@ public sealed class DictionaryAudioDownload(IHttpClientFactory factory, Wikimedi
         catch (VocabularyException error) when (originalBusy is not null && !token.IsCancellationRequested &&
             (error.RetryAfterSeconds ?? 0) < (originalBusy.RetryAfterSeconds ?? 0))
         { throw originalBusy; }
+        catch (HttpRequestException error) when (!token.IsCancellationRequested && IsBlocked(error))
+        { throw originalBusy ?? Blocked(); }
         catch (Exception error) when (!token.IsCancellationRequested && error is HttpRequestException or IOException or OperationCanceledException)
         { throw originalBusy ?? new VocabularyException(503, "audio_unavailable", "Nguồn âm thanh tạm thời chưa sẵn sàng. Vui lòng thử lại."); }
     }
+
+    private static bool IsBlocked(Exception error) => error.GetBaseException() is System.Net.Sockets.SocketException
+        { SocketErrorCode: System.Net.Sockets.SocketError.AccessDenied };
+    private static VocabularyException Blocked() => new(503, "audio_network_blocked",
+        "Máy chủ bị chặn kết nối đến nguồn âm thanh. Vui lòng thử lại sau.");
 
     private async Task<DownloadedDictionaryAudio> FetchAsync(ResolvedDictionaryAudio source, CancellationToken token)
     {
@@ -51,6 +101,7 @@ public sealed class DictionaryAudioDownload(IHttpClientFactory factory, Wikimedi
         for (var redirects = 0; redirects <= 3; redirects++)
         {
             if (!WikimediaAudioResolver.AllowedDownload(uri)) throw InvalidAudio();
+            CheckAvailability(uri.Host, uri.AbsoluteUri);
             using var response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, deadline.Token);
             if ((int)response.StatusCode is >= 300 and < 400)
             {
@@ -60,7 +111,19 @@ public sealed class DictionaryAudioDownload(IHttpClientFactory factory, Wikimedi
                 continue;
             }
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
-                throw new VocabularyException(503, "audio_source_busy", "Nguồn âm thanh đang bận. Vui lòng thử lại sau.", DictionaryRetryAfter.Seconds(response));
+            {
+                var seconds = DictionaryRetryAfter.Seconds(response);
+                Pause(uri.Host, seconds);
+                throw Busy(seconds);
+            }
+            if (response.StatusCode == HttpStatusCode.NotFound)
+            {
+                lock (retryAt)
+                {
+                    if (missing.Count >= 256) missing.Remove(missing.Keys.First());
+                    missing[uri.AbsoluteUri] = Now.AddMinutes(5);
+                }
+            }
             if (response.StatusCode != HttpStatusCode.OK) throw InvalidAudio();
             var mime = response.Content.Headers.ContentType?.MediaType?.ToLowerInvariant();
             if (mime is null || !(mime.StartsWith("audio/", StringComparison.Ordinal) || mime == "application/ogg")) throw InvalidAudio();

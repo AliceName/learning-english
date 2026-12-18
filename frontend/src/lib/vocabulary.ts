@@ -14,8 +14,9 @@ export type DictionaryEntry = {
   license: DictionaryLicense | null; sourceUrls: string[];
   translations?: { language: string; text: string }[];
 };
-export type VocabularyResponse = { word: string; language: string; source: "mongodb" | "dictionaryApi" | "minhqnd"; isPersisted: boolean; fetchedAtUtc: string; entries: DictionaryEntry[];
-  direction?: DictionaryDirection; definitionLanguage?: string; provider?: "dictionaryApi" | "minhqnd"; providerAttribution?: { name: string; url: string } };
+export type VocabularyResponse = { word: string; language: string; source: "mongodb" | "dictionaryApi" | "minhqnd" | "gemini" | "lewa"; isPersisted: boolean; fetchedAtUtc: string; entries: DictionaryEntry[];
+  audioTimeoutSeconds?: number; enableTextToSpeechFallback?: boolean;
+  direction?: DictionaryDirection; definitionLanguage?: string; provider?: "dictionaryApi" | "minhqnd" | "gemini" | "lewa"; providerAttribution?: { name: string; url: string } };
 
 export function bilingualPronunciations(entry: DictionaryEntry) {
   const seen = new Set<string>();

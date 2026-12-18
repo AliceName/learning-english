@@ -90,7 +90,17 @@ export default function DictionaryPanel({ open, opening, onClose }: { open: bool
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!authenticated || !word.trim()) return;
+    if (!authenticated) return;
+    const normalized = word.normalize("NFC").trim().replace(/\s+/gu, " ").replaceAll("\u2019", "'");
+    const letters = direction === "en-en"
+      ? /^[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f]+(?:[ '-][A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f]+)*$/u
+      : /^\p{L}[\p{L}\p{Mn}]*(?:[ '-]\p{L}[\p{L}\p{Mn}]*)*$/u;
+    const issue = !normalized ? "Vui lòng nhập từ hoặc cụm từ cần tra cứu."
+      : normalized.length > 100 || word.length > 300 ? "Từ khóa không được vượt quá 100 ký tự."
+      : !letters.test(normalized) || /\p{Cc}/u.test(word) ? "Từ khóa chứa ký tự không hợp lệ. Vui lòng kiểm tra lại." : "";
+    if (issue) {
+      requestId.current++; lookup.current?.abort(); setPending(false); setResult(null); setError(issue); return;
+    }
     dialog.current?.querySelectorAll("audio").forEach(audio => audio.pause());
     lookup.current?.abort();
     const controller = new AbortController();
@@ -98,7 +108,7 @@ export default function DictionaryPanel({ open, opening, onClose }: { open: bool
     const id = ++requestId.current;
     setPending(true); setError(""); setResult(null);
     try {
-      const response = await fetch(`/api/vocabulary?${new URLSearchParams({ word: word.trim(), direction })}`, {
+      const response = await fetch(`/api/vocabulary?${new URLSearchParams({ word: normalized, direction })}`, {
         cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30_000)]),
       });
       const body = await response.json().catch(() => null);
@@ -170,9 +180,9 @@ export default function DictionaryPanel({ open, opening, onClose }: { open: bool
         <label htmlFor="dictionary-word">Bạn muốn tra từ nào?</label>
         <div className={styles.searchRow}>
           <div className={styles.inputWrap}><DictionaryIcon kind="search" /><input ref={input} id="dictionary-word" value={word}
-            onChange={event => setWord(event.target.value)} maxLength={100} placeholder="Nhập từ cần tra…"
-            autoComplete="off" autoCapitalize="none" spellCheck={false} required /></div>
-          <button type="submit" disabled={!word.trim()} aria-label="Tra cứu từ">Tra</button>
+            onChange={event => setWord(event.target.value)} maxLength={301} placeholder="Nhập từ hoặc cụm từ…"
+            autoComplete="off" autoCapitalize="none" spellCheck={false} /></div>
+          <button type="submit" aria-label="Tra cứu từ">Tra</button>
         </div>
       </form>
     </div>}
