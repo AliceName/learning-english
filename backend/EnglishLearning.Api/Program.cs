@@ -223,6 +223,9 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddSingleton<RefreshSessions>();
 builder.Services.AddSingleton<LoginAttemptLimiter>();
+builder.Services.AddSingleton<PasswordResetTokens>();
+builder.Services.AddSingleton<PasswordResetMail>();
+builder.Services.AddHostedService(services => services.GetRequiredService<PasswordResetMail>());
 builder.Services.AddSingleton<GoogleChallenges>();
 builder.Services.AddScoped<GoogleAccounts>();
 builder.Services.AddSingleton<IGoogleIdentityVerifier, GoogleIdentityVerifier>();
@@ -356,6 +359,12 @@ builder.Services.AddSingleton<IDictionaryAudioStorage>(services => new Cloudinar
 builder.Services.AddSingleton<DictionaryAudioService>();
 builder.Services.AddRateLimiter(options =>
 {
+    options.AddPolicy("PasswordRecovery", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true
+        }));
     options.AddPolicy("GoogleAuth", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? "anonymous",
         key => new FixedWindowRateLimiterOptions
@@ -398,10 +407,11 @@ builder.Services.AddRateLimiter(options =>
         if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
             context.HttpContext.Response.Headers.RetryAfter = Math.Ceiling(retryAfter.TotalSeconds).ToString(System.Globalization.CultureInfo.InvariantCulture);
         var translation = context.HttpContext.Request.Path.StartsWithSegments("/api/v1/translation-practice");
+        var recovery = context.HttpContext.Request.Path.StartsWithSegments("/api/v1/auth");
         await context.HttpContext.Response.WriteAsJsonAsync(new Microsoft.AspNetCore.Mvc.ProblemDetails
         {
-            Status = 429, Title = translation ? "Bạn đã gửi quá nhiều yêu cầu. Vui lòng chờ một lát." : "Bạn đã tra quá nhiều lần. Vui lòng chờ một lát.",
-            Extensions = { ["code"] = translation ? "translation_rate_limited" : "lookup_rate_limited" }
+            Status = 429, Title = translation || recovery ? "Bạn đã gửi quá nhiều yêu cầu. Vui lòng chờ một lát." : "Bạn đã tra quá nhiều lần. Vui lòng chờ một lát.",
+            Extensions = { ["code"] = translation ? "translation_rate_limited" : recovery ? "auth_rate_limited" : "lookup_rate_limited" }
         }, cancellationToken: token);
     };
 });

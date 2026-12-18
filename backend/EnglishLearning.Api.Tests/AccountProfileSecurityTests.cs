@@ -16,7 +16,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace EnglishLearning.Api.Tests;
 
 // All identities and password changes below exist only in this isolated in-memory database.
-public sealed class AccountProfileSecurityTests : IAsyncLifetime
+public sealed partial class AccountProfileSecurityTests : IAsyncLifetime
 {
     private const string Email = "profile-fixture@example.invalid";
     private const string Password = "Fixture-Only-Password-2026!";
@@ -30,10 +30,15 @@ public sealed class AccountProfileSecurityTests : IAsyncLifetime
         var database = Guid.NewGuid().ToString();
         factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.UseEnvironment("Development")
             .ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
-            { ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "in-memory-only", ["Cloudinary:Enabled"] = "false" }))
+            {
+                ["Jwt:SigningKey"] = TestJwt.SigningKey, ["ConnectionStrings:DefaultConnection"] = "in-memory-only",
+                ["Cloudinary:Enabled"] = "false", ["PasswordReset:PickupDirectory"] = mailbox.FullName,
+                ["PasswordReset:PublicOrigin"] = "https://lewa.example.invalid"
+            }))
             .ConfigureServices(services =>
             {
                 services.RemoveAll<EnglishLearningDbContext>();
+                services.AddSingleton<TimeProvider>(clock);
                 services.AddScoped(_ => new EnglishLearningDbContext(new DbContextOptionsBuilder<EnglishLearningDbContext>().UseInMemoryDatabase(database).Options));
             }));
         client = factory.CreateClient();
@@ -45,7 +50,12 @@ public sealed class AccountProfileSecurityTests : IAsyncLifetime
         owner.PasswordHash = hasher.HashPassword(owner, Password); other.PasswordHash = hasher.HashPassword(other, Password);
         db.Users.AddRange(owner, other); await db.SaveChangesAsync();
     }
-    public async Task DisposeAsync() { client.Dispose(); await factory.DisposeAsync(); }
+    public async Task DisposeAsync()
+    {
+        client.Dispose();
+        await factory.DisposeAsync();
+        mailbox.Delete(recursive: true);
+    }
     private async Task<LoginResponse> Login(string email = Email, string password = Password, bool refresh = true)
     {
         var response = await client.PostAsJsonAsync("/api/v1/auth/login", new { email, password, useRefreshSession = refresh });

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import GoogleButton, { googleError, googlePost } from "@/components/auth/google-button";
 import Icon from "@/components/auth-icon";
@@ -10,14 +11,16 @@ import { adoptAnonymousWritingDraft, writingDraftStorage } from "@/lib/writing-d
 import { safeWritingReturnTo, writingReturnSubmissionId, writingReturnTaskId } from "@/lib/writing-return";
 import { loginDestination } from "@/lib/login-return";
 
-export default function LoginForm({ returnTo = "/account", onReaction, onBusyChange }: { returnTo?: string; onReaction: (reaction: AuthReaction) => void; onBusyChange: (busy: boolean) => void }) {
+export default function LoginForm({ returnTo = "/account", passwordReset = false, onReaction, onBusyChange }: {
+  returnTo?: string; passwordReset?: boolean;
+  onReaction: (reaction: AuthReaction) => void; onBusyChange: (busy: boolean) => void;
+}) {
   const writingDestination = safeWritingReturnTo(returnTo);
   const inFlight = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [notice, setNotice] = useState("");
-  const [forgotPassword, setForgotPassword] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,7 +85,7 @@ export default function LoginForm({ returnTo = "/account", onReaction, onBusyCha
       <div className={styles.formHeading}><h1>Chào mừng trở lại</h1><p>Tiếp tục hành trình học tiếng Anh cá nhân hóa cùng AI</p></div>
       <GoogleButton purpose="signIn" disabled={submitting} onCredential={signIn} />
       {notice && <div className={styles.notice} role="alert">{notice}</div>}
-      {forgotPassword && <div id="password-help" className={styles.help} role="status">Bạn quên mật khẩu? Hãy liên hệ quản trị viên để được hỗ trợ khôi phục tài khoản. Tính năng đặt lại mật khẩu qua email chưa được hỗ trợ.</div>}
+      {passwordReset && !notice && <div className={styles.help} role="status">Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.</div>}
       <form onSubmit={handleSubmit} noValidate aria-busy={submitting}>
         <fieldset className={styles.fields} disabled={submitting}>
           <div>
@@ -91,7 +94,9 @@ export default function LoginForm({ returnTo = "/account", onReaction, onBusyCha
             {errors.email && <p className={styles.fieldError} id="email-error">{errors.email}</p>}
           </div>
           <div>
-            <div className={styles.labelRow}><label htmlFor="password">Mật khẩu</label><button type="button" className={styles.textButton} aria-expanded={forgotPassword} aria-controls="password-help" onClick={() => { setForgotPassword(true); onReaction("delighted"); }}>Quên mật khẩu?</button></div>
+            <div className={styles.labelRow}><label htmlFor="password">Mật khẩu</label>
+              <Link className={styles.textButton} href="/forgot-password">Quên mật khẩu?</Link>
+            </div>
             <div className={styles.inputWrap}><input id="password" name="password" type={showPassword ? "text" : "password"} placeholder="Nhập mật khẩu của bạn" autoComplete="current-password" maxLength={128} required className={styles.passwordInput} aria-invalid={!!errors.password} aria-describedby={errors.password ? "password-error" : undefined} /><button type="button" className={styles.reveal} aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}><Icon name={showPassword ? "hidden" : "eye"} /></button></div>
             {errors.password && <p className={styles.fieldError} id="password-error">{errors.password}</p>}
           </div>

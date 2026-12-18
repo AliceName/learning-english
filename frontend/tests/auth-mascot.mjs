@@ -79,7 +79,7 @@ try {
   const angle = Math.atan2(emailBox.y + emailBox.height / 2 - cy, emailBox.x + emailBox.width / 2 - cx);
   assert.equal(await stage.getAttribute("data-look"), String([5, 8, 7, 6, 3, 0, 1, 2][(Math.round(angle / (Math.PI / 4)) + 8) % 8]));
   await page.keyboard.press("Tab");
-  assert.equal(await page.getByRole("button", { name: "Quên mật khẩu?", exact: true }).evaluate(node => node === document.activeElement), true);
+  assert.equal(await page.getByRole("link", { name: "Quên mật khẩu?", exact: true }).evaluate(node => node === document.activeElement), true);
   await page.keyboard.press("Tab");
   assert.equal(await page.locator("#password").evaluate(node => node === document.activeElement), true);
   await page.mouse.move(15, 15);
@@ -104,16 +104,15 @@ try {
   await waitReaction("heart", "50% 0%");
   checks.push("tabs, arrow keys and browser history keep route and form synchronized");
 
-  // A newer reaction must survive the older reaction's original timeout.
-  await page.waitForTimeout(1000);
-  await page.getByRole("button", { name: "Quên mật khẩu?", exact: true }).click();
-  await waitReaction("delighted", "100% 100%");
-  await page.waitForTimeout(950);
-  await waitReaction("delighted", "100% 100%");
-  await page.getByText(/Tính năng đặt lại mật khẩu qua email chưa được hỗ trợ/).waitFor();
-  await page.screenshot({ path: path.join(reports, "auth-login-desktop.png") });
   await waitReset();
-  checks.push("forgot-password smile and helpful notice; latest reaction timer wins and resets");
+  await page.screenshot({ path: path.join(reports, "auth-login-desktop.png") });
+  await page.getByRole("link", { name: "Quên mật khẩu?", exact: true }).click();
+  await page.waitForURL("**/forgot-password");
+  await page.getByRole("button", { name: "Gửi liên kết", exact: true }).waitFor();
+  await noOverflow(page);
+  await page.getByRole("link", { name: "Quay lại đăng nhập" }).click();
+  await page.waitForURL("**/login");
+  checks.push("forgot-password opens the recovery form and returns to login");
 
   await page.getByRole("button", { name: "Đăng nhập vào không gian học", exact: true }).click();
   await waitReaction("heart", "50% 0%");
@@ -157,13 +156,18 @@ try {
   const mobile = await mobileContext.newPage();
   mobile.on("pageerror", error => errors.push(error.message));
   await mobile.goto(base + "/login");
+  await mobile.getByRole("button", { name: "Boop the Cáo LEWA", exact: true }).waitFor();
+  await mobile.waitForLoadState("networkidle");
   await mobile.locator("#email").tap();
   await mobile.waitForFunction(() => document.querySelector("[data-look]"));
   await noOverflow(mobile);
-  await mobile.getByRole("button", { name: "Quên mật khẩu?", exact: true }).tap();
-  await mobile.waitForFunction(() => document.querySelector('[data-reaction="delighted"]'));
   assert.equal(await mobile.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
   await mobile.screenshot({ path: path.join(reports, "auth-login-mobile.png"), fullPage: true });
+  await mobile.getByRole("link", { name: "Quên mật khẩu?", exact: true }).tap();
+  await mobile.waitForURL("**/forgot-password");
+  await noOverflow(mobile);
+  await mobile.getByRole("link", { name: "Quay lại đăng nhập" }).tap();
+  await mobile.waitForURL("**/login");
   await mobile.getByRole("tab", { name: "Tạo tài khoản", exact: true }).tap();
   await mobile.waitForURL("**/register");
   await mobile.locator("#fullName").tap();
