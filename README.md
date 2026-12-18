@@ -139,6 +139,24 @@ Với máy đang chạy bản cũ, sao lưu và áp dụng 008 trước khi cậ
 
 Khi triển khai, cấu hình `GoogleAuth__ClientId` và `GoogleAuth__Mode` ở API. `Off` là mặc định, `LinkedOnly` cho đăng nhập bằng liên kết cũ, `Link` cho phép thêm liên kết, `Full` cho phép tạo mới. Có thể giới hạn nhóm thử bằng `GoogleAuth__AllowedUserIds__0`, `GoogleAuth__AllowedUserIds__1` theo UserId. Khi danh sách có giá trị, API chặn tạo mới. Thiếu Client ID hợp lệ thì nút được ẩn. Chỉ chạy một tiến trình API khi phiên và thử thách dùng một lần còn lưu trong bộ nhớ. Kiểm thử đăng nhập bằng tài khoản thật trên HTTPS, gia hạn phiên và phương thức dự phòng trước khi mở rộng. Hạ về `Link` khi cần dừng đăng ký mới. Tắt hẳn Google sẽ khiến học viên chưa đặt mật khẩu tạm thời không thể đăng nhập.
 
+### Quên mật khẩu qua Gmail SMTP
+
+1. Trên tài khoản Google dùng để **gửi thư**, [bật xác minh 2 bước](https://support.google.com/accounts/answer/185833?hl=vi) và [tạo mật khẩu ứng dụng](https://myaccount.google.com/apppasswords) cho LEWA.
+2. Mở PowerShell ở thư mục gốc dự án bằng tài khoản Windows chạy API. Chạy lệnh sau và nhập địa chỉ Gmail cùng mật khẩu ứng dụng vào cửa sổ PowerShell.
+
+   ```powershell
+   .\backend\scripts\Set-GmailSmtp.ps1
+   ```
+
+   Script lưu thông tin trong .NET User Secrets cho môi trường Development. Không đưa mật khẩu vào Git, tệp cấu hình frontend hay câu lệnh shell. Nếu API chưa nhận cấu hình mới, khởi động lại API.
+3. Mở [Quên mật khẩu](http://localhost:3000/forgot-password) và nhập email của tài khoản LEWA có mật khẩu. Mở thư trên cùng máy khi dùng `localhost`. Liên kết chỉ dùng được một lần trong 15 phút. Đổi mật khẩu thành công sẽ kết thúc các phiên cũ và đưa bạn về trang đăng nhập. Tài khoản chỉ đăng nhập qua Google tiếp tục dùng Google.
+
+Nếu frontend có tên miền riêng, truyền `-PublicOrigin https://ten-mien-cua-ban` cho script. Khi triển khai, đặt `PasswordReset__PublicOrigin` thành địa chỉ HTTPS của frontend, cấp `PasswordReset__GmailAddress` và `PasswordReset__AppPassword` qua kho bí mật của máy chủ. Cho phép API kết nối [Gmail SMTP qua STARTTLS ở cổng 587](https://support.google.com/a/answer/176600?hl=vi). Nếu chạy nhiều bản API, hãy dùng chung khóa ASP.NET Core Data Protection và tên ứng dụng.
+
+API tiếp nhận yêu cầu rồi gửi thư trong nền. Trang xác nhận không tiết lộ email nào đã đăng ký. Nếu không nhận được thư, kiểm tra thư rác, cấu hình Gmail và nhật ký `Password reset delivery failed` của API. Mỗi địa chỉ được xử lý tối đa một lần mỗi phút.
+
+Để kiểm thử mà không gửi thư thật, trên **API thử nghiệm** ở môi trường Development đặt `PasswordReset__PickupDirectory` thành đường dẫn tuyệt đối đến thư mục riêng nằm ngoài vùng phục vụ tệp công khai. Chế độ này ghi thư `.eml` có chứa liên kết nhạy cảm. Dùng SQL thử riêng, API cổng 5115 và frontend `http://127.0.0.1:3115`. Đặt `PasswordReset__PublicOrigin` và `AUTH_TEST_BASE_URL` bằng địa chỉ frontend này, `PASSWORD_RESET_TEST_MAIL` bằng thư mục thư thử, rồi chạy `node frontend/tests/password-recovery.mjs`. Bỏ cấu hình thư mục thử để dùng Gmail.
+
 ## 5. Cấu hình MongoDB cho từ điển
 
 **Máy mới cần nhập bộ từ điển Anh–Việt/Việt–Anh vào MongoDB một lần.** Sau khi clone hoặc pull, thực hiện các bước dưới đây từ thư mục gốc repository, trong cùng một terminal PowerShell. Khởi động MongoDB local, hoặc chuẩn bị URI MongoDB Atlas và quyền truy cập database riêng của bạn.

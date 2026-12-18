@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 async function LoginContent({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
-  const { returnTo } = await searchParams;
-  return <AuthScreen initialMode="login" returnTo={safeWritingReturnTo(returnTo)} />;
+  const { returnTo, reset } = await searchParams;
+  return <AuthScreen initialMode="login" returnTo={safeWritingReturnTo(returnTo)} passwordReset={reset === "success"} />;
 }
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {

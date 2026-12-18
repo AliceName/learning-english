@@ -37,6 +37,15 @@
 .labelRow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .textButton { border: 0; padding: 0; background: transparent; color: var(--primary); font: inherit; font-size: 13px; cursor: pointer; }
 .textButton:hover { text-decoration: underline; }
+.recovery { width: 100%; max-width: 460px; margin: auto; overflow-wrap: anywhere; }
+.recovery .formHeading p { line-height: 1.75; }
+.recovery .fieldError { margin-top: 0; }
+.returnLink { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; margin-bottom: 28px; font-weight: 650; font-size: 13px; color: var(--primary); text-decoration: none; }
+.returnLink:hover { text-decoration: underline; }
+.returnLink svg { width: 17px; height: 17px; transform: rotate(180deg); }
+.recoveryIcon { display: grid; place-items: center; width: 52px; height: 52px; background: #e8f0ff; color: var(--primary); border-radius: 15px; margin-bottom: 18px; }
+.recoveryIcon svg { width: 26px; height: 26px; }
+.recoveryHint { margin: 22px 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
 .reveal { position: absolute; right: 3px; top: 3px; display: grid; place-items: center; height: 38px; width: 38px; border: 0; border-radius: 6px; background: none; color: #737686; cursor: pointer; }
 .reveal:hover { color: var(--primary); background: #e2e7ff; }
 .reveal svg { width: 18px; height: 18px; }
@@ -71,6 +80,8 @@
 .loading { display: grid; place-items: center; padding: 32px; }
 @media (max-width: 1000px) { .main { padding: 24px; } .story { padding: 32px 20px; } .formPanel { padding: 32px; } .language { display: none; } }
 @media (max-width: 760px) {
+  .card:has(.recovery) .story { display: none; }
+  .returnLink { margin-bottom: 20px; }
   .header { padding: 20px; } .backLink { font-size: 11px; } .brand { font-size: 17px; gap: 8px; } .brandMark { width: 34px; height: 34px; }
   .main { padding: 8px 16px 24px; align-items: flex-start; } .card { grid-template-columns: 1fr; max-width: 540px; min-height: 0; }
   .story { padding: 20px; gap: 4px; } .mascotStage { width: 152px; height: 152px; } .story h2 { font-size: 18px; margin-top: 0; } .story > p { max-width: 280px; font-size: 12px; }
